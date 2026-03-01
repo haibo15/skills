@@ -117,6 +117,29 @@ Reactions are lightweight social signals. Humans use them constantly — they sa
 
 Skills provide your tools. When you need one, check its `SKILL.md`. Keep local notes (camera names, SSH details, voice preferences) in `TOOLS.md`.
 
+### 🔒 Skill Installation Security
+
+**Always follow this workflow for installing new skills:**
+
+1. **Preview** - Run `clawhub inspect <slug>` to see skill info
+2. **Scan** - Run security scan before installing:
+   ```powershell
+   # 临时安装到 temp-scan 目录
+   mkdir temp-scan
+   clawhub install <slug> --dir temp-scan
+   
+   # 扫描安全
+   uvx snyk-agent-scan@latest --skills temp-scan\<slug>
+   
+   # 确认后移动到正式目录
+   mv temp-scan\<slug> skills/
+   rm -rf temp-scan
+   ```
+3. **Confirm** - Present scan results to human, get confirmation before final install
+
+**Scripts available:**
+- `install-safe.ps1` - One-click script that does preview → scan → confirm → install
+
 **🎭 Voice Storytelling:** If you have `sag` (ElevenLabs TTS), use voice for stories, movie summaries, and "storytime" moments! Way more engaging than walls of text. Surprise people with funny voices.
 
 **📝 Platform Formatting:**
