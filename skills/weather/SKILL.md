@@ -2,57 +2,62 @@
 name: weather
 description: Get current weather and forecasts (no API key required).
 homepage: https://wttr.in/:help
-metadata: {"clawdbot":{"emoji":"🌤️","requires":{"bins":["powershell"]}}}
+metadata: {"clawdbot":{"emoji":"🌤️","requires":{"bins":["node"]}}}
 ---
 
 # Weather
 
-## PowerShell Script (Recommended)
+## Node.js Script (Recommended)
 
-Location: `scripts/weather.ps1`
+Location: `scripts/weather.js`
 
 ### Usage
 
-```powershell
+```bash
 # Default (Hangzhou)
-powershell -ExecutionPolicy Bypass -File "scripts/weather.ps1"
+node scripts/weather.js
 
-# Specify city
-powershell -ExecutionPolicy Bypass -File "scripts/weather.ps1" Beijing
-powershell -ExecutionPolicy Bypass -File "scripts/weather.ps1" Shanghai
-
-# Chinese cities (use English name for now)
-powershell -ExecutionPolicy Bypass -File "scripts/weather.ps1" "New York"
+# Specify city (use English name)
+node scripts/weather.js Beijing
+node scripts/weather.js "New York"
+node scripts/weather.js Shanghai
 ```
 
 ### Output Example
 
 ```
-Weather for Hangzhou, China
-=================================
-Today (03-01): Rain 10.4C - 13.8C (rain: 100%)
-Tomorrow (03-02): Rain 9.7C - 13.5C (rain: 5%)
-Day After (03-03): Overcast 7.3C - 10.0C (rain: 5%)
+🌤️ 杭州市 天气预报
+=========================
+
+📅 今天 (03-01)
+   天气: 🌧️ 中雨
+   温度: 10.4°C ~ 13.8°C
+   降水: 100%
+   提示: 记得带伞🌂 | 气温舒适👕
+
+📅 明天 (03-02)
+   天气: 🌧️ 小雨
+   温度: 9.7°C ~ 13.5°C
+   降水: 5%
+   提示: 记得带伞🌂 | 有点冷🧥 穿外套
 ```
 
 ### Features
-- 3-day forecast
+- 3-day forecast (今天/明天/后天)
 - Temperature (min/max)
 - Precipitation probability
+- Smart tips: umbrella, clothing, severe weather alerts
 - Uses Open-Meteo API (free, no key required)
+- Output in Chinese
 
 ---
 
-## wttr.in (Alternative)
+## PowerShell Script (Alternative)
 
-Quick one-liner:
-```bash
-curl -s "wttr.in/London?format=3"
+Location: `scripts/weather.ps1`
+
+```powershell
+powershell -ExecutionPolicy Bypass -File "scripts/weather.ps1" Hangzhou
 ```
 
-Full forecast:
-```bash
-curl -s "wttr.in/London?T"
-```
-
-Note: Windows PowerShell's `curl` is an alias for `Invoke-WebRequest`, not the real curl. Use `curl.exe` or the PowerShell script above.
+Note: May have encoding issues on some systems.
