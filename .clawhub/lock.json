@@ -32,6 +32,18 @@
     "gmail": {
       "version": "1.0.6",
       "installedAt": 1772301733763
+    },
+    "kokoro-tts": {
+      "version": "0.1.0",
+      "installedAt": 1772353273911
+    },
+    "faster-whisper": {
+      "version": "1.5.1",
+      "installedAt": 1772353327994
+    },
+    "tushare-finance": {
+      "version": "2.0.6",
+      "installedAt": 1772354786281
     }
   }
 }
