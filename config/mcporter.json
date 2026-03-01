@@ -1,0 +1,13 @@
+{
+  "mcpServers": {
+    "gmail": {
+      "command": "npx",
+      "args": [
+        "-y",
+        "gmail-mcp"
+      ],
+      "description": "Gmail MCP Server"
+    }
+  },
+  "imports": []
+}

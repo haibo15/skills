@@ -1,0 +1,37 @@
+{
+  "version": 1,
+  "skills": {
+    "gog": {
+      "version": "1.0.0",
+      "installedAt": 1772267885221
+    },
+    "tavily-search": {
+      "version": "1.0.0",
+      "installedAt": 1772290626761
+    },
+    "proactive-agent-lite": {
+      "version": "1.0.0",
+      "installedAt": 1772292195924
+    },
+    "remind-me-2-1-0": {
+      "version": "1.0.0",
+      "installedAt": 1772293506701
+    },
+    "todo-tracker": {
+      "version": "1.0.0",
+      "installedAt": 1772293801361
+    },
+    "weather": {
+      "version": "1.0.0",
+      "installedAt": 1772294175372
+    },
+    "reddit": {
+      "version": "1.0.0",
+      "installedAt": 1772294342014
+    },
+    "gmail": {
+      "version": "1.0.6",
+      "installedAt": 1772301733763
+    }
+  }
+}
