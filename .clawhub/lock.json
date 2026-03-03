@@ -29,10 +29,6 @@
       "version": "1.0.0",
       "installedAt": 1772294342014
     },
-    "gmail": {
-      "version": "1.0.6",
-      "installedAt": 1772301733763
-    },
     "kokoro-tts": {
       "version": "0.1.0",
       "installedAt": 1772353273911
@@ -44,6 +40,10 @@
     "tushare-finance": {
       "version": "2.0.6",
       "installedAt": 1772354786281
+    },
+    "canvas-design-2": {
+      "version": "0.1.0",
+      "installedAt": 1772379909625
     }
   }
 }

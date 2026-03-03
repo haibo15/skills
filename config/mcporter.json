@@ -1,13 +1,7 @@
 {
   "mcpServers": {
-    "gmail": {
-      "command": "npx",
-      "args": [
-        "-y",
-        "gmail-mcp"
-      ],
-      "description": "Gmail MCP Server"
+    "amap-maps": {
+      "url": "https://mcp.amap.com/mcp?key=4190377df5c42f5370cf6be826020350"
     }
-  },
-  "imports": []
+  }
 }

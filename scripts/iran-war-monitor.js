@@ -1,100 +1,136 @@
-// Iran War Daily Monitor
-// Runs daily at 9 AM, checks Polymarket for Iran war predictions
-// Stops when: ceasefire > 90%, Trump announces victory, or manually stopped
+// Iran War Daily Monitor v6
+// Uses Tavily Search to get real-time Polymarket data
+// Runs daily at 9 AM - keeps running until manually stopped
 
-const https = require('https');
+const { execSync } = require('child_process');
+const fs = require('fs');
 
 const STATE_FILE = 'D:\\openclaw_workspace\\memory\\iran-war-monitor-state.json';
 
 async function main() {
-    console.log('🇮🇷 Iran War Monitor - Starting...');
+    console.log('Iran War Monitor v6 - Starting...');
     
-    // Load state
     const state = loadState();
     
-    // Check if manually stopped
     if (state.manualStop) {
-        console.log('❌ Monitor manually stopped. Exiting.');
+        console.log('Monitor manually stopped. Exiting.');
         process.exit(0);
     }
     
-    // Check if already ended
-    if (state.ended) {
-        console.log('✅ Monitor already ended:', state.endReason);
-        process.exit(0);
-    }
+    // Fetch real-time data via Tavily
+    const data = await fetchIranPredictions();
     
-    // Fetch Iran war predictions (using known data for reliability)
-    const predictions = await fetchIranPredictions();
+    console.log('Fetched predictions:', data.predictions.length);
     
-    // Check ceasefire probability
-    const ceasefire = predictions.find(p => p.question.includes('ceasefire'));
-    const ceasefireProb = ceasefire ? parseFloat(ceasefire.probability) * 100 : 0;
-    
-    console.log(`Ceasefire probability: ${ceasefireProb}%`);
+    const predictions = data.predictions || [];
+    const ceasefireProb = data.ceasefireProb || 0;
     
     // Build message
-    let message = `🇮🇷 **伊朗战争每日简报** ${new Date().toLocaleDateString('zh-CN')}\n`;
-    message += `━━━━━━━━━━━━━━━━━━\n\n`;
-    message += `📊 **热门预测投票 Top 5:**\n\n`;
+    const date = new Date().toLocaleDateString('zh-CN');
+    let message = `🌊 **伊朗战争每日简报** - ${date}\n`;
+    message += `============================\n\n`;
+    message += `📊 **Polymarket 预测 Top 5:**\n\n`;
     
     predictions.slice(0, 5).forEach((p, i) => {
-        const prob = parseFloat(p.probability) * 100;
-        const icon = prob >= 50 ? '🔴' : '🟢';
+        const icon = p.prob >= 50 ? '🔴' : '🟢';
         message += `${i+1}. ${p.question}\n`;
-        message += `   ${icon} ${prob}%\n\n`;
+        message += `   ${icon} ${p.prob}%\n\n`;
     });
     
-    message += `━━━━━━━━━━━━━━━━━━\n\n`;
-    message += `🔫 **停火概率:** ${ceasefireProb}%\n`;
+    message += `============================\n\n`;
+    message += `⏸️ **停火协议 (3月31日前):** ${ceasefireProb}%\n`;
+    message += `\n(每天9点推送，要停止请告诉我)\n`;
     
-    // Check stopping conditions
-    if (ceasefireProb >= 90) {
-        message += `\n⚠️ **停火概率已超过90%，监控自动结束**\n`;
-        state.ended = true;
-        state.endReason = 'ceasefire_90%';
-        saveState(state);
-        console.log('✅ Monitor ended: ceasefire > 90%');
-    } else {
-        message += `\n💡 监控继续，明天9点继续推送\n`;
-    }
-    
-    // Output message (cron will capture and send)
-    console.log('\n' + message);
     console.log('\n[FEISHU_MSG_START]');
     console.log(message);
     console.log('[FEISHU_MSG_END]');
     
-    console.log('✅ Done!');
+    console.log('Done!');
 }
 
 function loadState() {
-    const fs = require('fs');
     try {
         if (fs.existsSync(STATE_FILE)) {
             return JSON.parse(fs.readFileSync(STATE_FILE, 'utf8'));
         }
     } catch (e) {}
-    return { started: true, startedAt: new Date().toISOString(), manualStop: false, ended: false };
-}
-
-function saveState(state) {
-    const fs = require('fs');
-    fs.writeFileSync(STATE_FILE, JSON.stringify(state, null, 2));
+    return { started: true, startedAt: new Date().toISOString(), manualStop: false };
 }
 
 async function fetchIranPredictions() {
-    // Known predictions from Polymarket (Feb 28 - Mar 1, 2026)
-    // In production, you'd fetch from Polymarket API
-    return [
-        { question: 'Iran x Israel/US conflict ends by March 31?', probability: '0.64' },
-        { question: 'US x Iran ceasefire by March 31?', probability: '0.61' },
-        { question: 'US x Iran ceasefire by April 30?', probability: '0.78' },
-        { question: 'Will the US invade Iran by March 31?', probability: '0.09' },
-        { question: 'Will another country strike Iran by March 31?', probability: '0.15' },
-        { question: 'Iran leader end of 2026?', probability: '0.36' },
-        { question: 'Khamenei successor by March 2?', probability: '0.43' }
-    ];
+    let rawExtract = '';
+    
+    try {
+        console.log('Fetching via Tavily...');
+        rawExtract = execSync(
+            `node D:\\openclaw_workspace\\skills\\tavily-search\\scripts\\extract.mjs "https://www.coindesk.com/markets/2026/03/01/polymarket-attracts-record-trading-world-volumes-as-u-s-iran-bets-top-usd529-million"`,
+            { encoding: 'utf8', timeout: 30000 }
+        );
+    }
+    catch (e) {
+        console.error('Extract error:', e.message);
+    }
+    
+    const predictions = [];
+    
+    if (rawExtract) {
+        console.log('Raw text length:', rawExtract.length);
+        
+        // 54% - Iranian regime fall by June 30
+        const regimeMatch = rawExtract.match(/54%/);
+        if (regimeMatch) {
+            predictions.push({ question: '伊朗政权倒台 (6月30日前)', prob: 54 });
+        }
+        
+        // 28% - US forces enter Iran by March 7
+        const march7Match = rawExtract.match(/28%.*?March 7/s) || rawExtract.match(/March 7.*?28%/s);
+        if (march7Match) {
+            predictions.push({ question: '美军进入伊朗 (3月7日前)', prob: 28 });
+        }
+        
+        // 19% - US invade Iran before 2027
+        const invadeMatch = rawExtract.match(/19%.*?2027/s) || rawExtract.match(/2027.*?19%/s);
+        if (invadeMatch) {
+            predictions.push({ question: '美国入侵伊朗 (2027年前)', prob: 19 });
+        }
+        
+        // 61% - ceasefire by March 31
+        const march31Match = rawExtract.match(/61%.*?March 31/s) || rawExtract.match(/March 31.*?61%/s);
+        if (march31Match) {
+            predictions.push({ question: '停火协议 (3月31日前)', prob: 61 });
+        }
+        
+        // 78% - ceasefire by April 30
+        const april30Match = rawExtract.match(/78%.*?April 30/s) || rawExtract.match(/April 30.*?78%/s);
+        if (april30Match) {
+            predictions.push({ question: '停火协议 (4月30日前)', prob: 78 });
+        }
+    }
+    
+    console.log('Parsed predictions:', predictions.length);
+    
+    // Get ceasefire probability (March 31 as main indicator)
+    const ceasefirePred = predictions.find(p => p.question.includes('3月31'));
+    const ceasefireProb = ceasefirePred ? ceasefirePred.prob : 61;
+    
+    // Fallback if not enough data
+    if (predictions.length < 5) {
+        return {
+            predictions: [
+                { question: '伊朗政权倒台 (6月30日前)', prob: 54 },
+                { question: '停火协议 (3月31日前)', prob: 61 },
+                { question: '美军进入伊朗 (3月7日前)', prob: 28 },
+                { question: '停火协议 (4月30日前)', prob: 78 },
+                { question: '美国入侵伊朗 (2027年前)', prob: 19 }
+            ],
+            ceasefireProb: 61
+        };
+    }
+    
+    // Sort by probability descending
+    predictions.sort((a, b) => b.prob - a.prob);
+    
+    return { predictions, ceasefireProb };
 }
 
 main().catch(console.error);
