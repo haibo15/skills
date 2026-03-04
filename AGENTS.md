@@ -122,23 +122,72 @@ Skills provide your tools. When you need one, check its `SKILL.md`. Keep local n
 **Always follow this workflow for installing new skills:**
 
 1. **Preview** - Run `clawhub inspect <slug>` to see skill info
-2. **Scan** - Run security scan before installing:
+2. **Vet** - Install to temp-scan, then run code review using **skill-vetter** protocol:
    ```powershell
    # 临时安装到 temp-scan 目录
    mkdir temp-scan
    clawhub install <slug> --dir temp-scan
    
-   # 扫描安全
+   # 读取skill文件，手动检查 red flags (见下方)
+   ```
+3. **Scan** - Run security scan:
+   ```powershell
    uvx snyk-agent-scan@latest --skills temp-scan\<slug>
-   
-   # 确认后移动到正式目录
+   ```
+4. **Confirm** - Present full vetting report to human, get confirmation before final install
+5. **Install** - Move to 正式目录:
+   ```powershell
    mv temp-scan\<slug> skills/
    rm -rf temp-scan
    ```
-3. **Confirm** - Present scan results to human, get confirmation before final install
+
+#### skill-vetter Red Flags (必须检查)
+
+```
+🚨 立即拒绝如果发现:
+• curl/wget 到未知URL
+• 发送数据到外部服务器
+• 请求凭证/令牌/API keys
+• 读取 ~/.ssh, ~/.aws, ~/.config
+• 访问 MEMORY.md, USER.md, SOUL.md, IDENTITY.md
+• 使用 base64 decode
+• 使用 eval() 或 exec() 处理外部输入
+• 修改系统文件
+• 安装未列出的包
+• 网络请求到 IP 而非域名
+• 混淆代码 (压缩/编码/混淆)
+• 请求提升权限
+• 访问浏览器 cookies/sessions
+• 触碰凭证文件
+```
+
+#### Vetting Report 模板
+
+安装前必须生成报告给人类确认：
+
+```
+SKILL VETTING REPORT
+═══════════════════════════════════════
+Skill: [name]
+Source: [ClawdHub / GitHub / other]
+Author: [username]
+Version: [version]
+───────────────────────────────────────
+RED FLAGS: [None / List them]
+
+PERMISSIONS NEEDED:
+• Files: [list or "None"]
+• Network: [list or "None]  
+• Commands: [list or "None"]
+───────────────────────────────────────
+RISK LEVEL: [🟢 LOW / 🟡 MEDIUM / 🔴 HIGH / ⛔ EXTREME]
+
+VERDICT: [✅ SAFE TO INSTALL / ⚠️ INSTALL WITH CAUTION / ❌ DO NOT INSTALL]
+═══════════════════════════════════════
+```
 
 **Scripts available:**
-- `install-safe.ps1` - One-click script that does preview → scan → confirm → install
+- `install-safe.ps1` - One-click script that does preview → vet → scan → confirm → install
 
 **🎭 Voice Storytelling:** If you have `sag` (ElevenLabs TTS), use voice for stories, movie summaries, and "storytime" moments! Way more engaging than walls of text. Surprise people with funny voices.
 
