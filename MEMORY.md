@@ -21,6 +21,8 @@ mcporter call minimax.web_search query="杭州天气"
 mcporter call minimax.understand_image prompt="描述这张图片" image_source="https://example.com/image.png"
 ```
 
+**默认搜索工具改为 minimax**（已付费的 Coding Plan），tavily 作为备用。
+
 ---
 
 ## 冰冰小美投资方法论（已学习）

@@ -35,6 +35,15 @@ Things like:
 
 Skills are shared. Your setup is yours. Keeping them apart means you can update skills without losing your notes, and share skills without leaking your infrastructure.
 
+## API Keys (User Environment Variables)
+
+| Key | Description |
+|-----|-------------|
+| MINIMAX_API_KEY | MiniMax Coding Plan MCP |
+| TUSHARE_TOKEN | Tushare Pro 金融数据 |
+| GEMINI_API_KEY | Google Gemini API |
+| TAVILY_API_KEY | Tavily AI 搜索 |
+
 ---
 
 Add whatever helps you do your job. This is your cheat sheet.
