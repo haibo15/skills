@@ -8,6 +8,21 @@
 
 ---
 
+## MiniMax MCP 工具配置 (2026-03-04)
+
+已配置 MiniMax Coding Plan MCP 服务，可直接调用：
+
+- **web_search** - 网络搜索
+- **understand_image** - 图片理解
+
+调用示例：
+```
+mcporter call minimax.web_search query="杭州天气"
+mcporter call minimax.understand_image prompt="描述这张图片" image_source="https://example.com/image.png"
+```
+
+---
+
 ## 冰冰小美投资方法论（已学习）
 
 ### 核心理念

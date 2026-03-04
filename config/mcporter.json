@@ -2,6 +2,14 @@
   "mcpServers": {
     "amap-maps": {
       "url": "https://mcp.amap.com/mcp?key=4190377df5c42f5370cf6be826020350"
+    },
+    "minimax": {
+      "command": "uvx minimax-coding-plan-mcp -y",
+      "env": {
+        "MINIMAX_API_KEY": "sk-cp-5E09SvO4br1asT3FyvL3lGckzScc_6l8SrpIYRF3ZyU9kqQ4dCxpsUj0RqQOv4BdWh_xy1RU0hk1TlbigDTb4N9SZBNqK-ZjgC9vnZpfUDFQs9FJqlz7hoo",
+        "MINIMAX_API_HOST": "https://api.minimaxi.com"
+      }
     }
-  }
+  },
+  "imports": []
 }
