@@ -35,6 +35,17 @@ Things like:
 
 Skills are shared. Your setup is yours. Keeping them apart means you can update skills without losing your notes, and share skills without leaking your infrastructure.
 
+## Search Configuration (2026-03-05)
+
+- **Default Search**: tavily-search (Tavily API)
+- **Fallback**: None - always use Tavily for web search unless explicitly specified otherwise
+
+## wolai 日志同步
+
+- **每日工作**: https://www.wolai.com/haibo15/wQYRXYTeMGAUmSrVeMZiz7
+- **其他内容**: https://www.wolai.com/haibo15/kRT2Sb4gJmBKXxxEmBFDiM
+- 每天总结同步到 wolai（格式：纯文本）
+
 ## API Keys (User Environment Variables)
 
 | Key | Description |

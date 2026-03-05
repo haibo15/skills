@@ -1,43 +1,32 @@
-# ERRORS.md
+## [ERR-20260305-001] cron任务未指定飞书ID
 
-记录命令失败、异常
-
-## 格式
-
-```markdown
-## [ERR-YYYYMMDD-XXX] skill_or_command
-
-**Logged**: ISO-8601 timestamp
+**Logged**: 2026-03-05T17:10:00+08:00
 **Priority**: high
-**Status**: pending
-**Area**: frontend | backend | infra | tests | docs | config
+**Status**: resolved
+**Area**: config
 
 ### Summary
-Brief description
+创建每日持仓更新定时任务时，忘记指定飞书用户的ID，导致消息发送失败
 
 ### Error
 ```
-Error message
+delivery.to: undefined (未指定target)
 ```
 
 ### Context
-- Command attempted
-- Input/parameters
+- 命令: openclaw cron add --name "每日持仓更新" --cron "30 16 * * 1-5" --message "..." --channel feishu --announce
+- 问题: 没有加 --to 参数指定用户ID
 
 ### Suggested Fix
-What might resolve this
+- 修复命令: openclaw cron edit <job-id> --to ou_536316328b000126323df9245999a0bd
+- 添加规则: 凡是发送到飞书，都要先检查 target/to 参数是否正确
 
 ### Metadata
-- Reproducible: yes | no | unknown
-- Related Files: path/to/file.ext
-- See Also: ERR-20250110-001
-```
+- Reproducible: yes
+- Related Files: AGENTS.md
+
+### Resolution
+- **Resolved**: 2026-03-05T17:11:00+08:00
+- **Notes**: 已添加规则到AGENTS.md，飞书ID: ou_536316328b000126323df9245999a0bd
 
 ---
-
-## 索引
-
-<!-- 在此添加新条目的简短索引 -->
-
-```
-

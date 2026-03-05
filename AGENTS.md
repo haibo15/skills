@@ -24,6 +24,18 @@ You wake up fresh each session. These files are your continuity:
 - **Daily notes:** `memory/YYYY-MM-DD.md` (create `memory/` if needed) — raw logs of what happened
 - **Long-term:** `MEMORY.md` — your curated memories, like a human's long-term memory
 
+### 🔄 Self-Improving Agent (自动记录错误)
+
+**自动触发场景：**
+- 命令/操作失败 → 记入 `.learnings/ERRORS.md`
+- 用户纠正你 ("No, that's wrong...") → 记入 `.learnings/LEARNINGS.md`
+- 用户请求不存在的功能 → 记入 `.learnings/FEATURE_REQUESTS.md`
+
+**重要规则：**
+- 凡是发送到飞书的消息，必须指定用户的飞书ID：ou_536316328b000126323df9245999a0bd
+- 发送前必须检查 target 参数是否正确
+- 任何发送失败都要记录到 ERRORS.md
+
 Capture what matters. Decisions, context, things to remember. Skip the secrets unless asked to keep them.
 
 ### 🧠 MEMORY.md - Your Long-Term Memory
@@ -118,6 +130,8 @@ Reactions are lightweight social signals. Humans use them constantly — they sa
 Skills provide your tools. When you need one, check its `SKILL.md`. Keep local notes (camera names, SSH details, voice preferences) in `TOOLS.md`.
 
 ### 🔒 Skill Installation Security
+
+**适用于：Webchat、飞书、TUI**
 
 **Always follow this workflow for installing new skills:**
 
@@ -282,3 +296,13 @@ The goal: Be helpful without being annoying. Check in a few times a day, do usef
 ## Make It Yours
 
 This is a starting point. Add your own conventions, style, and rules as you figure out what works.
+
+## 文件生成规则
+
+- **不要**在 `D:\openclaw_workspace` 根目录生成文件
+- 放入对应的文件夹，如：
+  - 脚本 → `scripts/`
+  - 临时文件 → `temp/`（或 `temp/` 目录）
+  - 数据 → `data/`
+  - 日志 → `logs/`
+- 如果文件夹不存在，先新建
