@@ -46,6 +46,11 @@ Skills are shared. Your setup is yours. Keeping them apart means you can update 
 - **其他内容**: https://www.wolai.com/haibo15/kRT2Sb4gJmBKXxxEmBFDiM
 - 每天总结同步到 wolai（格式：纯文本）
 
+### 同步命令
+```
+node D:\openclaw_workspace\skills\wolai\scripts\create-blocks.js wQYRXYTeMGAUmSrVeMZiz7 "总结内容"
+```
+
 ## API Keys (User Environment Variables)
 
 | Key | Description |
