@@ -1,25 +1,25 @@
-# TOOLS.md - Local Notes
+# TOOLS.md - 本地工具配置
 
-Skills define _how_ tools work. This file is for _your_ specifics — the stuff that's unique to your setup.
+Skills 定义了工具的工作方式。这个文件用于记录你特有的配置——那些针对你个人环境的内容。
 
-## What Goes Here
+## 记录内容
 
-Things like:
+例如：
 
-- Camera names and locations
-- SSH hosts and aliases
-- Preferred voices for TTS
-- Speaker/room names
-- Device nicknames
-- Anything environment-specific
+- 摄像头名称和位置
+- SSH 主机和别名
+- TTS 首选语音
+- 音箱/房间名称
+- 设备昵称
+- 任何特定于环境的内容
 
-## Examples
+## 示例
 
 ```markdown
-### Cameras
+### 摄像头
 
-- living-room → Main area, 180° wide angle
-- front-door → Entrance, motion-triggered
+- living-room → 客厅，180° 广角
+- front-door → 门口， motion-triggered
 
 ### SSH
 
@@ -27,18 +27,19 @@ Things like:
 
 ### TTS
 
-- Preferred voice: "Nova" (warm, slightly British)
-- Default speaker: Kitchen HomePod
+- 首选语音: "Nova" (温暖，略英式)
+- 默认音箱: Kitchen HomePod
 ```
 
-## Why Separate?
+## 为什么分开？
 
-Skills are shared. Your setup is yours. Keeping them apart means you can update skills without losing your notes, and share skills without leaking your infrastructure.
+Skills 是共享的。你的配置是你的。保持分开意味着更新 skills 时不会丢失你的配置，分享 skills 时不会泄露你的基础设施。
 
-## Search Configuration (2026-03-05)
+## 搜索配置 (2026-03-05)
 
-- **Default Search**: tavily-search (Tavily API)
-- **Fallback**: None - always use Tavily for web search unless explicitly specified otherwise
+- **默认搜索**: tavily-search (Tavily API)
+- **备用搜索**: MiniMax MCP (web_search - 网络搜索)
+- 首先使用 Tavily 进行网页搜索，当无法使用时再使用 MiniMax
 
 ## wolai 日志同步
 
@@ -51,15 +52,44 @@ Skills are shared. Your setup is yours. Keeping them apart means you can update 
 node D:\openclaw_workspace\skills\wolai\scripts\create-blocks.js wQYRXYTeMGAUmSrVeMZiz7 "总结内容"
 ```
 
-## API Keys (User Environment Variables)
+## API Keys (用户环境变量)
 
-| Key | Description |
-|-----|-------------|
+| 变量名 | 说明 |
+|--------|------|
 | MINIMAX_API_KEY | MiniMax Coding Plan MCP |
 | TUSHARE_TOKEN | Tushare Pro 金融数据 |
 | GEMINI_API_KEY | Google Gemini API |
 | TAVILY_API_KEY | Tavily AI 搜索 |
+| QVERIS_API_KEY | QVeris 工具搜索服务 |
+
+## 飞书配置
+
+- **海波飞书ID**: ou_536316328b000126323df9245999a0bd
+- 用于发送消息时指定目标用户
+
+## 邮件配置 (imap-smtp-email)
+
+技能路径: `D:\openclaw_workspace\skills\imap-smtp-email`
+
+配置文件:
+- `.env.gmail` - Gmail (需代理)
+- `.env.163` - 163邮箱(4591475vc@163.com)
+- `.env.163.2` - 163邮箱(4591475@163.com)
+
+切换配置:
+```powershell
+# 切换到 Gmail
+Copy-Item .env.gmail .env
+
+# 切换到 163邮箱1
+Copy-Item .env.163 .env
+```
+
+## 地址
+
+- **家**: 浙江省杭州市余杭区 (120.031852,30.253222)
+- **公司**: 浙江省杭州市西湖区 (120.116791,30.29027)
 
 ---
 
-Add whatever helps you do your job. This is your cheat sheet.
+添加任何对你有帮助的内容。这是你的速查表。

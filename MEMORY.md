@@ -228,4 +228,13 @@ mcporter call minimax.understand_image prompt="描述这张图片" image_source=
 
 ---
 
+## 已安装 Skills
+
+### book-reader (2026-03-06)
+- **用途**：读取 EPUB、PDF 格式的电子书
+- **路径**：`D:\openclaw_workspace\skills\book-reader`
+- **触发词**：学习书籍、EPUB、PDF
+
+---
+
 ## 
