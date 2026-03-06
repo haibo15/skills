@@ -35,13 +35,41 @@ Skills 定义了工具的工作方式。这个文件用于记录你特有的配�
 
 Skills 是共享的。你的配置是你的。保持分开意味着更新 skills 时不会丢失你的配置，分享 skills 时不会泄露你的基础设施。
 
-## 搜索配置 (2026-03-05)
+## 搜索配置
 
 - **默认搜索**: tavily-search (Tavily API)
 - **备用搜索**: MiniMax MCP (web_search - 网络搜索)
 - 首先使用 Tavily 进行网页搜索，当无法使用时再使用 MiniMax
+- MiniMax MCP (web_search - 网络搜索) 调用命令：`mcporter call minimax.web_search`
+
+## 图片理解
+
+- 收到图片时，使用 MiniMax MCP 的 understand_image 服务进行解读
+- 调用命令：`mcporter call minimax.understand_image`
+
+## Tushare 金融数据
+
+- **Skill**: tushare-finance (已安装)
+- **Token**: xxx
+- **环境变量**: TUSHARE_TOKEN
+- **文档**: https://tushare.pro/document/2
+
+
+- 收到图片时，使用 MiniMax MCP 的 understand_image 服务进行解读
+- 调用命令：`mcporter call minimax.understand_image`
 
 ## wolai 日志同步
+
+- **工作日志页面**: wQYRXYTeMGAUmSrVeMZiz7
+- **其他内容页面**: kRT2Sb4gJmBKXxxEmBFDiM
+- **同步命令**: `node D:\openclaw_workspace\skills\wolai\scripts\create-blocks.js <page_id> "内容"`
+
+### wolai API 格式注意（重要！）
+wolai API 格式与其他工具不同：
+- ✅ 正确格式: `{type: 'text', content: '内容'}`
+- ❌ 错误格式: `{type: 'text', text: {content: '内容'}}`
+
+2026-03-06 修复：之前 create-blocks.js 使用了错误格式导致内容为空。
 
 - **每日工作**: https://www.wolai.com/haibo15/wQYRXYTeMGAUmSrVeMZiz7
 - **其他内容**: https://www.wolai.com/haibo15/kRT2Sb4gJmBKXxxEmBFDiM
@@ -71,24 +99,73 @@ node D:\openclaw_workspace\skills\wolai\scripts\create-blocks.js wQYRXYTeMGAUmSr
 
 技能路径: `D:\openclaw_workspace\skills\imap-smtp-email`
 
-配置文件:
-- `.env.gmail` - Gmail (需代理)
-- `.env.163` - 163邮箱(4591475vc@163.com)
-- `.env.163.2` - 163邮箱(4591475@163.com)
+**配置对应：**
+| 配置文件 | 用途 | 邮箱 |
+|----------|------|------|
+| `.env` | 邦盛企业邮箱 | yuhb@bsfit.com.cn |
+| `.env.163` | 163邮箱 | 4591475@163.com |
 
-切换配置:
+**切换配置：**
 ```powershell
-# 切换到 Gmail
-Copy-Item .env.gmail .env
+# 切换到邦盛企业邮箱
+Copy-Item .env .env.current
 
-# 切换到 163邮箱1
-Copy-Item .env.163 .env
+# 切换到163邮箱
+Copy-Item .env.163 .env.current
 ```
 
-## 地址
+## 飞书文件发送
+
+- **中文文件名问题**：发送中文名称的文件会出现乱码，发送前需将文件名改为拼音形式
+- **英文文件名**：直接发送即可，不需要重命名
+
+## Edge-TTS 语音发送
+
+### 方式一：内置 tts 工具（推荐）
+直接说"语音"或"tts"关键词，我会自动用语音回复
+
+### 方式二：手动生成MP3
+```bash
+# 中文女声
+node skills/edge-tts/scripts/tts-converter.js "内容" --voice zh-CN-XiaoxiaoNeural --output output.mp3
+
+# 常用语音
+zh-CN-XiaoxiaoNeural   中文女声
+zh-CN-YunxiNeural      中文男声
+en-US-AriaNeural       英文女声
+en-US-GuyNeural        英文男声
+```
+
+### 发送方式
+生成MP3后发送到飞书（文件形式，播放效果和语音条类似）
 
 - **家**: 浙江省杭州市余杭区 (120.031852,30.253222)
 - **公司**: 浙江省杭州市西湖区 (120.116791,30.29027)
+
+## 子代理调用规则
+
+**重要**：子代理是独立运行环境，**所有需要环境变量的工具，调用时都必须传 env 参数**！
+
+### 需要 env 的工具
+| 工具 | 环境变量 |
+|------|----------|
+| Tushare | TUSHARE_TOKEN |
+| MiniMax MCP | MINIMAX_API_KEY |
+| Tavily 搜索 | TAVILY_API_KEY |
+| QVeris | QVERIS_API_KEY |
+| Gemini | GEMINI_API_KEY |
+
+### sessions_spawn 正确写法
+```javascript
+sessions_spawn(
+  model: "minimax-portal/MiniMax-M2.5",
+  task: "任务描述",
+  env: {
+    "TUSHARE_TOKEN": "98be6009263e9623...",
+    "TAVILY_API_KEY": "xxx"
+  }
+)
+```
 
 ---
 

@@ -40,7 +40,7 @@ console.log(`[${new Date().toISOString()}] 开始检查邮件...`);
 
 const skillDir = path.join(__dirname, '..');
 const stateFile = path.join(skillDir, '.unread_state.json');
-const configs = ['.env.163', '.env.163.2'];
+const configs = ['.env'];
 
 function loadState() {
   try {
@@ -89,8 +89,7 @@ async function checkEmail(configFile) {
 
 function getConfigName(configFile) {
   const map = {
-    '.env.163': '163邮箱(4591475vc)',
-    '.env.163.2': '163邮箱(4591475)'
+    '.env': '邦盛企业邮箱'
   };
   return map[configFile] || configFile;
 }

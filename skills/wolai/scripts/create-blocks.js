@@ -13,7 +13,7 @@ function parseMarkdownToBlocks(markdown) {
     const trimmed = line.trim();
     if (!trimmed) continue;
     
-    // 标题
+    // 标题 - 修复格式
     if (trimmed.startsWith('### ')) {
       blocks.push({ type: 'heading', heading: { content: trimmed.slice(4), level: 3 } });
     } else if (trimmed.startsWith('## ')) {
@@ -24,12 +24,12 @@ function parseMarkdownToBlocks(markdown) {
     // 待办 ([ ], - [ ])
     else if (trimmed.match(/^- \[ \] /) || trimmed.match(/^\[ \] /)) {
       const content = trimmed.replace(/^- \[ \] /, '').replace(/^\[ \] /, '');
-      blocks.push({ type: 'todo_list', todo_list: { content, status: 'incomplete' } });
+      blocks.push({ type: 'todo_list', todo_list: { content: content, status: 'incomplete' } });
     }
     // 已完成 ([x], - [x])
     else if (trimmed.match(/^- \[x\] /) || trimmed.match(/^\[x\] /)) {
       const content = trimmed.replace(/^- \[x\] /, '').replace(/^\[x\] /, '');
-      blocks.push({ type: 'todo_list', todo_list: { content, status: 'complete' } });
+      blocks.push({ type: 'todo_list', todo_list: { content: content, status: 'complete' } });
     }
     // 列表 (- 或 *)
     else if (trimmed.match(/^[-*] /)) {
@@ -48,9 +48,9 @@ function parseMarkdownToBlocks(markdown) {
       const lang = trimmed.slice(3).trim();
       blocks.push({ type: 'code', code: { language: lang || 'text', content: '' } });
     }
-    // 默认文本
+    // 默认文本 - 修复格式
     else {
-      blocks.push({ type: 'text', text: { content: trimmed } });
+      blocks.push({ type: 'text', content: trimmed });
     }
   }
   

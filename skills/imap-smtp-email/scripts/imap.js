@@ -11,7 +11,6 @@ const { simpleParser } = require('mailparser');
 const path = require('path');
 const fs = require('fs');
 const os = require('os');
-require('dotenv').config({ path: path.resolve(__dirname, '../.env') });
 
 function validateWritePath(dirPath) {
   const allowedDirsStr = process.env.ALLOWED_WRITE_DIRS;
@@ -67,6 +66,16 @@ function parseArgs() {
     } else {
       positional.push(arg);
     }
+  }
+
+  // Support --config parameter to specify env file
+  const configFile = options.config;
+  if (configFile) {
+    const envPath = path.resolve(__dirname, `../.env.${configFile}`);
+    require('dotenv').config({ path: envPath });
+  } else {
+    // Default to .env if no config specified
+    require('dotenv').config({ path: path.resolve(__dirname, '../.env') });
   }
 
   return { command, options, positional };
