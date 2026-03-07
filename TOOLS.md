@@ -45,7 +45,8 @@ Skills 是共享的。你的配置是你的。保持分开意味着更新 skills
 ## 图片理解
 
 - 收到图片时，使用 MiniMax MCP 的 understand_image 服务进行解读
-- 调用命令：`mcporter call minimax.understand_image`
+- 调用命令：`mcporter call minimax.understand_image image_source="图片路径" prompt="提示"
+- 示例：`mcporter call minimax.understand_image image_source="C:\test.jpg" prompt="描述图片"
 
 ## Tushare 金融数据
 
@@ -119,7 +120,48 @@ Copy-Item .env.163 .env.current
 - **中文文件名问题**：发送中文名称的文件会出现乱码，发送前需将文件名改为拼音形式
 - **英文文件名**：直接发送即可，不需要重命名
 
-## Edge-TTS 语音发送
+## 语音习惯
+
+- 用户发语音 → 调用 **Voice Pipeline** → 用语音回复
+- 用户发文字 → 用文字回复（除非特别指定用语音）
+- 和海波说话必须用中文
+
+## Voice Pipeline (2026-03-07 新建)
+
+- **Skill**: `D:\openclaw_workspace\skills\voice-pipeline`
+- **作用**: 统一的语音处理管道，串接语音识别+回复生成+语音合成+飞书发送
+- **触发**: 用户发送**语音**消息时使用
+- **流程**:
+  1. 接收语音文件
+  2. faster-whisper 识别语音→文字
+  3. 生成回复文字
+  4. Edge-TTS 中文女声合成语音
+  5. 发送飞书语音消息
+- **使用场景**: 用户发语音 → 调用此 skill 处理 → 语音回复用户
+
+## 语言习惯
+
+## 语音功能 (2026-03-07)
+
+### 语音发送 (edge-tts)
+- **Skill**: `D:\openclaw_workspace\skills\edge-tts`
+- **安装**: 手动下载 zip 包，安装到 skills 目录
+- **依赖**: npm install (已安装 node-edge-tts)
+- **用法**: 用户说"语音"关键词 → 我自动用语音回复
+
+### 语音识别 (faster-whisper)
+- **Skill**: `D:\openclaw_workspace\skills\faster-whisper`
+- **Python**: `C:\Users\bangsun\AppData\Local\Programs\Python\Python312\python.exe`
+- **模型路径**: `C:\Users\bangsun\.cache\huggingface\models--Systran--faster-whisper-base\snapshots\ebe41f70d5b6dfa9166e2c581c45c9c0cfc57b66`
+- **用法**: 用户发语音 → 用完整模型路径转文字 → 回复
+
+### 约定
+- 用户发语音 → 我用语音回复
+- 用户发文字 → 我用文字回复
+
+### 飞书发语音
+- edge-tts 生成的 MP3 文件发送到飞书效果类似语音条（需手动播放）
+- faster-whisper 识别用户语音后自动回复
 
 ### 方式一：内置 tts 工具（推荐）
 直接说"语音"或"tts"关键词，我会自动用语音回复

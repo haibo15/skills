@@ -1,0 +1,8 @@
+{
+  "name": "voice-pipeline",
+  "version": "1.0.0",
+  "description": "统一的语音处理管道：接收语音 → 识别 → 回复 → 语音合成 → 发送飞书",
+  "entry": "voice-pipeline.js",
+  "author": "小猪",
+  "dependencies": []
+}

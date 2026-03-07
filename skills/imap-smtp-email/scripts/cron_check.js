@@ -1,6 +1,6 @@
 /**
  * 邮件检查定时任务 - 带飞书推送
- * 仅在北京时间 8:00-22:00 执行，检查2个163邮箱
+ * 仅在北京时间 8:00-21:00 执行，每2小时一次
  */
 
 const fs = require('fs');
@@ -30,9 +30,9 @@ function getBeijingHour() {
 
 const hour = getBeijingHour();
 
-// 仅在 8:00-22:00 之间执行
-if (hour < 8 || hour >= 22) {
-  console.log(`[${new Date().toISOString()}] 跳过检查 (北京时间 ${hour}:00，不在 8:00-22:00 范围内)`);
+// 仅在 8:00-21:00 之间执行
+if (hour < 8 || hour >= 21) {
+  console.log(`[${new Date().toISOString()}] 跳过检查 (北京时间 ${hour}:00，不在 8:00-21:00 范围内)`);
   process.exit(0);
 }
 
