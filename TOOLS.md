@@ -54,7 +54,26 @@ Skills 是共享的。你的配置是你的。保持分开意味着更新 skills
 - **Token**: xxx
 - **环境变量**: TUSHARE_TOKEN
 - **文档**: https://tushare.pro/document/2
+- **用途**: 查询A股行情、财务报表、宏观经济数据
 
+## 投资分析工具
+
+### tushare-finance
+- 查询股票行情、财务数据、行业信息
+- 命令：`sessions_spawn` + tushare-finance skill
+
+### qveris-official
+- **用途**: 搜索投资相关工具、数据、权威来源
+- **Skill**: qveris-official (已安装)
+- **API Key**: QVERIS_API_KEY
+- **使用场景**: 查不到的数据用 qveris 搜索
+
+### 投资分析工作流
+1. tushare 查行情/财务数据
+2. qveris 搜索行业/公司信息
+3. 生成分析报告
+
+## 图片理解
 
 - 收到图片时，使用 MiniMax MCP 的 understand_image 服务进行解读
 - 调用命令：`mcporter call minimax.understand_image`

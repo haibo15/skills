@@ -1,29 +1,35 @@
 ﻿## Answer
 
-A trader made $553,000 on Khamenei's death; Kalshi froze $54 million in bets; controversy arose over resolution rules.
+Prediction markets on Khamenei's death were scrutinized for ethical concerns; Kalshi refunded users due to U.S. laws against profiting from death; a trader made $553K betting on Khamenei's death before his death.
 
 ---
 
 ## Sources
 
-- **Someone made $553K on a Polymarket bet on Khamenei's death** (relevance: 86%)
+- **Ali Khamenei out as Supreme Leader? Odds & Predictions 2026** (relevance: 85%)
+  https://kalshi.com/markets/kxkhameneiout/ali-khamenei-out/kxkhameneiout-akha
+  **Important information:** If Ali Khamenei dies, the market will resolve upon the confirmed reporting of the death, based on the last traded price prior to death. If that price is unclear, the Outcome Review Committee will determine a fair market value. If Ali Khamenei leaves office before February ...
+
+- **Iran-related bets on prediction sites scrutinized over 'death markets ...** (relevance: 85%)
+  https://www.cnn.com/2026/03/07/politics/iran-war-prediction-markets-polymarket-kalshi
+  # Iran-related bets on prediction sites scrutinized over 鈥榙eath markets鈥?and possible insider trades. A spokesperson for Trump Jr. told CNN he does not trade on prediction markets and that he only advises Kalshi and Polymarket about marketing strategies. Kalshi, which is federally regulated in the U...
+
+- **Someone made $553K on a Polymarket bet on Khamenei's death** (relevance: 85%)
   https://www.npr.org/2026/03/01/nx-s1-5731568/polymarket-trade-iran-supreme-leader-killing
-  # Prediction market trader 'Magamyman' made $553,000 on death of Iran's supreme leader. An account trading under the username "Magamyman" made more than $553,000 placing bets on the prediction market Polymarket that Iran's Supreme Leader, Ayatollah Ali Khamenei, would be out of power just before an ...
+  # Prediction market trader 'Magamyman' made $553,000 on death of Iran's supreme leader. An account trading under the username "Magamyman" made more than $553,000 placing bets on the prediction market site Polymarket about Iran and its Supreme Leader, Ayatollah Ali Khamenei, just before an Israeli st...
 
-- **Kalshi freezes $54 million in bets on Khamenei's death** (relevance: 83%)
-  https://www.washingtonpost.com/technology/2026/03/04/kalshi-khamenei-bet-controversy/
-  Kalshi, a prediction market site, has sparked outrage after freezing $54 million in bets on the death of Iranian leader Ayatollah Ali
-
-- **Kalshi ripped for not paying $54M after Iran leader's death** (relevance: 80%)
+- **Kalshi ripped for not paying $54M after Iran leader's death - NY Post** (relevance: 81%)
   https://nypost.com/2026/03/06/business/kalshi-ripped-for-not-paying-54m-after-iran-leaders-death/
   # Kalshi ripped over 鈥榙eceptive鈥?and 鈥榩redatory鈥?actions for not paying $54M after Iran leader鈥檚 death. Kalshi聽prediction market was sued for a failure to pay out $54 million to people who bet that Iranian Supreme Leader聽Ayatollah Ali Khamenei聽would leave office before March 1, 2026, according to a ...
 
-- **The Chaos of Khamenei Prediction Markets - Event Horizon** (relevance: 67%)
-  https://nexteventhorizon.substack.com/p/the-chaos-of-khamenei-prediction
-  + Kalshi鈥檚 market was titled 鈥?*Ali Khamenei out as Supreme Leader?鈥?*Importantly, the rules for the market do make it clear what happens if he dies:. - 鈥淚f Ali Khamenei leaves solely because they have died, the associated market will resolve and the Exchange will determine the payouts to the holder...
-
-- **Kalshi Amends Rules Amid Khamenei 'Death Market' Controversy** (relevance: 63%)
-  https://www.businessinsider.com/kalshi-iran-prediction-market-death-rule-fine-print-2026-3
-  The prediction market Kalshi wants you to know that it definitely doesn't run "death markets.". Nicholas Mahoney, a 30-year-old energy finance entrepreneur who wagered $4,800 on the Khamenei market, told Business Insider that Kalshi's resolution felt like a "bait-and-switch." He said it was his seco...
+- **Bets On Death Of Iran's Leader Ayatollah Khamenei And ... - YouTube** (relevance: 80%)
+  https://www.youtube.com/watch?v=WuPbHtGEE9s
+  Bets On Death Of Iran鈥檚 Leader Ayatollah Khamenei And Others Draw Scrutiny
+CNBC
+4130000 subscribers
+239 likes
+15041 views
+3 Mar 2026
+Open betting lines on prediction market platforms Kalshi and Polymarket asked traders to wager on situations affected by U.S. strikes on Iran. The platforms have polic...
 
 
