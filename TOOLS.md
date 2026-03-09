@@ -2,7 +2,7 @@
 
 Skills 定义了工具的工作方式。这个文件用于记录你特有的配置——那些针对你个人环境的内容。
 
-## 记录内容
+##记录内容
 
 例如：
 
@@ -10,8 +10,8 @@ Skills 定义了工具的工作方式。这个文件用于记录你特有的配�
 - SSH 主机和别名
 - TTS 首选语音
 - 音箱/房间名称
-- 设备昵称
-- 任何特定于环境的内容
+-设备昵称
+-任何特定于环境的内容
 
 ## 示例
 
@@ -23,7 +23,7 @@ Skills 定义了工具的工作方式。这个文件用于记录你特有的配�
 
 ### SSH
 
-- home-server → 192.168.1.100, user: admin
+- home-server →192.168.1.100, user: admin
 
 ### TTS
 
@@ -33,25 +33,25 @@ Skills 定义了工具的工作方式。这个文件用于记录你特有的配�
 
 ## 为什么分开？
 
-Skills 是共享的。你的配置是你的。保持分开意味着更新 skills 时不会丢失你的配置，分享 skills 时不会泄露你的基础设施。
+Skills 是共享的。你的配置是你的。保持分开意味着更新 skills 时不会丢失你的基础设施，分享 skills 时不会泄露你的环境。
 
 ## 搜索配置
 
 - **默认搜索**: tavily-search (Tavily API)
 - **备用搜索**: MiniMax MCP (web_search - 网络搜索)
-- 首先使用 Tavily 进行网页搜索，当无法使用时再使用 MiniMax
+- 首先使用 Tavily进行网页搜索，当无法使用时再使用 MiniMax
 - MiniMax MCP (web_search - 网络搜索) 调用命令：`mcporter call minimax.web_search`
 
 ## 图片理解
 
 - 收到图片时，使用 MiniMax MCP 的 understand_image 服务进行解读
-- 调用命令：`mcporter call minimax.understand_image image_source="图片路径" prompt="提示"
-- 示例：`mcporter call minimax.understand_image image_source="C:\test.jpg" prompt="描述图片"
+- 调用命令：`mcporter call minimax.understand_image image_source="图片路径" prompt="提示"`
+- 示例：`mcporter call minimax.understand_image image_source="C:\test.jpg" prompt="描述图片"`
 
 ## Tushare 金融数据
 
 - **Skill**: tushare-finance (已安装)
-- **Token**: xxx
+- **Token**:xxx
 - **环境变量**: TUSHARE_TOKEN
 - **文档**: https://tushare.pro/document/2
 - **用途**: 查询A股行情、财务报表、宏观经济数据
@@ -71,7 +71,7 @@ Skills 是共享的。你的配置是你的。保持分开意味着更新 skills
 ### 投资分析工作流
 1. tushare 查行情/财务数据
 2. qveris 搜索行业/公司信息
-3. 生成分析报告
+3.生成分析报告
 
 ## 图片理解
 
@@ -102,7 +102,7 @@ node D:\openclaw_workspace\skills\wolai\scripts\create-blocks.js wQYRXYTeMGAUmSr
 
 ## API Keys (用户环境变量)
 
-| 变量名 | 说明 |
+|变量名 |说明 |
 |--------|------|
 | MINIMAX_API_KEY | MiniMax Coding Plan MCP |
 | TUSHARE_TOKEN | Tushare Pro 金融数据 |
@@ -123,7 +123,7 @@ node D:\openclaw_workspace\skills\wolai\scripts\create-blocks.js wQYRXYTeMGAUmSr
 | 配置文件 | 用途 | 邮箱 |
 |----------|------|------|
 | `.env` | 邦盛企业邮箱 | yuhb@bsfit.com.cn |
-| `.env.163` | 163邮箱 | 4591475@163.com |
+| `.env.163` |163邮箱 |4591475@163.com |
 
 **切换配置：**
 ```powershell
@@ -139,7 +139,7 @@ Copy-Item .env.163 .env.current
 - **中文文件名问题**：发送中文名称的文件会出现乱码，发送前需将文件名改为拼音形式
 - **英文文件名**：直接发送即可，不需要重命名
 
-## 语音习惯
+##语音习惯
 
 - 用户发语音 → 调用 **Voice Pipeline** → 用语音回复
 - 用户发文字 → 用文字回复（除非特别指定用语音）
@@ -148,56 +148,56 @@ Copy-Item .env.163 .env.current
 ## Voice Pipeline (2026-03-07 新建)
 
 - **Skill**: `D:\openclaw_workspace\skills\voice-pipeline`
-- **作用**: 统一的语音处理管道，串接语音识别+回复生成+语音合成+飞书发送
+- **作用**:统一的语音处理管道，串接语音识别+回复生成+语音合成+飞书发送
 - **触发**: 用户发送**语音**消息时使用
 - **流程**:
-  1. 接收语音文件
-  2. faster-whisper 识别语音→文字
-  3. 生成回复文字
-  4. Edge-TTS 中文女声合成语音
-  5. 发送飞书语音消息
-- **使用场景**: 用户发语音 → 调用此 skill 处理 → 语音回复用户
+1. 接收语音文件
+2. faster-whisper识别语音→文字
+3.生成回复文字
+4. Edge-TTS 中文女声合成语音
+5.发送飞书语音消息
+- **使用场景**: 用户发语音 → 调用此 skill处理 →语音回复用户
 
-## 语言习惯
+##语言习惯
 
-## 语音功能 (2026-03-07)
+##语音功能 (2026-03-07)
 
-### 语音发送 (edge-tts)
+###语音发送 (edge-tts)
 - **Skill**: `D:\openclaw_workspace\skills\edge-tts`
-- **安装**: 手动下载 zip 包，安装到 skills 目录
+- **安装**: 手动下载 zip 包，安装到 skills目录
 - **依赖**: npm install (已安装 node-edge-tts)
 - **用法**: 用户说"语音"关键词 → 我自动用语音回复
 
-### 语音识别 (faster-whisper)
+###语音识别 (faster-whisper)
 - **Skill**: `D:\openclaw_workspace\skills\faster-whisper`
 - **Python**: `C:\Users\bangsun\AppData\Local\Programs\Python\Python312\python.exe`
 - **模型路径**: `C:\Users\bangsun\.cache\huggingface\models--Systran--faster-whisper-base\snapshots\ebe41f70d5b6dfa9166e2c581c45c9c0cfc57b66`
 - **用法**: 用户发语音 → 用完整模型路径转文字 → 回复
 
-### 约定
+###约定
 - 用户发语音 → 我用语音回复
 - 用户发文字 → 我用文字回复
 
 ### 飞书发语音
-- edge-tts 生成的 MP3 文件发送到飞书效果类似语音条（需手动播放）
-- faster-whisper 识别用户语音后自动回复
+- edge-tts生成的 MP3 文件发送到飞书效果类似语音条（需手动播放）
+- faster-whisper识别用户语音后自动回复
 
-### 方式一：内置 tts 工具（推荐）
+###方式一：内置 tts 工具（推荐）
 直接说"语音"或"tts"关键词，我会自动用语音回复
 
-### 方式二：手动生成MP3
+###方式二：手动生成MP3
 ```bash
 # 中文女声
 node skills/edge-tts/scripts/tts-converter.js "内容" --voice zh-CN-XiaoxiaoNeural --output output.mp3
 
 # 常用语音
-zh-CN-XiaoxiaoNeural   中文女声
-zh-CN-YunxiNeural      中文男声
-en-US-AriaNeural       英文女声
-en-US-GuyNeural        英文男声
+zh-CN-XiaoxiaoNeural 中文女声
+zh-CN-YunxiNeural 中文男声
+en-US-AriaNeural 英文女声
+en-US-GuyNeural 英文男声
 ```
 
-### 发送方式
+###发送方式
 生成MP3后发送到飞书（文件形式，播放效果和语音条类似）
 
 - **家**: 浙江省杭州市余杭区 (120.031852,30.253222)
@@ -207,7 +207,7 @@ en-US-GuyNeural        英文男声
 
 **重要**：子代理是独立运行环境，**所有需要环境变量的工具，调用时都必须传 env 参数**！
 
-### 需要 env 的工具
+###需要 env 的工具
 | 工具 | 环境变量 |
 |------|----------|
 | Tushare | TUSHARE_TOKEN |
@@ -219,14 +219,41 @@ en-US-GuyNeural        英文男声
 ### sessions_spawn 正确写法
 ```javascript
 sessions_spawn(
-  model: "minimax-portal/MiniMax-M2.5",
-  task: "任务描述",
-  env: {
-    "TUSHARE_TOKEN": "98be6009263e9623...",
-    "TAVILY_API_KEY": "xxx"
-  }
+ model: "minimax-portal/MiniMax-M2.5",
+ task: "任务描述",
+ env: {
+ "TUSHARE_TOKEN": "98be6009263e9623...",
+ "TAVILY_API_KEY": "xxx"
+ }
 )
 ```
+
+## 持仓同步 (portfolio-sync)
+
+当你说"更新股票持仓"时，**默认按最终持仓模式处理**：
+
+1.你直接告诉我**更新后的最终持仓**
+2. 我先读取当前 `D:\openclaw_workspace\portfolio.md`
+3. **只更新你明确提到的股票**
+4. **没提到且没明确说清仓的股票，保持不动**
+5. 再同步到：
+ - `skills/xueqiu-summary/portfolio.json`（雪球大V汇总用）
+ - `skills/stock-monitor/watchlist.json`（股票监控用）
+
+**触发词**：
+- "更新股票持仓"
+- "同步持仓"
+- "刷新持仓"
+
+**推荐输入格式**：
+- `更新股票持仓：华能国际3900股 成本7.008；小鹏汽车-W200股 成本63.831`
+- `更新股票持仓：券商ETF40000股 成本1.11`
+- `更新股票持仓：清仓 中概互联`
+
+**规则**：
+- `portfolio.md` 是总账，后续两个文件都从这里同步
+- 成交明细模式不作为默认，因为还要推算成本，容易错
+- 如果你没说某只股票清仓，我就**不动它**
 
 ---
 
