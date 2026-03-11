@@ -9,7 +9,7 @@ const path = require('path');
 
 // 获取当前北京时间小时
 function getBeijingHour() {
-  return (new Date().getUTCHors() + 8) % 24;
+  return (new Date().getUTCHours() + 8) % 24;
 }
 
 const hour = getBeijingHour();
