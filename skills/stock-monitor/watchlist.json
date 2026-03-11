@@ -1,101 +1,106 @@
 [
- {
- "code": "600011",
- "name": "华能国际",
- "market": "sh",
- "type": "individual",
- "shares":3900,
- "cost":7.008,
- "alerts": {"cost_pct_above":15.0, "cost_pct_below": -12.0, "change_pct_above":4.0, "change_pct_below": -4.0, "volume_surge":2.0}
- },
- {
- "code": "002602",
- "name": "世纪华通",
- "market": "sz",
- "type": "individual",
- "shares":36800,
- "cost":20.206,
- "alerts": {"cost_pct_above":15.0, "cost_pct_below": -12.0, "change_pct_above":4.0, "change_pct_below": -4.0, "volume_surge":2.0}
- },
- {
- "code": "002039",
- "name": "黔源电力",
- "market": "sz",
- "type": "individual",
- "shares":1200,
- "cost":17.102,
- "alerts": {"cost_pct_above":15.0, "cost_pct_below": -12.0, "change_pct_above":4.0, "change_pct_below": -4.0, "volume_surge":2.0}
- },
- {
- "code": "301108",
- "name": "洁雅股份",
- "market": "sz",
- "type": "individual",
- "shares":4100,
- "cost":35.527,
- "alerts": {"cost_pct_above":15.0, "cost_pct_below": -12.0, "change_pct_above":4.0, "change_pct_below": -4.0, "volume_surge":2.0}
- },
- {
- "code": "603099",
- "name": "长白山",
- "market": "sh",
- "type": "individual",
- "shares":200,
- "cost":37.841,
- "alerts": {"cost_pct_above":15.0, "cost_pct_below": -12.0, "change_pct_above":4.0, "change_pct_below": -4.0, "volume_surge":2.0}
- },
- {
- "code": "300277",
- "name": "海联讯",
- "market": "sz",
- "type": "individual",
- "shares":700,
- "cost":23.084,
- "alerts": {"cost_pct_above":15.0, "cost_pct_below": -12.0, "change_pct_above":4.0, "change_pct_below": -4.0, "volume_surge":2.0}
- },
- {
- "code": "300596",
- "name": "利安隆",
- "market": "sz",
- "type": "individual",
- "shares":300,
- "cost":51.845,
- "alerts": {"cost_pct_above":15.0, "cost_pct_below": -12.0, "change_pct_above":4.0, "change_pct_below": -4.0, "volume_surge":2.0}
- },
- {
- "code": "600096",
- "name": "云天化",
- "market": "sh",
- "type": "individual",
- "shares":500,
- "cost":42.273,
- "alerts": {"cost_pct_above":15.0, "cost_pct_below": -12.0, "change_pct_above":4.0, "change_pct_below": -4.0, "volume_surge":2.0}
- },
- {
- "code": "513050",
- "name": "中概互联",
- "market": "sh",
- "type": "etf",
- "shares":60000,
- "cost":1.326,
- "alerts": {"cost_pct_above":15.0, "cost_pct_below": -12.0, "change_pct_above":2.0, "change_pct_below": -2.0, "volume_surge":1.8}
- },
- {
- "code": "159842",
- "name": "券商ETF",
- "market": "sz",
- "type": "etf",
- "shares":40000,
- "cost":1.110,
- "alerts": {"cost_pct_above":15.0, "cost_pct_below": -12.0, "change_pct_above":2.0, "change_pct_below": -2.0, "volume_surge":1.8}
- },
- {
- "code": "09868",
- "name": "小鹏汽车-W",
- "market": "hk",
- "type": "individual",
- "shares":200,
- "cost":63.831,
- "alerts": {"cost_pct_above":15.0, "cost_pct_below": -12.0, "change_pct_above":4.0, "change_pct_below": -4.0, "volume_surge":2.0}
- }
+  {
+    "symbol": "002602",
+    "market": "sz",
+    "cost": 19.909,
+    "shares": 41800,
+    "name": "世纪华通",
+    "type": "stock",
+    "alerts": {
+      "change_pct_above": 3,
+      "change_pct_below": -3,
+      "volume_surge": 1.8
+    }
+  },
+  {
+    "symbol": "301108",
+    "market": "sz",
+    "cost": 32.768,
+    "shares": 3500,
+    "name": "洁雅股份",
+    "type": "stock",
+    "alerts": {
+      "change_pct_above": 3,
+      "change_pct_below": -3,
+      "volume_surge": 1.8
+    }
+  },
+  {
+    "symbol": "300277",
+    "market": "sz",
+    "cost": 23.084,
+    "shares": 700,
+    "name": "海联讯",
+    "type": "stock",
+    "alerts": {
+      "change_pct_above": 3,
+      "change_pct_below": -3,
+      "volume_surge": 1.8
+    }
+  },
+  {
+    "symbol": "300596",
+    "market": "sz",
+    "cost": 51.181,
+    "shares": 500,
+    "name": "利安隆",
+    "type": "stock",
+    "alerts": {
+      "change_pct_above": 3,
+      "change_pct_below": -3,
+      "volume_surge": 1.8
+    }
+  },
+  {
+    "symbol": "600096",
+    "market": "sh",
+    "cost": 42.273,
+    "shares": 500,
+    "name": "云天化",
+    "type": "stock",
+    "alerts": {
+      "change_pct_above": 3,
+      "change_pct_below": -3,
+      "volume_surge": 1.8
+    }
+  },
+  {
+    "symbol": "513050",
+    "market": "sh",
+    "cost": 1.329,
+    "shares": 50000,
+    "name": "中概互联",
+    "type": "stock",
+    "alerts": {
+      "change_pct_above": 3,
+      "change_pct_below": -3,
+      "volume_surge": 1.8
+    }
+  },
+  {
+    "symbol": "159842",
+    "market": "sz",
+    "cost": 1.11,
+    "shares": 40000,
+    "name": "券商ETF",
+    "type": "etf",
+    "alerts": {
+      "change_pct_above": 2,
+      "change_pct_below": -2,
+      "volume_surge": 1.8
+    }
+  },
+  {
+    "symbol": "09868",
+    "market": "hk",
+    "cost": 63.831,
+    "shares": 200,
+    "name": "小鹏汽车-W",
+    "type": "stock",
+    "alerts": {
+      "change_pct_above": 3,
+      "change_pct_below": -3,
+      "volume_surge": 1.8
+    }
+  }
 ]

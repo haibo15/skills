@@ -1,110 +1,69 @@
 #!/usr/bin/env python3
-"""海波持仓 - 每日行情检查"""
+"""海波持仓 - 每日行情检查 (使用新浪API) - 卡片模板版"""
 
 import os
+import sys
 import json
-import tushare as ts
 from datetime import datetime, timedelta
 
-# Tushare token
-token = '98be6009263e9623a94f30953f68c1f7642b4b218e270430ca082bda'
-pro = ts.pro_api(token)
+# 添加 stock-monitor 路径
+sys.path.insert(0, 'D:/openclaw_workspace/skills/stock-monitor/scripts')
+from monitor import StockAlert
 
-# 读取 watchlist.json
+# 读取 watchlist.json 并转换为 monitor 需要的格式
 watchlist_path = 'D:/openclaw_workspace/skills/stock-monitor/watchlist.json'
 with open(watchlist_path, 'r', encoding='utf-8') as f:
-    watchlist = json.load(f)
+    raw_watchlist = json.load(f)
 
-# 获取上一个交易日
-def get_last_trade_date():
-    """获取上一个交易日（跳过周末）"""
-    today = datetime.now()
-    for i in range(1, 8):
-        check_date = today - timedelta(days=i)
-        weekday = check_date.weekday()
-        if weekday < 5:  # 0-4 是周一到周五
-            return check_date.strftime('%Y%m%d')
-    return today.strftime('%Y%m%d')
+# 转换为 monitor 需要的格式 (code 而不是 symbol)
+watchlist = []
+for item in raw_watchlist:
+    watchlist.append({
+        'code': item['symbol'],  # 转换
+        'name': item['name'],
+        'market': item['market'],
+        'shares': item['shares'],
+        'cost': item['cost'],
+        'type': item.get('type', 'stock'),
+        'alerts': item.get('alerts', {})
+    })
 
-trade_date = get_last_trade_date()
+# 初始化新浪API
+sina = StockAlert()
+
 today_str = datetime.now().strftime('%Y-%m-%d')
 
-print("=" * 60)
-print(f"海波持仓 - 今日行情 ({today_str})")
-print(f"交易日期: {trade_date}")
-print("=" * 60)
+# 批量获取数据 - 需要传入完整对象
+data_map = sina.fetch_sina_realtime(watchlist)
 
 # 存储结果
 results = []
 total_cost = 0
 total_market_value = 0
 
-# 股票和ETF分类
-stocks = [w for w in watchlist if w.get('type') != 'etf']
-etfs = [w for w in watchlist if w.get('type') == 'etf']
-
-# A股和港股分别处理
-def get_a_stock_price(code, market):
-    """获取A股价格"""
-    ts_code = f"{code}.SH" if market == "sh" else f"{code}.SZ"
-    try:
-        df = pro.daily(ts_code=ts_code, trade_date=trade_date)
-        if not df.empty:
-            return df.iloc[0]['close'], df.iloc[0]['pct_chg']
-    except:
-        pass
-    return None, None
-
-def get_etf_price(code, market):
-    """获取ETF价格"""
-    ts_code = f"{code}.SH" if market == "sh" else f"{code}.SZ"
-    try:
-        df = pro.fund_daily(ts_code=ts_code, trade_date=trade_date)
-        if not df.empty:
-            return df.iloc[0]['close'], df.iloc[0]['pct_chg']
-    except:
-        pass
-    return None, None
-
-def get_hk_stock_price(code):
-    """获取港股价格 - 使用港股延迟行情"""
-    try:
-        df = pro.hk_daily(ts_code=code, trade_date=trade_date)
-        if not df.empty:
-            return df.iloc[0]['close'], df.iloc[0]['pct_chg']
-    except:
-        pass
-    # 尝试港股正股
-    try:
-        df = pro.daily_hk(ts_code=code, trade_date=trade_date)
-        if not df.empty:
-            return df.iloc[0]['close'], df.iloc[0]['pct_chg']
-    except:
-        pass
-    return None, None
-
-# 处理股票
-print("\n【股票】")
-for item in stocks:
+# 处理每只股票
+for item in watchlist:
     code = item['code']
     name = item['name']
     market = item['market']
     shares = item['shares']
     cost = item['cost']
     
-    if market == 'hk':
-        price, pct_chg = get_hk_stock_price(code)
-    else:
-        price, pct_chg = get_a_stock_price(code, market)
+    # 获取实时数据 - key 是 symbol
+    data = data_map.get(code, {})
     
-    if price:
+    if data and data.get('price', 0) > 0:
+        price = data['price']
+        pct_chg = data.get('pct_chg', 0)
+        
         market_value = shares * price
         profit = market_value - (shares * cost)
-        profit_pct = (profit / (shares * cost)) * 100
-        print(f"{name:10s} ({code}): 收盘={price:6.2f}, 涨跌={pct_chg:+6.2f}%, 浮盈亏={profit_pct:+6.2f}%")
+        profit_pct = (profit / (shares * cost)) * 100 if (shares * cost) > 0 else 0
+        
         results.append({
             'name': name,
             'code': code,
+            'market': market,
             'price': price,
             'pct_chg': pct_chg,
             'shares': shares,
@@ -112,73 +71,73 @@ for item in stocks:
             'market_value': market_value,
             'profit': profit,
             'profit_pct': profit_pct,
-            'type': 'stock'
+            'type': item.get('type', 'stock')
         })
         total_cost += shares * cost
         total_market_value += market_value
-    else:
-        print(f"{name:10s} ({code}): 无数据")
-
-# 处理ETF
-print("\n【ETF】")
-for item in etfs:
-    code = item['code']
-    name = item['name']
-    market = item['market']
-    shares = item['shares']
-    cost = item['cost']
-    
-    price, pct_chg = get_etf_price(code, market)
-    
-    if price:
-        market_value = shares * price
-        profit = market_value - (shares * cost)
-        profit_pct = (profit / (shares * cost)) * 100
-        print(f"{name:10s} ({code}): 收盘={price:6.2f}, 涨跌={pct_chg:+6.2f}%, 浮盈亏={profit_pct:+6.2f}%")
-        results.append({
-            'name': name,
-            'code': code,
-            'price': price,
-            'pct_chg': pct_chg,
-            'shares': shares,
-            'cost': cost,
-            'market_value': market_value,
-            'profit': profit,
-            'profit_pct': profit_pct,
-            'type': 'etf'
-        })
-        total_cost += shares * cost
-        total_market_value += market_value
-    else:
-        print(f"{name:10s} ({code}): 无数据")
 
 # 汇总
-print("\n" + "=" * 60)
-print("【汇总】")
 total_profit = total_market_value - total_cost
 total_profit_pct = (total_profit / total_cost) * 100 if total_cost > 0 else 0
-print(f"总成本: {total_cost:,.2f} 元")
-print(f"总市值: {total_market_value:,.2f} 元")
-print(f"总盈亏: {total_profit:+,.2f} ({total_profit_pct:+.2f}%)")
+total_cost_wan = total_cost / 10000
+total_market_wan = total_market_value / 10000
+total_profit_wan = total_profit / 10000
 
 # 涨跌统计
 up_count = sum(1 for r in results if r['pct_chg'] > 0)
 down_count = sum(1 for r in results if r['pct_chg'] < 0)
-print(f"上涨: {up_count}只 | 下跌: {down_count}只")
-print("=" * 60)
+flat_count = len(results) - up_count - down_count
 
-# 输出JSON格式供后续使用
-output = {
-    'date': today_str,
-    'trade_date': trade_date,
-    'total_cost': total_cost,
-    'total_market_value': total_market_value,
-    'total_profit': total_profit,
-    'total_profit_pct': total_profit_pct,
-    'up_count': up_count,
-    'down_count': down_count,
-    'results': results
-}
+# 生成建议
+to_sell = [r for r in results if r['profit_pct'] < -10]
+to_reduce = [r for r in results if r['profit_pct'] > 10]
+to_hold = [r for r in results if -10 <= r['profit_pct'] <= 10]
+no_buy = [r for r in results if r['profit_pct'] < -5]
 
-print("\n[JSON_OUTPUT]")
-print(json.dumps(output, ensure_ascii=False, indent=2))
+# 生成飞书卡片消息
+card = f"""## 📊 股票监控提醒 - {today_str}
+
+---
+
+## 今日汇总
+总市值：**{total_market_wan:.2f}万**
+总盈亏：**{total_profit_wan:+.2f}万（{total_profit_pct:+.2f}%）**
+上涨：**{up_count}只** | 下跌：**{down_count}只** | 平盘：**{flat_count}只**
+"""
+
+# 按盈亏排序输出
+results_sorted = sorted(results, key=lambda x: x['profit_pct'])
+
+for r in results_sorted:
+    # 判断
+    if r['profit_pct'] < -10:
+        judge = "到纪律位附近"
+        action = "**先处理**"
+    elif r['profit_pct'] > 10:
+        judge = "利润丰厚"
+        action = "该减一部分"
+    else:
+        judge = "还在"
+        action = "继续拿"
+    
+    # 涨跌符号
+    change_str = f"{r['pct_chg']:+.2f}%" if r['pct_chg'] != 0 else "0.00%"
+    
+    card += f"""
+## {r['name']}（{r['code']}）
+现价：**{r['price']:.2f}** | 涨跌：{change_str}
+浮亏：**{r['profit_pct']:+.2f}%**
+判断：{judge}
+动作：{action}
+"""
+
+card += f"""
+---
+**先处理谁**：{', '.join([r['name'] for r in to_sell]) if to_sell else '无'}
+**谁该减**：{', '.join([r['name'] for r in to_reduce]) if to_reduce else '无'}
+**谁还能拿**：{', '.join([r['name'] for r in to_hold]) if to_hold else '无'}
+**谁先别碰**：{', '.join([r['name'] for r in no_buy]) if no_buy else '无'}
+
+💡 **小结**：今日{up_count}涨{down_count}跌{flat_count}平，{'、'.join([r['name'] for r in to_sell]) if to_sell else '无'}需处理，{'、'.join([r['name'] for r in to_reduce]) if to_reduce else '其他'}可考虑减仓。"""
+
+print(card)

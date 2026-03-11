@@ -31,95 +31,45 @@ STOCK_TYPE = {
     "GOLD": "gold"               # 黄金/贵金属
 }
 
-WATCHLIST = [
-    # ===== 海波持仓 - 个股 =====
-    {
-        "code": "600011", 
-        "name": "华能国际", 
-        "market": "sh",
-        "type": "individual",
-        "cost": 7.008,
-        "alerts": {
-            "cost_pct_above": 15.0,
-            "cost_pct_below": -12.0,
-            "change_pct_above": 4.0,
-            "change_pct_below": -4.0,
-            "volume_surge": 2.0
-        }
-    },
-    {
-        "code": "002602", 
-        "name": "世纪华通", 
-        "market": "sz",
-        "type": "individual",
-        "cost": 20.206,
-        "alerts": {
-            "cost_pct_above": 15.0,
-            "cost_pct_below": -12.0,
-            "change_pct_above": 4.0,
-            "change_pct_below": -4.0,
-            "volume_surge": 2.0
-        }
-    },
-    {
-        "code": "002039", 
-        "name": "黔源电力", 
-        "market": "sz",
-        "type": "individual",
-        "cost": 17.102,
-        "alerts": {
-            "cost_pct_above": 15.0,
-            "cost_pct_below": -12.0,
-            "change_pct_above": 4.0,
-            "change_pct_below": -4.0,
-            "volume_surge": 2.0
-        }
-    },
-    {
-        "code": "301108", 
-        "name": "洁雅股份", 
-        "market": "sz",
-        "type": "individual",
-        "cost": 35.527,
-        "alerts": {
-            "cost_pct_above": 15.0,
-            "cost_pct_below": -15.0,
-            "change_pct_above": 4.0,
-            "change_pct_below": -4.0,
-            "volume_surge": 2.0
-        }
-    },
-    # ===== 海波持仓 - ETF =====
-    {
-        "code": "513050", 
-        "name": "中概互联", 
-        "market": "sh",
-        "type": "etf",
-        "cost": 1.344,
-        "alerts": {
-            "cost_pct_above": 15.0,
-            "cost_pct_below": -12.0,
-            "change_pct_above": 2.0,
-            "change_pct_below": -2.0,
-            "volume_surge": 1.8
-        }
-    },
-    {
-        "code": "159842", 
-        "name": "券商ETF", 
-        "market": "sz",
-        "type": "etf",
-        "cost": 1.110,
-        "alerts": {
-            "cost_pct_above": 15.0,
-            "cost_pct_below": -12.0,
-            "change_pct_above": 2.0,
-            "change_pct_below": -2.0,
-            "volume_surge": 1.8
-        }
-    }
-]
+import json
+import os
 
+# 读取 watchlist.json
+WATCHLIST_JSON = 'D:/openclaw_workspace/skills/stock-monitor/watchlist.json'
+
+def load_watchlist():
+    """从 watchlist.json 加载持仓"""
+    if os.path.exists(WATCHLIST_JSON):
+        try:
+            with open(WATCHLIST_JSON, 'r', encoding='utf-8') as f:
+                items = json.load(f)
+            # 转换为 monitor 格式
+            result = []
+            for item in items:
+                result.append({
+                    'code': item.get('symbol', item.get('code', '')),
+                    'name': item.get('name', ''),
+                    'market': item.get('market', 'sh'),
+                    'type': item.get('type', 'individual'),
+                    'cost': item.get('cost', 0),
+                    'shares': item.get('shares', 0),
+                    'alerts': item.get('alerts', {
+                        'cost_pct_above': 15.0,
+                        'cost_pct_below': -12.0,
+                        'change_pct_above': 4.0,
+                        'change_pct_below': -4.0,
+                        'volume_surge': 2.0
+                    })
+                })
+            return result
+        except Exception as e:
+            print(f"加载 watchlist 失败: {e}")
+            return []
+    return []
+
+WATCHLIST = load_watchlist()
+
+# 智能频率配置 
 # 智能频率配置
 SMART_SCHEDULE = {
     "market_open": {"hours": [(9, 30), (11, 30), (13, 0), (15, 0)], "interval": 300},  # 交易时间: 5分钟
@@ -654,5 +604,17 @@ class StockAlert:
 
 if __name__ == '__main__':
     monitor = StockAlert()
-    for alert in monitor.run_once():
-        print(alert)
+    alerts = monitor.run_once()
+    
+    if alerts:
+        # 简单汇总
+        print("📊 股票监控预警")
+        print("---")
+        for alert in alerts:
+            # 简化输出，只显示关键信息
+            lines = alert.split('\n')
+            for line in lines[:5]:  # 只显示前5行
+                print(line)
+            print()
+    else:
+        print("✅ 无预警")
