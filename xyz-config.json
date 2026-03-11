@@ -1,0 +1,18 @@
+{
+  "api": {
+    "base_url": "https://api.xiaoyuzhoufm.com",
+    "timeout": 30,
+    "max_retries": 3
+  },
+  "download": {
+    "chunk_size": 8192,
+    "download_dir": "download",
+    "max_retries": 3,
+    "retry_delay": 2,
+    "timeout": 60
+  },
+  "auth": {
+    "credentials_file": "credentials.json",
+    "auto_refresh": true
+  }
+}

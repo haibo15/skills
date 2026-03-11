@@ -31,9 +31,13 @@ function parseMarkdownToBlocks(markdown) {
       const content = trimmed.replace(/^- \[x\] /, '').replace(/^\[x\] /, '');
       blocks.push({ type: 'todo_list', todo_list: { content: content, status: 'complete' } });
     }
-    // 列表 (- 或 *)
+    // 列表 (- 或 *) - 用普通文本代替
+    else if (trimmed.match(/^• /)) {
+      blocks.push({ type: 'text', content: trimmed });
+    }
+    // 列表 (- 或 *) 
     else if (trimmed.match(/^[-*] /)) {
-      blocks.push({ type: 'bull_list', bull_list: { content: trimmed.slice(2) } });
+      blocks.push({ type: 'text', content: trimmed.slice(2) });
     }
     // 分割线
     else if (trimmed === '---' || trimmed === '***' || trimmed === '___') {
