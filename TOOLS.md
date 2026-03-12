@@ -44,9 +44,10 @@ Skills 是共享的。你的配置是你的。保持分开意味着更新 skills
 
 ## 图片理解
 
-- 收到图片时，使用 MiniMax MCP 的 understand_image 服务进行解读
+- 收到图片时，使用 **mcporter call minimax.understand_image** 服务进行解读
 - 调用命令：`mcporter call minimax.understand_image image_source="图片路径" prompt="提示"`
 - 示例：`mcporter call minimax.understand_image image_source="C:\test.jpg" prompt="描述图片"`
+- 注意：这个API可能有敏感词检测，如果被拒可以尝试其他方式
 
 ## Tushare 金融数据
 

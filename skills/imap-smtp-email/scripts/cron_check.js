@@ -141,14 +141,17 @@ async function main() {
     }
     
     // 使用 OpenClaw 消息发送
-    const { spawn } = require('child_process');
-    const proc = spawn('openclaw', ['message', 'send', '--channel', 'feishu', '--target', 'ou_536316328b000126323df9245999a0bd', '--message', msg], {
-      cwd: 'D:\\openclaw_workspace',
-      shell: true
-    });
-    
-    proc.stdout.on('data', (data) => console.log(data.toString()));
-    proc.stderr.on('data', (data) => console.error(data.toString()));
+    const { execSync } = require('child_process');
+    try {
+      execSync(`openclaw message send --channel feishu --target ou_536316328b000126323df9245999a0bd --message "${msg}"`, {
+        cwd: 'D:\\openclaw_workspace',
+        encoding: 'utf8',
+        timeout: 10000
+      });
+      console.log('飞书推送成功');
+    } catch (e) {
+      console.error('飞书推送失败:', e.message);
+    }
   }
 }
 

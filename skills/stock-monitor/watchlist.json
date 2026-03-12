@@ -2,8 +2,8 @@
   {
     "symbol": "002602",
     "market": "sz",
-    "cost": 19.909,
-    "shares": 41800,
+    "cost": 19.781,
+    "shares": 43800,
     "name": "世纪华通",
     "type": "stock",
     "alerts": {
@@ -41,8 +41,8 @@
   {
     "symbol": "300596",
     "market": "sz",
-    "cost": 51.181,
-    "shares": 500,
+    "cost": 50.265,
+    "shares": 700,
     "name": "利安隆",
     "type": "stock",
     "alerts": {

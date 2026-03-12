@@ -100,11 +100,17 @@ async function main() {
     });
     if (newMsgs.length > 5) msg += `...还有 ${newMsgs.length - 5} 封\n`;
     
-    const { spawn } = require('child_process');
-    spawn('openclaw', ['message', 'send', '--channel', 'feishu', '--target', 'ou_536316328b000126323df9245999a0bd', '--message', msg], {
-      cwd: 'D:\\openclaw_workspace',
-      shell: true
-    });
+    // 推送飞书 - 使用 execSync 替代 spawn
+    try {
+      execSync(`openclaw message send --channel feishu --target ou_536316328b000126323df9245999a0bd --message "${msg}"`, {
+        cwd: 'D:\\openclaw_workspace',
+        encoding: 'utf8',
+        timeout: 10000
+      });
+      console.log('飞书推送成功');
+    } catch (e) {
+      console.error('飞书推送失败:', e.message);
+    }
   } else {
     console.log(`  163邮箱: 无新邮件`);
   }

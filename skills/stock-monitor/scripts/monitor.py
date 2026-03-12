@@ -13,6 +13,10 @@ from pathlib import Path
 
 # ============ 配置区 ============
 
+# 重试配置
+MAX_RETRIES = 3  # 最大重试次数
+RETRY_DELAY = 2  # 重试间隔（秒）
+
 # 监控列表 - 长期挂机通用配置
 # 注意: 伦敦金使用新浪hf_XAU接口，价格为 人民币/克 (约4800元/克 = $2740/盎司)
 # 
@@ -265,55 +269,96 @@ class StockAlert:
         rsi = 100 - (100 / (1 + rs))
         return round(rsi, 2)
 
-    def fetch_sina_realtime(self, stocks):
-        """获取实时行情 (优先实时，收盘后用日K)"""
+    def fetch_eastmoney_realtime(self, stocks):
+        """获取实时行情 - 新浪接口 (主) + 东方财富接口 (兜底) + 重试机制"""
         stock_list = [s for s in stocks if s['market'] != 'fx']
         fx_list = [s for s in stocks if s['market'] == 'fx']
         results = {}
         
-        # 1. A股/ETF - 尝试实时接口
+        # 重试配置
+        max_retries = 3
+        retry_delay = 2
+        
+        # 1. 新浪实时接口 - 主接口 (带重试)
         if stock_list:
-            codes = [f"{s['market']}{s['code']}" for s in stock_list]
-            url = f"https://hq.sinajs.cn/list={','.join(codes)}"
-            try:
-                resp = self.session.get(url, headers={'Referer': 'https://finance.sina.com.cn'}, timeout=10)
-                resp.encoding = 'gb18030'
-                for line in resp.text.strip().split(';'):
-                    if 'hq_str_' not in line or '=' not in line: continue
-                    key = line.split('=')[0].split('_')[-1]
-                    if len(key) < 8: continue
-                    data_str = line[line.index('"')+1 : line.rindex('"')]
-                    p = data_str.split(',')
-                    if len(p) > 30 and float(p[3]) > 0:
-                        # 新浪数据格式: 名称,今日开盘,昨日收盘,当前价,今日最高,今日最低,竞买价,竞卖价,成交量,成交额...
-                        # 保存昨日最高最低价用于跳空检测 (用昨日收盘近似，或用均线数据补充)
-                        results[key[2:]] = {
-                            'name': p[0], 
-                            'price': float(p[3]), 
-                            'prev_close': float(p[2]),
-                            'open': float(p[1]),      # 今日开盘
-                            'high': float(p[4]),      # 今日最高
-                            'low': float(p[5]),       # 今日最低
-                            'volume': int(p[8]), 
-                            'amount': float(p[9]), 
-                            'date': p[30], 
-                            'time': p[31],
-                            'prev_high': float(p[2]) * 1.02,  # 估算昨日最高 (昨收+2%)
-                            'prev_low': float(p[2]) * 0.98    # 估算昨日最低 (昨收-2%)
-                        }
-            except Exception as e: 
-                print(f"实时行情获取失败: {e}")
+            sina_success = False
+            for attempt in range(max_retries):
+                if attempt > 0:
+                    print(f"  新浪接口重试 {attempt + 1}/{max_retries}...")
+                    time.sleep(retry_delay)
+                try:
+                    codes = [f"{s['market']}{s['code']}" for s in stock_list]
+                    url = f"https://hq.sinajs.cn/list={','.join(codes)}"
+                    resp = self.session.get(url, headers={'Referer': 'https://finance.sina.com.cn'}, timeout=10)
+                    resp.encoding = 'gb18030'
+                    for line in resp.text.strip().split(';'):
+                        if 'hq_str_' not in line or '=' not in line: continue
+                        key = line.split('=')[0].split('_')[-1]
+                        if len(key) < 8: continue
+                        data_str = line[line.index('"')+1 : line.rindex('"')]
+                        p = data_str.split(',')
+                        if len(p) > 30 and float(p[3]) > 0:
+                            results[key[2:]] = {
+                                'name': p[0], 
+                                'price': float(p[3]), 
+                                'prev_close': float(p[2]),
+                                'open': float(p[1]),
+                                'high': float(p[4]),
+                                'low': float(p[5]),
+                                'volume': int(p[8]), 
+                                'amount': float(p[9]), 
+                                'date': p[30], 
+                                'time': p[31],
+                                'prev_high': float(p[2]) * 1.02,
+                                'prev_low': float(p[2]) * 0.98
+                            }
+                    # 80%以上成功则认为成功
+                    if len(results) >= len(stock_list) * 0.8:
+                        sina_success = True
+                        break
+                except Exception as e: 
+                    print(f"  新浪实时行情获取失败 (尝试 {attempt + 1}): {e}")
             
-            # 2. 如果实时接口返回空或0，用日K线补数据
+            # 2. 如果新浪接口失败或数据不全，用东财接口兜底 (带重试)
             for stock in stock_list:
                 code = stock['code']
                 if code not in results or results[code]['price'] <= 0:
-                    kline_data = self.fetch_eastmoney_kline(code, 1 if stock['market'] == 'sh' else 0)
+                    for东财_attempt in range(max_retries):
+                        if东财_attempt > 0:
+                            time.sleep(retry_delay)
+                        # 港股用东财
+                        if stock['market'] == 'hk':
+                            market_id = 116
+                        elif stock['market'] == 'sh':
+                            market_id = 1
+                        else:
+                            market_id = 0
+                        
+                        kline_data = self.fetch_eastmoney_kline(code, market_id)
+                        if kline_data:
+                            results[code] = kline_data
+                            print(f"    {stock['name']}: 使用东财日K {kline_data['price']}")
+                            break
+                        else:
+                            print(f"    {stock['name']}: 东财接口重试 {东财_attempt + 1}/{max_retries}")
+            
+            # 3. 如果还有缺失，最后用日K线补数据
+            for stock in stock_list:
+                code = stock['code']
+                if code not in results or results[code]['price'] <= 0:
+                    if stock['market'] == 'hk':
+                        market_id = 116
+                    elif stock['market'] == 'sh':
+                        market_id = 1
+                    else:
+                        market_id = 0
+                    
+                    kline_data = self.fetch_eastmoney_kline(code, market_id)
                     if kline_data:
                         results[code] = kline_data
                         print(f"  {stock['name']}: 使用日K收盘价 {kline_data['price']}")
 
-        # 3. 伦敦金 (新浪hf_XAU接口，人民币/克)
+        # 3. 伦敦金 (新浪hf_XAU接口，人民币/克) - 保持不变
         if fx_list:
             url = "https://hq.sinajs.cn/list=hf_XAU"
             try:
@@ -337,6 +382,11 @@ class StockAlert:
                 print(f"伦敦金获取失败: {e}")
             
         return results
+    
+    # 保留旧方法名作为别名，保持兼容
+    def fetch_sina_realtime(self, stocks):
+        """获取实时行情 - 新浪接口"""
+        return self.fetch_eastmoney_realtime(stocks)
     
     def check_alerts(self, stock_config, data):
         """检查预警条件 (支持成本百分比、单日涨跌幅、分级预警)"""
