@@ -2,8 +2,8 @@
   {
     "symbol": "002602",
     "market": "sz",
-    "cost": 19.781,
-    "shares": 43800,
+    "cost": 19.845,
+    "shares": 42800,
     "name": "世纪华通",
     "type": "stock",
     "alerts": {
@@ -41,8 +41,8 @@
   {
     "symbol": "300596",
     "market": "sz",
-    "cost": 50.265,
-    "shares": 700,
+    "cost": 49.428,
+    "shares": 1200,
     "name": "利安隆",
     "type": "stock",
     "alerts": {
@@ -67,8 +67,8 @@
   {
     "symbol": "513050",
     "market": "sh",
-    "cost": 1.329,
-    "shares": 50000,
+    "cost": 1.341,
+    "shares": 40000,
     "name": "中概互联",
     "type": "stock",
     "alerts": {
@@ -80,26 +80,13 @@
   {
     "symbol": "159842",
     "market": "sz",
-    "cost": 1.11,
-    "shares": 40000,
+    "cost": 1.164,
+    "shares": 20000,
     "name": "券商ETF",
     "type": "etf",
     "alerts": {
       "change_pct_above": 2,
       "change_pct_below": -2,
-      "volume_surge": 1.8
-    }
-  },
-  {
-    "symbol": "09868",
-    "market": "hk",
-    "cost": 63.831,
-    "shares": 200,
-    "name": "小鹏汽车-W",
-    "type": "stock",
-    "alerts": {
-      "change_pct_above": 3,
-      "change_pct_below": -3,
       "volume_surge": 1.8
     }
   }

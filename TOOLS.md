@@ -229,6 +229,13 @@ sessions_spawn(
 )
 ```
 
+## 知识星球 (zsxq)
+
+- **Skill**: `D:\openclaw_workspace\skills\zsxq`
+- **Token配置**: `skills/zsxq\.env` 文件中的 `ZSXQ_TOKEN`
+- **获取token**: 登录知识星球网页版 → F12 → Application → Cookies → 找到 `zsxq_access_token`
+- **用法**: 告诉我星球ID和想获取的内容即可
+
 ## 持仓同步 (portfolio-sync)
 
 当你说"更新股票持仓"时，**默认按最终持仓模式处理**：
