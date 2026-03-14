@@ -18,7 +18,8 @@ const os = require('os');
 // Constants
 const DEFAULT_TIMEOUT_MS = 10000;
 const MAX_TEXT_LENGTH = 10000;
-const TEMP_DIR = path.join(os.tmpdir(), 'edge-tts-temp');
+// Default output directory - use OpenClaw media folder for Feishu compatibility
+const DEFAULT_OUTPUT_DIR = 'C:\\Users\\bangsun\\.openclaw\\media';
 
 // Default voice configurations
 const DEFAULT_VOICES = {
@@ -47,34 +48,35 @@ function validateProsodyValue(value) {
 }
 
 /**
- * Ensure temp directory exists
+ * Ensure output directory exists
  * @returns {Promise<void>}
  */
-async function ensureTempDir() {
+async function ensureOutputDir() {
   try {
-    await fs.access(TEMP_DIR);
+    await fs.access(DEFAULT_OUTPUT_DIR);
   } catch (error) {
-    await fs.mkdir(TEMP_DIR, { recursive: true });
+    await fs.mkdir(DEFAULT_OUTPUT_DIR, { recursive: true });
   }
 }
 
 /**
- * Generate unique temporary file path
+ * Generate unique output file path
  * @param {string} extension - File extension (e.g., '.mp3')
- * @returns {string} Temporary file path
+ * @returns {Promise<string>} Output file path
  */
-function generateTempPath(extension = '.mp3') {
+async function generateOutputPath(extension = '.mp3') {
+  await ensureOutputDir();
   const timestamp = Date.now();
   const random = Math.random().toString(36).substring(2, 8);
   const filename = `tts_${timestamp}_${random}${extension}`;
-  return path.join(TEMP_DIR, filename);
+  return path.join(DEFAULT_OUTPUT_DIR, filename);
 }
 
 /**
  * Convert text to speech
  * @param {string} text - Text to convert
  * @param {object} options - TTS options
- * @returns {Promise<string>} Path to generated audio file
+ * @returns {Promise<string>} Path to generated audio file (default: C:\Users\bangsun\.openclaw\media\)
  */
 async function textToSpeech(text, options = {}) {
   const {
@@ -118,9 +120,9 @@ async function textToSpeech(text, options = {}) {
 
   const finalVoice = voice || DEFAULT_VOICES[lang.split('-')[0]] || DEFAULT_VOICES.en;
 
-  // Ensure temp directory exists and use temp file if no output path specified
-  await ensureTempDir();
-  const finalOutputPath = outputPath || generateTempPath('.mp3');
+  // Ensure output directory exists and use default path if no output path specified
+  await ensureOutputDir();
+  const finalOutputPath = outputPath || await generateOutputPath('.mp3');
 
   // Filter out TTS-related words from text to avoid converting them to audio
   const ttsKeywords = ['tts', 'text-to-speech', 'text to speech'];
