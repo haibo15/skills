@@ -5,8 +5,11 @@ const fs = require('fs');
 const path = require('path');
 
 function getTodayWorkSummary() {
-    const today = new Date();
-    const dateStr = today.toISOString().split('T')[0].replace(/-/g, '-');
+    // 使用北京时间
+    const now = new Date();
+    const beijingOffset = 8 * 60 * 60 * 1000; // 北京时间UTC+8
+    const beijingTime = new Date(now.getTime() + (now.getTimezoneOffset() * 60 * 1000) + beijingOffset);
+    const dateStr = beijingTime.toISOString().split('T')[0].replace(/-/g, '-');
     const memoryPath = path.join(process.cwd(), 'memory', `${dateStr}.md`);
     
     // 如果今天没有日志，尝试昨天的
