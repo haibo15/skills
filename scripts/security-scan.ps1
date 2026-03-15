@@ -5,6 +5,15 @@ $timestamp = Get-Date -Format "yyyy-MM-dd HH:mm:ss"
 Write-Host "=== OpenClaw Security Scan ==="
 Write-Host "Time: $timestamp"
 
+# Ensure SNYK_TOKEN is set
+if (-not $env:SNYK_TOKEN) {
+    $snykToken = [Environment]::GetEnvironmentVariable("SNYK_TOKEN", "User")
+    if ($snykToken) {
+        $env:SNYK_TOKEN = $snykToken
+        Write-Host "SNYK_TOKEN loaded from environment"
+    }
+}
+
 # Scan skills directory
 $output = & uvx snyk-agent-scan@latest --skills "D:\openclaw_workspace\skills" --json 2>&1
 $exitCode = $LASTEXITCODE
