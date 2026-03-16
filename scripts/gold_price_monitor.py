@@ -1,4 +1,9 @@
 # 黄金价格监控脚本 v3 - 直接输出
+# -*- coding: utf-8 -*-
+import sys
+import io
+sys.stdout = io.TextIOWrapper(sys.stdout.buffer, encoding='utf-8')
+
 import requests
 from bs4 import BeautifulSoup
 import re

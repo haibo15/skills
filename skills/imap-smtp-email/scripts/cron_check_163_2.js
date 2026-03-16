@@ -45,8 +45,24 @@ try {
     encoding: 'utf8'
   });
   
-  console.log('检查结果:');
-  console.log(result);
+  // 解析结果
+  try {
+    const emails = JSON.parse(result);
+    if (emails.length === 0) {
+      console.log('📧 163邮箱-2：0 封未读');
+    } else {
+      console.log(`📧 163邮箱-2：${emails.length} 封未读`);
+      // 显示最新几封未读邮件详情
+      emails.forEach((email, i) => {
+        const from = email.from || '未知';
+        const subject = email.subject || '(无主题)';
+        console.log(`  [${i+1}] ${from}`);
+        console.log(`      主题: ${subject}`);
+      });
+    }
+  } catch (e) {
+    console.log('检查结果:', result);
+  }
   
   // 恢复配置
   if (fs.existsSync(backupEnv)) {
