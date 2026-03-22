@@ -11,7 +11,7 @@ import re
 import json
 import subprocess
 from datetime import datetime, timedelta
-from typing import Optional, List, Dict, Any
+from typing import Optional, List, Dict, Any, Tuple
 
 # UTF-8 stdout（仅在需要时启用）
 if os.environ.get('FORCE_UTF8_STDOUT'):
@@ -116,17 +116,28 @@ def _filter_by_days(items: list, days: int, max_items: int = 50) -> list:
 # Tavily 搜索
 # ---------------------------------------------------------------------------
 
+def _exc_is_tavily_429(e: BaseException) -> bool:
+    import urllib.error
+
+    if isinstance(e, urllib.error.HTTPError) and e.code == 429:
+        return True
+    s = str(e).lower()
+    return "429" in s or "rate limit" in s
+
+
 def search_news_tavily(
     stock_name: str,
     stock_code: str,
     max_results_per_query: int = 12,
     merged_cap: int = 30,
-) -> list:
+) -> Tuple[list, bool]:
     """
-    多轮 Tavily 查询，合并后按 URL/标题去重，上限 merged_cap
+    多轮 Tavily 查询，合并后按 URL/标题去重，上限 merged_cap。
+
+    返回 ``(items, tavily_429_hit)``：任一轮请求发生 429 时第二项为 True（供协调器冷却）。
     """
     if not TAVILY_API_KEY:
-        return [{"error": "TAVILY_API_KEY 未设置"}]
+        return ([{"error": "TAVILY_API_KEY 未设置"}], False)
 
     clean_code = stock_code.replace('.SH', '').replace('.SZ', '').replace('.HK', '')
     queries = []
@@ -141,6 +152,7 @@ def search_news_tavily(
     import urllib.request
 
     merged = []
+    tavily_429 = False
     try:
         for query in queries:
             url = "https://api.tavily.com/search"
@@ -153,12 +165,18 @@ def search_news_tavily(
             req = urllib.request.Request(
                 url, data=payload, headers={'Content-Type': 'application/json'}
             )
-            with urllib.request.urlopen(req, timeout=15) as response:
-                data = json.loads(response.read().decode('utf-8'))
-                merged.extend(data.get('results', []))
+            try:
+                with urllib.request.urlopen(req, timeout=15) as response:
+                    data = json.loads(response.read().decode('utf-8'))
+                    merged.extend(data.get('results', []))
+            except Exception as e:
+                if _exc_is_tavily_429(e):
+                    tavily_429 = True
     except Exception as e:
+        if _exc_is_tavily_429(e):
+            tavily_429 = True
         if not merged:
-            return [{"error": str(e)}]
+            return ([{"error": str(e)}], tavily_429)
 
     seen = set()
     out = []
@@ -172,7 +190,7 @@ def search_news_tavily(
         out.append(item)
         if len(out) >= merged_cap:
             break
-    return out
+    return (out, tavily_429)
 
 
 # ---------------------------------------------------------------------------

@@ -6,11 +6,15 @@ Coordinator - 日志配置模块
 更新 (2026-03-20):
 - 从 coordinator.py 拆分出来
 - 职责：setup_logging() + ConsoleHandler
+
+更新 (2026-03-22):
+- 文件日志按天轮转，仅保留最近 N 天（环境变量 ``LOG_RETENTION_DAYS``，默认 7）
 """
 
 import logging
 import os
 import unicodedata
+from logging.handlers import TimedRotatingFileHandler
 
 # 路径（相对于本模块位置）
 _COORD_DIR = os.path.dirname(os.path.abspath(__file__))
@@ -35,8 +39,21 @@ def setup_logging():
     os.makedirs(log_dir, exist_ok=True)
     log_path = os.path.join(log_dir, "multi-agent-research.log")
 
-    # 文件 handler（UTF-8）
-    fh = logging.FileHandler(log_path, encoding='utf-8', mode='a')
+    try:
+        retention = max(1, int(os.environ.get("LOG_RETENTION_DAYS", "7")))
+    except ValueError:
+        retention = 7
+
+    # 文件 handler：每日午夜切分，仅保留最近 retention 个备份（不含当日正在写的文件）
+    fh = TimedRotatingFileHandler(
+        log_path,
+        when="midnight",
+        interval=1,
+        backupCount=retention,
+        encoding="utf-8",
+        delay=False,
+        utc=False,
+    )
     fh.setLevel(logging.DEBUG)
     fh.setFormatter(logging.Formatter(
         "%(asctime)s | %(levelname)-8s | %(message)s",

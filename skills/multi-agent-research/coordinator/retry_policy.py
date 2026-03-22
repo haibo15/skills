@@ -112,6 +112,16 @@ class RetryContext:
         )
 
 
+def _apply_tavily_dict_flag(ctx: Optional[RetryContext], res: Any) -> Any:
+    """
+    下层 agent 若在返回的 dict 上设置 ``_tavily_429=True``（软失败仍返回结果），
+    在此记入 RetryContext，供 Phase1 新闻前冷却。
+    """
+    if ctx and isinstance(res, dict) and res.get("_tavily_429"):
+        ctx.record_tavily_429()
+    return res
+
+
 async def run_thread_with_retries(
     label: str,
     fn: Callable[..., Any],
@@ -136,9 +146,9 @@ async def run_thread_with_retries(
 
             if mode == "fundamental" and isinstance(res, dict):
                 if res.get("success"):
-                    return res
+                    return _apply_tavily_dict_flag(ctx, res)
                 if not is_retryable_fundamental_result(res):
-                    return res
+                    return _apply_tavily_dict_flag(ctx, res)
                 if attempt < MAX_ATTEMPTS - 1:
                     _logger.warning(
                         "[Retry] %s 基本面 soft-fail attempt %s/%s: %s",
@@ -149,13 +159,13 @@ async def run_thread_with_retries(
                     )
                     await asyncio.sleep(backoff_seconds(attempt))
                     continue
-                return res
+                return _apply_tavily_dict_flag(ctx, res)
 
             if mode == "dict_success" and isinstance(res, dict):
                 if res.get("success"):
-                    return res
+                    return _apply_tavily_dict_flag(ctx, res)
                 if not is_retryable_dict_success_failure(res):
-                    return res
+                    return _apply_tavily_dict_flag(ctx, res)
                 if attempt < MAX_ATTEMPTS - 1:
                     _logger.warning(
                         "[Retry] %s soft-fail attempt %s/%s: %s",
@@ -166,9 +176,9 @@ async def run_thread_with_retries(
                     )
                     await asyncio.sleep(backoff_seconds(attempt))
                     continue
-                return res
+                return _apply_tavily_dict_flag(ctx, res)
 
-            return res
+            return _apply_tavily_dict_flag(ctx, res)
 
         except Exception as e:
             last_exc = e
@@ -188,4 +198,4 @@ async def run_thread_with_retries(
 
     if last_exc:
         raise last_exc
-    return last_result
+    return _apply_tavily_dict_flag(ctx, last_result)

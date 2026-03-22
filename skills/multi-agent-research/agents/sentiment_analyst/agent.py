@@ -24,8 +24,10 @@ if os.environ.get('FORCE_UTF8_STDOUT'):
 
 import tushare as ts
 import json
+import urllib.error
 import urllib.request
 from datetime import datetime, timedelta
+from typing import List, Tuple
 
 TUSHARE_TOKEN = os.environ.get("TUSHARE_TOKEN", "")
 TAVILY_API_KEY = os.environ.get("TAVILY_API_KEY", "")
@@ -159,10 +161,21 @@ def _aggregate_sentiment(items: list) -> dict:
 # 数据获取函数
 # ─────────────────────────────────────────
 
-def _search_tavily(stock_name: str, stock_code: str, max_results: int = 15) -> list:
-    """使用 Tavily 搜索个股相关舆情"""
+def _exc_is_tavily_429(e: BaseException) -> bool:
+    """与 coordinator.retry_policy.is_http_429 语义一致，供软失败仍返回时打标 _tavily_429。"""
+    if isinstance(e, urllib.error.HTTPError) and e.code == 429:
+        return True
+    s = str(e).lower()
+    return "429" in s or "rate limit" in s
+
+
+def _search_tavily(stock_name: str, stock_code: str, max_results: int = 15) -> Tuple[List, bool]:
+    """
+    使用 Tavily 搜索个股相关舆情。
+    返回 (results, tavily_429_hit)；单条查询失败不中断，但任一次 429 则第二项为 True。
+    """
     if not TAVILY_API_KEY:
-        return []
+        return [], False
 
     # 构造多维度查询
     queries = [
@@ -171,7 +184,8 @@ def _search_tavily(stock_name: str, stock_code: str, max_results: int = 15) -> l
         f"{stock_code} 雪球 讨论",
     ]
 
-    all_results = []
+    all_results: List = []
+    tavily_429 = False
     for query in queries:
         try:
             url = "https://api.tavily.com/search"
@@ -189,10 +203,11 @@ def _search_tavily(stock_name: str, stock_code: str, max_results: int = 15) -> l
                 data = json.loads(resp.read().decode('utf-8'))
                 results = data.get('results', [])
                 all_results.extend(results)
-        except Exception:
-            pass
+        except Exception as e:
+            if _exc_is_tavily_429(e):
+                tavily_429 = True
 
-    return all_results
+    return all_results, tavily_429
 
 
 def _xq_symbol(code: str) -> str:
@@ -308,7 +323,9 @@ def get_sentiment_data(stock_code: str, stock_name: str = "", days: int = 7) -> 
     # ── 1. Tavily 搜索（核心数据源）────────────────────
     print(f"[INFO] 情绪分析 → {stock_name}({stock_code})")
     print(f"[INFO] 数据源: Tavily 搜索...")
-    tavily_results = _search_tavily(stock_name, stock_code, max_results=15)
+    tavily_results, tavily_429_hit = _search_tavily(stock_name, stock_code, max_results=15)
+    if tavily_429_hit:
+        result["_tavily_429"] = True
 
     if tavily_results:
         # 汇总 Tavily 舆情

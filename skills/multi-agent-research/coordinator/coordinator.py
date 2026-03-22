@@ -127,6 +127,14 @@ def log_scheduler_mode(max_concurrency: int) -> None:
     )
 
 
+def _strip_phase1_internal_flags(phase1: Dict[str, Any]) -> None:
+    """协调器内部用字段（如 Tavily 429 打标），不进入对外 JSON 与研报。"""
+    for key in ("sentiment", "news"):
+        sub = phase1.get(key)
+        if isinstance(sub, dict):
+            sub.pop("_tavily_429", None)
+
+
 # ============================================================================
 # Phase 1：基本面优先；可选并行「技术+情绪」；新闻始终单独（避免 Tavily 与情绪并发）
 # ============================================================================
@@ -175,7 +183,7 @@ async def run_phase1(stock_code: str, stock_name: str, max_concurrency: int = 1)
 
     async def _sent():
         return await run_thread_with_retries(
-            "sentiment", get_sentiment_data, (stock_code,), mode="raise_only", ctx=ctx
+            "sentiment", get_sentiment_data, (stock_code, stock_name), mode="raise_only", ctx=ctx
         )
 
     # ---- 技术 + 情绪 ----
@@ -235,6 +243,7 @@ async def run_phase1(stock_code: str, stock_name: str, max_concurrency: int = 1)
     except Exception as e:
         _logger.warning(f"[Phase1] WARN - 新闻分析师异常: {e}")
 
+    _strip_phase1_internal_flags(results)
     return results
 
 

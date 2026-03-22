@@ -115,8 +115,10 @@ def get_news_data(
 
     # 2. Tavily 多查询合并去重
     print("[INFO] Tavily 多轮搜索并去重...")
-    news = search_news_tavily(stock_name or stock_code, stock_code)
+    news, tavily_429_hit = search_news_tavily(stock_name or stock_code, stock_code)
     result["data"]["news"] = news
+    if tavily_429_hit:
+        result["_tavily_429"] = True
     news_valid = [n for n in news if isinstance(n, dict) and 'error' not in n]
     result["data"]["news_count"] = len(news_valid)
 
