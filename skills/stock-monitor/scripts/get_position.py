@@ -21,7 +21,7 @@ STOCKS = [
     ("09868", "hk", "小鹏汽车-W", 200, 63.831),
 ]
 
-XQ_TOKEN = os.getenv("XQ_TOKEN", "282d4905a477dbff10b7f006269250e2a68a832f")
+XQ_TOKEN = os.getenv("XQ_TOKEN")
 TUSHARE_TOKEN = os.getenv("TUSHARE_TOKEN")
 
 # ============ 接口函数 ============
