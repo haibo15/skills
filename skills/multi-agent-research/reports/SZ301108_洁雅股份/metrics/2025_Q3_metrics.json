@@ -1,0 +1,31 @@
+{
+  "stock_code": "301108",
+  "period": "2025_Q3",
+  "end_date": "20250930",
+  "yoy_revenue": 107.21,
+  "yoy_net_profit": 339.66,
+  "yoy_eps": 100.0,
+  "qoq_revenue": 36.55,
+  "qoq_net_profit": 57.66,
+  "eps_qoq": -25.93,
+  "revenue_trend": "stable",
+  "net_profit_trend": "volatile",
+  "eps_trend": "decelerating",
+  "pe_dynamic_est": 41.49,
+  "pe_ttm": 70.9082,
+  "pe": 191.9234,
+  "pb": 1.988,
+  "ps_ttm": 5.3045,
+  "dv_ttm": 0.5165,
+  "eps_annual_est": 0.8,
+  "roe": 3.6643,
+  "gross_margin": null,
+  "financial_score": 52.9,
+  "financial_score_breakdown": {
+    "growth": 87,
+    "profitability": 40,
+    "valuation": 25,
+    "quality": 42
+  },
+  "calculated_at": "2026-03-22T10:56:41+08:00"
+}

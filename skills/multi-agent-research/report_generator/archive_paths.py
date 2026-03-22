@@ -14,6 +14,9 @@ _STOCK_INFO = {
     "600519": "贵州茅台",
     "000858": "五粮液",
     "002602": "世纪华通",
+    "600096": "云天化",
+    "300596": "利安隆",
+    "301108": "洁雅股份",
     "0700.HK": "腾讯控股",
     "9988.HK": "阿里巴巴",
     "3690.HK": "美团",
@@ -26,12 +29,22 @@ _STOCK_INFO = {
 def get_stock_folder(stock_code: str, stock_name: str = "") -> str:
     """获取股票存档根目录，不存在则创建（代码段与雪球一致：SZ002602、SH600519）。"""
     key = canonical_reports_folder_code(stock_code)
-    if stock_name:
-        folder = f"{key}_{stock_name}"
+    plain = plain_code_for_stock_info_lookup(stock_code)
+    name = (stock_name or "").strip()
+    # 名称被误填成纯代码（与 6 位 A 股代码相同）时按「无名」处理，避免 SH600096_600096
+    if name and name == plain:
+        name = ""
+    if name:
+        folder = f"{key}_{name}"
     else:
-        plain = plain_code_for_stock_info_lookup(stock_code)
-        resolved_name = _STOCK_INFO.get(plain) or _STOCK_INFO.get(stock_code, stock_code)
-        folder = f"{key}_{resolved_name}"
+        resolved_name = _STOCK_INFO.get(plain) or _STOCK_INFO.get(stock_code)
+        if resolved_name is None:
+            resolved_name = stock_code
+        # 无名且无映射时，stock_code 回退成 6 位数字会生成 SZ300596_300596，禁止第二段与 plain 相同
+        if str(resolved_name).strip() == str(plain).strip():
+            folder = key
+        else:
+            folder = f"{key}_{resolved_name}"
     path = os.path.join(REPORTS_DIR, folder)
     os.makedirs(path, exist_ok=True)
     os.makedirs(os.path.join(path, "financials"), exist_ok=True)

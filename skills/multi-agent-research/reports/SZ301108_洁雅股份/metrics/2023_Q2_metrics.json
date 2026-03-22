@@ -1,0 +1,31 @@
+{
+  "stock_code": "301108",
+  "period": "2023_Q2",
+  "end_date": "20230630",
+  "yoy_revenue": null,
+  "yoy_net_profit": null,
+  "yoy_eps": null,
+  "qoq_revenue": 18.71,
+  "qoq_net_profit": -25.59,
+  "eps_qoq": -26.09,
+  "revenue_trend": "decelerating",
+  "net_profit_trend": "decelerating",
+  "eps_trend": "decelerating",
+  "pe_dynamic_est": 41.49,
+  "pe_ttm": 70.9082,
+  "pe": 191.9234,
+  "pb": 1.988,
+  "ps_ttm": 5.3045,
+  "dv_ttm": 0.5165,
+  "eps_annual_est": 0.8,
+  "roe": 3.6643,
+  "gross_margin": null,
+  "financial_score": 28.1,
+  "financial_score_breakdown": {
+    "growth": 23,
+    "profitability": 32,
+    "valuation": 25,
+    "quality": 42
+  },
+  "calculated_at": "2026-03-22T10:56:41+08:00"
+}

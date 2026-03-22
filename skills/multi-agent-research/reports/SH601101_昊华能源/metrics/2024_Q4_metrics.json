@@ -1,0 +1,31 @@
+{
+  "stock_code": "601101",
+  "period": "2024_Q4",
+  "end_date": "20241231",
+  "yoy_revenue": -0.98,
+  "yoy_net_profit": -132.1,
+  "yoy_eps": -400.0,
+  "qoq_revenue": 8.77,
+  "qoq_net_profit": -115.98,
+  "eps_qoq": -133.33,
+  "revenue_trend": "decelerating",
+  "net_profit_trend": "decelerating",
+  "eps_trend": "decelerating",
+  "pe_dynamic_est": 15.81,
+  "pe_ttm": 24.4706,
+  "pe": 11.1274,
+  "pb": 0.9547,
+  "ps_ttm": 1.3411,
+  "dv_ttm": 5.7179,
+  "eps_annual_est": 0.5067,
+  "roe": 4.6087,
+  "gross_margin": null,
+  "financial_score": 36.4,
+  "financial_score_breakdown": {
+    "growth": 0,
+    "profitability": 32,
+    "valuation": 76,
+    "quality": 78
+  },
+  "calculated_at": "2026-03-22T10:48:31+08:00"
+}

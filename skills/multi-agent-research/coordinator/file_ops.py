@@ -44,6 +44,8 @@ STOCK_INFO = {
     "600519": {"name": "贵州茅台", "market": "A股", "industry": "白酒"},
     "000858": {"name": "五粮液", "market": "A股", "industry": "白酒"},
     "002602": {"name": "世纪华通", "market": "A股", "industry": "游戏"},
+    "300596": {"name": "利安隆", "market": "A股", "industry": "化工"},
+    "301108": {"name": "洁雅股份", "market": "A股", "industry": "轻工"},
     "0700.HK":  {"name": "腾讯控股", "market": "港股", "industry": "互联网"},
     "9988.HK":  {"name": "阿里巴巴", "market": "港股", "industry": "互联网"},
     "3690.HK":  {"name": "美团", "market": "港股", "industry": "本地生活"},
@@ -86,7 +88,8 @@ def _resolve_display_name(stock_code: str, stock_name: str, phase1: Dict) -> str
     )
     if bi.get("name"):
         return str(bi["name"]).strip()
-    mapped = STOCK_INFO.get(stock_code, {}).get("name")
+    plain = plain_code_for_stock_info_lookup(stock_code)
+    mapped = (STOCK_INFO.get(stock_code) or STOCK_INFO.get(plain) or {}).get("name")
     if mapped:
         return mapped
     if stock_name and str(stock_name).strip() != str(stock_code).strip():

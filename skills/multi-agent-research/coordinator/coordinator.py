@@ -79,7 +79,7 @@ except ImportError:
 # ============================================================================
 # 导入文件操作（从 file_ops.py）
 # ============================================================================
-from coordinator.file_ops import parse_stock_input, save_report
+from coordinator.file_ops import parse_stock_input, save_report, _resolve_display_name
 from coordinator.quote_fallback import resolve_current_price
 from coordinator.retry_policy import RetryContext, run_thread_with_retries
 
@@ -231,8 +231,10 @@ async def run_phase1(stock_code: str, stock_name: str, max_concurrency: int = 1)
     # ---- 新闻：串行 + 重试 ----
     try:
         _logger.info(f"[Phase1] 新闻分析师 → {stock_name}")
+        # 与研报/存档目录一致：优先基本面 basic_info.name，避免仅传代码时落到 SZ300596_300596
+        news_display_name = _resolve_display_name(stock_code, stock_name, results)
         news_res = await run_thread_with_retries(
-            "news", get_news_data, (stock_code,), mode="dict_success", ctx=ctx
+            "news", get_news_data, (stock_code, news_display_name), mode="dict_success", ctx=ctx
         )
         results["news"] = news_res if news_res else {"success": False}
         nc = results["news"].get("data", {}).get("news_count", results["news"].get("news_count", 0))
