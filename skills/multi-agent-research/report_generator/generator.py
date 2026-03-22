@@ -7,7 +7,7 @@ Auto-generate Markdown research reports
 
 import os
 import sys
-from typing import Tuple
+from typing import Optional, Tuple
 
 # 保证可 import agents.*（与 coordinator 一致）
 _RG_ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -47,7 +47,7 @@ def generate(
     bear=None,
     risk=None,
     port=None,
-) -> Tuple[str, str]:
+) -> Tuple[str, Optional[str]]:
     now = now_shanghai()
     out = _report_dir_for_stock(stock_code, stock_name, fund)
 
@@ -150,11 +150,13 @@ if __name__ == "__main__":
                     "lower": 15.53,
                     "position": "Below middle",
                 },
-                "ma5": 16.93,
-                "ma10": 17.37,
-                "ma20": 17.92,
-                "ma60": 18.41,
-                "ma120": 18.49,
+                "ma": {
+                    "ma5": 16.93,
+                    "ma10": 17.37,
+                    "ma20": 17.92,
+                    "ma60": 18.41,
+                    "ma120": 18.49,
+                },
             },
         },
         sent={"zt_count": 59, "dt_count": 4, "sentiment_temperature": 58},

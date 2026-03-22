@@ -71,7 +71,7 @@ def calculate_composite_score(
         color = "GREEN"
         conviction = "中"
     elif total_score >= 50:
-        decision = "观望"
+        decision = "持有"
         color = "YELLOW"
         conviction = "中"
     elif total_score >= 35:

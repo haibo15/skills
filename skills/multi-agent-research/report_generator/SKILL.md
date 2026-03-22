@@ -33,8 +33,13 @@ md, path = generate(
     port=port_result,      # 组合经理（含综合分）
 )
 
-print(f"报告已保存: {path}")
+print(f"报告已保存: {path}")  # 写盘失败时 path 为 None，md 仍有内容
 ```
+
+**说明**
+
+- **综合分来源**：优先采用 `port["decision"]["total_score"]`（及 `breakdown` 各维分）；若无则现场用与组合经理相同的加权公式计算（见 `report_scoring.resolve_scoring`）。
+- **决策用语**：与组合经理一致，50–64 分档为「持有」；若旧数据摘要仍含「观望」，生成器会规范为「持有」。
 
 ---
 

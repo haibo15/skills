@@ -46,6 +46,25 @@ def _risk_inputs_degraded_display(risk: Any) -> str:
     return "—"
 
 
+def _normalize_time_window_display(tw: Any) -> str:
+    """持有期展示统一为中文（兼容旧版「1-3 months」）。"""
+    if not isinstance(tw, str):
+        return tw
+    s = tw.strip()
+    if s.replace(" ", "").lower() in ("1-3months", "1~3months"):
+        return "1-3个月"
+    return tw
+
+
+def _align_portfolio_decision_summary(text: str) -> str:
+    """与综合决策表用语一致：50–64 分档为「持有」（兼容旧版组合经理「观望」摘要）。"""
+    if not text or not isinstance(text, str):
+        return text
+    t = text.replace("评级为观望", "评级为持有")
+    t = t.replace("观望（", "持有（")
+    return t
+
+
 def _liquidity_note_display(risk: Any) -> str:
     """流动性说明：优先 liquidity_note，否则回退为等级。"""
     if not risk:
@@ -111,15 +130,15 @@ def build_report_vars_dict(
         rsi14 = safe(d.get("rsi", {}).get("rsi14"), "N/A")
 
     if overall >= 80:
-        dec, icon, conv, rec = "Strong Buy", "GREEN", "High", "10-15%"
+        dec, conv, rec = "强烈买入", "高", "10-15%"
     elif overall >= 65:
-        dec, icon, conv, rec = "Buy", "GREEN", "Medium", "5-10%"
+        dec, conv, rec = "买入", "中", "5-10%"
     elif overall >= 50:
-        dec, icon, conv, rec = "Hold", "YELLOW", "Medium", "3-5%"
+        dec, conv, rec = "持有", "中", "3-5%"
     elif overall >= 35:
-        dec, icon, conv, rec = "Reduce", "ORANGE", "Medium", "0-3%"
+        dec, conv, rec = "减仓", "中", "0-3%"
     else:
-        dec, icon, conv, rec = "Sell", "RED", "High", "0%"
+        dec, conv, rec = "卖出", "高", "0%"
 
     bi = (fund.get("data", {}).get("basic_info", {}) if fund else {})
     fname2 = safe(bi.get("name", stock_name))
@@ -234,8 +253,8 @@ def build_report_vars_dict(
         t1p = safe(tp.get("exit_targets", {}).get("target_1_pct"), "N/A")
         t2 = safe(tp.get("exit_targets", {}).get("target_2"), "N/A")
         t2p = safe(tp.get("exit_targets", {}).get("target_2_pct"), "N/A")
-        tw = safe(tp.get("time_window"), "1-3 months")
-        tdec = safe(tp.get("decision_summary"), f"{dec} (Score:{overall})")
+        tw = safe(tp.get("time_window"), "1-3个月")
+        tdec = safe(tp.get("decision_summary"), f"{dec}（综合分{overall}）")
         tzone = safe(tp.get("entry_zones", {}).get("primary"), f"near {price}")
         tinit = safe(tp.get("position", {}).get("initial_pct"), rec)
         tadd = safe(tp.get("position", {}).get("add_on_drop"), "N/A")
@@ -243,18 +262,25 @@ def build_report_vars_dict(
         slpct = safe(tp.get("stop_loss", {}).get("pct"), "N/A")
         bkp = safe(port.get("bull_vs_bear_summary", {}).get("bull_key_point"), "N/A")
         bekp = safe(port.get("bull_vs_bear_summary", {}).get("bear_key_point"), "N/A")
-        tie = safe(port.get("bull_vs_bear_summary", {}).get("final_tiebreaker"), "Follow risk management")
+        tie = safe(port.get("bull_vs_bear_summary", {}).get("final_tiebreaker"), "风控优先，顺势而为")
     else:
         t1, t1p, t2, t2p = "N/A", "N/A", "N/A", "N/A"
-        tw = "1-3 months"
-        tdec = f"{dec} (Score:{overall})"
+        tw = "1-3个月"
+        tdec = f"{dec}（综合分{overall}）"
         tzone = f"near {price}"
         tinit, tadd, tmax = rec, "N/A", rec
         slpct = "N/A"
         bkp, bekp = bull_sum, bear_sum
-        tie = "Risk first, wait for better entry" if dec == "Hold" else "Follow momentum"
+        tie = "风控优先，等待更好入场" if dec == "持有" else "顺势而为"
 
-    review_dt = (now.replace(month=now.month + 1 if now.month < 12 else 1)).strftime("%Y-%m-%d")
+    tw = _normalize_time_window_display(tw)
+
+    tdec = _align_portfolio_decision_summary(tdec)
+
+    if now.month < 12:
+        review_dt = now.replace(month=now.month + 1).strftime("%Y-%m-%d")
+    else:
+        review_dt = now.replace(year=now.year + 1, month=1).strftime("%Y-%m-%d")
 
     if sl == "N/A" and price != "N/A":
         try:

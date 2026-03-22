@@ -35,7 +35,7 @@ report_generator/
 generate(stock_code, stock_name, fund, tech, ...)
     ↓
 build_report_vars_dict(...)      # 组装所有模板变量
-    ├── resolve_scoring()         # 综合分（优先 port.total_score，否则现场算）
+    ├── resolve_scoring()         # 综合分（优先 port["decision"]["total_score"]，否则现场算）
     ├── build_forecast_section()  # 业绩预告
     ├── build_sentiment_display() # 情绪展示（Tavily + 雪球）
     ├── build_core_risks_text()  # 风险列表
@@ -45,6 +45,15 @@ _fill_template(template, vars)   # 渲染
     ↓
 写文件 → reports/<规范代码>_<名称>/reports/<规范代码>_YYYYMMDD_HHMM.md
 ```
+
+`generate()` 成功时返回 `(markdown, 绝对路径)`；写盘失败时返回 `(markdown, None)`。
+
+**文案与展示约定**（`report_builder_vars`）
+
+- `decision_summary`：与综合表「持有」对齐，旧摘要中的「观望」会做兼容替换。
+- **复查日期**：次月同日；12 月则落到次年 1 月（年 +1）。
+- **持有期**：默认与展示统一为「1-3个月」；英文 `1-3 months` 会规范为同上。
+- **多空裁决默认**（无 `final_tiebreaker` 时）：`风控优先，顺势而为`（有 `port` 且无多空摘要字段时）。
 
 ---
 
@@ -86,5 +95,6 @@ _fill_template(template, vars)   # 渲染
 
 | 日期 | 变更 |
 |------|------|
+| 2026-03-22 | 复查日期 12 月跨年；`decision_summary` 与综合表「持有」对齐；档位/置信度中文；`generate` 返回类型修正；持有期/`time_window` 中文与规范化；`tie` 默认中文；去掉未用档位字段 |
 | 2026-03-20 | 首次重构拆分 |
 | 2026-03-21 | resolve_scoring 优先采用 port.total_score；情绪展示改为 Tavily+雪球 |
