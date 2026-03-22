@@ -7,6 +7,89 @@ formatters.py — 格式化输出
 import re
 from typing import Any, Dict, List, Optional
 
+# 重组/借壳/资产置换 等关键词
+RESTRUCTURING_KEYWORDS = [
+    "借壳", "重组", "资产重组", "换股吸收合并", "换股合并",
+    "重大资产重组", "资产置换", "股权置换", "并购", "收购",
+    "被收购", "控制权变更", "实控人变更", "定增收购",
+    "发行股份购买资产", "资产注入", "业务转型", "双主业",
+    "回归A股", "重新上市", "分拆上市"
+]
+
+
+def detect_restructuring(announcements: List[dict], news: List[dict]) -> dict:
+    """
+    检测是否存在重组/借壳/资产置换 等重大事项信号。
+    
+    Returns:
+        {
+            "has_restructuring": bool,
+            "restructuring_type": str,  # 如"借壳上市"、"换股合并"等
+            "summary": str,              # 简要描述
+            "evidence": [str],           # 证据标题列表
+        }
+    """
+    all_items = []
+    
+    # 收集公告和新闻的标题
+    for item in (announcements or []):
+        title = item.get('title', '') or ''
+        snippet = item.get('snippet', '') or ''
+        all_items.append({'title': title, 'source': '公告', 'date': item.get('ann_date') or item.get('date')})
+    
+    for item in (news or []):
+        title = item.get('title', '') or ''
+        snippet = item.get('snippet', '') or ''
+        all_items.append({'title': title, 'source': '新闻', 'date': item.get('date')})
+    
+    # 检测关键词
+    matched = []
+    for item in all_items:
+        text = item['title'] + ' ' + (item.get('snippet') or '')
+        for kw in RESTRUCTURING_KEYWORDS:
+            if kw in text:
+                matched.append({
+                    'keyword': kw,
+                    'title': item['title'][:80],
+                    'source': item['source'],
+                    'date': item.get('date') or item.get('ann_date')
+                })
+                break  # 一个条目只记一次
+    
+    if not matched:
+        return {
+            "has_restructuring": False,
+            "restructuring_type": None,
+            "summary": None,
+            "evidence": []
+        }
+    
+    # 去重+按日期排序
+    seen = set()
+    unique = []
+    for m in matched:
+        key = m['title']
+        if key not in seen:
+            seen.add(key)
+            unique.append(m)
+    
+    # 推断重组类型
+    types = [m['keyword'] for m in unique]
+    primary_type = types[0] if types else "重大资产重组"
+    
+    # 生成描述
+    dates = [m['date'] for m in unique if m['date']]
+    date_str = f"（最近: {dates[0]}）" if dates else ""
+    
+    summary = f"⚠️ 检测到{primary_type}相关公告/新闻 {len(unique)} 条{dates}，历史基本面数据可能失真，请务必核实！"
+    
+    return {
+        "has_restructuring": True,
+        "restructuring_type": primary_type,
+        "summary": summary,
+        "evidence": [f"[{m['source']}][{m['date'] or '?'}] {m['title']}" for m in unique[:5]]
+    }
+
 
 def _fmt_date(d: Any) -> str:
     """统一日期格式化"""
@@ -220,6 +303,9 @@ def format_news_for_llm(
 
     # 评分 prompt（动态注入股票名称）
     scoring_prompt = build_scoring_prompt(stock_name)
+    
+    # 重组/借壳检测
+    restructuring_info = detect_restructuring(announcements, news)
 
     return {
         "summary_text": summary_text,
@@ -232,4 +318,5 @@ def format_news_for_llm(
             "news": news_count,
             "xueqiu_news": xq_count,
         },
+        "restructuring": restructuring_info,
     }

@@ -22,6 +22,8 @@
 
 **决策：** {{decision}}（置信度：{{conviction}}）
 
+{{restructuring_warning}}
+
 ---
 
 ## 🎯 操作方案

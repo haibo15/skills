@@ -33,6 +33,37 @@ from .report_builder_sections import (
 )
 
 
+def _build_restructuring_warning(news_data: Any) -> str:
+    """
+    如果检测到重组/借壳/资产置换等重大事项，在研报中展示警告。
+    news_data 应包含 restructuring 字段（由 news_analyst/formatters.py 的 detect_restructuring 返回）。
+    """
+    if not news_data:
+        return ""
+    restruct = news_data.get("restructuring") if isinstance(news_data, dict) else None
+    if not restruct:
+        return ""
+    has_r = restruct.get("has_restructuring") if isinstance(restruct, dict) else False
+    if not has_r:
+        return ""
+    summary = restruct.get("summary", "⚠️ 检测到重大资产重组，基本面数据可能失真！")
+    evidence = restruct.get("evidence", [])
+    lines = [
+        "",
+        "## ⚠️ 重大事项提醒",
+        "",
+        summary,
+    ]
+    if evidence:
+        lines.append("")
+        lines.append("**证据：**")
+        for e in evidence:
+            lines.append(f"- {e}")
+    lines.append("")
+    lines.append("💡 **建议**：以上市公司最新公告为准，本报告中的历史财务数据仅供参考。")
+    return "\n".join(lines)
+
+
 def _risk_inputs_degraded_display(risk: Any) -> str:
     """风控多空情景是否齐全（供模板展示）。"""
     if not risk:
@@ -396,6 +427,8 @@ def build_report_vars_dict(
         "news_score": news_s,
         "news_status": news_status,
         "news_summary": news_summary_text_val,
+        # 重组/借壳警告
+        "restructuring_warning": _build_restructuring_warning(ns),
         "bullish_score": bull_s,
         "bullish_summary": bull_summary,
         "bearish_score": bear_s,

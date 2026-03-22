@@ -136,6 +136,8 @@ def get_news_data(
         stock_name=stock_name or stock_code,
     )
     result["formatted_for_llm"] = formatted
+    # 重组检测结果提升到顶层，方便 report_builder 读取
+    result["restructuring"] = formatted.get("restructuring", {})
 
     # 5. 快照
     if persist_snapshot:

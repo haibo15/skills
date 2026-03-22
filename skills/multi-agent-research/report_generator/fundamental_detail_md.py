@@ -151,6 +151,38 @@ def format_fundamental_analysis_md(
     lines.append("")
     lines.append(f"- **{safe(eps_ann, 'N/A')}** 元/股  ·  **行业：** {ind_name}")
 
+    # ── 同行业估值分位 ──
+    ip = metrics.get("industry_percentile") or {}
+    if ip.get("ok"):
+        lines.append("")
+        lines.append("**【同业估值分位】**")
+        lines.append("")
+        lines.append(f"- 交易日：{ip.get('trade_date', 'N/A')} | 同业股票数：{ip.get('peer_count', 'N/A')} 家")
+        pe_pct = ip.get("pe_ttm_percentile")
+        pb_pct = ip.get("pb_percentile")
+        if pe_pct is not None:
+            pe_bar = _build_bar(pe_pct)
+            lines.append(f"- PE_TTM 分位：{pe_bar} **{pe_pct}%**（越高 = 相对同行越贵）")
+        else:
+            lines.append(f"- PE_TTM 分位：N/A（无有效数据）")
+        if pb_pct is not None:
+            pb_bar = _build_bar(pb_pct)
+            lines.append(f"- PB 分位：{pb_bar} **{pb_pct}%**（越高 = 相对同行越贵）")
+        else:
+            lines.append(f"- PB 分位：N/A（无有效数据）")
+        if ip.get("note"):
+            lines.append(f"- 说明：{ip.get('note')}")
+    elif ip.get("skipped"):
+        lines.append("")
+        lines.append("**【同业估值分位】**")
+        lines.append("")
+        lines.append(f"- 跳过：{_skip_reason_cn(ip.get('reason', ''))}（金融行业可比性弱）")
+    elif ip.get("reason"):
+        lines.append("")
+        lines.append("**【同业估值分位】**")
+        lines.append("")
+        lines.append(f"- 未能计算：{_industry_percentile_reason_cn(ip.get('reason', ''))}")
+
     # ── 评分 ──
     if scores:
         g = scores.get("growth_score")
@@ -184,3 +216,41 @@ def _fmt_pct(v: Any) -> str:
         return f"{float(v):.2f}%"
     except (TypeError, ValueError):
         return "N/A"
+
+
+def _build_bar(pct: float, width: int = 10) -> str:
+    """Build a text bar for percentile display, e.g. '█████░░░░░'."""
+    if pct is None:
+        return "░" * width
+    try:
+        pct = float(pct)
+    except (TypeError, ValueError):
+        return "░" * width
+    filled = min(width, max(0, int(round(pct / 100.0 * width))))
+    return "█" * filled + "░" * (width - filled)
+
+
+def _skip_reason_cn(reason: str) -> str:
+    """Translate industry percentile skip reason to Chinese."""
+    mapping = {
+        "financial_sector_low_comparability": "金融行业",
+        "non_ashare_skip": "非A股（港/美股）",
+    }
+    return mapping.get(reason, reason)
+
+
+def _industry_percentile_reason_cn(reason: str) -> str:
+    """Translate industry percentile failure reason to Chinese."""
+    mapping = {
+        "no_industry": "无行业分类数据",
+        "no_trade_date": "无有效交易日",
+        "market_snapshot_too_small": "市场截面数据不足",
+        "peer_count_insufficient": f"同业公司不足5家（实际{reason.split('=')[-1] if '=' in reason else '若干'}家）",
+        "daily_basic_market_error": "全市场估值数据获取失败",
+        "stock_basic_error": "股票基础数据获取失败",
+        "stock_basic_empty": "股票基础数据为空",
+    }
+    for k, v in mapping.items():
+        if k in reason:
+            return v
+    return reason
