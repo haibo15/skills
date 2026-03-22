@@ -1,0 +1,14 @@
+{
+  "stock_code": "002602",
+  "period": "2023_Q1",
+  "end_date": "20230331",
+  "end_type": "1",
+  "ann_date": "",
+  "revenue_cumulative": 3022637349.83,
+  "revenue_single": 3022637349.83,
+  "n_income_cumulative": 442107106.77,
+  "n_income_single": 442107106.77,
+  "basic_eps": 0.06,
+  "source": "tushare",
+  "fetched_at": "2026-03-20T03:52:46+08:00"
+}

@@ -1,0 +1,454 @@
+"""
+主协调器 (Coordinator) - Phase 2 完整版
+==========================================
+多智能体投研框架的核心编排脚本。
+
+模块划分 (2026-03-20 重构):
+- logging_utils.py: 日志配置（setup_logging + ConsoleHandler）
+- file_ops.py: 文件操作（parse_stock_input / update_index / save_report）
+- coordinator.py: 主流程（Phase 1 + Phase 2 + analyze_stock + main）
+
+功能：
+1. 解析用户输入（股票代码、公司名称）
+2. Phase 1：基本面优先；非高峰时可并行「技术+情绪」，新闻单独串行（避免与情绪同时打 Tavily）
+3. Phase 2：非高峰时可并行「多头+空头」；风控与组合经理始终串行
+4. 自适应并发：工作日 15:00–17:30 或 FORCE_SERIAL=true 时 max_concurrency=1，其余时段 max_concurrency=2
+5. 生成完整研报，保存到 reports/ 目录（Phase 3）
+
+使用方法：
+    python coordinator.py 002602
+    python coordinator.py 世纪华通(002602)
+"""
+
+import os
+import sys
+import asyncio
+import logging
+from datetime import datetime
+from typing import Dict, Tuple, Optional, Any
+
+# 路径设置
+_COORD_DIR = os.path.dirname(os.path.abspath(__file__))
+_BASE_DIR = os.path.dirname(_COORD_DIR)
+sys.path.insert(0, _BASE_DIR)
+
+# 导入日志配置（自动初始化）
+from coordinator.logging_utils import setup_logging
+
+# 获取本模块 logger（在 logging_utils 初始化之后）
+_logger = logging.getLogger(__name__)
+
+# ============================================================================
+# 导入 Phase 1 分析师
+# ============================================================================
+try:
+    from agents.fundamental_analyst.agent import get_fundamental_data
+    from agents.technical_analyst.agent import get_technical_data
+    _PHASE1_OK = True
+except ImportError as e:
+    _PHASE1_OK = False
+    _logger.warning(f"[WARN] Phase 1 agents import failed: {e}")
+
+# ============================================================================
+# 导入 Phase 2 研究员
+# ============================================================================
+try:
+    from agents.bullish_researcher.agent import analyze_bullish
+    _BULL_AVAILABLE = True
+except ImportError:
+    _BULL_AVAILABLE = False
+
+try:
+    from agents.bearish_researcher.agent import analyze_bearish
+    _BEAR_AVAILABLE = True
+except ImportError:
+    _BEAR_AVAILABLE = False
+
+try:
+    from agents.risk_manager.agent import calculate_risk_metrics
+    _RISK_AVAILABLE = True
+except ImportError:
+    _RISK_AVAILABLE = False
+
+try:
+    from agents.portfolio_manager.agent import make_portfolio_decision
+    _PORT_AVAILABLE = True
+except ImportError:
+    _PORT_AVAILABLE = False
+
+# ============================================================================
+# 导入文件操作（从 file_ops.py）
+# ============================================================================
+from coordinator.file_ops import parse_stock_input, save_report
+from coordinator.quote_fallback import resolve_current_price
+from coordinator.retry_policy import RetryContext, run_thread_with_retries
+
+
+# ============================================================================
+# 自适应并发调度（高峰 / FORCE_SERIAL / 默认）
+# ============================================================================
+def _env_truthy(name: str) -> bool:
+    v = os.environ.get(name, "").strip().lower()
+    return v in ("1", "true", "yes", "on")
+
+
+def is_weekday_peak_hours(now: Optional[datetime] = None) -> bool:
+    """
+    工作日（周一至周五）本地时间 15:00–17:30（含边界）视为高峰，max_concurrency=1。
+    使用本机时区（datetime.now()）。
+    """
+    n = now or datetime.now()
+    if n.weekday() >= 5:
+        return False
+    minutes = n.hour * 60 + n.minute
+    start = 15 * 60
+    end = 17 * 60 + 30
+    return start <= minutes <= end
+
+
+def get_effective_max_concurrency(now: Optional[datetime] = None) -> int:
+    """
+    - FORCE_SERIAL=true -> 1（全串行）
+    - 工作日 15:00–17:30 -> 1
+    - 其他 -> 2（允许 Phase1: 技术+情绪并行；Phase2: 多头+空头并行；新闻与情绪不并行以避免 Tavily 叠加）
+    """
+    if _env_truthy("FORCE_SERIAL"):
+        return 1
+    if is_weekday_peak_hours(now):
+        return 1
+    return 2
+
+
+def log_scheduler_mode(max_concurrency: int) -> None:
+    _logger.info(
+        f"[Scheduler] max_concurrency={max_concurrency} | "
+        f"FORCE_SERIAL={_env_truthy('FORCE_SERIAL')} | "
+        f"weekday_peak={is_weekday_peak_hours()}"
+    )
+
+
+# ============================================================================
+# Phase 1：基本面优先；可选并行「技术+情绪」；新闻始终单独（避免 Tavily 与情绪并发）
+# ============================================================================
+async def run_phase1(stock_code: str, stock_name: str, max_concurrency: int = 1) -> Dict:
+    """Phase 1：先基本面（失败则整段短路）；再按 max_concurrency 决定技术/情绪是否并行；新闻最后串行并带重试。"""
+    results: Dict[str, Any] = {
+        "fundamental": {"success": False},
+        "technical":   {"success": False},
+        "sentiment":   {"zt_count": 0, "dt_count": 0, "sentiment_temperature": 50},
+        "news":        {"success": False},
+    }
+
+    if not _PHASE1_OK:
+        _logger.warning("[WARN] Phase 1 agents not available")
+        return results
+
+    from agents.sentiment_analyst.agent import get_sentiment_data
+    from agents.news_analyst.agent import get_news_data
+
+    ctx = RetryContext()
+
+    # ---- 基本面（带重试；仍失败则整单终止，不再跑后续 agent）----
+    try:
+        _logger.info(f"[Phase1] 基本面分析师 → {stock_name}")
+        fund_res = await run_thread_with_retries(
+            "fundamental", get_fundamental_data, (stock_code,), mode="fundamental", ctx=ctx
+        )
+        results["fundamental"] = fund_res if fund_res else {"success": False}
+        if results["fundamental"].get("success"):
+            bi = results["fundamental"].get("data", {}).get("basic_info", {})
+            _logger.info(
+                f"[Phase1]   OK | {bi.get('name','?')} | PE={bi.get('pe','?')} | ROE={bi.get('roe','?')}%"
+            )
+        else:
+            _logger.error("[Phase1]   FAIL - 基本面数据获取失败（整单将终止）")
+            return results
+    except Exception as e:
+        _logger.error(f"[Phase1] ERROR - 基本面分析师异常（整单将终止）: {e}")
+        results["fundamental"] = {"success": False, "error": str(e)}
+        return results
+
+    async def _tech():
+        return await run_thread_with_retries(
+            "technical", get_technical_data, (stock_code,), mode="dict_success", ctx=ctx
+        )
+
+    async def _sent():
+        return await run_thread_with_retries(
+            "sentiment", get_sentiment_data, (stock_code,), mode="raise_only", ctx=ctx
+        )
+
+    # ---- 技术 + 情绪 ----
+    try:
+        if max_concurrency >= 2:
+            _logger.info(f"[Phase1] 技术分析师 + 情绪分析师（并行）→ {stock_name}")
+            tech_res, sent_res = await asyncio.gather(_tech(), _sent(), return_exceptions=True)
+        else:
+            _logger.info(f"[Phase1] 技术分析师 → {stock_name}")
+            tech_res = await _tech()
+            _logger.info(f"[Phase1] 情绪分析师 → {stock_name}")
+            sent_res = await _sent()
+
+        if isinstance(tech_res, Exception):
+            _logger.error(f"[Phase1] ERROR - 技术分析师异常: {tech_res}")
+            tech_res = {"success": False}
+        if isinstance(sent_res, Exception):
+            _logger.warning(f"[Phase1] WARN - 情绪分析师异常: {sent_res}")
+            sent_res = None
+
+        results["technical"] = tech_res if tech_res else {"success": False}
+        if results["technical"].get("success"):
+            td = results["technical"].get("data", {})
+            _logger.info(f"[Phase1]   OK | 技术 Price={td.get('current_price','?')} | {td.get('ma排列','?')}")
+        else:
+            _logger.warning(f"[Phase1]   FAIL - 技术数据获取失败")
+
+        if sent_res:
+            results["sentiment"] = sent_res
+            _logger.info(
+                f"[Phase1]   OK | 情绪 温度={sent_res.get('sentiment_temperature','?')} | "
+                f"涨停{sent_res.get('zt_count',0)}家/跌停{sent_res.get('dt_count',0)}家"
+            )
+        else:
+            _logger.warning(f"[Phase1]   FAIL - 情绪数据获取失败")
+    except Exception as e:
+        _logger.warning(f"[Phase1] WARN - 技术/情绪分析师异常: {e}")
+
+    # 情绪与技术均可能触发 429：新闻前冷却，避免连续锤 Tavily
+    cooldown = float(os.environ.get("TAVILY_POST_429_COOLDOWN_SEC", "5"))
+    if ctx.tavily_429_hits > 0:
+        _logger.info(f"[Phase1] Tavily 429 冷却 {cooldown}s 后再跑新闻")
+        await asyncio.sleep(cooldown)
+
+    # ---- 新闻：串行 + 重试 ----
+    try:
+        _logger.info(f"[Phase1] 新闻分析师 → {stock_name}")
+        news_res = await run_thread_with_retries(
+            "news", get_news_data, (stock_code,), mode="dict_success", ctx=ctx
+        )
+        results["news"] = news_res if news_res else {"success": False}
+        nc = results["news"].get("data", {}).get("news_count", results["news"].get("news_count", 0))
+        if results["news"].get("success"):
+            _logger.info(f"[Phase1]   OK | 新闻 {nc} 条")
+        else:
+            _logger.warning(f"[Phase1]   FAIL - 新闻数据获取失败")
+    except Exception as e:
+        _logger.warning(f"[Phase1] WARN - 新闻分析师异常: {e}")
+
+    return results
+
+
+# ============================================================================
+# Phase 2: 辩论 + 风控 + 组合决策
+# ============================================================================
+async def run_phase2(stock_code: str, stock_name: str,
+                      phase1_results: Dict, max_concurrency: int = 1) -> Tuple[Dict, Dict, Dict, Dict]:
+    """Phase 2：多头/空头在 max_concurrency>=2 时可并行；风控与组合经理始终串行。"""
+    bull_data = {}
+    bear_data = {}
+    risk_data = {}
+    port_data  = {}
+
+    fund = phase1_results.get("fundamental", {})
+    tech = phase1_results.get("technical", {})
+    sent = phase1_results.get("sentiment", {})
+    news = phase1_results.get("news", {})
+
+    # 现价：Tushare 最近收盘(技术面) → Tushare 兜底 → 新浪 →（可选）终端；见 quote_fallback.py
+    current_price, _price_src = resolve_current_price(tech, stock_code)
+    if current_price:
+        _logger.info(f"[Phase2] 现价 {_price_src} → {current_price}")
+    else:
+        _logger.warning("[Phase2] 无法解析现价，将跳过风控与组合经理（可设 ASK_CURRENT_PRICE_INTERACTIVE=true 在终端补价）")
+
+    # ---- 多头 + 空头：max_concurrency>=2 时并行（带重试，仅重跑失败节点）----
+    try:
+        if max_concurrency >= 2 and _BULL_AVAILABLE and _BEAR_AVAILABLE:
+            _logger.info(f"[Phase2] 多头研究员 + 空头研究员（并行）→ {stock_name}")
+            bull_data, bear_data = await asyncio.gather(
+                run_thread_with_retries(
+                    "bullish",
+                    analyze_bullish,
+                    (stock_code, stock_name, fund, tech, sent, news),
+                    mode="raise_only",
+                ),
+                run_thread_with_retries(
+                    "bearish",
+                    analyze_bearish,
+                    (stock_code, stock_name, fund, tech, sent, news),
+                    mode="raise_only",
+                ),
+                return_exceptions=True,
+            )
+            if isinstance(bull_data, Exception):
+                _logger.warning(f"[Phase2] WARN - 多头分析师异常: {bull_data}")
+                bull_data = {}
+            if isinstance(bear_data, Exception):
+                _logger.warning(f"[Phase2] WARN - 空头分析师异常: {bear_data}")
+                bear_data = {}
+            if bull_data:
+                _logger.info(f"[Phase2]   OK | 多头评分={bull_data.get('bullish_score','?')}")
+            if bear_data:
+                _logger.info(f"[Phase2]   OK | 空头评分={bear_data.get('bearish_score','?')}")
+        else:
+            if _BULL_AVAILABLE:
+                _logger.info(f"[Phase2] 多头研究员 → {stock_name}")
+                try:
+                    bull_data = await run_thread_with_retries(
+                        "bullish",
+                        analyze_bullish,
+                        (stock_code, stock_name, fund, tech, sent, news),
+                        mode="raise_only",
+                    )
+                    if bull_data:
+                        _logger.info(f"[Phase2]   OK | 多头评分={bull_data.get('bullish_score','?')}")
+                except Exception as e:
+                    _logger.warning(f"[Phase2] WARN - 多头分析师异常: {e}")
+            if _BEAR_AVAILABLE:
+                _logger.info(f"[Phase2] 空头研究员 → {stock_name}")
+                try:
+                    bear_data = await run_thread_with_retries(
+                        "bearish",
+                        analyze_bearish,
+                        (stock_code, stock_name, fund, tech, sent, news),
+                        mode="raise_only",
+                    )
+                    if bear_data:
+                        _logger.info(f"[Phase2]   OK | 空头评分={bear_data.get('bearish_score','?')}")
+                except Exception as e:
+                    _logger.warning(f"[Phase2] WARN - 空头分析师异常: {e}")
+    except Exception as e:
+        _logger.warning(f"[Phase2] WARN - 多头/空头分析师异常: {e}")
+
+    # ---- 风控 + 组合经理（串行 + 重试）----
+    if _RISK_AVAILABLE and current_price:
+        try:
+            _logger.info(f"[Phase2] 风险管理师 → {stock_name}")
+            risk_data = await run_thread_with_retries(
+                "risk",
+                calculate_risk_metrics,
+                (stock_code, stock_name, current_price, fund, tech, bull_data, bear_data),
+                mode="raise_only",
+            )
+            if risk_data:
+                _logger.info(f"[Phase2]   OK | 风险等级={risk_data.get('risk_assessment',{}).get('overall_risk_level','?')}")
+        except Exception as e:
+            _logger.warning(f"[Phase2] WARN - 风控模块异常: {e}")
+
+    if _PORT_AVAILABLE and current_price:
+        try:
+            _logger.info(f"[Phase2] 组合经理 → {stock_name}")
+            port_data = await run_thread_with_retries(
+                "portfolio",
+                make_portfolio_decision,
+                (stock_code, stock_name, current_price, fund, tech, sent, news, bull_data, bear_data, risk_data),
+                mode="raise_only",
+            )
+            if port_data:
+                dec = port_data.get("decision") or {}
+                _logger.info(
+                    f"[Phase2]   OK | 决策={dec.get('decision', '?')} | "
+                    f"综合评分={dec.get('total_score', '?')}"
+                )
+        except Exception as e:
+            _logger.warning(f"[Phase2] WARN - 组合经理异常: {e}")
+
+    return bull_data, bear_data, risk_data, port_data
+
+
+# ============================================================================
+# 主流程
+# ============================================================================
+async def analyze_stock(stock_input: str, save: bool = True) -> Dict:
+    """完整分析流程：Phase 1 → Phase 2 → Phase 3；基本面失败则跳过后续阶段。"""
+    stock_code, stock_name = parse_stock_input(stock_input)
+    max_concurrency = get_effective_max_concurrency()
+    log_scheduler_mode(max_concurrency)
+
+    _logger.info("=" * 40)
+    _logger.info(f"[START] Multi-Agent Research: {stock_code} {stock_name}")
+    _logger.info("=" * 40)
+
+    # ---- Phase 1 ----
+    _logger.info(f"[Phase1] 开始 - 基本面 + 技术分析 → {stock_name}")
+    t0 = datetime.now()
+    phase1 = await run_phase1(stock_code, stock_name, max_concurrency)
+    _logger.info(f"[Phase1] 完成，耗时 {(datetime.now()-t0).total_seconds():.1f}s")
+
+    if not phase1.get("fundamental", {}).get("success"):
+        _logger.error("[ABORT] 基本面失败 — 跳过 Phase2/Phase3，不写研报")
+        return {
+            "stock_code": stock_code,
+            "stock_name": stock_name,
+            "phase1": phase1,
+            "bull": {},
+            "bear": {},
+            "risk": {},
+            "port": {},
+            "report_path": "",
+            "aborted": True,
+            "abort_reason": "fundamental_failed",
+        }
+
+    # ---- Phase 2 ----
+    _logger.info(f"[Phase2] 开始 - 辩论 + 风控 + 组合 → {stock_name}")
+    t1 = datetime.now()
+    bull, bear, risk, port = await run_phase2(stock_code, stock_name, phase1, max_concurrency)
+    _logger.info(f"[Phase2] 完成，耗时 {(datetime.now()-t1).total_seconds():.1f}s")
+
+    # ---- Phase 3 ----
+    report_path = ""
+    if save:
+        _logger.info("[Phase3] 开始 - 生成研报...")
+        t2 = datetime.now()
+        md, report_path = save_report(stock_code, stock_name, phase1, bull, bear, risk, port)
+        _logger.info(f"[Phase3] 完成，耗时 {(datetime.now()-t2).total_seconds():.1f}s")
+        _logger.info(f"REPORT_PATH: {report_path}")
+
+    return {
+        "stock_code": stock_code,
+        "stock_name": stock_name,
+        "phase1": phase1,
+        "bull": bull,
+        "bear": bear,
+        "risk": risk,
+        "port": port,
+        "report_path": report_path,
+        "aborted": False,
+    }
+
+
+def main(stock_input: str):
+    """同步入口"""
+    try:
+        result = asyncio.run(analyze_stock(stock_input))
+        if result and result.get("aborted"):
+            _logger.error(
+                f"[DONE] 已终止: {result.get('abort_reason')} | {result['stock_name']}({result['stock_code']})"
+            )
+        elif result:
+            _logger.info(f"[DONE] 分析完成: {result['stock_name']}({result['stock_code']})")
+        return result
+    except Exception as e:
+        _logger.error(f"[ERROR] 分析异常: {e}")
+        import traceback; traceback.print_exc()
+        return None
+
+
+if __name__ == "__main__":
+    if len(sys.argv) < 2:
+        print("""
+╔══════════════════════════════════════════════════════════╗
+║     Multi-Agent Research Framework - Coordinator        ║
+╠══════════════════════════════════════════════════════════╣
+║  Usage: python coordinator.py <stock>                   ║
+║                                                          ║
+║  Examples:                                              ║
+║    python coordinator.py 002602                          ║
+║    python coordinator.py 世纪华通(002602)                 ║
+╚══════════════════════════════════════════════════════════╝
+        """)
+        sys.exit(1)
+
+    stock = " ".join(sys.argv[1:])
+    main(stock)

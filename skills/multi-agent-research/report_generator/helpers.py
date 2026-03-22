@@ -1,0 +1,187 @@
+"""
+报告生成器 - 辅助工具模块
+===========================
+提供模板填充、格式化、安全取值等工具函数。
+
+更新 (2026-03-20):
+- 从 generator.py 拆分出来
+- 职责：工具函数（safe/bar/fmt_*/eval_*/_decision_*/_load_template/_fill_template）
+"""
+
+import os
+import re
+from typing import Dict, Any
+
+
+def canonical_reports_folder_code(stock_code: str) -> str:
+    """
+    reports/<代码>_<名称>/ 目录名中的代码段。
+    A 股统一为雪球风格：SH600519、SZ002602（与资讯/公告脚本一致）。
+    港股/美股：保留 xxx.HK、xxx.US；无法识别的代码原样返回（如 TSLA）。
+    """
+    if stock_code is None:
+        return ""
+    raw = str(stock_code).strip()
+    if not raw:
+        return ""
+    c = raw.upper()
+    if re.match(r"^(SH|SZ)\d{6}$", c):
+        return c
+    if re.search(r"\.(HK|US)$", c):
+        return c
+    c = re.sub(r"\.(SH|SZ)$", "", c, flags=re.I)
+    if re.match(r"^(SH|SZ)\d{6}$", c):
+        return c
+    digits = re.sub(r"\D", "", c)
+    if len(digits) == 6 and digits.isdigit():
+        if digits.startswith("6") or digits.startswith("9"):
+            return "SH" + digits
+        return "SZ" + digits
+    return c
+
+
+def plain_code_for_stock_info_lookup(stock_code: str) -> str:
+    """与 _STOCK_INFO / STOCK_INFO 等映射表对齐的查找键（A 股为 6 位纯数字）。"""
+    k = canonical_reports_folder_code(stock_code)
+    m = re.match(r"^(SH|SZ)(\d{6})$", k)
+    if m:
+        return m.group(2)
+    return k
+
+
+def safe(data, default="N/A"):
+    """安全取值：None/空/NaN → default"""
+    if data is None: return default
+    if isinstance(data, (int, float)) and str(data) not in ("nan", "None", ""): return data
+    if isinstance(data, str) and data.strip(): return data
+    return default
+
+
+def bar(s):
+    """生成进度条字符串（10格）"""
+    try:
+        f = max(0, min(10, int(float(s) / 10)))
+        return chr(0x2588) * f + chr(0x2591) * (10 - f)
+    except:
+        return chr(0x2591) * 10
+
+
+def fmt_cats(catalysts):
+    """格式化催化剂列表"""
+    if not catalysts: return "No clear catalysts"
+    lines = []
+    for i, c in enumerate(catalysts[:5], 1):
+        lines.append(f"{i}. {safe(c.get('event'))} (prob:{safe(c.get('probability'))}%, impact:{safe(c.get('potential_impact'))})")
+    return "\n".join(lines)
+
+
+def fmt_risks(risks):
+    """格式化风险列表"""
+    if not risks: return "No major risks"
+    lines = []
+    for i, r in enumerate(risks[:5], 1):
+        lines.append(f"{i}. {safe(r.get('risk'))} (severity:{safe(r.get('severity'))}, prob:{safe(r.get('probability'))}%)")
+    return "\n".join(lines)
+
+
+def fmt_events(events):
+    """格式化关键事件列表"""
+    if not events: return "No major events"
+    lines = []
+    for e in events[:5]:
+        lines.append(f"- [{safe(e.get('date'))}] {safe(e.get('title','No title'))} (sentiment:{safe(e.get('sentiment','Neutral'))})")
+    return "\n".join(lines)
+
+
+def _load_template() -> str:
+    """
+    加载 Markdown 模板，失败时返回 None（触发降级简短正文）。
+
+    优先级：
+    1. 环境变量 ``REPORT_TEMPLATE_PATH``（绝对或相对路径，存在且可读）
+    2. ``report_generator/templates/template.md``（推荐）
+    3. 兼容旧路径 ``reports/template.md``（若仍存在）
+    """
+    _rg_dir = os.path.dirname(os.path.abspath(__file__))
+    _skill_root = os.path.dirname(_rg_dir)
+
+    candidates = []
+    env = (os.environ.get("REPORT_TEMPLATE_PATH") or "").strip()
+    if env:
+        candidates.append(os.path.normpath(os.path.join(_skill_root, env) if not os.path.isabs(env) else env))
+    candidates.append(os.path.join(_rg_dir, "templates", "template.md"))
+    candidates.append(os.path.join(_skill_root, "reports", "template.md"))
+
+    for tpl_path in candidates:
+        if not tpl_path or not os.path.isfile(tpl_path):
+            continue
+        try:
+            with open(tpl_path, encoding="utf-8") as f:
+                return f.read()
+        except OSError:
+            continue
+    return None
+
+
+def _fill_template(tpl: str, vars_dict: dict) -> str:
+    """简单占位符替换：{{key}} → value"""
+    result = tpl
+    for k, v in vars_dict.items():
+        result = result.replace(f"{{{{{k}}}}}", str(v))
+    return result
+
+
+def eval_pe(v):
+    """评估PE水平（基于动态/TTM PE的新阈值）"""
+    try:
+        p = float(v)
+        if p < 0: return "亏损"
+        if p < 15: return "极低(深度价值)"
+        if p < 25: return "偏低"
+        if p < 35: return "合理"
+        if p < 50: return "偏高"
+        if p < 70: return "极高"
+        return "疯狂"
+    except: return "N/A"
+
+
+def eval_roe(v):
+    """评估ROE水平"""
+    try:
+        r = float(v)
+        if r > 30: return "优秀"
+        if r > 20: return "良好"
+        if r > 15: return "一般"
+        if r > 10: return "偏弱"
+        return "差"
+    except: return "N/A"
+
+
+def eval_rsi(v):
+    """评估RSI水平"""
+    try:
+        r = float(v)
+        if r > 80: return "超买"
+        if r > 70: return "偏热"
+        if r > 50: return "偏强"
+        if r > 30: return "偏弱"
+        if r > 20: return "超卖"
+        return "极弱"
+    except: return "N/A"
+
+
+def _decision_emoji_and_cn(score):
+    """把分数转成中文决策+emoji"""
+    if score >= 80:   return "🟢 强烈买入", "强烈买入"
+    elif score >= 65: return "🟢 买入", "买入"
+    elif score >= 50: return "🟡 持有", "持有"
+    elif score >= 35: return "🟠 减仓", "减仓"
+    else:             return "🔴 卖出", "卖出"
+
+
+def _risk_level_cn(level):
+    """风控等级中文"""
+    mapping = {"low": "🟢 低", "medium": "🟡 中", "high": "🔴 高",
+                "极低": "🟢 极低", "低": "🟢 低", "中": "🟡 中",
+                "高": "🔴 高", "极高": "🔴 极高"}
+    return mapping.get(str(level).lower(), f"🟡 {level}")

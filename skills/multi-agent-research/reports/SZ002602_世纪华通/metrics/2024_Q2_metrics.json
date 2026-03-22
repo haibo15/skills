@@ -1,0 +1,30 @@
+{
+  "stock_code": "002602",
+  "period": "2024_Q2",
+  "end_date": "20240630",
+  "yoy_revenue": 65.66,
+  "yoy_net_profit": 10.09,
+  "yoy_eps": 16.67,
+  "qoq_revenue": 17.66,
+  "qoq_net_profit": -29.33,
+  "eps_qoq": -22.22,
+  "revenue_trend": "stable",
+  "net_profit_trend": "volatile",
+  "eps_trend": "volatile",
+  "pe_dynamic_est": 23.66,
+  "pe_ttm": 37.0349,
+  "pe": 115.0076,
+  "pb": 4.8164,
+  "ps_ttm": 4.0662,
+  "dv_ttm": null,
+  "eps_annual_est": 0.8,
+  "roe": 16.1216,
+  "gross_margin": null,
+  "financial_score": 79.8,
+  "financial_score_breakdown": {
+    "growth": 100,
+    "profitability": 73,
+    "valuation": 57
+  },
+  "calculated_at": "2026-03-20T03:52:46+08:00"
+}

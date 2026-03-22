@@ -1,0 +1,31 @@
+{
+  "stock_code": "300277",
+  "period": "2025_Q3",
+  "end_date": "20250930",
+  "yoy_revenue": -6.09,
+  "yoy_net_profit": 20.75,
+  "yoy_eps": 40.82,
+  "qoq_revenue": -0.07,
+  "qoq_net_profit": -28.0,
+  "eps_qoq": -9.21,
+  "revenue_trend": "volatile",
+  "net_profit_trend": "volatile",
+  "eps_trend": "volatile",
+  "pe_dynamic_est": 1413.26,
+  "pe_ttm": 3706.2101,
+  "pe": 3474.7947,
+  "pb": 2.8641,
+  "ps_ttm": 148.1183,
+  "dv_ttm": 0.0204,
+  "eps_annual_est": 0.0153,
+  "roe": 0.8006,
+  "gross_margin": null,
+  "financial_score": 29.2,
+  "financial_score_breakdown": {
+    "growth": 44,
+    "profitability": 20,
+    "valuation": 0,
+    "quality": 78
+  },
+  "calculated_at": "2026-03-20T19:25:59+08:00"
+}

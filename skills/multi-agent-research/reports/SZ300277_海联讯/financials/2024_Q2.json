@@ -1,0 +1,14 @@
+{
+  "stock_code": "300277",
+  "period": "2024_Q2",
+  "end_date": "20240630",
+  "end_type": "2",
+  "ann_date": "",
+  "revenue_cumulative": 49284576.1,
+  "revenue_single": 49284576.1,
+  "n_income_cumulative": 4438333.83,
+  "n_income_single": 4438333.83,
+  "basic_eps": 0.0082,
+  "source": "tushare",
+  "fetched_at": "2026-03-20T19:25:59+08:00"
+}

@@ -1,0 +1,31 @@
+{
+  "stock_code": "300277",
+  "period": "2022_Q4",
+  "end_date": "20221231",
+  "yoy_revenue": null,
+  "yoy_net_profit": null,
+  "yoy_eps": null,
+  "qoq_revenue": null,
+  "qoq_net_profit": null,
+  "eps_qoq": null,
+  "revenue_trend": "insufficient_data",
+  "net_profit_trend": "insufficient_data",
+  "eps_trend": "insufficient_data",
+  "pe_dynamic_est": 1413.26,
+  "pe_ttm": 3706.2101,
+  "pe": 3474.7947,
+  "pb": 2.8641,
+  "ps_ttm": 148.1183,
+  "dv_ttm": 0.0204,
+  "eps_annual_est": 0.0153,
+  "roe": 0.8006,
+  "gross_margin": null,
+  "financial_score": 34.9,
+  "financial_score_breakdown": {
+    "growth": 50,
+    "profitability": 32,
+    "valuation": 0,
+    "quality": 78
+  },
+  "calculated_at": "2026-03-20T19:25:59+08:00"
+}

@@ -1,0 +1,30 @@
+{
+  "stock_code": "600096",
+  "period": "2024_Q3",
+  "end_date": "20240930",
+  "yoy_revenue": -18.54,
+  "yoy_net_profit": 49.11,
+  "yoy_eps": 54.16,
+  "qoq_revenue": -18.77,
+  "qoq_net_profit": -2.64,
+  "eps_qoq": 14.58,
+  "revenue_trend": "decelerating",
+  "net_profit_trend": "stable",
+  "eps_trend": "decelerating",
+  "pe_dynamic_est": 11.43,
+  "pe_ttm": 12.7271,
+  "pe": 13.4546,
+  "pb": 2.9626,
+  "ps_ttm": 1.369,
+  "dv_ttm": 4.065,
+  "eps_annual_est": 3.4444,
+  "roe": 20.3053,
+  "gross_margin": null,
+  "financial_score": 61.8,
+  "financial_score_breakdown": {
+    "growth": 48,
+    "profitability": 68,
+    "valuation": 75
+  },
+  "calculated_at": "2026-03-20T05:53:15+08:00"
+}

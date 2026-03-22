@@ -1,0 +1,390 @@
+"""
+Coordinator - 文件操作模块
+=============================
+提供股票解析、JSON加载、报告保存、索引更新等文件操作。
+
+更新 (2026-03-20):
+- 从 coordinator.py 拆分出来
+- 职责：parse_stock_input / _load_json / update_index / save_report
+"""
+
+import os
+import sys
+import json
+import re
+import logging
+
+# 嵌套研报路径：.../reports/<代码>_<名称>/reports/<文件>.md
+_REL_REPORT_PATH = re.compile(r"/reports/([^/]+)/reports/([^/]+\.md)$", re.IGNORECASE)
+from typing import Dict, Tuple
+
+from report_generator.time_utils import now_shanghai
+from report_generator.helpers import (
+    canonical_reports_folder_code,
+    plain_code_for_stock_info_lookup,
+)
+
+# 路径
+_COORD_DIR = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+sys.path.insert(0, _COORD_DIR)
+
+# 导入研报生成器
+try:
+    from report_generator.generator import generate as gen_report
+    _GEN_AVAILABLE = True
+except ImportError:
+    _GEN_AVAILABLE = False
+
+_logger = logging.getLogger(__name__)
+
+# ============================================================================
+# 股票信息映射
+# ============================================================================
+STOCK_INFO = {
+    "600519": {"name": "贵州茅台", "market": "A股", "industry": "白酒"},
+    "000858": {"name": "五粮液", "market": "A股", "industry": "白酒"},
+    "002602": {"name": "世纪华通", "market": "A股", "industry": "游戏"},
+    "0700.HK":  {"name": "腾讯控股", "market": "港股", "industry": "互联网"},
+    "9988.HK":  {"name": "阿里巴巴", "market": "港股", "industry": "互联网"},
+    "3690.HK":  {"name": "美团", "market": "港股", "industry": "本地生活"},
+    "9868.HK":  {"name": "小鹏汽车", "market": "港股", "industry": "新能源"},
+    "9868":     {"name": "小鹏汽车", "market": "A股/港股", "industry": "新能源"},
+    "TSLA":     {"name": "特斯拉", "market": "美股", "industry": "新能源车"},
+}
+
+
+def parse_stock_input(user_input: str) -> Tuple[str, str]:
+    """解析用户输入，提取股票代码和名称"""
+    user_input = user_input.strip()
+
+    # 格式: "贵州茅台(600519)"
+    m = re.search(r'\(([^)]+)\)', user_input)
+    if m:
+        code = m.group(1).strip()
+        name = user_input.replace(f"({m.group(1)})", "").strip()
+        return code, name
+
+    # 格式: "腾讯控股 0700.HK"
+    parts = user_input.split()
+    if len(parts) >= 2:
+        return parts[-1].strip(), ' '.join(parts[:-1]).strip()
+
+    # 格式: "002602" 或 "0700.HK" — 从 STOCK_INFO 匹配
+    for code, info in STOCK_INFO.items():
+        if info["name"] in user_input:
+            return code, info["name"]
+
+    return user_input, user_input
+
+
+def _resolve_display_name(stock_code: str, stock_name: str, phase1: Dict) -> str:
+    """索引与文件夹用中文名：优先 Tushare basic_info.name。"""
+    bi = (
+        phase1.get("fundamental", {}).get("data", {}).get("basic_info", {})
+        if phase1
+        else {}
+    )
+    if bi.get("name"):
+        return str(bi["name"]).strip()
+    mapped = STOCK_INFO.get(stock_code, {}).get("name")
+    if mapped:
+        return mapped
+    if stock_name and str(stock_name).strip() != str(stock_code).strip():
+        return str(stock_name).strip()
+    return str(stock_name or stock_code).strip()
+
+
+def _relative_path_for_index(report_path: str, stock_code: str) -> str:
+    """从绝对路径得到写入 index 的相对路径（相对 reports/）。"""
+    if not report_path:
+        ts_fb = now_shanghai().strftime("%Y%m%d_%H%M")
+        return f"{canonical_reports_folder_code(stock_code)}_{ts_fb}.md"
+    normalized = report_path.replace("\\", "/")
+    m = _REL_REPORT_PATH.search(normalized)
+    if m:
+        folder, fname = m.group(1), m.group(2)
+        return f"{folder}/reports/{fname}"
+    return os.path.basename(normalized) or f"{stock_code}.md"
+
+
+def _index_section_variants(stock_code: str) -> set:
+    """匹配 index 里「（代码）」的旧写法（如 002602）与新写法（SZ002602）。"""
+    canon = canonical_reports_folder_code(stock_code)
+    plain = plain_code_for_stock_info_lookup(stock_code)
+    return {x for x in (stock_code, canon, plain) if x}
+
+
+def _insert_index_entry(
+    content: str,
+    stock_code: str,
+    display_name: str,
+    entry: str,
+    stock_header: str,
+) -> str:
+    """在「（代码）」对应分组下插入一行；按多种代码写法匹配旧标题。无分组则追加新分组。"""
+    code_canon = canonical_reports_folder_code(stock_code)
+    variants = _index_section_variants(stock_code)
+    lines = content.split("\n")
+    section_start = None
+    for i, line in enumerate(lines):
+        if line.startswith("## ") and any(
+            f"（{v}）" in line for v in variants
+        ):
+            section_start = i
+            break
+
+    if section_start is None:
+        return content.rstrip() + f"\n\n{stock_header}{entry}\n"
+
+    lines[section_start] = f"## {display_name}（{code_canon}）"
+
+    sep_idx = None
+    for j in range(section_start + 1, len(lines)):
+        line = lines[j]
+        if line.startswith("## ") and j > section_start:
+            break
+        if line.startswith("|------|"):
+            sep_idx = j
+            break
+
+    if sep_idx is None:
+        return content.rstrip() + f"\n\n{stock_header}{entry}\n"
+
+    lines.insert(sep_idx + 1, entry)
+    return "\n".join(lines)
+
+
+def _load_json(path: str) -> dict:
+    """安全加载 JSON 文件"""
+    try:
+        with open(path, 'r', encoding='utf-8') as f:
+            return json.load(f)
+    except Exception:
+        return {}
+
+
+# ============================================================================
+# Phase 3: 生成并保存研报
+# ============================================================================
+def update_index(
+    stock_code: str,
+    display_name: str,
+    report_path: str,
+    bull: Dict,
+    bear: Dict,
+    risk: Dict,
+    port: Dict,
+):
+    """每次研报生成后自动追加到 reports/index.md（分组格式）。display_name 为股票简称（中文）。"""
+    index_path = os.path.join(_COORD_DIR, "reports", "index.md")
+
+    # 提取多头/空头分数
+    bull_s = bull.get("bullish_score", 50) if bull else 50
+    bear_s = bear.get("bearish_score", 50) if bear else 50
+
+    # 综合评分：由多头和空头分数计算（多头权重60%，空头100-空头分数权重40%）
+    overall = round(bull_s * 0.6 + (100 - bear_s) * 0.4, 1)
+
+    # 决策：根据多空力量对比
+    diff = bull_s - bear_s
+    if diff > 15:
+        decision = "买入"
+    elif diff < -15:
+        decision = "减仓"
+    else:
+        decision = "持有"
+
+    rlvl = "N/A"
+    if risk:
+        rlvl = risk.get("risk_assessment", {}).get("overall_risk_level", "N/A")
+
+    now = now_shanghai().strftime("%Y-%m-%d %H:%M")
+    rel_path = _relative_path_for_index(report_path, stock_code)
+    code_canon = canonical_reports_folder_code(stock_code)
+
+    # 「股票名称」列：显示简称，链接指向嵌套 reports 下的 md；代码列与 reports/ 目录一致
+    entry = (
+        f"| {now} | [{display_name}]({rel_path}) | {code_canon} | **{overall}** | "
+        f"{decision} | {bull_s} | {bear_s} | {rlvl} |"
+    )
+
+    stock_header = f"## {display_name}（{code_canon}）\n\n"
+    stock_header += "| 时间（北京时间） | 股票名称 | 股票代码 | 综合评分 | 决策 | 多头评分 | 空头评分 | 风险等级 |\n"
+    stock_header += "|------|---------|---------|---------|------|---------|---------|---------|\n"
+
+    try:
+        if not os.path.exists(index_path):
+            with open(index_path, "w", encoding="utf-8") as f:
+                f.write("# 研报历史索引\n\n")
+                f.write("(按股票分组，每组内按时间倒序排列；表中时间为北京时间。)\n\n")
+                f.write(stock_header)
+                f.write(entry + "\n")
+            _logger.info(f"[Phase3] Created grouped index.md: {display_name}")
+            return
+
+        with open(index_path, "r", encoding="utf-8") as f:
+            content = f.read()
+
+        content = _insert_index_entry(content, stock_code, display_name, entry, stock_header)
+
+        with open(index_path, "w", encoding="utf-8") as f:
+            f.write(content)
+        _logger.info(f"[Phase3] Index updated (grouped): {display_name}")
+
+    except Exception as e:
+        _logger.warning(f"[Phase3] WARN - 索引更新失败: {e}")
+
+
+def _persist_fundamental_archive(phase1: Dict, stock_code: str, display_name: str) -> None:
+    """基本面采集结果 → financials/、metrics/、meta.json（与 StockArchive 一致）。"""
+    fund = phase1.get("fundamental") if phase1 else None
+    if not fund or not fund.get("success"):
+        return
+    try:
+        from agents.fundamental_analyst.key_metrics import calculate_key_metrics
+        from agents.fundamental_analyst.financial_score import calculate_financial_score
+        from report_generator.archive import StockArchive
+
+        metrics = calculate_key_metrics(fund)
+        scores = calculate_financial_score(metrics)
+        metrics["financial_score"] = scores["total"]
+        metrics["financial_score_breakdown"] = {
+            "growth": scores["growth_score"],
+            "profitability": scores["profitability_score"],
+            "valuation": scores["valuation_score"],
+            "quality": scores.get("quality_score"),
+        }
+        income = fund.get("data", {}).get("income") or []
+        bi = fund.get("data", {}).get("basic_info") or {}
+        fina = fund.get("data", {}).get("financial_indicators") or []
+        arch = StockArchive(stock_code, display_name)
+        arch.save_quarterly_data(income, metrics, bi, fina_list=fina)
+    except Exception as e:
+        _logger.warning(f"[Phase3] WARN - 财务存档失败: {e}")
+
+
+def save_report(stock_code: str, stock_name: str,
+                phase1: Dict, bull: Dict, bear: Dict,
+                risk: Dict, port: Dict) -> Tuple[str, str]:
+    """调用 generator 生成研报并保存"""
+
+    reports_dir = os.path.join(_COORD_DIR, "reports")
+    os.makedirs(reports_dir, exist_ok=True)
+    ts = now_shanghai().strftime("%Y%m%d_%H%M")
+
+    display_name = _resolve_display_name(stock_code, stock_name, phase1)
+    _persist_fundamental_archive(phase1, stock_code, display_name)
+
+    # 优先用专业的 generator
+    if _GEN_AVAILABLE:
+        try:
+            md, path = gen_report(
+                stock_code=stock_code,
+                stock_name=display_name,
+                fund=phase1.get("fundamental"),
+                tech=phase1.get("technical"),
+                sent=phase1.get("sentiment"),
+                news=phase1.get("news"),
+                bull=bull,
+                bear=bear,
+                risk=risk,
+                port=port,
+            )
+            if path:
+                _logger.info(f"[Phase3] OK - 研报已保存: {path}")
+                update_index(stock_code, display_name, path, bull, bear, risk, port)
+                return md, path
+        except Exception as e:
+            _logger.warning(f"[Phase3] WARN - 研报生成器异常，降级处理: {e}")
+
+    # Fallback: 简单文本报告
+    return _save_report_fallback(
+        stock_code, stock_name, phase1, bull, bear, risk, port, reports_dir, ts
+    )
+
+
+def _save_report_fallback(stock_code: str, stock_name: str,
+                          phase1: Dict, bull: Dict, bear: Dict,
+                          risk: Dict, port: Dict,
+                          reports_dir: str, ts: str) -> Tuple[str, str]:
+    """降级研报生成（generator 不可用时）"""
+    resolved_name = _resolve_display_name(stock_code, stock_name, phase1)
+    key = canonical_reports_folder_code(stock_code)
+    fname = f"{key}_{ts}.md"
+    # 保存到股票专属文件夹（与 generate 保持一致）
+    stock_folder = os.path.join(reports_dir, f"{key}_{resolved_name}")
+    os.makedirs(stock_folder, exist_ok=True)
+    out = os.path.join(stock_folder, "reports")
+    os.makedirs(out, exist_ok=True)
+    fpath = os.path.join(out, fname)
+
+    fund = phase1.get("fundamental", {})
+    tech = phase1.get("technical", {})
+    price = "N/A"
+    if tech.get("success"):
+        price = str(tech.get("data", {}).get("current_price", "N/A"))
+
+    bull_s = bull.get("bullish_score", 50) if bull else 50
+    bear_s = bear.get("bearish_score", 50) if bear else 50
+    sent_t = phase1.get("sentiment", {}).get("sentiment_temperature", 50)
+    fs = 50
+    if fund.get("success"):
+        pe = fund.get("data", {}).get("basic_info", {}).get("pe", 50)
+        try:
+            fs = max(0, min(100, 50 + (20 - min(pe, 50)) * 0.4))
+        except Exception:
+            pass
+
+    overall = round(fs*0.25 + 50*0.20 + sent_t*0.15 + 50*0.15 + bull_s*0.125 + (100-bear_s)*0.125, 1)
+
+    md = f"""# Multi-Agent Research Report: {resolved_name} ({stock_code})
+
+Generated: {now_shanghai().strftime('%Y-%m-%d %H:%M')} (北京时间)
+Framework: Multi-Agent Research v1.0 (Phase 1+2+3)
+
+---
+
+## Core Decision
+
+| Metric | Value |
+|--------|-------|
+| **Composite Score** | **{overall}/100** |
+| Bullish Score | {bull_s} |
+| Bearish Score | {bear_s} |
+| Sentiment | {sent_t} |
+| Current Price | {price} |
+
+---
+
+## Phase 1 Data
+
+**Fundamental:** {'OK' if fund.get('success') else 'FAIL'}
+**Technical:**  {'OK' if tech.get('success') else 'FAIL'}
+
+## Phase 2 Data
+
+**Bullish Researcher:** {'OK' if bull else 'N/A'}
+**Bearish Researcher:** {'OK' if bear else 'N/A'}
+**Risk Manager:**       {'OK' if risk else 'N/A'}
+**Portfolio Manager:**   {'OK' if port else 'N/A'}
+
+---
+
+*Auto-generated by Multi-Agent Research Framework*
+"""
+
+    try:
+        with open(fpath, 'w', encoding='utf-8') as f:
+            f.write(md)
+        _logger.info(f"[Phase3] OK - Fallback研报已保存: {fpath}")
+    except Exception as e:
+        _logger.error(f"[Phase3] ERROR - 研报保存失败: {e}")
+        fpath = None
+
+    if fpath:
+        try:
+            update_index(stock_code, resolved_name, fpath, bull, bear, risk, port)
+        except Exception as e:
+            _logger.warning(f"[Phase3] WARN - Fallback 后索引更新失败: {e}")
+
+    return md, fpath if fpath else ""

@@ -1,0 +1,6 @@
+# 临时 CSV/杂项数据目录（正式数据为 reports/<代码>_<名称>/financials|metrics 下 JSON）
+data/
+
+# 雪球脚本 Node 依赖（见 agents/sentiment_analyst/scripts/package.json）
+agents/sentiment_analyst/scripts/node_modules/
+agents/news_analyst/scripts/node_modules/
