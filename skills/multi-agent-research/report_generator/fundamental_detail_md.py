@@ -5,7 +5,7 @@
 
 from __future__ import annotations
 
-from typing import Any, Dict, Optional
+from typing import Any, Dict, List, Optional
 
 from .helpers import eval_pe, eval_roe, safe
 
@@ -23,9 +23,9 @@ def format_fundamental_analysis_md(
         return ""
 
     ind_name = safe(bi.get("industry"), "N/A")
-    lines: list[str] = []
+    lines: List[str] = []
 
-    # ── 成长性 ──
+    # ── 成长性：分块，块之间空行 ──
     yoy_r = metrics.get("yoy_revenue")
     yoy_np = metrics.get("yoy_net_profit")
     yoy_eps = metrics.get("yoy_eps")
@@ -39,34 +39,51 @@ def format_fundamental_analysis_md(
     rm_np = metrics.get("net_profit_qoq_momentum") or {}
     rm_eps = metrics.get("eps_qoq_momentum") or {}
 
-    growth_lines: list[str] = []
+    growth_blocks: List[List[str]] = []
+
+    rev_lines: List[str] = []
     if yoy_r is not None or qoq_r is not None:
-        growth_lines.append(
-            f"  营收 YoY: {_fmt_pct(yoy_r)} | QoQ: {_fmt_pct(qoq_r)} | 趋势: {metrics.get('revenue_trend', 'N/A')}"
+        rev_lines.append(
+            f"- 营收 YoY: {_fmt_pct(yoy_r)} | QoQ: {_fmt_pct(qoq_r)} | 趋势: {metrics.get('revenue_trend', 'N/A')}"
         )
         if rev_qs:
-            growth_lines.append(
-                f"  QoQ序列: {rev_qs} | 动量: {rm_r.get('description', '—')}"
+            rev_lines.append(
+                f"- QoQ 序列: `{rev_qs}`  ·  动量: {rm_r.get('description', '—')}"
             )
+    if rev_lines:
+        growth_blocks.append(rev_lines)
+
+    np_lines: List[str] = []
     if yoy_np is not None or qoq_np is not None:
-        growth_lines.append(
-            f"  净利润 YoY: {_fmt_pct(yoy_np)} | QoQ: {_fmt_pct(qoq_np)} | 趋势: {metrics.get('net_profit_trend', 'N/A')}"
+        np_lines.append(
+            f"- 净利润 YoY: {_fmt_pct(yoy_np)} | QoQ: {_fmt_pct(qoq_np)} | 趋势: {metrics.get('net_profit_trend', 'N/A')}"
         )
         if np_qs:
-            growth_lines.append(
-                f"  QoQ序列: {np_qs} | 动量: {rm_np.get('description', '—')}"
+            np_lines.append(
+                f"- QoQ 序列: `{np_qs}`  ·  动量: {rm_np.get('description', '—')}"
             )
+    if np_lines:
+        growth_blocks.append(np_lines)
+
+    eps_lines: List[str] = []
     if yoy_eps is not None or eps_qoq is not None:
-        growth_lines.append(
-            f"  EPS YoY: {_fmt_pct(yoy_eps)} | QoQ: {_fmt_pct(eps_qoq)} | 趋势: {metrics.get('eps_trend', 'N/A')}"
+        eps_lines.append(
+            f"- EPS YoY: {_fmt_pct(yoy_eps)} | QoQ: {_fmt_pct(eps_qoq)} | 趋势: {metrics.get('eps_trend', 'N/A')}"
         )
         if eps_qs:
-            growth_lines.append(
-                f"  EPS QoQ序列: {eps_qs} | 动量: {rm_eps.get('description', '—')}"
+            eps_lines.append(
+                f"- EPS QoQ 序列: `{eps_qs}`  ·  动量: {rm_eps.get('description', '—')}"
             )
-    if growth_lines:
+    if eps_lines:
+        growth_blocks.append(eps_lines)
+
+    if growth_blocks:
         lines.append("**【成长性分析】**")
-        lines.extend(growth_lines)
+        lines.append("")
+        for i, block in enumerate(growth_blocks):
+            if i > 0:
+                lines.append("")
+            lines.extend(block)
 
     # ── 盈利能力 ──
     roe_v = metrics.get("roe")
@@ -77,16 +94,19 @@ def format_fundamental_analysis_md(
     gm = metrics.get("gross_margin")
 
     if roe_v is not None or gm is not None:
+        if lines:
+            lines.append("")
         try:
             roe_cn = eval_roe(roe_v)
         except Exception:
             roe_cn = "N/A"
+        lines.append("**【盈利能力】**")
+        lines.append("")
         lines.append(
-            f"**【盈利能力】** ROE: {safe(roe_v, 'N/A')}%（{roe_cn}）"
-            f"| YoY: {_fmt_pct(yoy_roe)} | QoQ: {_fmt_pct(qoq_roe)}"
+            f"- ROE: **{safe(roe_v, 'N/A')}%**（{roe_cn}） · YoY: {_fmt_pct(yoy_roe)} · QoQ: {_fmt_pct(qoq_roe)}"
         )
         if roe_qs:
-            rq = []
+            rq: List[float] = []
             for x in roe_qs[:5]:
                 if x is None:
                     continue
@@ -94,12 +114,14 @@ def format_fundamental_analysis_md(
                     rq.append(round(float(x), 2))
                 except (TypeError, ValueError):
                     pass
+            lines.append("")
             lines.append(
-                f"  ROE趋势: {metrics.get('roe_trend', 'N/A')} | QoQ序列: {rq} | 动量: {roe_m.get('description', '—')}"
+                f"- ROE 趋势: {metrics.get('roe_trend', 'N/A')}  ·  QoQ 序列: `{rq}`  ·  动量: {roe_m.get('description', '—')}"
             )
-        lines.append(f"  毛利率: {safe(gm, 'N/A')}% | **行业：** {ind_name}")
+        lines.append("")
+        lines.append(f"- 毛利率: **{safe(gm, 'N/A')}%**  ·  **行业：** {ind_name}")
 
-    # ── 估值（优先 key_metrics 的 TTM/动态/估值字典）──
+    # ── 估值 ──
     pe_dyn = metrics.get("pe_dynamic_est")
     pe_ttm = metrics.get("pe_ttm")
     pe_stat = metrics.get("pe")
@@ -113,18 +135,23 @@ def format_fundamental_analysis_md(
         pe_tag = "TTM"
     else:
         pe_tag = "静态"
+    if lines:
+        lines.append("")
+    lines.append("**【估值】**")
+    lines.append("")
     lines.append(
-        f"**【估值】** PE: {safe(pe_show, 'N/A')}({pe_tag})（{eval_pe(pe_show)}）| "
-        f"PB: {safe(pb_v, 'N/A')} | PS_TTM: {safe(ps_ttm, 'N/A')} | 股息率: {safe(dv, 'N/A')}%"
+        f"- PE: **{safe(pe_show, 'N/A')}**（{pe_tag}）— {eval_pe(pe_show)}"
     )
+    lines.append(f"- PB: **{safe(pb_v, 'N/A')}**  ·  PS_TTM: **{safe(ps_ttm, 'N/A')}**  ·  股息率: **{safe(dv, 'N/A')}%**")
 
     # ── 年化 EPS ──
     eps_ann = metrics.get("eps_annual_est")
-    lines.append(
-        f"**【年化EPS】** {safe(eps_ann, 'N/A')}元/股 | **行业：** {ind_name}"
-    )
+    lines.append("")
+    lines.append("**【年化 EPS】**")
+    lines.append("")
+    lines.append(f"- **{safe(eps_ann, 'N/A')}** 元/股  ·  **行业：** {ind_name}")
 
-    # ── 评分（与 breakdown 一致）──
+    # ── 评分 ──
     if scores:
         g = scores.get("growth_score")
         p = scores.get("profitability_score")
@@ -141,10 +168,11 @@ def format_fundamental_analysis_md(
         if q is not None:
             parts.append(f"质量:{q}")
         br = " | ".join(parts) if parts else ""
+        lines.append("")
         if total is not None and br:
-            lines.append(f"基本面评分：{total}/100（{br}）")
+            lines.append(f"**基本面综合评分：** **{total}/100**（{br}）")
         elif total is not None:
-            lines.append(f"基本面评分：{total}/100")
+            lines.append(f"**基本面综合评分：** **{total}/100**")
 
     return "\n".join(lines)
 

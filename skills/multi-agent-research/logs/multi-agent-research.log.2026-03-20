@@ -1,0 +1,1690 @@
+2026-03-19 12:18:08 | DEBUG    | Using proactor: IocpProactor
+2026-03-19 12:18:08 | INFO     | ========================================
+2026-03-19 12:18:08 | INFO     | [START] Multi-Agent Research: 002602 002602
+2026-03-19 12:18:08 | INFO     | ========================================
+2026-03-19 12:18:08 | INFO     | [Phase1] 开始 - 基本面 + 技术分析 → 002602
+2026-03-19 12:18:08 | INFO     | [Phase1] 基本面分析师 → 002602
+2026-03-19 12:18:08 | DEBUG    | Starting new HTTP connection (1): api.waditu.com:80
+2026-03-19 12:18:08 | DEBUG    | http://api.waditu.com:80 "POST /dataapi/fina_indicator HTTP/1.1" 200 None
+2026-03-19 12:18:08 | DEBUG    | Starting new HTTP connection (1): api.waditu.com:80
+2026-03-19 12:18:08 | DEBUG    | http://api.waditu.com:80 "POST /dataapi/daily_basic HTTP/1.1" 200 None
+2026-03-19 12:18:08 | DEBUG    | Starting new HTTP connection (1): api.waditu.com:80
+2026-03-19 12:18:08 | DEBUG    | http://api.waditu.com:80 "POST /dataapi/income HTTP/1.1" 200 None
+2026-03-19 12:18:08 | DEBUG    | Starting new HTTP connection (1): api.waditu.com:80
+2026-03-19 12:18:08 | DEBUG    | http://api.waditu.com:80 "POST /dataapi/stock_basic HTTP/1.1" 200 239
+2026-03-19 12:18:08 | INFO     | [Phase1]   OK | 世纪华通 | PE=? | ROE=?%
+2026-03-19 12:18:08 | INFO     | [Phase1] 技术分析师 → 002602
+2026-03-19 12:18:08 | DEBUG    | Starting new HTTP connection (1): api.waditu.com:80
+2026-03-19 12:18:08 | DEBUG    | http://api.waditu.com:80 "POST /dataapi/trade_cal HTTP/1.1" 200 None
+2026-03-19 12:18:08 | DEBUG    | Starting new HTTP connection (1): api.waditu.com:80
+2026-03-19 12:18:08 | DEBUG    | http://api.waditu.com:80 "POST /dataapi/daily HTTP/1.1" 200 None
+2026-03-19 12:18:08 | INFO     | [Phase1]   OK | Price=16.65 | 空头排列
+2026-03-19 12:18:08 | INFO     | [Phase1] 情绪分析师 → 002602
+2026-03-19 12:18:08 | DEBUG    | Starting new HTTP connection (1): api.waditu.com:80
+2026-03-19 12:18:09 | DEBUG    | http://api.waditu.com:80 "POST /dataapi/moneyflow HTTP/1.1" 200 None
+2026-03-19 12:18:09 | DEBUG    | Starting new HTTP connection (1): api.waditu.com:80
+2026-03-19 12:18:09 | DEBUG    | http://api.waditu.com:80 "POST /dataapi/huanshui_zhuang HTTP/1.1" 200 78
+2026-03-19 12:18:09 | DEBUG    | Starting new HTTP connection (1): api.waditu.com:80
+2026-03-19 12:18:09 | DEBUG    | http://api.waditu.com:80 "POST /dataapi/margin_detail HTTP/1.1" 200 None
+2026-03-19 12:18:09 | DEBUG    | Starting new HTTP connection (1): api.waditu.com:80
+2026-03-19 12:18:09 | DEBUG    | http://api.waditu.com:80 "POST /dataapi/limit_list_d HTTP/1.1" 200 210
+2026-03-19 12:18:09 | INFO     | [Phase1]   OK | 涨停0家/跌停0家
+2026-03-19 12:18:09 | INFO     | [Phase1] 新闻分析师 → 002602
+2026-03-19 12:18:09 | DEBUG    | Starting new HTTP connection (1): api.waditu.com:80
+2026-03-19 12:18:09 | DEBUG    | http://api.waditu.com:80 "POST /dataapi/anns HTTP/1.1" 200 78
+2026-03-19 12:18:10 | INFO     | [Phase1]   OK | 新闻0条
+2026-03-19 12:18:10 | INFO     | [Phase1] 完成，耗时 2.0s
+2026-03-19 12:18:10 | INFO     | [Phase2] 开始 - 辩论 + 风控 + 组合 → 002602
+2026-03-19 12:18:10 | INFO     | [Phase2] 多头研究员 → 002602
+2026-03-19 12:18:10 | INFO     | [Phase2]   OK | 多头评分=80
+2026-03-19 12:18:10 | INFO     | [Phase2] 空头研究员 → 002602
+2026-03-19 12:18:10 | INFO     | [Phase2]   OK | 空头评分=100
+2026-03-19 12:18:10 | INFO     | [Phase2] 风险管理师 → 002602
+2026-03-19 12:18:10 | INFO     | [Phase2]   OK | 风险等级=高
+2026-03-19 12:18:10 | INFO     | [Phase2] 组合经理 → 002602
+2026-03-19 12:18:10 | INFO     | [Phase2]   OK | 决策=? | 综合评分=?
+2026-03-19 12:18:10 | INFO     | [Phase2] 完成，耗时 0.0s
+2026-03-19 12:18:10 | INFO     | [Phase3] 开始 - 生成研报...
+2026-03-19 12:18:10 | INFO     | [Phase3] OK - 研报已保存: D:\openclaw_workspace\skills\multi-agent-research\reports\002602_20260319_1218.md
+2026-03-19 12:18:10 | INFO     | [Phase3] 完成，耗时 0.0s
+2026-03-19 12:18:10 | INFO     | REPORT_PATH: D:\openclaw_workspace\skills\multi-agent-research\reports\002602_20260319_1218.md
+2026-03-19 12:22:04 | DEBUG    | Using proactor: IocpProactor
+2026-03-19 12:22:04 | INFO     | ========================================
+2026-03-19 12:22:04 | INFO     | [START] Multi-Agent Research: 600519 600519
+2026-03-19 12:22:04 | INFO     | ========================================
+2026-03-19 12:22:04 | INFO     | [Phase1] 开始 - 基本面 + 技术分析 → 600519
+2026-03-19 12:22:04 | INFO     | [Phase1] 基本面分析师 → 600519
+2026-03-19 12:22:04 | DEBUG    | Starting new HTTP connection (1): api.waditu.com:80
+2026-03-19 12:22:04 | DEBUG    | http://api.waditu.com:80 "POST /dataapi/fina_indicator HTTP/1.1" 200 None
+2026-03-19 12:22:04 | DEBUG    | Starting new HTTP connection (1): api.waditu.com:80
+2026-03-19 12:22:08 | DEBUG    | http://api.waditu.com:80 "POST /dataapi/daily_basic HTTP/1.1" 200 None
+2026-03-19 12:22:08 | DEBUG    | Starting new HTTP connection (1): api.waditu.com:80
+2026-03-19 12:22:11 | DEBUG    | http://api.waditu.com:80 "POST /dataapi/income HTTP/1.1" 200 None
+2026-03-19 12:22:11 | DEBUG    | Starting new HTTP connection (1): api.waditu.com:80
+2026-03-19 12:22:11 | DEBUG    | http://api.waditu.com:80 "POST /dataapi/stock_basic HTTP/1.1" 200 236
+2026-03-19 12:22:11 | INFO     | [Phase1]   OK | 贵州茅台 | PE=? | ROE=?%
+2026-03-19 12:22:11 | INFO     | [Phase1] 技术分析师 → 600519
+2026-03-19 12:22:11 | DEBUG    | Starting new HTTP connection (1): api.waditu.com:80
+2026-03-19 12:22:11 | DEBUG    | http://api.waditu.com:80 "POST /dataapi/trade_cal HTTP/1.1" 200 None
+2026-03-19 12:22:11 | DEBUG    | Starting new HTTP connection (1): api.waditu.com:80
+2026-03-19 12:22:15 | DEBUG    | http://api.waditu.com:80 "POST /dataapi/daily HTTP/1.1" 200 None
+2026-03-19 12:22:15 | INFO     | [Phase1]   OK | Price=1452.87 | 混乱排列
+2026-03-19 12:22:15 | INFO     | [Phase1] 情绪分析师 → 600519
+2026-03-19 12:22:15 | DEBUG    | Starting new HTTP connection (1): api.waditu.com:80
+2026-03-19 12:22:19 | DEBUG    | http://api.waditu.com:80 "POST /dataapi/moneyflow HTTP/1.1" 200 None
+2026-03-19 12:22:19 | DEBUG    | Starting new HTTP connection (1): api.waditu.com:80
+2026-03-19 12:22:19 | DEBUG    | http://api.waditu.com:80 "POST /dataapi/huanshui_zhuang HTTP/1.1" 200 78
+2026-03-19 12:22:19 | DEBUG    | Starting new HTTP connection (1): api.waditu.com:80
+2026-03-19 12:22:23 | DEBUG    | http://api.waditu.com:80 "POST /dataapi/margin_detail HTTP/1.1" 200 None
+2026-03-19 12:22:23 | DEBUG    | Starting new HTTP connection (1): api.waditu.com:80
+2026-03-19 12:22:23 | DEBUG    | http://api.waditu.com:80 "POST /dataapi/limit_list_d HTTP/1.1" 200 210
+2026-03-19 12:22:23 | INFO     | [Phase1]   OK | 涨停0家/跌停0家
+2026-03-19 12:22:23 | INFO     | [Phase1] 新闻分析师 → 600519
+2026-03-19 12:22:23 | DEBUG    | Starting new HTTP connection (1): api.waditu.com:80
+2026-03-19 12:22:23 | DEBUG    | http://api.waditu.com:80 "POST /dataapi/anns HTTP/1.1" 200 78
+2026-03-19 12:22:25 | INFO     | [Phase1]   OK | 新闻0条
+2026-03-19 12:22:25 | INFO     | [Phase1] 完成，耗时 20.6s
+2026-03-19 12:22:25 | INFO     | [Phase2] 开始 - 辩论 + 风控 + 组合 → 600519
+2026-03-19 12:22:25 | INFO     | [Phase2] 多头研究员 → 600519
+2026-03-19 12:22:25 | INFO     | [Phase2]   OK | 多头评分=65
+2026-03-19 12:22:25 | INFO     | [Phase2] 空头研究员 → 600519
+2026-03-19 12:22:25 | INFO     | [Phase2]   OK | 空头评分=75
+2026-03-19 12:22:25 | INFO     | [Phase2] 风险管理师 → 600519
+2026-03-19 12:22:25 | INFO     | [Phase2]   OK | 风险等级=中
+2026-03-19 12:22:25 | INFO     | [Phase2] 组合经理 → 600519
+2026-03-19 12:22:25 | INFO     | [Phase2]   OK | 决策=? | 综合评分=?
+2026-03-19 12:22:25 | INFO     | [Phase2] 完成，耗时 0.0s
+2026-03-19 12:22:25 | INFO     | [Phase3] 开始 - 生成研报...
+2026-03-19 12:22:25 | INFO     | [Phase3] OK - 研报已保存: D:\openclaw_workspace\skills\multi-agent-research\reports\600519_20260319_1222.md
+2026-03-19 12:22:25 | INFO     | [Phase3] Created index.md
+2026-03-19 12:22:25 | INFO     | [Phase3] Index updated: 600519
+2026-03-19 12:22:25 | INFO     | [Phase3] 完成，耗时 0.0s
+2026-03-19 12:22:25 | INFO     | REPORT_PATH: D:\openclaw_workspace\skills\multi-agent-research\reports\600519_20260319_1222.md
+2026-03-19 14:20:49 | DEBUG    | Using proactor: IocpProactor
+2026-03-19 14:20:49 | INFO     | ========================================
+2026-03-19 14:20:49 | INFO     | [START] Multi-Agent Research: 002602 002602
+2026-03-19 14:20:49 | INFO     | ========================================
+2026-03-19 14:20:49 | INFO     | [Phase1] 开始 - 基本面 + 技术分析 → 002602
+2026-03-19 14:20:49 | INFO     | [Phase1] 基本面分析师 → 002602
+2026-03-19 14:20:49 | DEBUG    | Starting new HTTP connection (1): api.waditu.com:80
+2026-03-19 14:20:49 | DEBUG    | http://api.waditu.com:80 "POST /dataapi/fina_indicator HTTP/1.1" 200 None
+2026-03-19 14:20:49 | DEBUG    | Starting new HTTP connection (1): api.waditu.com:80
+2026-03-19 14:20:49 | DEBUG    | http://api.waditu.com:80 "POST /dataapi/daily_basic HTTP/1.1" 200 None
+2026-03-19 14:20:49 | DEBUG    | Starting new HTTP connection (1): api.waditu.com:80
+2026-03-19 14:20:49 | DEBUG    | http://api.waditu.com:80 "POST /dataapi/income HTTP/1.1" 200 None
+2026-03-19 14:20:49 | DEBUG    | Starting new HTTP connection (1): api.waditu.com:80
+2026-03-19 14:20:49 | DEBUG    | http://api.waditu.com:80 "POST /dataapi/stock_basic HTTP/1.1" 200 239
+2026-03-19 14:20:49 | INFO     | [Phase1]   OK | 世纪华通 | PE=? | ROE=?%
+2026-03-19 14:20:49 | INFO     | [Phase1] 技术分析师 → 002602
+2026-03-19 14:20:49 | DEBUG    | Starting new HTTP connection (1): api.waditu.com:80
+2026-03-19 14:20:49 | DEBUG    | http://api.waditu.com:80 "POST /dataapi/trade_cal HTTP/1.1" 200 None
+2026-03-19 14:20:49 | DEBUG    | Starting new HTTP connection (1): api.waditu.com:80
+2026-03-19 14:20:49 | DEBUG    | http://api.waditu.com:80 "POST /dataapi/daily HTTP/1.1" 200 None
+2026-03-19 14:20:49 | INFO     | [Phase1]   OK | Price=16.65 | 空头排列
+2026-03-19 14:20:49 | INFO     | [Phase1] 情绪分析师 → 002602
+2026-03-19 14:20:49 | DEBUG    | Starting new HTTP connection (1): api.waditu.com:80
+2026-03-19 14:20:49 | DEBUG    | http://api.waditu.com:80 "POST /dataapi/moneyflow HTTP/1.1" 200 None
+2026-03-19 14:20:49 | DEBUG    | Starting new HTTP connection (1): api.waditu.com:80
+2026-03-19 14:20:49 | DEBUG    | http://api.waditu.com:80 "POST /dataapi/huanshui_zhuang HTTP/1.1" 200 78
+2026-03-19 14:20:49 | DEBUG    | Starting new HTTP connection (1): api.waditu.com:80
+2026-03-19 14:20:50 | DEBUG    | http://api.waditu.com:80 "POST /dataapi/margin_detail HTTP/1.1" 200 None
+2026-03-19 14:20:50 | DEBUG    | Starting new HTTP connection (1): api.waditu.com:80
+2026-03-19 14:20:50 | DEBUG    | http://api.waditu.com:80 "POST /dataapi/limit_list_d HTTP/1.1" 200 207
+2026-03-19 14:20:50 | INFO     | [Phase1]   OK | 涨停0家/跌停0家
+2026-03-19 14:20:50 | INFO     | [Phase1] 新闻分析师 → 002602
+2026-03-19 14:20:50 | DEBUG    | Starting new HTTP connection (1): api.waditu.com:80
+2026-03-19 14:20:50 | DEBUG    | http://api.waditu.com:80 "POST /dataapi/anns HTTP/1.1" 200 78
+2026-03-19 14:20:51 | INFO     | [Phase1]   OK | 新闻0条
+2026-03-19 14:20:51 | INFO     | [Phase1] 完成，耗时 2.4s
+2026-03-19 14:20:51 | INFO     | [Phase2] 开始 - 辩论 + 风控 + 组合 → 002602
+2026-03-19 14:20:51 | INFO     | [Phase2] 多头研究员 → 002602
+2026-03-19 14:20:51 | INFO     | [Phase2]   OK | 多头评分=80
+2026-03-19 14:20:51 | INFO     | [Phase2] 空头研究员 → 002602
+2026-03-19 14:20:51 | INFO     | [Phase2]   OK | 空头评分=100
+2026-03-19 14:20:51 | INFO     | [Phase2] 风险管理师 → 002602
+2026-03-19 14:20:51 | INFO     | [Phase2]   OK | 风险等级=高
+2026-03-19 14:20:51 | INFO     | [Phase2] 组合经理 → 002602
+2026-03-19 14:20:51 | INFO     | [Phase2]   OK | 决策=? | 综合评分=?
+2026-03-19 14:20:51 | INFO     | [Phase2] 完成，耗时 0.0s
+2026-03-19 14:20:51 | INFO     | [Phase3] 开始 - 生成研报...
+2026-03-19 14:20:51 | INFO     | [Phase3] OK - 研报已保存: D:\openclaw_workspace\skills\multi-agent-research\reports\002602_20260319_1420.md
+2026-03-19 14:20:51 | INFO     | [Phase3] Index updated: 002602
+2026-03-19 14:20:51 | INFO     | [Phase3] 完成，耗时 0.0s
+2026-03-19 14:20:51 | INFO     | REPORT_PATH: D:\openclaw_workspace\skills\multi-agent-research\reports\002602_20260319_1420.md
+2026-03-19 14:20:51 | INFO     | [DONE] 分析完成: 002602(002602)
+2026-03-19 16:57:12 | DEBUG    | Using proactor: IocpProactor
+2026-03-19 16:57:12 | INFO     | ========================================
+2026-03-19 16:57:12 | INFO     | [START] Multi-Agent Research: 002602 002602
+2026-03-19 16:57:12 | INFO     | ========================================
+2026-03-19 16:57:12 | INFO     | [Phase1] 开始 - 基本面 + 技术分析 → 002602
+2026-03-19 16:57:12 | INFO     | [Phase1] 基本面分析师 → 002602
+2026-03-19 16:57:12 | DEBUG    | Starting new HTTP connection (1): api.waditu.com:80
+2026-03-19 16:57:12 | DEBUG    | http://api.waditu.com:80 "POST /dataapi/fina_indicator HTTP/1.1" 200 None
+2026-03-19 16:57:12 | DEBUG    | Starting new HTTP connection (1): api.waditu.com:80
+2026-03-19 16:57:12 | DEBUG    | http://api.waditu.com:80 "POST /dataapi/daily_basic HTTP/1.1" 200 None
+2026-03-19 16:57:12 | DEBUG    | Starting new HTTP connection (1): api.waditu.com:80
+2026-03-19 16:57:12 | DEBUG    | http://api.waditu.com:80 "POST /dataapi/income HTTP/1.1" 200 None
+2026-03-19 16:57:12 | DEBUG    | Starting new HTTP connection (1): api.waditu.com:80
+2026-03-19 16:57:12 | DEBUG    | http://api.waditu.com:80 "POST /dataapi/stock_basic HTTP/1.1" 200 239
+2026-03-19 16:57:12 | INFO     | [Phase1]   OK | 世纪华通 | PE=? | ROE=?%
+2026-03-19 16:57:12 | INFO     | [Phase1] 技术分析师 → 002602
+2026-03-19 16:57:12 | DEBUG    | Starting new HTTP connection (1): api.waditu.com:80
+2026-03-19 16:57:12 | DEBUG    | http://api.waditu.com:80 "POST /dataapi/trade_cal HTTP/1.1" 200 None
+2026-03-19 16:57:12 | DEBUG    | Starting new HTTP connection (1): api.waditu.com:80
+2026-03-19 16:57:12 | DEBUG    | http://api.waditu.com:80 "POST /dataapi/daily HTTP/1.1" 200 None
+2026-03-19 16:57:12 | INFO     | [Phase1]   OK | Price=16.65 | 空头排列
+2026-03-19 16:57:12 | INFO     | [Phase1] 情绪分析师 → 002602
+2026-03-19 16:57:12 | DEBUG    | Starting new HTTP connection (1): api.waditu.com:80
+2026-03-19 16:57:12 | DEBUG    | http://api.waditu.com:80 "POST /dataapi/moneyflow HTTP/1.1" 200 None
+2026-03-19 16:57:12 | DEBUG    | Starting new HTTP connection (1): api.waditu.com:80
+2026-03-19 16:57:12 | DEBUG    | http://api.waditu.com:80 "POST /dataapi/huanshui_zhuang HTTP/1.1" 200 78
+2026-03-19 16:57:12 | DEBUG    | Starting new HTTP connection (1): api.waditu.com:80
+2026-03-19 16:57:12 | DEBUG    | http://api.waditu.com:80 "POST /dataapi/margin_detail HTTP/1.1" 200 None
+2026-03-19 16:57:12 | DEBUG    | Starting new HTTP connection (1): api.waditu.com:80
+2026-03-19 16:57:13 | DEBUG    | http://api.waditu.com:80 "POST /dataapi/limit_list_d HTTP/1.1" 200 207
+2026-03-19 16:57:13 | INFO     | [Phase1]   OK | 涨停0家/跌停0家
+2026-03-19 16:57:13 | INFO     | [Phase1] 新闻分析师 → 002602
+2026-03-19 16:57:13 | DEBUG    | Starting new HTTP connection (1): api.waditu.com:80
+2026-03-19 16:57:13 | DEBUG    | http://api.waditu.com:80 "POST /dataapi/anns HTTP/1.1" 200 78
+2026-03-19 16:57:14 | INFO     | [Phase1]   OK | 新闻0条
+2026-03-19 16:57:14 | INFO     | [Phase1] 完成，耗时 2.2s
+2026-03-19 16:57:14 | INFO     | [Phase2] 开始 - 辩论 + 风控 + 组合 → 002602
+2026-03-19 16:57:14 | INFO     | [Phase2] 多头研究员 → 002602
+2026-03-19 16:57:14 | INFO     | [Phase2]   OK | 多头评分=80
+2026-03-19 16:57:14 | INFO     | [Phase2] 空头研究员 → 002602
+2026-03-19 16:57:14 | INFO     | [Phase2]   OK | 空头评分=100
+2026-03-19 16:57:14 | INFO     | [Phase2] 风险管理师 → 002602
+2026-03-19 16:57:14 | INFO     | [Phase2]   OK | 风险等级=高
+2026-03-19 16:57:14 | INFO     | [Phase2] 组合经理 → 002602
+2026-03-19 16:57:14 | INFO     | [Phase2]   OK | 决策=? | 综合评分=?
+2026-03-19 16:57:14 | INFO     | [Phase2] 完成，耗时 0.0s
+2026-03-19 16:57:14 | INFO     | [Phase3] 开始 - 生成研报...
+2026-03-19 16:57:14 | INFO     | [Phase3] OK - 研报已保存: D:\openclaw_workspace\skills\multi-agent-research\reports\002602_20260319_1657.md
+2026-03-19 16:57:14 | INFO     | [Phase3] Index updated: 002602
+2026-03-19 16:57:14 | INFO     | [Phase3] 完成，耗时 0.0s
+2026-03-19 16:57:14 | INFO     | REPORT_PATH: D:\openclaw_workspace\skills\multi-agent-research\reports\002602_20260319_1657.md
+2026-03-19 16:57:14 | INFO     | [DONE] 分析完成: 002602(002602)
+2026-03-19 23:43:49 | DEBUG    | Using proactor: IocpProactor
+2026-03-19 23:43:49 | INFO     | ========================================
+2026-03-19 23:43:49 | INFO     | [START] Multi-Agent Research: 002602 世纪华通
+2026-03-19 23:43:49 | INFO     | ========================================
+2026-03-19 23:43:49 | INFO     | [Phase1] 开始 - 基本面 + 技术分析 → 世纪华通
+2026-03-19 23:43:49 | INFO     | [Phase1] 基本面分析师 → 世纪华通
+2026-03-19 23:43:49 | DEBUG    | Starting new HTTP connection (1): api.waditu.com:80
+2026-03-19 23:43:49 | DEBUG    | http://api.waditu.com:80 "POST /dataapi/fina_indicator HTTP/1.1" 200 None
+2026-03-19 23:43:49 | DEBUG    | Starting new HTTP connection (1): api.waditu.com:80
+2026-03-19 23:43:49 | DEBUG    | http://api.waditu.com:80 "POST /dataapi/daily_basic HTTP/1.1" 200 None
+2026-03-19 23:43:49 | DEBUG    | Starting new HTTP connection (1): api.waditu.com:80
+2026-03-19 23:43:49 | DEBUG    | http://api.waditu.com:80 "POST /dataapi/income HTTP/1.1" 200 None
+2026-03-19 23:43:49 | DEBUG    | Starting new HTTP connection (1): api.waditu.com:80
+2026-03-19 23:43:49 | DEBUG    | http://api.waditu.com:80 "POST /dataapi/stock_basic HTTP/1.1" 200 239
+2026-03-19 23:43:49 | INFO     | [Phase1]   OK | 世纪华通 | PE=? | ROE=?%
+2026-03-19 23:43:49 | INFO     | [Phase1] 技术分析师 → 世纪华通
+2026-03-19 23:43:49 | DEBUG    | Starting new HTTP connection (1): api.waditu.com:80
+2026-03-19 23:43:49 | DEBUG    | http://api.waditu.com:80 "POST /dataapi/trade_cal HTTP/1.1" 200 None
+2026-03-19 23:43:49 | DEBUG    | Starting new HTTP connection (1): api.waditu.com:80
+2026-03-19 23:43:50 | DEBUG    | http://api.waditu.com:80 "POST /dataapi/daily HTTP/1.1" 200 None
+2026-03-19 23:43:50 | INFO     | [Phase1]   OK | Price=16.65 | 空头排列
+2026-03-19 23:43:50 | INFO     | [Phase1] 情绪分析师 → 世纪华通
+2026-03-19 23:43:50 | DEBUG    | Starting new HTTP connection (1): api.waditu.com:80
+2026-03-19 23:43:50 | DEBUG    | http://api.waditu.com:80 "POST /dataapi/moneyflow HTTP/1.1" 200 None
+2026-03-19 23:43:50 | DEBUG    | Starting new HTTP connection (1): api.waditu.com:80
+2026-03-19 23:43:50 | DEBUG    | http://api.waditu.com:80 "POST /dataapi/huanshui_zhuang HTTP/1.1" 200 78
+2026-03-19 23:43:50 | DEBUG    | Starting new HTTP connection (1): api.waditu.com:80
+2026-03-19 23:43:50 | DEBUG    | http://api.waditu.com:80 "POST /dataapi/margin_detail HTTP/1.1" 200 None
+2026-03-19 23:43:50 | DEBUG    | Starting new HTTP connection (1): api.waditu.com:80
+2026-03-19 23:43:50 | DEBUG    | http://api.waditu.com:80 "POST /dataapi/limit_list_d HTTP/1.1" 200 207
+2026-03-19 23:43:50 | INFO     | [Phase1]   OK | 涨停0家/跌停0家
+2026-03-19 23:43:50 | INFO     | [Phase1] 新闻分析师 → 世纪华通
+2026-03-19 23:43:50 | DEBUG    | Starting new HTTP connection (1): api.waditu.com:80
+2026-03-19 23:43:50 | DEBUG    | http://api.waditu.com:80 "POST /dataapi/anns HTTP/1.1" 200 78
+2026-03-19 23:43:51 | INFO     | [Phase1]   OK | 新闻0条
+2026-03-19 23:43:51 | INFO     | [Phase1] 完成，耗时 1.9s
+2026-03-19 23:43:51 | INFO     | [Phase2] 开始 - 辩论 + 风控 + 组合 → 世纪华通
+2026-03-19 23:43:51 | INFO     | [Phase2] 多头研究员 → 世纪华通
+2026-03-19 23:43:51 | INFO     | [Phase2]   OK | 多头评分=80
+2026-03-19 23:43:51 | INFO     | [Phase2] 空头研究员 → 世纪华通
+2026-03-19 23:43:51 | INFO     | [Phase2]   OK | 空头评分=100
+2026-03-19 23:43:51 | INFO     | [Phase2] 风险管理师 → 世纪华通
+2026-03-19 23:43:51 | INFO     | [Phase2]   OK | 风险等级=高
+2026-03-19 23:43:51 | INFO     | [Phase2] 组合经理 → 世纪华通
+2026-03-19 23:43:51 | INFO     | [Phase2]   OK | 决策=? | 综合评分=?
+2026-03-19 23:43:51 | INFO     | [Phase2] 完成，耗时 0.0s
+2026-03-19 23:43:51 | INFO     | [Phase3] 开始 - 生成研报...
+2026-03-19 23:43:51 | INFO     | [Phase3] OK - 研报已保存: D:\openclaw_workspace\skills\multi-agent-research\reports\002602_20260319_2343.md
+2026-03-19 23:43:51 | INFO     | [Phase3] Index updated: 世纪华通
+2026-03-19 23:43:51 | INFO     | [Phase3] 完成，耗时 0.0s
+2026-03-19 23:43:51 | INFO     | REPORT_PATH: D:\openclaw_workspace\skills\multi-agent-research\reports\002602_20260319_2343.md
+2026-03-19 23:43:51 | INFO     | [DONE] 分析完成: 世纪华通(002602)
+2026-03-19 23:46:27 | DEBUG    | Using proactor: IocpProactor
+2026-03-19 23:46:27 | INFO     | ========================================
+2026-03-19 23:46:27 | INFO     | [START] Multi-Agent Research: 002602 世纪华通
+2026-03-19 23:46:27 | INFO     | ========================================
+2026-03-19 23:46:27 | INFO     | [Phase1] 开始 - 基本面 + 技术分析 → 世纪华通
+2026-03-19 23:46:27 | INFO     | [Phase1] 基本面分析师 → 世纪华通
+2026-03-19 23:46:27 | DEBUG    | Starting new HTTP connection (1): api.waditu.com:80
+2026-03-19 23:46:28 | DEBUG    | http://api.waditu.com:80 "POST /dataapi/fina_indicator HTTP/1.1" 200 None
+2026-03-19 23:46:28 | DEBUG    | Starting new HTTP connection (1): api.waditu.com:80
+2026-03-19 23:46:28 | DEBUG    | http://api.waditu.com:80 "POST /dataapi/daily_basic HTTP/1.1" 200 None
+2026-03-19 23:46:28 | DEBUG    | Starting new HTTP connection (1): api.waditu.com:80
+2026-03-19 23:46:28 | DEBUG    | http://api.waditu.com:80 "POST /dataapi/income HTTP/1.1" 200 None
+2026-03-19 23:46:28 | DEBUG    | Starting new HTTP connection (1): api.waditu.com:80
+2026-03-19 23:46:28 | DEBUG    | http://api.waditu.com:80 "POST /dataapi/stock_basic HTTP/1.1" 200 239
+2026-03-19 23:46:28 | INFO     | [Phase1]   OK | 世纪华通 | PE=? | ROE=?%
+2026-03-19 23:46:28 | INFO     | [Phase1] 技术分析师 → 世纪华通
+2026-03-19 23:46:28 | DEBUG    | Starting new HTTP connection (1): api.waditu.com:80
+2026-03-19 23:46:28 | DEBUG    | http://api.waditu.com:80 "POST /dataapi/trade_cal HTTP/1.1" 200 None
+2026-03-19 23:46:28 | DEBUG    | Starting new HTTP connection (1): api.waditu.com:80
+2026-03-19 23:46:28 | DEBUG    | http://api.waditu.com:80 "POST /dataapi/daily HTTP/1.1" 200 None
+2026-03-19 23:46:28 | INFO     | [Phase1]   OK | Price=16.65 | 空头排列
+2026-03-19 23:46:28 | INFO     | [Phase1] 情绪分析师 → 世纪华通
+2026-03-19 23:46:28 | DEBUG    | Starting new HTTP connection (1): api.waditu.com:80
+2026-03-19 23:46:28 | DEBUG    | http://api.waditu.com:80 "POST /dataapi/moneyflow HTTP/1.1" 200 None
+2026-03-19 23:46:28 | DEBUG    | Starting new HTTP connection (1): api.waditu.com:80
+2026-03-19 23:46:29 | DEBUG    | http://api.waditu.com:80 "POST /dataapi/huanshui_zhuang HTTP/1.1" 200 78
+2026-03-19 23:46:29 | DEBUG    | Starting new HTTP connection (1): api.waditu.com:80
+2026-03-19 23:46:29 | DEBUG    | http://api.waditu.com:80 "POST /dataapi/margin_detail HTTP/1.1" 200 None
+2026-03-19 23:46:29 | DEBUG    | Starting new HTTP connection (1): api.waditu.com:80
+2026-03-19 23:46:29 | DEBUG    | http://api.waditu.com:80 "POST /dataapi/limit_list_d HTTP/1.1" 200 210
+2026-03-19 23:46:29 | INFO     | [Phase1]   OK | 涨停0家/跌停0家
+2026-03-19 23:46:29 | INFO     | [Phase1] 新闻分析师 → 世纪华通
+2026-03-19 23:46:29 | DEBUG    | Starting new HTTP connection (1): api.waditu.com:80
+2026-03-19 23:46:29 | DEBUG    | http://api.waditu.com:80 "POST /dataapi/anns HTTP/1.1" 200 78
+2026-03-19 23:46:30 | INFO     | [Phase1]   OK | 新闻0条
+2026-03-19 23:46:30 | INFO     | [Phase1] 完成，耗时 2.1s
+2026-03-19 23:46:30 | INFO     | [Phase2] 开始 - 辩论 + 风控 + 组合 → 世纪华通
+2026-03-19 23:46:30 | INFO     | [Phase2] 多头研究员 → 世纪华通
+2026-03-19 23:46:30 | INFO     | [Phase2]   OK | 多头评分=80
+2026-03-19 23:46:30 | INFO     | [Phase2] 空头研究员 → 世纪华通
+2026-03-19 23:46:30 | INFO     | [Phase2]   OK | 空头评分=100
+2026-03-19 23:46:30 | INFO     | [Phase2] 风险管理师 → 世纪华通
+2026-03-19 23:46:30 | INFO     | [Phase2]   OK | 风险等级=高
+2026-03-19 23:46:30 | INFO     | [Phase2] 组合经理 → 世纪华通
+2026-03-19 23:46:30 | INFO     | [Phase2]   OK | 决策=? | 综合评分=?
+2026-03-19 23:46:30 | INFO     | [Phase2] 完成，耗时 0.0s
+2026-03-19 23:46:30 | INFO     | [Phase3] 开始 - 生成研报...
+2026-03-19 23:46:30 | INFO     | [Phase3] OK - 研报已保存: D:\openclaw_workspace\skills\multi-agent-research\reports\002602_20260319_2346.md
+2026-03-19 23:46:30 | INFO     | [Phase3] Index updated: 世纪华通
+2026-03-19 23:46:30 | INFO     | [Phase3] 完成，耗时 0.0s
+2026-03-19 23:46:30 | INFO     | REPORT_PATH: D:\openclaw_workspace\skills\multi-agent-research\reports\002602_20260319_2346.md
+2026-03-19 23:46:30 | INFO     | [DONE] 分析完成: 世纪华通(002602)
+2026-03-19 23:47:18 | DEBUG    | Using proactor: IocpProactor
+2026-03-19 23:47:18 | INFO     | ========================================
+2026-03-19 23:47:18 | INFO     | [START] Multi-Agent Research: 002602 世纪华通
+2026-03-19 23:47:18 | INFO     | ========================================
+2026-03-19 23:47:18 | INFO     | [Phase1] 开始 - 基本面 + 技术分析 → 世纪华通
+2026-03-19 23:47:18 | INFO     | [Phase1] 基本面分析师 → 世纪华通
+2026-03-19 23:47:18 | DEBUG    | Starting new HTTP connection (1): api.waditu.com:80
+2026-03-19 23:47:18 | DEBUG    | http://api.waditu.com:80 "POST /dataapi/fina_indicator HTTP/1.1" 200 None
+2026-03-19 23:47:18 | DEBUG    | Starting new HTTP connection (1): api.waditu.com:80
+2026-03-19 23:47:18 | DEBUG    | http://api.waditu.com:80 "POST /dataapi/daily_basic HTTP/1.1" 200 None
+2026-03-19 23:47:18 | DEBUG    | Starting new HTTP connection (1): api.waditu.com:80
+2026-03-19 23:47:18 | DEBUG    | http://api.waditu.com:80 "POST /dataapi/income HTTP/1.1" 200 None
+2026-03-19 23:47:18 | DEBUG    | Starting new HTTP connection (1): api.waditu.com:80
+2026-03-19 23:47:18 | DEBUG    | http://api.waditu.com:80 "POST /dataapi/stock_basic HTTP/1.1" 200 239
+2026-03-19 23:47:18 | INFO     | [Phase1]   OK | 世纪华通 | PE=? | ROE=?%
+2026-03-19 23:47:18 | INFO     | [Phase1] 技术分析师 → 世纪华通
+2026-03-19 23:47:18 | DEBUG    | Starting new HTTP connection (1): api.waditu.com:80
+2026-03-19 23:47:19 | DEBUG    | http://api.waditu.com:80 "POST /dataapi/trade_cal HTTP/1.1" 200 None
+2026-03-19 23:47:19 | DEBUG    | Starting new HTTP connection (1): api.waditu.com:80
+2026-03-19 23:47:19 | DEBUG    | http://api.waditu.com:80 "POST /dataapi/daily HTTP/1.1" 200 None
+2026-03-19 23:47:19 | INFO     | [Phase1]   OK | Price=16.65 | 空头排列
+2026-03-19 23:47:19 | INFO     | [Phase1] 情绪分析师 → 世纪华通
+2026-03-19 23:47:19 | DEBUG    | Starting new HTTP connection (1): api.waditu.com:80
+2026-03-19 23:47:19 | DEBUG    | http://api.waditu.com:80 "POST /dataapi/moneyflow HTTP/1.1" 200 None
+2026-03-19 23:47:19 | DEBUG    | Starting new HTTP connection (1): api.waditu.com:80
+2026-03-19 23:47:19 | DEBUG    | http://api.waditu.com:80 "POST /dataapi/huanshui_zhuang HTTP/1.1" 200 78
+2026-03-19 23:47:19 | DEBUG    | Starting new HTTP connection (1): api.waditu.com:80
+2026-03-19 23:47:19 | DEBUG    | http://api.waditu.com:80 "POST /dataapi/margin_detail HTTP/1.1" 200 None
+2026-03-19 23:47:19 | DEBUG    | Starting new HTTP connection (1): api.waditu.com:80
+2026-03-19 23:47:19 | DEBUG    | http://api.waditu.com:80 "POST /dataapi/limit_list_d HTTP/1.1" 200 210
+2026-03-19 23:47:19 | INFO     | [Phase1]   OK | 涨停0家/跌停0家
+2026-03-19 23:47:19 | INFO     | [Phase1] 新闻分析师 → 世纪华通
+2026-03-19 23:47:19 | DEBUG    | Starting new HTTP connection (1): api.waditu.com:80
+2026-03-19 23:47:19 | DEBUG    | http://api.waditu.com:80 "POST /dataapi/anns HTTP/1.1" 200 78
+2026-03-19 23:47:20 | INFO     | [Phase1]   OK | 新闻0条
+2026-03-19 23:47:20 | INFO     | [Phase1] 完成，耗时 1.9s
+2026-03-19 23:47:20 | INFO     | [Phase2] 开始 - 辩论 + 风控 + 组合 → 世纪华通
+2026-03-19 23:47:20 | INFO     | [Phase2] 多头研究员 → 世纪华通
+2026-03-19 23:47:20 | INFO     | [Phase2]   OK | 多头评分=80
+2026-03-19 23:47:20 | INFO     | [Phase2] 空头研究员 → 世纪华通
+2026-03-19 23:47:20 | INFO     | [Phase2]   OK | 空头评分=100
+2026-03-19 23:47:20 | INFO     | [Phase2] 风险管理师 → 世纪华通
+2026-03-19 23:47:20 | INFO     | [Phase2]   OK | 风险等级=高
+2026-03-19 23:47:20 | INFO     | [Phase2] 组合经理 → 世纪华通
+2026-03-19 23:47:20 | INFO     | [Phase2]   OK | 决策=? | 综合评分=?
+2026-03-19 23:47:20 | INFO     | [Phase2] 完成，耗时 0.0s
+2026-03-19 23:47:20 | INFO     | [Phase3] 开始 - 生成研报...
+2026-03-19 23:47:20 | INFO     | [Phase3] OK - 研报已保存: D:\openclaw_workspace\skills\multi-agent-research\reports\002602_20260319_2347.md
+2026-03-19 23:47:20 | INFO     | [Phase3] Index updated: 世纪华通
+2026-03-19 23:47:20 | INFO     | [Phase3] 完成，耗时 0.0s
+2026-03-19 23:47:20 | INFO     | REPORT_PATH: D:\openclaw_workspace\skills\multi-agent-research\reports\002602_20260319_2347.md
+2026-03-19 23:47:20 | INFO     | [DONE] 分析完成: 世纪华通(002602)
+2026-03-19 23:51:16 | DEBUG    | Using proactor: IocpProactor
+2026-03-19 23:51:16 | INFO     | ========================================
+2026-03-19 23:51:16 | INFO     | [START] Multi-Agent Research: 002602 世纪华通
+2026-03-19 23:51:16 | INFO     | ========================================
+2026-03-19 23:51:16 | INFO     | [Phase1] 开始 - 基本面 + 技术分析 → 世纪华通
+2026-03-19 23:51:16 | INFO     | [Phase1] 基本面分析师 → 世纪华通
+2026-03-19 23:51:16 | DEBUG    | Starting new HTTP connection (1): api.waditu.com:80
+2026-03-19 23:51:17 | DEBUG    | http://api.waditu.com:80 "POST /dataapi/fina_indicator HTTP/1.1" 200 None
+2026-03-19 23:51:17 | DEBUG    | Starting new HTTP connection (1): api.waditu.com:80
+2026-03-19 23:51:17 | DEBUG    | http://api.waditu.com:80 "POST /dataapi/daily_basic HTTP/1.1" 200 None
+2026-03-19 23:51:17 | DEBUG    | Starting new HTTP connection (1): api.waditu.com:80
+2026-03-19 23:51:17 | DEBUG    | http://api.waditu.com:80 "POST /dataapi/income HTTP/1.1" 200 None
+2026-03-19 23:51:17 | DEBUG    | Starting new HTTP connection (1): api.waditu.com:80
+2026-03-19 23:51:17 | DEBUG    | http://api.waditu.com:80 "POST /dataapi/stock_basic HTTP/1.1" 200 239
+2026-03-19 23:51:17 | INFO     | [Phase1]   OK | 世纪华通 | PE=? | ROE=?%
+2026-03-19 23:51:17 | INFO     | [Phase1] 技术分析师 → 世纪华通
+2026-03-19 23:51:17 | DEBUG    | Starting new HTTP connection (1): api.waditu.com:80
+2026-03-19 23:51:17 | DEBUG    | http://api.waditu.com:80 "POST /dataapi/trade_cal HTTP/1.1" 200 None
+2026-03-19 23:51:17 | DEBUG    | Starting new HTTP connection (1): api.waditu.com:80
+2026-03-19 23:51:17 | DEBUG    | http://api.waditu.com:80 "POST /dataapi/daily HTTP/1.1" 200 None
+2026-03-19 23:51:17 | INFO     | [Phase1]   OK | Price=16.65 | 空头排列
+2026-03-19 23:51:17 | INFO     | [Phase1] 情绪分析师 → 世纪华通
+2026-03-19 23:51:17 | DEBUG    | Starting new HTTP connection (1): api.waditu.com:80
+2026-03-19 23:51:17 | DEBUG    | http://api.waditu.com:80 "POST /dataapi/moneyflow HTTP/1.1" 200 None
+2026-03-19 23:51:17 | DEBUG    | Starting new HTTP connection (1): api.waditu.com:80
+2026-03-19 23:51:17 | DEBUG    | http://api.waditu.com:80 "POST /dataapi/huanshui_zhuang HTTP/1.1" 200 78
+2026-03-19 23:51:17 | DEBUG    | Starting new HTTP connection (1): api.waditu.com:80
+2026-03-19 23:51:17 | DEBUG    | http://api.waditu.com:80 "POST /dataapi/margin_detail HTTP/1.1" 200 None
+2026-03-19 23:51:17 | DEBUG    | Starting new HTTP connection (1): api.waditu.com:80
+2026-03-19 23:51:17 | DEBUG    | http://api.waditu.com:80 "POST /dataapi/limit_list_d HTTP/1.1" 200 210
+2026-03-19 23:51:17 | INFO     | [Phase1]   OK | 涨停0家/跌停0家
+2026-03-19 23:51:17 | INFO     | [Phase1] 新闻分析师 → 世纪华通
+2026-03-19 23:51:17 | DEBUG    | Starting new HTTP connection (1): api.waditu.com:80
+2026-03-19 23:51:18 | DEBUG    | http://api.waditu.com:80 "POST /dataapi/anns HTTP/1.1" 200 78
+2026-03-19 23:51:18 | INFO     | [Phase1]   OK | 新闻0条
+2026-03-19 23:51:18 | INFO     | [Phase1] 完成，耗时 1.8s
+2026-03-19 23:51:18 | INFO     | [Phase2] 开始 - 辩论 + 风控 + 组合 → 世纪华通
+2026-03-19 23:51:18 | INFO     | [Phase2] 多头研究员 → 世纪华通
+2026-03-19 23:51:18 | INFO     | [Phase2]   OK | 多头评分=82
+2026-03-19 23:51:18 | INFO     | [Phase2] 空头研究员 → 世纪华通
+2026-03-19 23:51:18 | INFO     | [Phase2]   OK | 空头评分=65
+2026-03-19 23:51:18 | INFO     | [Phase2] 风险管理师 → 世纪华通
+2026-03-19 23:51:18 | INFO     | [Phase2]   OK | 风险等级=高
+2026-03-19 23:51:18 | INFO     | [Phase2] 组合经理 → 世纪华通
+2026-03-19 23:51:18 | INFO     | [Phase2]   OK | 决策=? | 综合评分=?
+2026-03-19 23:51:18 | INFO     | [Phase2] 完成，耗时 0.0s
+2026-03-19 23:51:18 | INFO     | [Phase3] 开始 - 生成研报...
+2026-03-19 23:51:18 | INFO     | [Phase3] OK - 研报已保存: D:\openclaw_workspace\skills\multi-agent-research\reports\002602_20260319_2351.md
+2026-03-19 23:51:18 | INFO     | [Phase3] Index updated: 世纪华通
+2026-03-19 23:51:18 | INFO     | [Phase3] 完成，耗时 0.0s
+2026-03-19 23:51:18 | INFO     | REPORT_PATH: D:\openclaw_workspace\skills\multi-agent-research\reports\002602_20260319_2351.md
+2026-03-19 23:51:18 | INFO     | [DONE] 分析完成: 世纪华通(002602)
+2026-03-20 00:24:34 | DEBUG    | Using proactor: IocpProactor
+2026-03-20 00:24:34 | INFO     | ========================================
+2026-03-20 00:24:34 | INFO     | [START] Multi-Agent Research: 002602 世纪华通
+2026-03-20 00:24:34 | INFO     | ========================================
+2026-03-20 00:24:34 | INFO     | [Phase1] 开始 - 基本面 + 技术分析 → 世纪华通
+2026-03-20 00:24:34 | INFO     | [Phase1] 基本面分析师 → 世纪华通
+2026-03-20 00:24:34 | DEBUG    | Starting new HTTP connection (1): api.waditu.com:80
+2026-03-20 00:24:35 | DEBUG    | http://api.waditu.com:80 "POST /dataapi/fina_indicator HTTP/1.1" 200 None
+2026-03-20 00:24:35 | DEBUG    | Starting new HTTP connection (1): api.waditu.com:80
+2026-03-20 00:24:35 | DEBUG    | http://api.waditu.com:80 "POST /dataapi/daily_basic HTTP/1.1" 200 None
+2026-03-20 00:24:35 | DEBUG    | Starting new HTTP connection (1): api.waditu.com:80
+2026-03-20 00:24:35 | DEBUG    | http://api.waditu.com:80 "POST /dataapi/income HTTP/1.1" 200 None
+2026-03-20 00:24:35 | DEBUG    | Starting new HTTP connection (1): api.waditu.com:80
+2026-03-20 00:24:35 | DEBUG    | http://api.waditu.com:80 "POST /dataapi/stock_basic HTTP/1.1" 200 239
+2026-03-20 00:24:35 | INFO     | [Phase1]   OK | 世纪华通 | PE=? | ROE=?%
+2026-03-20 00:24:35 | INFO     | [Phase1] 技术分析师 → 世纪华通
+2026-03-20 00:24:35 | DEBUG    | Starting new HTTP connection (1): api.waditu.com:80
+2026-03-20 00:24:35 | DEBUG    | http://api.waditu.com:80 "POST /dataapi/trade_cal HTTP/1.1" 200 None
+2026-03-20 00:24:35 | DEBUG    | Starting new HTTP connection (1): api.waditu.com:80
+2026-03-20 00:24:35 | DEBUG    | http://api.waditu.com:80 "POST /dataapi/daily HTTP/1.1" 200 None
+2026-03-20 00:24:35 | INFO     | [Phase1]   OK | Price=16.65 | 空头排列
+2026-03-20 00:24:35 | INFO     | [Phase1] 情绪分析师 → 世纪华通
+2026-03-20 00:24:35 | DEBUG    | Starting new HTTP connection (1): api.waditu.com:80
+2026-03-20 00:24:35 | DEBUG    | http://api.waditu.com:80 "POST /dataapi/moneyflow HTTP/1.1" 200 None
+2026-03-20 00:24:35 | DEBUG    | Starting new HTTP connection (1): api.waditu.com:80
+2026-03-20 00:24:35 | DEBUG    | http://api.waditu.com:80 "POST /dataapi/huanshui_zhuang HTTP/1.1" 200 78
+2026-03-20 00:24:35 | DEBUG    | Starting new HTTP connection (1): api.waditu.com:80
+2026-03-20 00:24:35 | DEBUG    | http://api.waditu.com:80 "POST /dataapi/margin_detail HTTP/1.1" 200 None
+2026-03-20 00:24:35 | DEBUG    | Starting new HTTP connection (1): api.waditu.com:80
+2026-03-20 00:24:35 | DEBUG    | http://api.waditu.com:80 "POST /dataapi/limit_list_d HTTP/1.1" 200 210
+2026-03-20 00:24:35 | INFO     | [Phase1]   OK | 涨停0家/跌停0家
+2026-03-20 00:24:35 | INFO     | [Phase1] 新闻分析师 → 世纪华通
+2026-03-20 00:24:35 | DEBUG    | Starting new HTTP connection (1): api.waditu.com:80
+2026-03-20 00:24:35 | DEBUG    | http://api.waditu.com:80 "POST /dataapi/anns HTTP/1.1" 200 78
+2026-03-20 00:24:36 | INFO     | [Phase1]   OK | 新闻0条
+2026-03-20 00:24:36 | INFO     | [Phase1] 完成，耗时 1.9s
+2026-03-20 00:24:36 | INFO     | [Phase2] 开始 - 辩论 + 风控 + 组合 → 世纪华通
+2026-03-20 00:24:36 | INFO     | [Phase2] 多头研究员 → 世纪华通
+2026-03-20 00:24:36 | INFO     | [Phase2]   OK | 多头评分=82
+2026-03-20 00:24:36 | INFO     | [Phase2] 空头研究员 → 世纪华通
+2026-03-20 00:24:36 | INFO     | [Phase2]   OK | 空头评分=65
+2026-03-20 00:24:36 | INFO     | [Phase2] 风险管理师 → 世纪华通
+2026-03-20 00:24:36 | INFO     | [Phase2]   OK | 风险等级=高
+2026-03-20 00:24:36 | INFO     | [Phase2] 组合经理 → 世纪华通
+2026-03-20 00:24:36 | INFO     | [Phase2]   OK | 决策=? | 综合评分=?
+2026-03-20 00:24:36 | INFO     | [Phase2] 完成，耗时 0.0s
+2026-03-20 00:24:36 | INFO     | [Phase3] 开始 - 生成研报...
+2026-03-20 00:24:36 | INFO     | [Phase3] OK - 研报已保存: D:\openclaw_workspace\skills\multi-agent-research\reports\002602_20260320_0024.md
+2026-03-20 00:24:36 | INFO     | [Phase3] Index updated: 世纪华通
+2026-03-20 00:24:36 | INFO     | [Phase3] 完成，耗时 0.0s
+2026-03-20 00:24:36 | INFO     | REPORT_PATH: D:\openclaw_workspace\skills\multi-agent-research\reports\002602_20260320_0024.md
+2026-03-20 00:24:36 | INFO     | [DONE] 分析完成: 世纪华通(002602)
+2026-03-20 00:41:38 | DEBUG    | Using proactor: IocpProactor
+2026-03-20 00:41:38 | INFO     | ========================================
+2026-03-20 00:41:38 | INFO     | [START] Multi-Agent Research: 002602 世纪华通
+2026-03-20 00:41:38 | INFO     | ========================================
+2026-03-20 00:41:38 | INFO     | [Phase1] 开始 - 基本面 + 技术分析 → 世纪华通
+2026-03-20 00:41:38 | INFO     | [Phase1] 基本面分析师 → 世纪华通
+2026-03-20 00:41:38 | DEBUG    | Starting new HTTP connection (1): api.waditu.com:80
+2026-03-20 00:41:38 | DEBUG    | http://api.waditu.com:80 "POST /dataapi/fina_indicator HTTP/1.1" 200 None
+2026-03-20 00:41:38 | DEBUG    | Starting new HTTP connection (1): api.waditu.com:80
+2026-03-20 00:41:38 | DEBUG    | http://api.waditu.com:80 "POST /dataapi/daily_basic HTTP/1.1" 200 None
+2026-03-20 00:41:38 | DEBUG    | Starting new HTTP connection (1): api.waditu.com:80
+2026-03-20 00:41:38 | DEBUG    | http://api.waditu.com:80 "POST /dataapi/income HTTP/1.1" 200 None
+2026-03-20 00:41:38 | DEBUG    | Starting new HTTP connection (1): api.waditu.com:80
+2026-03-20 00:41:38 | DEBUG    | http://api.waditu.com:80 "POST /dataapi/stock_basic HTTP/1.1" 200 239
+2026-03-20 00:41:38 | INFO     | [Phase1]   OK | 世纪华通 | PE=? | ROE=?%
+2026-03-20 00:41:38 | INFO     | [Phase1] 技术分析师 → 世纪华通
+2026-03-20 00:41:38 | DEBUG    | Starting new HTTP connection (1): api.waditu.com:80
+2026-03-20 00:41:38 | DEBUG    | http://api.waditu.com:80 "POST /dataapi/trade_cal HTTP/1.1" 200 None
+2026-03-20 00:41:38 | DEBUG    | Starting new HTTP connection (1): api.waditu.com:80
+2026-03-20 00:41:38 | DEBUG    | http://api.waditu.com:80 "POST /dataapi/daily HTTP/1.1" 200 None
+2026-03-20 00:41:38 | INFO     | [Phase1]   OK | Price=16.65 | 空头排列
+2026-03-20 00:41:38 | INFO     | [Phase1] 情绪分析师 → 世纪华通
+2026-03-20 00:41:38 | DEBUG    | Starting new HTTP connection (1): api.waditu.com:80
+2026-03-20 00:41:38 | DEBUG    | http://api.waditu.com:80 "POST /dataapi/moneyflow HTTP/1.1" 200 None
+2026-03-20 00:41:38 | DEBUG    | Starting new HTTP connection (1): api.waditu.com:80
+2026-03-20 00:41:38 | DEBUG    | http://api.waditu.com:80 "POST /dataapi/huanshui_zhuang HTTP/1.1" 200 78
+2026-03-20 00:41:38 | DEBUG    | Starting new HTTP connection (1): api.waditu.com:80
+2026-03-20 00:41:38 | DEBUG    | http://api.waditu.com:80 "POST /dataapi/margin_detail HTTP/1.1" 200 None
+2026-03-20 00:41:38 | DEBUG    | Starting new HTTP connection (1): api.waditu.com:80
+2026-03-20 00:41:39 | DEBUG    | http://api.waditu.com:80 "POST /dataapi/limit_list_d HTTP/1.1" 200 210
+2026-03-20 00:41:39 | INFO     | [Phase1]   OK | 涨停0家/跌停0家
+2026-03-20 00:41:39 | INFO     | [Phase1] 新闻分析师 → 世纪华通
+2026-03-20 00:41:39 | DEBUG    | Starting new HTTP connection (1): api.waditu.com:80
+2026-03-20 00:41:39 | DEBUG    | http://api.waditu.com:80 "POST /dataapi/anns HTTP/1.1" 200 78
+2026-03-20 00:41:39 | INFO     | [Phase1]   OK | 新闻0条
+2026-03-20 00:41:39 | INFO     | [Phase1] 完成，耗时 1.8s
+2026-03-20 00:41:39 | INFO     | [Phase2] 开始 - 辩论 + 风控 + 组合 → 世纪华通
+2026-03-20 00:41:39 | INFO     | [Phase2] 多头研究员 → 世纪华通
+2026-03-20 00:41:39 | INFO     | [Phase2]   OK | 多头评分=82
+2026-03-20 00:41:39 | INFO     | [Phase2] 空头研究员 → 世纪华通
+2026-03-20 00:41:39 | INFO     | [Phase2]   OK | 空头评分=65
+2026-03-20 00:41:39 | INFO     | [Phase2] 风险管理师 → 世纪华通
+2026-03-20 00:41:39 | INFO     | [Phase2]   OK | 风险等级=高
+2026-03-20 00:41:39 | INFO     | [Phase2] 组合经理 → 世纪华通
+2026-03-20 00:41:39 | INFO     | [Phase2]   OK | 决策=? | 综合评分=?
+2026-03-20 00:41:39 | INFO     | [Phase2] 完成，耗时 0.0s
+2026-03-20 00:41:39 | INFO     | [Phase3] 开始 - 生成研报...
+2026-03-20 00:41:39 | INFO     | [Phase3] OK - 研报已保存: D:\openclaw_workspace\skills\multi-agent-research\reports\002602_20260320_0041.md
+2026-03-20 00:41:39 | INFO     | [Phase3] Index updated: 世纪华通
+2026-03-20 00:41:39 | INFO     | [Phase3] 完成，耗时 0.0s
+2026-03-20 00:41:39 | INFO     | REPORT_PATH: D:\openclaw_workspace\skills\multi-agent-research\reports\002602_20260320_0041.md
+2026-03-20 00:41:39 | INFO     | [DONE] 分析完成: 世纪华通(002602)
+2026-03-20 00:43:59 | DEBUG    | Using proactor: IocpProactor
+2026-03-20 00:43:59 | INFO     | ========================================
+2026-03-20 00:43:59 | INFO     | [START] Multi-Agent Research: 002602 世纪华通
+2026-03-20 00:43:59 | INFO     | ========================================
+2026-03-20 00:43:59 | INFO     | [Phase1] 开始 - 基本面 + 技术分析 → 世纪华通
+2026-03-20 00:43:59 | INFO     | [Phase1] 基本面分析师 → 世纪华通
+2026-03-20 00:43:59 | DEBUG    | Starting new HTTP connection (1): api.waditu.com:80
+2026-03-20 00:43:59 | DEBUG    | http://api.waditu.com:80 "POST /dataapi/fina_indicator HTTP/1.1" 200 None
+2026-03-20 00:43:59 | DEBUG    | Starting new HTTP connection (1): api.waditu.com:80
+2026-03-20 00:43:59 | DEBUG    | http://api.waditu.com:80 "POST /dataapi/daily_basic HTTP/1.1" 200 None
+2026-03-20 00:43:59 | DEBUG    | Starting new HTTP connection (1): api.waditu.com:80
+2026-03-20 00:43:59 | DEBUG    | http://api.waditu.com:80 "POST /dataapi/income HTTP/1.1" 200 None
+2026-03-20 00:43:59 | DEBUG    | Starting new HTTP connection (1): api.waditu.com:80
+2026-03-20 00:43:59 | DEBUG    | http://api.waditu.com:80 "POST /dataapi/stock_basic HTTP/1.1" 200 239
+2026-03-20 00:43:59 | INFO     | [Phase1]   OK | 世纪华通 | PE=? | ROE=?%
+2026-03-20 00:43:59 | INFO     | [Phase1] 技术分析师 → 世纪华通
+2026-03-20 00:43:59 | DEBUG    | Starting new HTTP connection (1): api.waditu.com:80
+2026-03-20 00:43:59 | DEBUG    | http://api.waditu.com:80 "POST /dataapi/trade_cal HTTP/1.1" 200 None
+2026-03-20 00:43:59 | DEBUG    | Starting new HTTP connection (1): api.waditu.com:80
+2026-03-20 00:44:00 | DEBUG    | http://api.waditu.com:80 "POST /dataapi/daily HTTP/1.1" 200 None
+2026-03-20 00:44:00 | INFO     | [Phase1]   OK | Price=16.65 | 空头排列
+2026-03-20 00:44:00 | INFO     | [Phase1] 情绪分析师 → 世纪华通
+2026-03-20 00:44:00 | DEBUG    | Starting new HTTP connection (1): api.waditu.com:80
+2026-03-20 00:44:00 | DEBUG    | http://api.waditu.com:80 "POST /dataapi/moneyflow HTTP/1.1" 200 None
+2026-03-20 00:44:00 | DEBUG    | Starting new HTTP connection (1): api.waditu.com:80
+2026-03-20 00:44:00 | DEBUG    | http://api.waditu.com:80 "POST /dataapi/huanshui_zhuang HTTP/1.1" 200 78
+2026-03-20 00:44:00 | DEBUG    | Starting new HTTP connection (1): api.waditu.com:80
+2026-03-20 00:44:00 | DEBUG    | http://api.waditu.com:80 "POST /dataapi/margin_detail HTTP/1.1" 200 None
+2026-03-20 00:44:00 | DEBUG    | Starting new HTTP connection (1): api.waditu.com:80
+2026-03-20 00:44:00 | DEBUG    | http://api.waditu.com:80 "POST /dataapi/limit_list_d HTTP/1.1" 200 207
+2026-03-20 00:44:00 | INFO     | [Phase1]   OK | 涨停0家/跌停0家
+2026-03-20 00:44:00 | INFO     | [Phase1] 新闻分析师 → 世纪华通
+2026-03-20 00:44:00 | DEBUG    | Starting new HTTP connection (1): api.waditu.com:80
+2026-03-20 00:44:00 | DEBUG    | http://api.waditu.com:80 "POST /dataapi/anns HTTP/1.1" 200 78
+2026-03-20 00:44:01 | INFO     | [Phase1]   OK | 新闻0条
+2026-03-20 00:44:01 | INFO     | [Phase1] 完成，耗时 1.8s
+2026-03-20 00:44:01 | INFO     | [Phase2] 开始 - 辩论 + 风控 + 组合 → 世纪华通
+2026-03-20 00:44:01 | INFO     | [Phase2] 多头研究员 → 世纪华通
+2026-03-20 00:44:01 | INFO     | [Phase2]   OK | 多头评分=82
+2026-03-20 00:44:01 | INFO     | [Phase2] 空头研究员 → 世纪华通
+2026-03-20 00:44:01 | INFO     | [Phase2]   OK | 空头评分=65
+2026-03-20 00:44:01 | INFO     | [Phase2] 风险管理师 → 世纪华通
+2026-03-20 00:44:01 | INFO     | [Phase2]   OK | 风险等级=高
+2026-03-20 00:44:01 | INFO     | [Phase2] 组合经理 → 世纪华通
+2026-03-20 00:44:01 | INFO     | [Phase2]   OK | 决策=? | 综合评分=?
+2026-03-20 00:44:01 | INFO     | [Phase2] 完成，耗时 0.0s
+2026-03-20 00:44:01 | INFO     | [Phase3] 开始 - 生成研报...
+2026-03-20 00:44:01 | INFO     | [Phase3] OK - 研报已保存: D:\openclaw_workspace\skills\multi-agent-research\reports\002602_20260320_0044.md
+2026-03-20 00:44:01 | INFO     | [Phase3] Index updated: 世纪华通
+2026-03-20 00:44:01 | INFO     | [Phase3] 完成，耗时 0.0s
+2026-03-20 00:44:01 | INFO     | REPORT_PATH: D:\openclaw_workspace\skills\multi-agent-research\reports\002602_20260320_0044.md
+2026-03-20 00:44:01 | INFO     | [DONE] 分析完成: 世纪华通(002602)
+2026-03-20 00:49:57 | DEBUG    | Using proactor: IocpProactor
+2026-03-20 00:49:57 | INFO     | ========================================
+2026-03-20 00:49:57 | INFO     | [START] Multi-Agent Research: 002602 世纪华通
+2026-03-20 00:49:57 | INFO     | ========================================
+2026-03-20 00:49:57 | INFO     | [Phase1] 开始 - 基本面 + 技术分析 → 世纪华通
+2026-03-20 00:49:57 | INFO     | [Phase1] 基本面分析师 → 世纪华通
+2026-03-20 00:49:57 | DEBUG    | Starting new HTTP connection (1): api.waditu.com:80
+2026-03-20 00:49:57 | DEBUG    | http://api.waditu.com:80 "POST /dataapi/fina_indicator HTTP/1.1" 200 None
+2026-03-20 00:49:57 | DEBUG    | Starting new HTTP connection (1): api.waditu.com:80
+2026-03-20 00:49:57 | DEBUG    | http://api.waditu.com:80 "POST /dataapi/daily_basic HTTP/1.1" 200 None
+2026-03-20 00:49:57 | DEBUG    | Starting new HTTP connection (1): api.waditu.com:80
+2026-03-20 00:49:57 | DEBUG    | http://api.waditu.com:80 "POST /dataapi/income HTTP/1.1" 200 None
+2026-03-20 00:49:57 | DEBUG    | Starting new HTTP connection (1): api.waditu.com:80
+2026-03-20 00:49:57 | DEBUG    | http://api.waditu.com:80 "POST /dataapi/stock_basic HTTP/1.1" 200 239
+2026-03-20 00:49:57 | INFO     | [Phase1]   OK | 世纪华通 | PE=? | ROE=?%
+2026-03-20 00:49:57 | INFO     | [Phase1] 技术分析师 → 世纪华通
+2026-03-20 00:49:57 | DEBUG    | Starting new HTTP connection (1): api.waditu.com:80
+2026-03-20 00:49:57 | DEBUG    | http://api.waditu.com:80 "POST /dataapi/trade_cal HTTP/1.1" 200 None
+2026-03-20 00:49:57 | DEBUG    | Starting new HTTP connection (1): api.waditu.com:80
+2026-03-20 00:49:57 | DEBUG    | http://api.waditu.com:80 "POST /dataapi/daily HTTP/1.1" 200 None
+2026-03-20 00:49:57 | INFO     | [Phase1]   OK | Price=16.65 | 空头排列
+2026-03-20 00:49:57 | INFO     | [Phase1] 情绪分析师 → 世纪华通
+2026-03-20 00:49:57 | DEBUG    | Starting new HTTP connection (1): api.waditu.com:80
+2026-03-20 00:49:57 | DEBUG    | http://api.waditu.com:80 "POST /dataapi/moneyflow HTTP/1.1" 200 None
+2026-03-20 00:49:57 | DEBUG    | Starting new HTTP connection (1): api.waditu.com:80
+2026-03-20 00:49:57 | DEBUG    | http://api.waditu.com:80 "POST /dataapi/huanshui_zhuang HTTP/1.1" 200 78
+2026-03-20 00:49:57 | DEBUG    | Starting new HTTP connection (1): api.waditu.com:80
+2026-03-20 00:49:57 | DEBUG    | http://api.waditu.com:80 "POST /dataapi/margin_detail HTTP/1.1" 200 None
+2026-03-20 00:49:57 | DEBUG    | Starting new HTTP connection (1): api.waditu.com:80
+2026-03-20 00:49:58 | DEBUG    | http://api.waditu.com:80 "POST /dataapi/limit_list_d HTTP/1.1" 200 210
+2026-03-20 00:49:58 | INFO     | [Phase1]   OK | 涨停0家/跌停0家
+2026-03-20 00:49:58 | INFO     | [Phase1] 新闻分析师 → 世纪华通
+2026-03-20 00:49:58 | DEBUG    | Starting new HTTP connection (1): api.waditu.com:80
+2026-03-20 00:49:58 | DEBUG    | http://api.waditu.com:80 "POST /dataapi/anns HTTP/1.1" 200 78
+2026-03-20 00:49:58 | INFO     | [Phase1]   OK | 新闻0条
+2026-03-20 00:49:58 | INFO     | [Phase1] 完成，耗时 1.7s
+2026-03-20 00:49:58 | INFO     | [Phase2] 开始 - 辩论 + 风控 + 组合 → 世纪华通
+2026-03-20 00:49:58 | INFO     | [Phase2] 多头研究员 → 世纪华通
+2026-03-20 00:49:58 | INFO     | [Phase2]   OK | 多头评分=82
+2026-03-20 00:49:58 | INFO     | [Phase2] 空头研究员 → 世纪华通
+2026-03-20 00:49:58 | INFO     | [Phase2]   OK | 空头评分=65
+2026-03-20 00:49:58 | INFO     | [Phase2] 风险管理师 → 世纪华通
+2026-03-20 00:49:58 | INFO     | [Phase2]   OK | 风险等级=高
+2026-03-20 00:49:58 | INFO     | [Phase2] 组合经理 → 世纪华通
+2026-03-20 00:49:58 | INFO     | [Phase2]   OK | 决策=? | 综合评分=?
+2026-03-20 00:49:58 | INFO     | [Phase2] 完成，耗时 0.0s
+2026-03-20 00:49:58 | INFO     | [Phase3] 开始 - 生成研报...
+2026-03-20 00:49:58 | INFO     | [Phase3] OK - 研报已保存: D:\openclaw_workspace\skills\multi-agent-research\reports\002602_20260320_0049.md
+2026-03-20 00:49:58 | INFO     | [Phase3] Index updated: 世纪华通
+2026-03-20 00:49:58 | INFO     | [Phase3] 完成，耗时 0.0s
+2026-03-20 00:49:58 | INFO     | REPORT_PATH: D:\openclaw_workspace\skills\multi-agent-research\reports\002602_20260320_0049.md
+2026-03-20 00:49:58 | INFO     | [DONE] 分析完成: 世纪华通(002602)
+2026-03-20 00:52:21 | DEBUG    | Using proactor: IocpProactor
+2026-03-20 00:52:21 | INFO     | ========================================
+2026-03-20 00:52:21 | INFO     | [START] Multi-Agent Research: 002602 世纪华通
+2026-03-20 00:52:21 | INFO     | ========================================
+2026-03-20 00:52:21 | INFO     | [Phase1] 开始 - 基本面 + 技术分析 → 世纪华通
+2026-03-20 00:52:21 | INFO     | [Phase1] 基本面分析师 → 世纪华通
+2026-03-20 00:52:21 | DEBUG    | Starting new HTTP connection (1): api.waditu.com:80
+2026-03-20 00:52:21 | DEBUG    | http://api.waditu.com:80 "POST /dataapi/fina_indicator HTTP/1.1" 200 None
+2026-03-20 00:52:21 | DEBUG    | Starting new HTTP connection (1): api.waditu.com:80
+2026-03-20 00:52:21 | DEBUG    | http://api.waditu.com:80 "POST /dataapi/daily_basic HTTP/1.1" 200 None
+2026-03-20 00:52:21 | DEBUG    | Starting new HTTP connection (1): api.waditu.com:80
+2026-03-20 00:52:21 | DEBUG    | http://api.waditu.com:80 "POST /dataapi/income HTTP/1.1" 200 None
+2026-03-20 00:52:21 | DEBUG    | Starting new HTTP connection (1): api.waditu.com:80
+2026-03-20 00:52:21 | DEBUG    | http://api.waditu.com:80 "POST /dataapi/stock_basic HTTP/1.1" 200 239
+2026-03-20 00:52:21 | INFO     | [Phase1]   OK | 世纪华通 | PE=? | ROE=?%
+2026-03-20 00:52:21 | INFO     | [Phase1] 技术分析师 → 世纪华通
+2026-03-20 00:52:21 | DEBUG    | Starting new HTTP connection (1): api.waditu.com:80
+2026-03-20 00:52:21 | DEBUG    | http://api.waditu.com:80 "POST /dataapi/trade_cal HTTP/1.1" 200 None
+2026-03-20 00:52:21 | DEBUG    | Starting new HTTP connection (1): api.waditu.com:80
+2026-03-20 00:52:21 | DEBUG    | http://api.waditu.com:80 "POST /dataapi/daily HTTP/1.1" 200 None
+2026-03-20 00:52:21 | INFO     | [Phase1]   OK | Price=16.65 | 空头排列
+2026-03-20 00:52:21 | INFO     | [Phase1] 情绪分析师 → 世纪华通
+2026-03-20 00:52:21 | DEBUG    | Starting new HTTP connection (1): api.waditu.com:80
+2026-03-20 00:52:21 | DEBUG    | http://api.waditu.com:80 "POST /dataapi/moneyflow HTTP/1.1" 200 None
+2026-03-20 00:52:21 | DEBUG    | Starting new HTTP connection (1): api.waditu.com:80
+2026-03-20 00:52:21 | DEBUG    | http://api.waditu.com:80 "POST /dataapi/huanshui_zhuang HTTP/1.1" 200 78
+2026-03-20 00:52:21 | DEBUG    | Starting new HTTP connection (1): api.waditu.com:80
+2026-03-20 00:52:22 | DEBUG    | http://api.waditu.com:80 "POST /dataapi/margin_detail HTTP/1.1" 200 None
+2026-03-20 00:52:22 | DEBUG    | Starting new HTTP connection (1): api.waditu.com:80
+2026-03-20 00:52:22 | DEBUG    | http://api.waditu.com:80 "POST /dataapi/limit_list_d HTTP/1.1" 200 210
+2026-03-20 00:52:22 | INFO     | [Phase1]   OK | 涨停0家/跌停0家
+2026-03-20 00:52:22 | INFO     | [Phase1] 新闻分析师 → 世纪华通
+2026-03-20 00:52:22 | DEBUG    | Starting new HTTP connection (1): api.waditu.com:80
+2026-03-20 00:52:22 | DEBUG    | http://api.waditu.com:80 "POST /dataapi/anns HTTP/1.1" 200 78
+2026-03-20 00:52:22 | INFO     | [Phase1]   OK | 新闻0条
+2026-03-20 00:52:22 | INFO     | [Phase1] 完成，耗时 1.9s
+2026-03-20 00:52:22 | INFO     | [Phase2] 开始 - 辩论 + 风控 + 组合 → 世纪华通
+2026-03-20 00:52:22 | INFO     | [Phase2] 多头研究员 → 世纪华通
+2026-03-20 00:52:22 | INFO     | [Phase2]   OK | 多头评分=82
+2026-03-20 00:52:22 | INFO     | [Phase2] 空头研究员 → 世纪华通
+2026-03-20 00:52:22 | INFO     | [Phase2]   OK | 空头评分=65
+2026-03-20 00:52:22 | INFO     | [Phase2] 风险管理师 → 世纪华通
+2026-03-20 00:52:22 | INFO     | [Phase2]   OK | 风险等级=高
+2026-03-20 00:52:22 | INFO     | [Phase2] 组合经理 → 世纪华通
+2026-03-20 00:52:22 | INFO     | [Phase2]   OK | 决策=? | 综合评分=?
+2026-03-20 00:52:22 | INFO     | [Phase2] 完成，耗时 0.0s
+2026-03-20 00:52:22 | INFO     | [Phase3] 开始 - 生成研报...
+2026-03-20 00:52:22 | INFO     | [Phase3] OK - 研报已保存: D:\openclaw_workspace\skills\multi-agent-research\reports\002602_20260320_0052.md
+2026-03-20 00:52:22 | INFO     | [Phase3] Index updated: 世纪华通
+2026-03-20 00:52:22 | INFO     | [Phase3] 完成，耗时 0.0s
+2026-03-20 00:52:22 | INFO     | REPORT_PATH: D:\openclaw_workspace\skills\multi-agent-research\reports\002602_20260320_0052.md
+2026-03-20 00:52:22 | INFO     | [DONE] 分析完成: 世纪华通(002602)
+2026-03-20 00:56:12 | DEBUG    | Using proactor: IocpProactor
+2026-03-20 00:56:12 | INFO     | ========================================
+2026-03-20 00:56:12 | INFO     | [START] Multi-Agent Research: 002602 世纪华通
+2026-03-20 00:56:12 | INFO     | ========================================
+2026-03-20 00:56:12 | INFO     | [Phase1] 开始 - 基本面 + 技术分析 → 世纪华通
+2026-03-20 00:56:12 | INFO     | [Phase1] 基本面分析师 → 世纪华通
+2026-03-20 00:56:12 | DEBUG    | Starting new HTTP connection (1): api.waditu.com:80
+2026-03-20 00:56:12 | DEBUG    | http://api.waditu.com:80 "POST /dataapi/fina_indicator HTTP/1.1" 200 None
+2026-03-20 00:56:12 | DEBUG    | Starting new HTTP connection (1): api.waditu.com:80
+2026-03-20 00:56:12 | DEBUG    | http://api.waditu.com:80 "POST /dataapi/daily_basic HTTP/1.1" 200 None
+2026-03-20 00:56:12 | DEBUG    | Starting new HTTP connection (1): api.waditu.com:80
+2026-03-20 00:56:13 | DEBUG    | http://api.waditu.com:80 "POST /dataapi/income HTTP/1.1" 200 None
+2026-03-20 00:56:13 | DEBUG    | Starting new HTTP connection (1): api.waditu.com:80
+2026-03-20 00:56:13 | DEBUG    | http://api.waditu.com:80 "POST /dataapi/stock_basic HTTP/1.1" 200 239
+2026-03-20 00:56:13 | INFO     | [Phase1]   OK | 世纪华通 | PE=? | ROE=?%
+2026-03-20 00:56:13 | INFO     | [Phase1] 技术分析师 → 世纪华通
+2026-03-20 00:56:13 | DEBUG    | Starting new HTTP connection (1): api.waditu.com:80
+2026-03-20 00:56:13 | DEBUG    | http://api.waditu.com:80 "POST /dataapi/trade_cal HTTP/1.1" 200 None
+2026-03-20 00:56:13 | DEBUG    | Starting new HTTP connection (1): api.waditu.com:80
+2026-03-20 00:56:13 | DEBUG    | http://api.waditu.com:80 "POST /dataapi/daily HTTP/1.1" 200 None
+2026-03-20 00:56:13 | INFO     | [Phase1]   OK | Price=16.65 | 空头排列
+2026-03-20 00:56:13 | INFO     | [Phase1] 情绪分析师 → 世纪华通
+2026-03-20 00:56:13 | DEBUG    | Starting new HTTP connection (1): api.waditu.com:80
+2026-03-20 00:56:13 | DEBUG    | http://api.waditu.com:80 "POST /dataapi/moneyflow HTTP/1.1" 200 None
+2026-03-20 00:56:13 | DEBUG    | Starting new HTTP connection (1): api.waditu.com:80
+2026-03-20 00:56:13 | DEBUG    | http://api.waditu.com:80 "POST /dataapi/huanshui_zhuang HTTP/1.1" 200 78
+2026-03-20 00:56:13 | DEBUG    | Starting new HTTP connection (1): api.waditu.com:80
+2026-03-20 00:56:13 | DEBUG    | http://api.waditu.com:80 "POST /dataapi/margin_detail HTTP/1.1" 200 None
+2026-03-20 00:56:13 | DEBUG    | Starting new HTTP connection (1): api.waditu.com:80
+2026-03-20 00:56:13 | DEBUG    | http://api.waditu.com:80 "POST /dataapi/limit_list_d HTTP/1.1" 200 210
+2026-03-20 00:56:13 | INFO     | [Phase1]   OK | 涨停0家/跌停0家
+2026-03-20 00:56:13 | INFO     | [Phase1] 新闻分析师 → 世纪华通
+2026-03-20 00:56:13 | DEBUG    | Starting new HTTP connection (1): api.waditu.com:80
+2026-03-20 00:56:13 | DEBUG    | http://api.waditu.com:80 "POST /dataapi/anns HTTP/1.1" 200 78
+2026-03-20 00:56:14 | INFO     | [Phase1]   OK | 新闻0条
+2026-03-20 00:56:14 | INFO     | [Phase1] 完成，耗时 1.9s
+2026-03-20 00:56:14 | INFO     | [Phase2] 开始 - 辩论 + 风控 + 组合 → 世纪华通
+2026-03-20 00:56:14 | INFO     | [Phase2] 多头研究员 → 世纪华通
+2026-03-20 00:56:14 | INFO     | [Phase2]   OK | 多头评分=82
+2026-03-20 00:56:14 | INFO     | [Phase2] 空头研究员 → 世纪华通
+2026-03-20 00:56:14 | INFO     | [Phase2]   OK | 空头评分=65
+2026-03-20 00:56:14 | INFO     | [Phase2] 风险管理师 → 世纪华通
+2026-03-20 00:56:14 | INFO     | [Phase2]   OK | 风险等级=高
+2026-03-20 00:56:14 | INFO     | [Phase2] 组合经理 → 世纪华通
+2026-03-20 00:56:14 | INFO     | [Phase2]   OK | 决策=? | 综合评分=?
+2026-03-20 00:56:14 | INFO     | [Phase2] 完成，耗时 0.0s
+2026-03-20 00:56:14 | INFO     | [Phase3] 开始 - 生成研报...
+2026-03-20 00:56:14 | INFO     | [Phase3] OK - 研报已保存: D:\openclaw_workspace\skills\multi-agent-research\reports\002602_20260320_0056.md
+2026-03-20 00:56:14 | INFO     | [Phase3] Index updated: 世纪华通
+2026-03-20 00:56:14 | INFO     | [Phase3] 完成，耗时 0.0s
+2026-03-20 00:56:14 | INFO     | REPORT_PATH: D:\openclaw_workspace\skills\multi-agent-research\reports\002602_20260320_0056.md
+2026-03-20 00:56:14 | INFO     | [DONE] 分析完成: 世纪华通(002602)
+2026-03-20 01:16:15 | DEBUG    | Using proactor: IocpProactor
+2026-03-20 01:16:15 | INFO     | ========================================
+2026-03-20 01:16:15 | INFO     | [START] Multi-Agent Research: 002602 世纪华通
+2026-03-20 01:16:15 | INFO     | ========================================
+2026-03-20 01:16:15 | INFO     | [Phase1] 开始 - 基本面 + 技术分析 → 世纪华通
+2026-03-20 01:16:15 | INFO     | [Phase1] 基本面分析师 → 世纪华通
+2026-03-20 01:16:15 | DEBUG    | Starting new HTTP connection (1): api.waditu.com:80
+2026-03-20 01:16:16 | DEBUG    | http://api.waditu.com:80 "POST /dataapi/fina_indicator HTTP/1.1" 200 None
+2026-03-20 01:16:16 | DEBUG    | Starting new HTTP connection (1): api.waditu.com:80
+2026-03-20 01:16:16 | DEBUG    | http://api.waditu.com:80 "POST /dataapi/daily_basic HTTP/1.1" 200 None
+2026-03-20 01:16:16 | DEBUG    | Starting new HTTP connection (1): api.waditu.com:80
+2026-03-20 01:16:16 | DEBUG    | http://api.waditu.com:80 "POST /dataapi/income HTTP/1.1" 200 None
+2026-03-20 01:16:16 | DEBUG    | Starting new HTTP connection (1): api.waditu.com:80
+2026-03-20 01:16:16 | DEBUG    | http://api.waditu.com:80 "POST /dataapi/stock_basic HTTP/1.1" 200 239
+2026-03-20 01:16:16 | INFO     | [Phase1]   OK | 世纪华通 | PE=? | ROE=?%
+2026-03-20 01:16:16 | INFO     | [Phase1] 技术分析师 → 世纪华通
+2026-03-20 01:16:16 | DEBUG    | Starting new HTTP connection (1): api.waditu.com:80
+2026-03-20 01:16:16 | DEBUG    | http://api.waditu.com:80 "POST /dataapi/trade_cal HTTP/1.1" 200 None
+2026-03-20 01:16:16 | DEBUG    | Starting new HTTP connection (1): api.waditu.com:80
+2026-03-20 01:16:16 | DEBUG    | http://api.waditu.com:80 "POST /dataapi/daily HTTP/1.1" 200 None
+2026-03-20 01:16:16 | INFO     | [Phase1]   OK | Price=16.65 | 空头排列
+2026-03-20 01:16:16 | INFO     | [Phase1] 情绪分析师 → 世纪华通
+2026-03-20 01:16:16 | DEBUG    | Starting new HTTP connection (1): api.waditu.com:80
+2026-03-20 01:16:16 | DEBUG    | http://api.waditu.com:80 "POST /dataapi/moneyflow HTTP/1.1" 200 None
+2026-03-20 01:16:16 | DEBUG    | Starting new HTTP connection (1): api.waditu.com:80
+2026-03-20 01:16:16 | DEBUG    | http://api.waditu.com:80 "POST /dataapi/huanshui_zhuang HTTP/1.1" 200 78
+2026-03-20 01:16:16 | DEBUG    | Starting new HTTP connection (1): api.waditu.com:80
+2026-03-20 01:16:16 | DEBUG    | http://api.waditu.com:80 "POST /dataapi/margin_detail HTTP/1.1" 200 None
+2026-03-20 01:16:16 | DEBUG    | Starting new HTTP connection (1): api.waditu.com:80
+2026-03-20 01:16:17 | DEBUG    | http://api.waditu.com:80 "POST /dataapi/limit_list_d HTTP/1.1" 200 210
+2026-03-20 01:16:17 | INFO     | [Phase1]   OK | 涨停0家/跌停0家
+2026-03-20 01:16:17 | INFO     | [Phase1] 新闻分析师 → 世纪华通
+2026-03-20 01:16:17 | DEBUG    | Starting new HTTP connection (1): api.waditu.com:80
+2026-03-20 01:16:17 | DEBUG    | http://api.waditu.com:80 "POST /dataapi/anns HTTP/1.1" 200 78
+2026-03-20 01:16:17 | INFO     | [Phase1]   OK | 新闻0条
+2026-03-20 01:16:17 | INFO     | [Phase1] 完成，耗时 2.0s
+2026-03-20 01:16:17 | INFO     | [Phase2] 开始 - 辩论 + 风控 + 组合 → 世纪华通
+2026-03-20 01:16:17 | INFO     | [Phase2] 多头研究员 → 世纪华通
+2026-03-20 01:16:17 | INFO     | [Phase2]   OK | 多头评分=82
+2026-03-20 01:16:17 | INFO     | [Phase2] 空头研究员 → 世纪华通
+2026-03-20 01:16:17 | INFO     | [Phase2]   OK | 空头评分=65
+2026-03-20 01:16:17 | INFO     | [Phase2] 风险管理师 → 世纪华通
+2026-03-20 01:16:17 | INFO     | [Phase2]   OK | 风险等级=高
+2026-03-20 01:16:17 | INFO     | [Phase2] 组合经理 → 世纪华通
+2026-03-20 01:16:17 | INFO     | [Phase2]   OK | 决策=? | 综合评分=?
+2026-03-20 01:16:17 | INFO     | [Phase2] 完成，耗时 0.0s
+2026-03-20 01:16:17 | INFO     | [Phase3] 开始 - 生成研报...
+2026-03-20 01:16:17 | INFO     | [Phase3] OK - 研报已保存: D:\openclaw_workspace\skills\multi-agent-research\reports\002602_20260320_0116.md
+2026-03-20 01:16:17 | INFO     | [Phase3] Index updated: 世纪华通
+2026-03-20 01:16:17 | INFO     | [Phase3] 完成，耗时 0.0s
+2026-03-20 01:16:17 | INFO     | REPORT_PATH: D:\openclaw_workspace\skills\multi-agent-research\reports\002602_20260320_0116.md
+2026-03-20 01:16:17 | INFO     | [DONE] 分析完成: 世纪华通(002602)
+2026-03-20 02:35:13 | DEBUG    | Using proactor: IocpProactor
+2026-03-20 02:35:13 | INFO     | ========================================
+2026-03-20 02:35:13 | INFO     | [START] Multi-Agent Research: 600519 600519
+2026-03-20 02:35:13 | INFO     | ========================================
+2026-03-20 02:35:13 | INFO     | [Phase1] 开始 - 基本面 + 技术分析 → 600519
+2026-03-20 02:35:13 | INFO     | [Phase1] 基本面分析师 → 600519
+2026-03-20 02:35:13 | DEBUG    | Starting new HTTP connection (1): api.waditu.com:80
+2026-03-20 02:35:13 | DEBUG    | http://api.waditu.com:80 "POST /dataapi/fina_indicator HTTP/1.1" 200 None
+2026-03-20 02:35:13 | DEBUG    | Starting new HTTP connection (1): api.waditu.com:80
+2026-03-20 02:35:13 | DEBUG    | http://api.waditu.com:80 "POST /dataapi/daily_basic HTTP/1.1" 200 None
+2026-03-20 02:35:13 | DEBUG    | Starting new HTTP connection (1): api.waditu.com:80
+2026-03-20 02:35:13 | DEBUG    | http://api.waditu.com:80 "POST /dataapi/income HTTP/1.1" 200 None
+2026-03-20 02:35:13 | DEBUG    | Starting new HTTP connection (1): api.waditu.com:80
+2026-03-20 02:35:14 | DEBUG    | http://api.waditu.com:80 "POST /dataapi/stock_basic HTTP/1.1" 200 236
+2026-03-20 02:35:14 | INFO     | [Phase1]   OK | 贵州茅台 | PE=? | ROE=?%
+2026-03-20 02:35:14 | INFO     | [Phase1] 技术分析师 → 600519
+2026-03-20 02:35:14 | DEBUG    | Starting new HTTP connection (1): api.waditu.com:80
+2026-03-20 02:35:14 | DEBUG    | http://api.waditu.com:80 "POST /dataapi/trade_cal HTTP/1.1" 200 None
+2026-03-20 02:35:14 | DEBUG    | Starting new HTTP connection (1): api.waditu.com:80
+2026-03-20 02:35:14 | DEBUG    | http://api.waditu.com:80 "POST /dataapi/daily HTTP/1.1" 200 None
+2026-03-20 02:35:14 | INFO     | [Phase1]   OK | Price=1452.87 | 混乱排列
+2026-03-20 02:35:14 | INFO     | [Phase1] 情绪分析师 → 600519
+2026-03-20 02:35:14 | DEBUG    | Starting new HTTP connection (1): api.waditu.com:80
+2026-03-20 02:35:14 | DEBUG    | http://api.waditu.com:80 "POST /dataapi/moneyflow HTTP/1.1" 200 None
+2026-03-20 02:35:14 | DEBUG    | Starting new HTTP connection (1): api.waditu.com:80
+2026-03-20 02:35:14 | DEBUG    | http://api.waditu.com:80 "POST /dataapi/huanshui_zhuang HTTP/1.1" 200 78
+2026-03-20 02:35:14 | DEBUG    | Starting new HTTP connection (1): api.waditu.com:80
+2026-03-20 02:35:14 | DEBUG    | http://api.waditu.com:80 "POST /dataapi/margin_detail HTTP/1.1" 200 None
+2026-03-20 02:35:14 | DEBUG    | Starting new HTTP connection (1): api.waditu.com:80
+2026-03-20 02:35:14 | DEBUG    | http://api.waditu.com:80 "POST /dataapi/limit_list_d HTTP/1.1" 200 207
+2026-03-20 02:35:14 | INFO     | [Phase1]   OK | 涨停0家/跌停0家
+2026-03-20 02:35:14 | INFO     | [Phase1] 新闻分析师 → 600519
+2026-03-20 02:35:14 | DEBUG    | Starting new HTTP connection (1): api.waditu.com:80
+2026-03-20 02:35:14 | DEBUG    | http://api.waditu.com:80 "POST /dataapi/anns HTTP/1.1" 200 78
+2026-03-20 02:35:15 | INFO     | [Phase1]   OK | 新闻0条
+2026-03-20 02:35:15 | INFO     | [Phase1] 完成，耗时 1.8s
+2026-03-20 02:35:15 | INFO     | [Phase2] 开始 - 辩论 + 风控 + 组合 → 600519
+2026-03-20 02:35:15 | INFO     | [Phase2] 多头研究员 → 600519
+2026-03-20 02:35:15 | INFO     | [Phase2]   OK | 多头评分=72
+2026-03-20 02:35:15 | INFO     | [Phase2] 空头研究员 → 600519
+2026-03-20 02:35:15 | INFO     | [Phase2]   OK | 空头评分=50
+2026-03-20 02:35:15 | INFO     | [Phase2] 风险管理师 → 600519
+2026-03-20 02:35:15 | INFO     | [Phase2]   OK | 风险等级=中
+2026-03-20 02:35:15 | INFO     | [Phase2] 组合经理 → 600519
+2026-03-20 02:35:15 | INFO     | [Phase2]   OK | 决策=? | 综合评分=?
+2026-03-20 02:35:15 | INFO     | [Phase2] 完成，耗时 0.0s
+2026-03-20 02:35:15 | INFO     | [Phase3] 开始 - 生成研报...
+2026-03-20 02:35:15 | INFO     | [Phase3] OK - 研报已保存: D:\openclaw_workspace\skills\multi-agent-research\reports\600519_20260320_0235.md
+2026-03-20 02:35:15 | INFO     | [Phase3] Index updated: 600519
+2026-03-20 02:35:15 | INFO     | [Phase3] 完成，耗时 0.0s
+2026-03-20 02:35:15 | INFO     | REPORT_PATH: D:\openclaw_workspace\skills\multi-agent-research\reports\600519_20260320_0235.md
+2026-03-20 02:35:15 | INFO     | [DONE] 分析完成: 600519(600519)
+2026-03-20 02:42:50 | DEBUG    | Using proactor: IocpProactor
+2026-03-20 02:42:50 | INFO     | ========================================
+2026-03-20 02:42:50 | INFO     | [START] Multi-Agent Research: 002602 002602
+2026-03-20 02:42:50 | INFO     | ========================================
+2026-03-20 02:42:50 | INFO     | [Phase1] 开始 - 基本面 + 技术分析 → 002602
+2026-03-20 02:42:50 | INFO     | [Phase1] 基本面分析师 → 002602
+2026-03-20 02:42:50 | DEBUG    | Starting new HTTP connection (1): api.waditu.com:80
+2026-03-20 02:42:50 | DEBUG    | http://api.waditu.com:80 "POST /dataapi/fina_indicator HTTP/1.1" 200 None
+2026-03-20 02:42:50 | DEBUG    | Starting new HTTP connection (1): api.waditu.com:80
+2026-03-20 02:42:50 | DEBUG    | http://api.waditu.com:80 "POST /dataapi/daily_basic HTTP/1.1" 200 None
+2026-03-20 02:42:50 | DEBUG    | Starting new HTTP connection (1): api.waditu.com:80
+2026-03-20 02:42:50 | DEBUG    | http://api.waditu.com:80 "POST /dataapi/income HTTP/1.1" 200 None
+2026-03-20 02:42:50 | DEBUG    | Starting new HTTP connection (1): api.waditu.com:80
+2026-03-20 02:42:50 | DEBUG    | http://api.waditu.com:80 "POST /dataapi/stock_basic HTTP/1.1" 200 239
+2026-03-20 02:42:50 | INFO     | [Phase1]   OK | 世纪华通 | PE=? | ROE=?%
+2026-03-20 02:42:50 | INFO     | [Phase1] 技术分析师 → 002602
+2026-03-20 02:42:50 | DEBUG    | Starting new HTTP connection (1): api.waditu.com:80
+2026-03-20 02:42:50 | DEBUG    | http://api.waditu.com:80 "POST /dataapi/trade_cal HTTP/1.1" 200 None
+2026-03-20 02:42:50 | DEBUG    | Starting new HTTP connection (1): api.waditu.com:80
+2026-03-20 02:42:50 | DEBUG    | http://api.waditu.com:80 "POST /dataapi/daily HTTP/1.1" 200 None
+2026-03-20 02:42:50 | INFO     | [Phase1]   OK | Price=16.65 | 空头排列
+2026-03-20 02:42:50 | INFO     | [Phase1] 情绪分析师 → 002602
+2026-03-20 02:42:50 | DEBUG    | Starting new HTTP connection (1): api.waditu.com:80
+2026-03-20 02:42:51 | DEBUG    | http://api.waditu.com:80 "POST /dataapi/moneyflow HTTP/1.1" 200 None
+2026-03-20 02:42:51 | DEBUG    | Starting new HTTP connection (1): api.waditu.com:80
+2026-03-20 02:42:51 | DEBUG    | http://api.waditu.com:80 "POST /dataapi/huanshui_zhuang HTTP/1.1" 200 78
+2026-03-20 02:42:51 | DEBUG    | Starting new HTTP connection (1): api.waditu.com:80
+2026-03-20 02:42:51 | DEBUG    | http://api.waditu.com:80 "POST /dataapi/margin_detail HTTP/1.1" 200 None
+2026-03-20 02:42:51 | DEBUG    | Starting new HTTP connection (1): api.waditu.com:80
+2026-03-20 02:42:51 | DEBUG    | http://api.waditu.com:80 "POST /dataapi/limit_list_d HTTP/1.1" 200 210
+2026-03-20 02:42:51 | INFO     | [Phase1]   OK | 涨停0家/跌停0家
+2026-03-20 02:42:51 | INFO     | [Phase1] 新闻分析师 → 002602
+2026-03-20 02:42:51 | DEBUG    | Starting new HTTP connection (1): api.waditu.com:80
+2026-03-20 02:42:51 | DEBUG    | http://api.waditu.com:80 "POST /dataapi/anns HTTP/1.1" 200 78
+2026-03-20 02:42:52 | INFO     | [Phase1]   OK | 新闻0条
+2026-03-20 02:42:52 | INFO     | [Phase1] 完成，耗时 2.0s
+2026-03-20 02:42:52 | INFO     | [Phase2] 开始 - 辩论 + 风控 + 组合 → 002602
+2026-03-20 02:42:52 | INFO     | [Phase2] 多头研究员 → 002602
+2026-03-20 02:42:52 | INFO     | [Phase2]   OK | 多头评分=82
+2026-03-20 02:42:52 | INFO     | [Phase2] 空头研究员 → 002602
+2026-03-20 02:42:52 | INFO     | [Phase2]   OK | 空头评分=65
+2026-03-20 02:42:52 | INFO     | [Phase2] 风险管理师 → 002602
+2026-03-20 02:42:52 | INFO     | [Phase2]   OK | 风险等级=高
+2026-03-20 02:42:52 | INFO     | [Phase2] 组合经理 → 002602
+2026-03-20 02:42:52 | INFO     | [Phase2]   OK | 决策=? | 综合评分=?
+2026-03-20 02:42:52 | INFO     | [Phase2] 完成，耗时 0.0s
+2026-03-20 02:42:52 | INFO     | [Phase3] 开始 - 生成研报...
+2026-03-20 02:42:52 | INFO     | [Phase3] OK - 研报已保存: D:\openclaw_workspace\skills\multi-agent-research\reports\002602_20260320_0242.md
+2026-03-20 02:42:52 | INFO     | [Phase3] Index updated: 002602
+2026-03-20 02:42:52 | INFO     | [Phase3] 完成，耗时 0.0s
+2026-03-20 02:42:52 | INFO     | REPORT_PATH: D:\openclaw_workspace\skills\multi-agent-research\reports\002602_20260320_0242.md
+2026-03-20 02:42:52 | INFO     | [DONE] 分析完成: 002602(002602)
+2026-03-20 02:45:34 | DEBUG    | Using proactor: IocpProactor
+2026-03-20 02:45:34 | INFO     | ========================================
+2026-03-20 02:45:34 | INFO     | [START] Multi-Agent Research: 002602 002602
+2026-03-20 02:45:34 | INFO     | ========================================
+2026-03-20 02:45:34 | INFO     | [Phase1] 开始 - 基本面 + 技术分析 → 002602
+2026-03-20 02:45:34 | INFO     | [Phase1] 基本面分析师 → 002602
+2026-03-20 02:45:34 | DEBUG    | Starting new HTTP connection (1): api.waditu.com:80
+2026-03-20 02:45:34 | DEBUG    | http://api.waditu.com:80 "POST /dataapi/fina_indicator HTTP/1.1" 200 None
+2026-03-20 02:45:34 | DEBUG    | Starting new HTTP connection (1): api.waditu.com:80
+2026-03-20 02:45:34 | DEBUG    | http://api.waditu.com:80 "POST /dataapi/daily_basic HTTP/1.1" 200 None
+2026-03-20 02:45:34 | DEBUG    | Starting new HTTP connection (1): api.waditu.com:80
+2026-03-20 02:45:34 | DEBUG    | http://api.waditu.com:80 "POST /dataapi/income HTTP/1.1" 200 None
+2026-03-20 02:45:34 | DEBUG    | Starting new HTTP connection (1): api.waditu.com:80
+2026-03-20 02:45:34 | DEBUG    | http://api.waditu.com:80 "POST /dataapi/stock_basic HTTP/1.1" 200 239
+2026-03-20 02:45:34 | INFO     | [Phase1]   OK | 世纪华通 | PE=? | ROE=?%
+2026-03-20 02:45:34 | INFO     | [Phase1] 技术分析师 → 002602
+2026-03-20 02:45:34 | DEBUG    | Starting new HTTP connection (1): api.waditu.com:80
+2026-03-20 02:45:34 | DEBUG    | http://api.waditu.com:80 "POST /dataapi/trade_cal HTTP/1.1" 200 None
+2026-03-20 02:45:34 | DEBUG    | Starting new HTTP connection (1): api.waditu.com:80
+2026-03-20 02:45:35 | DEBUG    | http://api.waditu.com:80 "POST /dataapi/daily HTTP/1.1" 200 None
+2026-03-20 02:45:35 | INFO     | [Phase1]   OK | Price=16.65 | 空头排列
+2026-03-20 02:45:35 | INFO     | [Phase1] 情绪分析师 → 002602
+2026-03-20 02:45:35 | DEBUG    | Starting new HTTP connection (1): api.waditu.com:80
+2026-03-20 02:45:35 | DEBUG    | http://api.waditu.com:80 "POST /dataapi/moneyflow HTTP/1.1" 200 None
+2026-03-20 02:45:35 | DEBUG    | Starting new HTTP connection (1): api.waditu.com:80
+2026-03-20 02:45:35 | DEBUG    | http://api.waditu.com:80 "POST /dataapi/huanshui_zhuang HTTP/1.1" 200 78
+2026-03-20 02:45:35 | DEBUG    | Starting new HTTP connection (1): api.waditu.com:80
+2026-03-20 02:45:35 | DEBUG    | http://api.waditu.com:80 "POST /dataapi/margin_detail HTTP/1.1" 200 None
+2026-03-20 02:45:35 | DEBUG    | Starting new HTTP connection (1): api.waditu.com:80
+2026-03-20 02:45:35 | DEBUG    | http://api.waditu.com:80 "POST /dataapi/limit_list_d HTTP/1.1" 200 210
+2026-03-20 02:45:35 | INFO     | [Phase1]   OK | 涨停0家/跌停0家
+2026-03-20 02:45:35 | INFO     | [Phase1] 新闻分析师 → 002602
+2026-03-20 02:45:35 | DEBUG    | Starting new HTTP connection (1): api.waditu.com:80
+2026-03-20 02:45:35 | DEBUG    | http://api.waditu.com:80 "POST /dataapi/anns HTTP/1.1" 200 78
+2026-03-20 02:45:36 | INFO     | [Phase1]   OK | 新闻0条
+2026-03-20 02:45:36 | INFO     | [Phase1] 完成，耗时 1.8s
+2026-03-20 02:45:36 | INFO     | [Phase2] 开始 - 辩论 + 风控 + 组合 → 002602
+2026-03-20 02:45:36 | INFO     | [Phase2] 多头研究员 → 002602
+2026-03-20 02:45:36 | INFO     | [Phase2]   OK | 多头评分=82
+2026-03-20 02:45:36 | INFO     | [Phase2] 空头研究员 → 002602
+2026-03-20 02:45:36 | INFO     | [Phase2]   OK | 空头评分=65
+2026-03-20 02:45:36 | INFO     | [Phase2] 风险管理师 → 002602
+2026-03-20 02:45:36 | INFO     | [Phase2]   OK | 风险等级=高
+2026-03-20 02:45:36 | INFO     | [Phase2] 组合经理 → 002602
+2026-03-20 02:45:36 | INFO     | [Phase2]   OK | 决策=? | 综合评分=?
+2026-03-20 02:45:36 | INFO     | [Phase2] 完成，耗时 0.0s
+2026-03-20 02:45:36 | INFO     | [Phase3] 开始 - 生成研报...
+2026-03-20 02:45:36 | INFO     | [Phase3] OK - 研报已保存: D:\openclaw_workspace\skills\multi-agent-research\reports\002602_20260320_0245.md
+2026-03-20 02:45:36 | INFO     | [Phase3] Index updated: 002602
+2026-03-20 02:45:36 | INFO     | [Phase3] 完成，耗时 0.0s
+2026-03-20 02:45:36 | INFO     | REPORT_PATH: D:\openclaw_workspace\skills\multi-agent-research\reports\002602_20260320_0245.md
+2026-03-20 02:45:36 | INFO     | [DONE] 分析完成: 002602(002602)
+2026-03-20 03:33:20 | DEBUG    | Using proactor: IocpProactor
+2026-03-20 03:33:20 | INFO     | ========================================
+2026-03-20 03:33:20 | INFO     | [START] Multi-Agent Research: 002602 002602
+2026-03-20 03:33:20 | INFO     | ========================================
+2026-03-20 03:33:20 | INFO     | [Phase1] 开始 - 基本面 + 技术分析 → 002602
+2026-03-20 03:33:20 | INFO     | [Phase1] 基本面分析师 → 002602
+2026-03-20 03:33:20 | DEBUG    | Starting new HTTP connection (1): api.waditu.com:80
+2026-03-20 03:33:20 | DEBUG    | http://api.waditu.com:80 "POST /dataapi/fina_indicator HTTP/1.1" 200 None
+2026-03-20 03:33:20 | DEBUG    | Starting new HTTP connection (1): api.waditu.com:80
+2026-03-20 03:33:20 | DEBUG    | http://api.waditu.com:80 "POST /dataapi/daily_basic HTTP/1.1" 200 None
+2026-03-20 03:33:20 | DEBUG    | Starting new HTTP connection (1): api.waditu.com:80
+2026-03-20 03:33:20 | DEBUG    | http://api.waditu.com:80 "POST /dataapi/income HTTP/1.1" 200 None
+2026-03-20 03:33:20 | DEBUG    | Starting new HTTP connection (1): api.waditu.com:80
+2026-03-20 03:33:20 | DEBUG    | http://api.waditu.com:80 "POST /dataapi/stock_basic HTTP/1.1" 200 239
+2026-03-20 03:33:21 | INFO     | [Phase1]   OK | 世纪华通 | PE=? | ROE=?%
+2026-03-20 03:33:21 | INFO     | [Phase1] 技术分析师 → 002602
+2026-03-20 03:33:21 | DEBUG    | Starting new HTTP connection (1): api.waditu.com:80
+2026-03-20 03:33:21 | DEBUG    | http://api.waditu.com:80 "POST /dataapi/trade_cal HTTP/1.1" 200 None
+2026-03-20 03:33:21 | DEBUG    | Starting new HTTP connection (1): api.waditu.com:80
+2026-03-20 03:33:21 | DEBUG    | http://api.waditu.com:80 "POST /dataapi/daily HTTP/1.1" 200 None
+2026-03-20 03:33:21 | INFO     | [Phase1]   OK | Price=16.65 | 空头排列
+2026-03-20 03:33:21 | INFO     | [Phase1] 情绪分析师 → 002602
+2026-03-20 03:33:21 | DEBUG    | Starting new HTTP connection (1): api.waditu.com:80
+2026-03-20 03:33:21 | DEBUG    | http://api.waditu.com:80 "POST /dataapi/moneyflow HTTP/1.1" 200 None
+2026-03-20 03:33:21 | DEBUG    | Starting new HTTP connection (1): api.waditu.com:80
+2026-03-20 03:33:21 | DEBUG    | http://api.waditu.com:80 "POST /dataapi/huanshui_zhuang HTTP/1.1" 200 78
+2026-03-20 03:33:21 | DEBUG    | Starting new HTTP connection (1): api.waditu.com:80
+2026-03-20 03:33:21 | DEBUG    | http://api.waditu.com:80 "POST /dataapi/margin_detail HTTP/1.1" 200 None
+2026-03-20 03:33:21 | DEBUG    | Starting new HTTP connection (1): api.waditu.com:80
+2026-03-20 03:33:21 | DEBUG    | http://api.waditu.com:80 "POST /dataapi/limit_list_d HTTP/1.1" 200 210
+2026-03-20 03:33:21 | INFO     | [Phase1]   OK | 涨停0家/跌停0家
+2026-03-20 03:33:21 | INFO     | [Phase1] 新闻分析师 → 002602
+2026-03-20 03:33:21 | DEBUG    | Starting new HTTP connection (1): api.waditu.com:80
+2026-03-20 03:33:21 | DEBUG    | http://api.waditu.com:80 "POST /dataapi/anns HTTP/1.1" 200 78
+2026-03-20 03:33:22 | INFO     | [Phase1]   OK | 新闻0条
+2026-03-20 03:33:22 | INFO     | [Phase1] 完成，耗时 1.7s
+2026-03-20 03:33:22 | INFO     | [Phase2] 开始 - 辩论 + 风控 + 组合 → 002602
+2026-03-20 03:33:22 | INFO     | [Phase2] 多头研究员 → 002602
+2026-03-20 03:33:22 | INFO     | [Phase2]   OK | 多头评分=82
+2026-03-20 03:33:22 | INFO     | [Phase2] 空头研究员 → 002602
+2026-03-20 03:33:22 | INFO     | [Phase2]   OK | 空头评分=65
+2026-03-20 03:33:22 | INFO     | [Phase2] 风险管理师 → 002602
+2026-03-20 03:33:22 | INFO     | [Phase2]   OK | 风险等级=高
+2026-03-20 03:33:22 | INFO     | [Phase2] 组合经理 → 002602
+2026-03-20 03:33:22 | INFO     | [Phase2]   OK | 决策=? | 综合评分=?
+2026-03-20 03:33:22 | INFO     | [Phase2] 完成，耗时 0.0s
+2026-03-20 03:33:22 | INFO     | [Phase3] 开始 - 生成研报...
+2026-03-20 03:33:22 | INFO     | [Phase3] OK - 研报已保存: D:\openclaw_workspace\skills\multi-agent-research\reports\002602_20260320_0333.md
+2026-03-20 03:33:22 | INFO     | [Phase3] Index updated: 002602
+2026-03-20 03:33:22 | INFO     | [Phase3] 完成，耗时 0.0s
+2026-03-20 03:33:22 | INFO     | REPORT_PATH: D:\openclaw_workspace\skills\multi-agent-research\reports\002602_20260320_0333.md
+2026-03-20 03:33:22 | INFO     | [DONE] 分析完成: 002602(002602)
+2026-03-20 03:40:07 | DEBUG    | Using proactor: IocpProactor
+2026-03-20 03:40:07 | INFO     | ========================================
+2026-03-20 03:40:07 | INFO     | [START] Multi-Agent Research: 002602 002602
+2026-03-20 03:40:07 | INFO     | ========================================
+2026-03-20 03:40:07 | INFO     | [Phase1] 开始 - 基本面 + 技术分析 → 002602
+2026-03-20 03:40:07 | INFO     | [Phase1] 基本面分析师 → 002602
+2026-03-20 03:40:07 | DEBUG    | Starting new HTTP connection (1): api.waditu.com:80
+2026-03-20 03:40:07 | DEBUG    | http://api.waditu.com:80 "POST /dataapi/fina_indicator HTTP/1.1" 200 None
+2026-03-20 03:40:07 | DEBUG    | Starting new HTTP connection (1): api.waditu.com:80
+2026-03-20 03:40:07 | DEBUG    | http://api.waditu.com:80 "POST /dataapi/daily_basic HTTP/1.1" 200 None
+2026-03-20 03:40:07 | DEBUG    | Starting new HTTP connection (1): api.waditu.com:80
+2026-03-20 03:40:07 | DEBUG    | http://api.waditu.com:80 "POST /dataapi/income HTTP/1.1" 200 None
+2026-03-20 03:40:07 | DEBUG    | Starting new HTTP connection (1): api.waditu.com:80
+2026-03-20 03:40:07 | DEBUG    | http://api.waditu.com:80 "POST /dataapi/stock_basic HTTP/1.1" 200 239
+2026-03-20 03:40:07 | INFO     | [Phase1]   OK | 世纪华通 | PE=? | ROE=?%
+2026-03-20 03:40:07 | INFO     | [Phase1] 技术分析师 → 002602
+2026-03-20 03:40:07 | DEBUG    | Starting new HTTP connection (1): api.waditu.com:80
+2026-03-20 03:40:07 | DEBUG    | http://api.waditu.com:80 "POST /dataapi/trade_cal HTTP/1.1" 200 None
+2026-03-20 03:40:07 | DEBUG    | Starting new HTTP connection (1): api.waditu.com:80
+2026-03-20 03:40:07 | DEBUG    | http://api.waditu.com:80 "POST /dataapi/daily HTTP/1.1" 200 None
+2026-03-20 03:40:07 | INFO     | [Phase1]   OK | Price=16.65 | 空头排列
+2026-03-20 03:40:07 | INFO     | [Phase1] 情绪分析师 → 002602
+2026-03-20 03:40:07 | DEBUG    | Starting new HTTP connection (1): api.waditu.com:80
+2026-03-20 03:40:07 | DEBUG    | http://api.waditu.com:80 "POST /dataapi/moneyflow HTTP/1.1" 200 None
+2026-03-20 03:40:07 | DEBUG    | Starting new HTTP connection (1): api.waditu.com:80
+2026-03-20 03:40:07 | DEBUG    | http://api.waditu.com:80 "POST /dataapi/huanshui_zhuang HTTP/1.1" 200 78
+2026-03-20 03:40:07 | DEBUG    | Starting new HTTP connection (1): api.waditu.com:80
+2026-03-20 03:40:07 | DEBUG    | http://api.waditu.com:80 "POST /dataapi/margin_detail HTTP/1.1" 200 None
+2026-03-20 03:40:07 | DEBUG    | Starting new HTTP connection (1): api.waditu.com:80
+2026-03-20 03:40:08 | DEBUG    | http://api.waditu.com:80 "POST /dataapi/limit_list_d HTTP/1.1" 200 207
+2026-03-20 03:40:08 | INFO     | [Phase1]   OK | 涨停0家/跌停0家
+2026-03-20 03:40:08 | INFO     | [Phase1] 新闻分析师 → 002602
+2026-03-20 03:40:08 | DEBUG    | Starting new HTTP connection (1): api.waditu.com:80
+2026-03-20 03:40:08 | DEBUG    | http://api.waditu.com:80 "POST /dataapi/anns HTTP/1.1" 200 78
+2026-03-20 03:40:09 | INFO     | [Phase1]   OK | 新闻0条
+2026-03-20 03:40:09 | INFO     | [Phase1] 完成，耗时 2.2s
+2026-03-20 03:40:09 | INFO     | [Phase2] 开始 - 辩论 + 风控 + 组合 → 002602
+2026-03-20 03:40:09 | INFO     | [Phase2] 多头研究员 → 002602
+2026-03-20 03:40:09 | INFO     | [Phase2]   OK | 多头评分=82
+2026-03-20 03:40:09 | INFO     | [Phase2] 空头研究员 → 002602
+2026-03-20 03:40:09 | INFO     | [Phase2]   OK | 空头评分=65
+2026-03-20 03:40:09 | INFO     | [Phase2] 风险管理师 → 002602
+2026-03-20 03:40:09 | INFO     | [Phase2]   OK | 风险等级=高
+2026-03-20 03:40:09 | INFO     | [Phase2] 组合经理 → 002602
+2026-03-20 03:40:09 | INFO     | [Phase2]   OK | 决策=? | 综合评分=?
+2026-03-20 03:40:09 | INFO     | [Phase2] 完成，耗时 0.0s
+2026-03-20 03:40:09 | INFO     | [Phase3] 开始 - 生成研报...
+2026-03-20 03:40:09 | INFO     | [Phase3] OK - 研报已保存: D:\openclaw_workspace\skills\multi-agent-research\reports\002602_20260320_0340.md
+2026-03-20 03:40:09 | INFO     | [Phase3] Index updated: 002602
+2026-03-20 03:40:09 | INFO     | [Phase3] 完成，耗时 0.0s
+2026-03-20 03:40:09 | INFO     | REPORT_PATH: D:\openclaw_workspace\skills\multi-agent-research\reports\002602_20260320_0340.md
+2026-03-20 03:40:09 | INFO     | [DONE] 分析完成: 002602(002602)
+2026-03-20 03:44:55 | DEBUG    | Using proactor: IocpProactor
+2026-03-20 03:44:55 | INFO     | ========================================
+2026-03-20 03:44:55 | INFO     | [START] Multi-Agent Research: 002602 002602
+2026-03-20 03:44:55 | INFO     | ========================================
+2026-03-20 03:44:55 | INFO     | [Phase1] 开始 - 基本面 + 技术分析 → 002602
+2026-03-20 03:44:55 | INFO     | [Phase1] 基本面分析师 → 002602
+2026-03-20 03:44:55 | DEBUG    | Starting new HTTP connection (1): api.waditu.com:80
+2026-03-20 03:44:55 | DEBUG    | http://api.waditu.com:80 "POST /dataapi/fina_indicator HTTP/1.1" 200 None
+2026-03-20 03:44:55 | DEBUG    | Starting new HTTP connection (1): api.waditu.com:80
+2026-03-20 03:44:55 | DEBUG    | http://api.waditu.com:80 "POST /dataapi/daily_basic HTTP/1.1" 200 None
+2026-03-20 03:44:55 | DEBUG    | Starting new HTTP connection (1): api.waditu.com:80
+2026-03-20 03:44:56 | DEBUG    | http://api.waditu.com:80 "POST /dataapi/income HTTP/1.1" 200 None
+2026-03-20 03:44:56 | DEBUG    | Starting new HTTP connection (1): api.waditu.com:80
+2026-03-20 03:44:56 | DEBUG    | http://api.waditu.com:80 "POST /dataapi/stock_basic HTTP/1.1" 200 239
+2026-03-20 03:44:56 | INFO     | [Phase1]   OK | 世纪华通 | PE=? | ROE=?%
+2026-03-20 03:44:56 | INFO     | [Phase1] 技术分析师 → 002602
+2026-03-20 03:44:56 | DEBUG    | Starting new HTTP connection (1): api.waditu.com:80
+2026-03-20 03:44:56 | DEBUG    | http://api.waditu.com:80 "POST /dataapi/trade_cal HTTP/1.1" 200 None
+2026-03-20 03:44:56 | DEBUG    | Starting new HTTP connection (1): api.waditu.com:80
+2026-03-20 03:44:56 | DEBUG    | http://api.waditu.com:80 "POST /dataapi/daily HTTP/1.1" 200 None
+2026-03-20 03:44:56 | INFO     | [Phase1]   OK | Price=16.65 | 空头排列
+2026-03-20 03:44:56 | INFO     | [Phase1] 情绪分析师 → 002602
+2026-03-20 03:44:56 | DEBUG    | Starting new HTTP connection (1): api.waditu.com:80
+2026-03-20 03:44:56 | DEBUG    | http://api.waditu.com:80 "POST /dataapi/moneyflow HTTP/1.1" 200 None
+2026-03-20 03:44:56 | DEBUG    | Starting new HTTP connection (1): api.waditu.com:80
+2026-03-20 03:44:56 | DEBUG    | http://api.waditu.com:80 "POST /dataapi/huanshui_zhuang HTTP/1.1" 200 78
+2026-03-20 03:44:56 | DEBUG    | Starting new HTTP connection (1): api.waditu.com:80
+2026-03-20 03:44:56 | DEBUG    | http://api.waditu.com:80 "POST /dataapi/margin_detail HTTP/1.1" 200 None
+2026-03-20 03:44:56 | DEBUG    | Starting new HTTP connection (1): api.waditu.com:80
+2026-03-20 03:44:56 | DEBUG    | http://api.waditu.com:80 "POST /dataapi/limit_list_d HTTP/1.1" 200 210
+2026-03-20 03:44:56 | INFO     | [Phase1]   OK | 涨停0家/跌停0家
+2026-03-20 03:44:56 | INFO     | [Phase1] 新闻分析师 → 002602
+2026-03-20 03:44:56 | DEBUG    | Starting new HTTP connection (1): api.waditu.com:80
+2026-03-20 03:44:56 | DEBUG    | http://api.waditu.com:80 "POST /dataapi/anns HTTP/1.1" 200 78
+2026-03-20 03:44:58 | INFO     | [Phase1]   OK | 新闻0条
+2026-03-20 03:44:58 | INFO     | [Phase1] 完成，耗时 2.8s
+2026-03-20 03:44:58 | INFO     | [Phase2] 开始 - 辩论 + 风控 + 组合 → 002602
+2026-03-20 03:44:58 | INFO     | [Phase2] 多头研究员 → 002602
+2026-03-20 03:44:58 | INFO     | [Phase2]   OK | 多头评分=82
+2026-03-20 03:44:58 | INFO     | [Phase2] 空头研究员 → 002602
+2026-03-20 03:44:58 | INFO     | [Phase2]   OK | 空头评分=65
+2026-03-20 03:44:58 | INFO     | [Phase2] 风险管理师 → 002602
+2026-03-20 03:44:58 | INFO     | [Phase2]   OK | 风险等级=高
+2026-03-20 03:44:58 | INFO     | [Phase2] 组合经理 → 002602
+2026-03-20 03:44:58 | INFO     | [Phase2]   OK | 决策=? | 综合评分=?
+2026-03-20 03:44:58 | INFO     | [Phase2] 完成，耗时 0.0s
+2026-03-20 03:44:58 | INFO     | [Phase3] 开始 - 生成研报...
+2026-03-20 03:44:58 | INFO     | [Phase3] OK - 研报已保存: D:\openclaw_workspace\skills\multi-agent-research\reports\002602_20260320_0344.md
+2026-03-20 03:44:58 | INFO     | [Phase3] Index updated: 002602
+2026-03-20 03:44:58 | INFO     | [Phase3] 完成，耗时 0.0s
+2026-03-20 03:44:58 | INFO     | REPORT_PATH: D:\openclaw_workspace\skills\multi-agent-research\reports\002602_20260320_0344.md
+2026-03-20 03:44:58 | INFO     | [DONE] 分析完成: 002602(002602)
+2026-03-20 03:52:44 | DEBUG    | Using proactor: IocpProactor
+2026-03-20 03:52:44 | INFO     | ========================================
+2026-03-20 03:52:44 | INFO     | [START] Multi-Agent Research: 002602 002602
+2026-03-20 03:52:44 | INFO     | ========================================
+2026-03-20 03:52:44 | INFO     | [Phase1] 开始 - 基本面 + 技术分析 → 002602
+2026-03-20 03:52:44 | INFO     | [Phase1] 基本面分析师 → 002602
+2026-03-20 03:52:44 | DEBUG    | Starting new HTTP connection (1): api.waditu.com:80
+2026-03-20 03:52:44 | DEBUG    | http://api.waditu.com:80 "POST /dataapi/fina_indicator HTTP/1.1" 200 None
+2026-03-20 03:52:44 | DEBUG    | Starting new HTTP connection (1): api.waditu.com:80
+2026-03-20 03:52:44 | DEBUG    | http://api.waditu.com:80 "POST /dataapi/daily_basic HTTP/1.1" 200 None
+2026-03-20 03:52:44 | DEBUG    | Starting new HTTP connection (1): api.waditu.com:80
+2026-03-20 03:52:44 | DEBUG    | http://api.waditu.com:80 "POST /dataapi/income HTTP/1.1" 200 None
+2026-03-20 03:52:44 | DEBUG    | Starting new HTTP connection (1): api.waditu.com:80
+2026-03-20 03:52:44 | DEBUG    | http://api.waditu.com:80 "POST /dataapi/stock_basic HTTP/1.1" 200 239
+2026-03-20 03:52:44 | INFO     | [Phase1]   OK | 世纪华通 | PE=? | ROE=?%
+2026-03-20 03:52:44 | INFO     | [Phase1] 技术分析师 → 002602
+2026-03-20 03:52:44 | DEBUG    | Starting new HTTP connection (1): api.waditu.com:80
+2026-03-20 03:52:44 | DEBUG    | http://api.waditu.com:80 "POST /dataapi/trade_cal HTTP/1.1" 200 None
+2026-03-20 03:52:44 | DEBUG    | Starting new HTTP connection (1): api.waditu.com:80
+2026-03-20 03:52:44 | DEBUG    | http://api.waditu.com:80 "POST /dataapi/daily HTTP/1.1" 200 None
+2026-03-20 03:52:44 | INFO     | [Phase1]   OK | Price=16.65 | 空头排列
+2026-03-20 03:52:44 | INFO     | [Phase1] 情绪分析师 → 002602
+2026-03-20 03:52:44 | DEBUG    | Starting new HTTP connection (1): api.waditu.com:80
+2026-03-20 03:52:45 | DEBUG    | http://api.waditu.com:80 "POST /dataapi/moneyflow HTTP/1.1" 200 None
+2026-03-20 03:52:45 | DEBUG    | Starting new HTTP connection (1): api.waditu.com:80
+2026-03-20 03:52:45 | DEBUG    | http://api.waditu.com:80 "POST /dataapi/huanshui_zhuang HTTP/1.1" 200 78
+2026-03-20 03:52:45 | DEBUG    | Starting new HTTP connection (1): api.waditu.com:80
+2026-03-20 03:52:45 | DEBUG    | http://api.waditu.com:80 "POST /dataapi/margin_detail HTTP/1.1" 200 None
+2026-03-20 03:52:45 | DEBUG    | Starting new HTTP connection (1): api.waditu.com:80
+2026-03-20 03:52:45 | DEBUG    | http://api.waditu.com:80 "POST /dataapi/limit_list_d HTTP/1.1" 200 210
+2026-03-20 03:52:45 | INFO     | [Phase1]   OK | 涨停0家/跌停0家
+2026-03-20 03:52:45 | INFO     | [Phase1] 新闻分析师 → 002602
+2026-03-20 03:52:45 | DEBUG    | Starting new HTTP connection (1): api.waditu.com:80
+2026-03-20 03:52:45 | DEBUG    | http://api.waditu.com:80 "POST /dataapi/anns HTTP/1.1" 200 78
+2026-03-20 03:52:46 | INFO     | [Phase1]   OK | 新闻0条
+2026-03-20 03:52:46 | INFO     | [Phase1] 完成，耗时 1.9s
+2026-03-20 03:52:46 | INFO     | [Phase2] 开始 - 辩论 + 风控 + 组合 → 002602
+2026-03-20 03:52:46 | INFO     | [Phase2] 多头研究员 → 002602
+2026-03-20 03:52:46 | INFO     | [Phase2]   OK | 多头评分=82
+2026-03-20 03:52:46 | INFO     | [Phase2] 空头研究员 → 002602
+2026-03-20 03:52:46 | INFO     | [Phase2]   OK | 空头评分=65
+2026-03-20 03:52:46 | INFO     | [Phase2] 风险管理师 → 002602
+2026-03-20 03:52:46 | INFO     | [Phase2]   OK | 风险等级=高
+2026-03-20 03:52:46 | INFO     | [Phase2] 组合经理 → 002602
+2026-03-20 03:52:46 | INFO     | [Phase2]   OK | 决策=? | 综合评分=?
+2026-03-20 03:52:46 | INFO     | [Phase2] 完成，耗时 0.0s
+2026-03-20 03:52:46 | INFO     | [Phase3] 开始 - 生成研报...
+2026-03-20 03:52:46 | INFO     | [Phase3] OK - 研报已保存: D:\openclaw_workspace\skills\multi-agent-research\reports\002602_20260320_0352.md
+2026-03-20 03:52:46 | INFO     | [Phase3] Index updated: 002602
+2026-03-20 03:52:46 | INFO     | [Phase3] 完成，耗时 0.0s
+2026-03-20 03:52:46 | INFO     | REPORT_PATH: D:\openclaw_workspace\skills\multi-agent-research\reports\002602_20260320_0352.md
+2026-03-20 03:52:46 | INFO     | [DONE] 分析完成: 002602(002602)
+2026-03-20 03:53:32 | DEBUG    | Using proactor: IocpProactor
+2026-03-20 03:53:32 | INFO     | ========================================
+2026-03-20 03:53:32 | INFO     | [START] Multi-Agent Research: 002602 002602
+2026-03-20 03:53:32 | INFO     | ========================================
+2026-03-20 03:53:32 | INFO     | [Phase1] 开始 - 基本面 + 技术分析 → 002602
+2026-03-20 03:53:32 | INFO     | [Phase1] 基本面分析师 → 002602
+2026-03-20 03:53:32 | DEBUG    | Starting new HTTP connection (1): api.waditu.com:80
+2026-03-20 03:53:32 | DEBUG    | http://api.waditu.com:80 "POST /dataapi/fina_indicator HTTP/1.1" 200 None
+2026-03-20 03:53:32 | DEBUG    | Starting new HTTP connection (1): api.waditu.com:80
+2026-03-20 03:53:32 | DEBUG    | http://api.waditu.com:80 "POST /dataapi/daily_basic HTTP/1.1" 200 None
+2026-03-20 03:53:32 | DEBUG    | Starting new HTTP connection (1): api.waditu.com:80
+2026-03-20 03:53:32 | DEBUG    | http://api.waditu.com:80 "POST /dataapi/income HTTP/1.1" 200 None
+2026-03-20 03:53:32 | DEBUG    | Starting new HTTP connection (1): api.waditu.com:80
+2026-03-20 03:53:33 | DEBUG    | http://api.waditu.com:80 "POST /dataapi/stock_basic HTTP/1.1" 200 239
+2026-03-20 03:53:33 | INFO     | [Phase1]   OK | 世纪华通 | PE=? | ROE=?%
+2026-03-20 03:53:33 | INFO     | [Phase1] 技术分析师 → 002602
+2026-03-20 03:53:33 | DEBUG    | Starting new HTTP connection (1): api.waditu.com:80
+2026-03-20 03:53:33 | DEBUG    | http://api.waditu.com:80 "POST /dataapi/trade_cal HTTP/1.1" 200 None
+2026-03-20 03:53:33 | DEBUG    | Starting new HTTP connection (1): api.waditu.com:80
+2026-03-20 03:53:33 | DEBUG    | http://api.waditu.com:80 "POST /dataapi/daily HTTP/1.1" 200 None
+2026-03-20 03:53:33 | INFO     | [Phase1]   OK | Price=16.65 | 空头排列
+2026-03-20 03:53:33 | INFO     | [Phase1] 情绪分析师 → 002602
+2026-03-20 03:53:33 | DEBUG    | Starting new HTTP connection (1): api.waditu.com:80
+2026-03-20 03:53:33 | DEBUG    | http://api.waditu.com:80 "POST /dataapi/moneyflow HTTP/1.1" 200 None
+2026-03-20 03:53:33 | DEBUG    | Starting new HTTP connection (1): api.waditu.com:80
+2026-03-20 03:53:33 | DEBUG    | http://api.waditu.com:80 "POST /dataapi/huanshui_zhuang HTTP/1.1" 200 78
+2026-03-20 03:53:33 | DEBUG    | Starting new HTTP connection (1): api.waditu.com:80
+2026-03-20 03:53:33 | DEBUG    | http://api.waditu.com:80 "POST /dataapi/margin_detail HTTP/1.1" 200 None
+2026-03-20 03:53:33 | DEBUG    | Starting new HTTP connection (1): api.waditu.com:80
+2026-03-20 03:53:33 | DEBUG    | http://api.waditu.com:80 "POST /dataapi/limit_list_d HTTP/1.1" 200 210
+2026-03-20 03:53:33 | INFO     | [Phase1]   OK | 涨停0家/跌停0家
+2026-03-20 03:53:33 | INFO     | [Phase1] 新闻分析师 → 002602
+2026-03-20 03:53:33 | DEBUG    | Starting new HTTP connection (1): api.waditu.com:80
+2026-03-20 03:53:33 | DEBUG    | http://api.waditu.com:80 "POST /dataapi/anns HTTP/1.1" 200 78
+2026-03-20 03:53:34 | INFO     | [Phase1]   OK | 新闻0条
+2026-03-20 03:53:34 | INFO     | [Phase1] 完成，耗时 2.3s
+2026-03-20 03:53:34 | INFO     | [Phase2] 开始 - 辩论 + 风控 + 组合 → 002602
+2026-03-20 03:53:34 | INFO     | [Phase2] 多头研究员 → 002602
+2026-03-20 03:53:34 | INFO     | [Phase2]   OK | 多头评分=82
+2026-03-20 03:53:34 | INFO     | [Phase2] 空头研究员 → 002602
+2026-03-20 03:53:34 | INFO     | [Phase2]   OK | 空头评分=65
+2026-03-20 03:53:34 | INFO     | [Phase2] 风险管理师 → 002602
+2026-03-20 03:53:34 | INFO     | [Phase2]   OK | 风险等级=高
+2026-03-20 03:53:34 | INFO     | [Phase2] 组合经理 → 002602
+2026-03-20 03:53:34 | INFO     | [Phase2]   OK | 决策=? | 综合评分=?
+2026-03-20 03:53:34 | INFO     | [Phase2] 完成，耗时 0.0s
+2026-03-20 03:53:34 | INFO     | [Phase3] 开始 - 生成研报...
+2026-03-20 03:53:34 | INFO     | [Phase3] OK - 研报已保存: D:\openclaw_workspace\skills\multi-agent-research\reports\002602_20260320_0353.md
+2026-03-20 03:53:34 | INFO     | [Phase3] Index updated: 002602
+2026-03-20 03:53:34 | INFO     | [Phase3] 完成，耗时 0.0s
+2026-03-20 03:53:34 | INFO     | REPORT_PATH: D:\openclaw_workspace\skills\multi-agent-research\reports\002602_20260320_0353.md
+2026-03-20 03:53:34 | INFO     | [DONE] 分析完成: 002602(002602)
+2026-03-20 04:07:53 | DEBUG    | Using proactor: IocpProactor
+2026-03-20 04:07:53 | INFO     | ========================================
+2026-03-20 04:07:53 | INFO     | [START] Multi-Agent Research: 002602 002602
+2026-03-20 04:07:53 | INFO     | ========================================
+2026-03-20 04:07:53 | INFO     | [Phase1] 开始 - 基本面 + 技术分析 → 002602
+2026-03-20 04:07:53 | INFO     | [Phase1] 基本面分析师 → 002602
+2026-03-20 04:07:53 | DEBUG    | Starting new HTTP connection (1): api.waditu.com:80
+2026-03-20 04:07:53 | DEBUG    | http://api.waditu.com:80 "POST /dataapi/fina_indicator HTTP/1.1" 200 None
+2026-03-20 04:07:53 | DEBUG    | Starting new HTTP connection (1): api.waditu.com:80
+2026-03-20 04:07:53 | DEBUG    | http://api.waditu.com:80 "POST /dataapi/daily_basic HTTP/1.1" 200 None
+2026-03-20 04:07:53 | DEBUG    | Starting new HTTP connection (1): api.waditu.com:80
+2026-03-20 04:07:53 | DEBUG    | http://api.waditu.com:80 "POST /dataapi/income HTTP/1.1" 200 None
+2026-03-20 04:07:53 | DEBUG    | Starting new HTTP connection (1): api.waditu.com:80
+2026-03-20 04:07:53 | DEBUG    | http://api.waditu.com:80 "POST /dataapi/stock_basic HTTP/1.1" 200 239
+2026-03-20 04:07:53 | INFO     | [Phase1]   OK | 世纪华通 | PE=? | ROE=?%
+2026-03-20 04:07:53 | INFO     | [Phase1] 技术分析师 → 002602
+2026-03-20 04:07:53 | DEBUG    | Starting new HTTP connection (1): api.waditu.com:80
+2026-03-20 04:07:53 | DEBUG    | http://api.waditu.com:80 "POST /dataapi/trade_cal HTTP/1.1" 200 None
+2026-03-20 04:07:53 | DEBUG    | Starting new HTTP connection (1): api.waditu.com:80
+2026-03-20 04:07:53 | DEBUG    | http://api.waditu.com:80 "POST /dataapi/daily HTTP/1.1" 200 None
+2026-03-20 04:07:53 | INFO     | [Phase1]   OK | Price=16.65 | 空头排列
+2026-03-20 04:07:53 | INFO     | [Phase1] 情绪分析师 → 002602
+2026-03-20 04:07:53 | DEBUG    | Starting new HTTP connection (1): api.waditu.com:80
+2026-03-20 04:07:53 | DEBUG    | http://api.waditu.com:80 "POST /dataapi/moneyflow HTTP/1.1" 200 None
+2026-03-20 04:07:53 | DEBUG    | Starting new HTTP connection (1): api.waditu.com:80
+2026-03-20 04:07:53 | DEBUG    | http://api.waditu.com:80 "POST /dataapi/huanshui_zhuang HTTP/1.1" 200 78
+2026-03-20 04:07:53 | DEBUG    | Starting new HTTP connection (1): api.waditu.com:80
+2026-03-20 04:07:54 | DEBUG    | http://api.waditu.com:80 "POST /dataapi/margin_detail HTTP/1.1" 200 None
+2026-03-20 04:07:54 | DEBUG    | Starting new HTTP connection (1): api.waditu.com:80
+2026-03-20 04:07:54 | DEBUG    | http://api.waditu.com:80 "POST /dataapi/limit_list_d HTTP/1.1" 200 210
+2026-03-20 04:07:54 | INFO     | [Phase1]   OK | 涨停0家/跌停0家
+2026-03-20 04:07:54 | INFO     | [Phase1] 新闻分析师 → 002602
+2026-03-20 04:07:54 | DEBUG    | Starting new HTTP connection (1): api.waditu.com:80
+2026-03-20 04:07:54 | DEBUG    | http://api.waditu.com:80 "POST /dataapi/anns HTTP/1.1" 200 78
+2026-03-20 04:07:54 | INFO     | [Phase1]   OK | 新闻0条
+2026-03-20 04:07:54 | INFO     | [Phase1] 完成，耗时 1.8s
+2026-03-20 04:07:54 | INFO     | [Phase2] 开始 - 辩论 + 风控 + 组合 → 002602
+2026-03-20 04:07:54 | INFO     | [Phase2] 多头研究员 → 002602
+2026-03-20 04:07:54 | INFO     | [Phase2]   OK | 多头评分=82
+2026-03-20 04:07:54 | INFO     | [Phase2] 空头研究员 → 002602
+2026-03-20 04:07:54 | INFO     | [Phase2]   OK | 空头评分=65
+2026-03-20 04:07:54 | INFO     | [Phase2] 风险管理师 → 002602
+2026-03-20 04:07:54 | INFO     | [Phase2]   OK | 风险等级=高
+2026-03-20 04:07:54 | INFO     | [Phase2] 组合经理 → 002602
+2026-03-20 04:07:54 | INFO     | [Phase2]   OK | 决策=? | 综合评分=?
+2026-03-20 04:07:54 | INFO     | [Phase2] 完成，耗时 0.0s
+2026-03-20 04:07:54 | INFO     | [Phase3] 开始 - 生成研报...
+2026-03-20 04:07:55 | INFO     | [Phase3] OK - 研报已保存: D:\openclaw_workspace\skills\multi-agent-research\reports\002602_002602\reports\002602_20260320_0407.md
+2026-03-20 04:07:55 | INFO     | [Phase3] Index updated: 002602
+2026-03-20 04:07:55 | INFO     | [Phase3] 完成，耗时 0.0s
+2026-03-20 04:07:55 | INFO     | REPORT_PATH: D:\openclaw_workspace\skills\multi-agent-research\reports\002602_002602\reports\002602_20260320_0407.md
+2026-03-20 04:07:55 | INFO     | [DONE] 分析完成: 002602(002602)
+2026-03-20 04:16:44 | DEBUG    | Using proactor: IocpProactor
+2026-03-20 04:16:44 | INFO     | ========================================
+2026-03-20 04:16:44 | INFO     | [START] Multi-Agent Research: 002602 002602
+2026-03-20 04:16:44 | INFO     | ========================================
+2026-03-20 04:16:44 | INFO     | [Phase1] 开始 - 基本面 + 技术分析 → 002602
+2026-03-20 04:16:44 | INFO     | [Phase1] 基本面分析师 → 002602
+2026-03-20 04:16:44 | DEBUG    | Starting new HTTP connection (1): api.waditu.com:80
+2026-03-20 04:16:44 | DEBUG    | http://api.waditu.com:80 "POST /dataapi/fina_indicator HTTP/1.1" 200 None
+2026-03-20 04:16:44 | DEBUG    | Starting new HTTP connection (1): api.waditu.com:80
+2026-03-20 04:16:44 | DEBUG    | http://api.waditu.com:80 "POST /dataapi/daily_basic HTTP/1.1" 200 None
+2026-03-20 04:16:44 | DEBUG    | Starting new HTTP connection (1): api.waditu.com:80
+2026-03-20 04:16:44 | DEBUG    | http://api.waditu.com:80 "POST /dataapi/income HTTP/1.1" 200 None
+2026-03-20 04:16:44 | DEBUG    | Starting new HTTP connection (1): api.waditu.com:80
+2026-03-20 04:16:44 | DEBUG    | http://api.waditu.com:80 "POST /dataapi/stock_basic HTTP/1.1" 200 239
+2026-03-20 04:16:44 | INFO     | [Phase1]   OK | 世纪华通 | PE=? | ROE=?%
+2026-03-20 04:16:44 | INFO     | [Phase1] 技术分析师 → 002602
+2026-03-20 04:16:44 | DEBUG    | Starting new HTTP connection (1): api.waditu.com:80
+2026-03-20 04:16:44 | DEBUG    | http://api.waditu.com:80 "POST /dataapi/trade_cal HTTP/1.1" 200 None
+2026-03-20 04:16:44 | DEBUG    | Starting new HTTP connection (1): api.waditu.com:80
+2026-03-20 04:16:44 | DEBUG    | http://api.waditu.com:80 "POST /dataapi/daily HTTP/1.1" 200 None
+2026-03-20 04:16:44 | INFO     | [Phase1]   OK | Price=16.65 | 空头排列
+2026-03-20 04:16:44 | INFO     | [Phase1] 情绪分析师 → 002602
+2026-03-20 04:16:44 | DEBUG    | Starting new HTTP connection (1): api.waditu.com:80
+2026-03-20 04:16:44 | DEBUG    | http://api.waditu.com:80 "POST /dataapi/moneyflow HTTP/1.1" 200 None
+2026-03-20 04:16:44 | DEBUG    | Starting new HTTP connection (1): api.waditu.com:80
+2026-03-20 04:16:44 | DEBUG    | http://api.waditu.com:80 "POST /dataapi/huanshui_zhuang HTTP/1.1" 200 78
+2026-03-20 04:16:44 | DEBUG    | Starting new HTTP connection (1): api.waditu.com:80
+2026-03-20 04:16:45 | DEBUG    | http://api.waditu.com:80 "POST /dataapi/margin_detail HTTP/1.1" 200 None
+2026-03-20 04:16:45 | DEBUG    | Starting new HTTP connection (1): api.waditu.com:80
+2026-03-20 04:16:45 | DEBUG    | http://api.waditu.com:80 "POST /dataapi/limit_list_d HTTP/1.1" 200 210
+2026-03-20 04:16:45 | INFO     | [Phase1]   OK | 涨停0家/跌停0家
+2026-03-20 04:16:45 | INFO     | [Phase1] 新闻分析师 → 002602
+2026-03-20 04:16:45 | DEBUG    | Starting new HTTP connection (1): api.waditu.com:80
+2026-03-20 04:16:45 | DEBUG    | http://api.waditu.com:80 "POST /dataapi/anns HTTP/1.1" 200 78
+2026-03-20 04:16:45 | INFO     | [Phase1]   OK | 新闻0条
+2026-03-20 04:16:45 | INFO     | [Phase1] 完成，耗时 1.9s
+2026-03-20 04:16:45 | INFO     | [Phase2] 开始 - 辩论 + 风控 + 组合 → 002602
+2026-03-20 04:16:45 | INFO     | [Phase2] 多头研究员 → 002602
+2026-03-20 04:16:45 | INFO     | [Phase2]   OK | 多头评分=82
+2026-03-20 04:16:45 | INFO     | [Phase2] 空头研究员 → 002602
+2026-03-20 04:16:45 | INFO     | [Phase2]   OK | 空头评分=65
+2026-03-20 04:16:45 | INFO     | [Phase2] 风险管理师 → 002602
+2026-03-20 04:16:45 | INFO     | [Phase2]   OK | 风险等级=高
+2026-03-20 04:16:45 | INFO     | [Phase2] 组合经理 → 002602
+2026-03-20 04:16:45 | INFO     | [Phase2]   OK | 决策=? | 综合评分=?
+2026-03-20 04:16:45 | INFO     | [Phase2] 完成，耗时 0.0s
+2026-03-20 04:16:45 | INFO     | [Phase3] 开始 - 生成研报...
+2026-03-20 04:16:46 | DEBUG    | Starting new HTTP connection (1): api.waditu.com:80
+2026-03-20 04:16:46 | DEBUG    | http://api.waditu.com:80 "POST /dataapi/forecast HTTP/1.1" 200 None
+2026-03-20 04:16:46 | INFO     | [Phase3] OK - 研报已保存: D:\openclaw_workspace\skills\multi-agent-research\reports\002602_002602\reports\002602_20260320_0416.md
+2026-03-20 04:16:46 | INFO     | [Phase3] Index updated: 002602
+2026-03-20 04:16:46 | INFO     | [Phase3] 完成，耗时 0.1s
+2026-03-20 04:16:46 | INFO     | REPORT_PATH: D:\openclaw_workspace\skills\multi-agent-research\reports\002602_002602\reports\002602_20260320_0416.md
+2026-03-20 04:16:46 | INFO     | [DONE] 分析完成: 002602(002602)
+2026-03-20 05:05:21 | DEBUG    | Using proactor: IocpProactor
+2026-03-20 05:05:21 | INFO     | ========================================
+2026-03-20 05:05:21 | INFO     | [START] Multi-Agent Research: 002602 002602
+2026-03-20 05:05:21 | INFO     | ========================================
+2026-03-20 05:05:21 | INFO     | [Phase1] 开始 - 基本面 + 技术分析 → 002602
+2026-03-20 05:05:21 | INFO     | [Phase1] 基本面分析师 → 002602
+2026-03-20 05:05:21 | DEBUG    | Starting new HTTP connection (1): api.waditu.com:80
+2026-03-20 05:05:21 | DEBUG    | http://api.waditu.com:80 "POST /dataapi/fina_indicator HTTP/1.1" 200 None
+2026-03-20 05:05:21 | DEBUG    | Starting new HTTP connection (1): api.waditu.com:80
+2026-03-20 05:05:21 | DEBUG    | http://api.waditu.com:80 "POST /dataapi/daily_basic HTTP/1.1" 200 None
+2026-03-20 05:05:21 | DEBUG    | Starting new HTTP connection (1): api.waditu.com:80
+2026-03-20 05:05:21 | DEBUG    | http://api.waditu.com:80 "POST /dataapi/income HTTP/1.1" 200 None
+2026-03-20 05:05:21 | DEBUG    | Starting new HTTP connection (1): api.waditu.com:80
+2026-03-20 05:05:21 | DEBUG    | http://api.waditu.com:80 "POST /dataapi/stock_basic HTTP/1.1" 200 239
+2026-03-20 05:05:21 | INFO     | [Phase1]   OK | 世纪华通 | PE=? | ROE=?%
+2026-03-20 05:05:21 | INFO     | [Phase1] 技术分析师 → 002602
+2026-03-20 05:05:21 | DEBUG    | Starting new HTTP connection (1): api.waditu.com:80
+2026-03-20 05:05:21 | DEBUG    | http://api.waditu.com:80 "POST /dataapi/trade_cal HTTP/1.1" 200 None
+2026-03-20 05:05:21 | DEBUG    | Starting new HTTP connection (1): api.waditu.com:80
+2026-03-20 05:05:22 | DEBUG    | http://api.waditu.com:80 "POST /dataapi/daily HTTP/1.1" 200 None
+2026-03-20 05:05:22 | INFO     | [Phase1]   OK | Price=16.65 | 空头排列
+2026-03-20 05:05:22 | INFO     | [Phase1] 情绪分析师 → 002602
+2026-03-20 05:05:22 | DEBUG    | Starting new HTTP connection (1): api.waditu.com:80
+2026-03-20 05:05:22 | DEBUG    | http://api.waditu.com:80 "POST /dataapi/moneyflow HTTP/1.1" 200 None
+2026-03-20 05:05:22 | DEBUG    | Starting new HTTP connection (1): api.waditu.com:80
+2026-03-20 05:05:22 | DEBUG    | http://api.waditu.com:80 "POST /dataapi/huanshui_zhuang HTTP/1.1" 200 78
+2026-03-20 05:05:22 | DEBUG    | Starting new HTTP connection (1): api.waditu.com:80
+2026-03-20 05:05:22 | DEBUG    | http://api.waditu.com:80 "POST /dataapi/margin_detail HTTP/1.1" 200 None
+2026-03-20 05:05:22 | DEBUG    | Starting new HTTP connection (1): api.waditu.com:80
+2026-03-20 05:05:22 | DEBUG    | http://api.waditu.com:80 "POST /dataapi/limit_list_d HTTP/1.1" 200 207
+2026-03-20 05:05:22 | INFO     | [Phase1]   OK | 涨停0家/跌停0家
+2026-03-20 05:05:22 | INFO     | [Phase1] 新闻分析师 → 002602
+2026-03-20 05:05:22 | DEBUG    | Starting new HTTP connection (1): api.waditu.com:80
+2026-03-20 05:05:22 | DEBUG    | http://api.waditu.com:80 "POST /dataapi/anns HTTP/1.1" 200 78
+2026-03-20 05:05:23 | INFO     | [Phase1]   OK | 新闻0条
+2026-03-20 05:05:23 | INFO     | [Phase1] 完成，耗时 2.0s
+2026-03-20 05:05:23 | INFO     | [Phase2] 开始 - 辩论 + 风控 + 组合 → 002602
+2026-03-20 05:05:23 | INFO     | [Phase2] 多头研究员 → 002602
+2026-03-20 05:05:23 | INFO     | [Phase2]   OK | 多头评分=82
+2026-03-20 05:05:23 | INFO     | [Phase2] 空头研究员 → 002602
+2026-03-20 05:05:23 | INFO     | [Phase2]   OK | 空头评分=65
+2026-03-20 05:05:23 | INFO     | [Phase2] 风险管理师 → 002602
+2026-03-20 05:05:23 | INFO     | [Phase2]   OK | 风险等级=高
+2026-03-20 05:05:23 | INFO     | [Phase2] 组合经理 → 002602
+2026-03-20 05:05:23 | INFO     | [Phase2]   OK | 决策=? | 综合评分=?
+2026-03-20 05:05:23 | INFO     | [Phase2] 完成，耗时 0.0s
+2026-03-20 05:05:23 | INFO     | [Phase3] 开始 - 生成研报...
+2026-03-20 05:05:23 | DEBUG    | Starting new HTTP connection (1): api.waditu.com:80
+2026-03-20 05:05:23 | DEBUG    | http://api.waditu.com:80 "POST /dataapi/forecast HTTP/1.1" 200 None
+2026-03-20 05:05:23 | INFO     | [Phase3] OK - 研报已保存: D:\openclaw_workspace\skills\multi-agent-research\reports\002602_002602\reports\002602_20260320_0505.md
+2026-03-20 05:05:23 | INFO     | [Phase3] Index updated: 002602
+2026-03-20 05:05:23 | INFO     | [Phase3] 完成，耗时 0.1s
+2026-03-20 05:05:23 | INFO     | REPORT_PATH: D:\openclaw_workspace\skills\multi-agent-research\reports\002602_002602\reports\002602_20260320_0505.md
+2026-03-20 05:05:23 | INFO     | [DONE] 分析完成: 002602(002602)
+2026-03-20 05:50:05 | DEBUG    | Using proactor: IocpProactor
+2026-03-20 05:50:05 | INFO     | ========================================
+2026-03-20 05:50:05 | INFO     | [START] Multi-Agent Research: 300596 300596
+2026-03-20 05:50:05 | INFO     | ========================================
+2026-03-20 05:50:05 | INFO     | [Phase1] 开始 - 基本面 + 技术分析 → 300596
+2026-03-20 05:50:05 | INFO     | [Phase1] 基本面分析师 → 300596
+2026-03-20 05:50:05 | DEBUG    | Starting new HTTP connection (1): api.waditu.com:80
+2026-03-20 05:50:05 | DEBUG    | http://api.waditu.com:80 "POST /dataapi/fina_indicator HTTP/1.1" 200 None
+2026-03-20 05:50:05 | DEBUG    | Starting new HTTP connection (1): api.waditu.com:80
+2026-03-20 05:50:05 | DEBUG    | http://api.waditu.com:80 "POST /dataapi/daily_basic HTTP/1.1" 200 None
+2026-03-20 05:50:05 | DEBUG    | Starting new HTTP connection (1): api.waditu.com:80
+2026-03-20 05:50:05 | DEBUG    | http://api.waditu.com:80 "POST /dataapi/income HTTP/1.1" 200 None
+2026-03-20 05:50:05 | DEBUG    | Starting new HTTP connection (1): api.waditu.com:80
+2026-03-20 05:50:06 | DEBUG    | http://api.waditu.com:80 "POST /dataapi/stock_basic HTTP/1.1" 200 242
+2026-03-20 05:50:06 | INFO     | [Phase1]   OK | 利安隆 | PE=? | ROE=?%
+2026-03-20 05:50:06 | INFO     | [Phase1] 技术分析师 → 300596
+2026-03-20 05:50:06 | DEBUG    | Starting new HTTP connection (1): api.waditu.com:80
+2026-03-20 05:50:06 | DEBUG    | http://api.waditu.com:80 "POST /dataapi/trade_cal HTTP/1.1" 200 None
+2026-03-20 05:50:06 | DEBUG    | Starting new HTTP connection (1): api.waditu.com:80
+2026-03-20 05:50:06 | DEBUG    | http://api.waditu.com:80 "POST /dataapi/daily HTTP/1.1" 200 None
+2026-03-20 05:50:06 | INFO     | [Phase1]   OK | Price=42.41 | 混乱排列
+2026-03-20 05:50:06 | INFO     | [Phase1] 情绪分析师 → 300596
+2026-03-20 05:50:06 | DEBUG    | Starting new HTTP connection (1): api.waditu.com:80
+2026-03-20 05:50:06 | DEBUG    | http://api.waditu.com:80 "POST /dataapi/moneyflow HTTP/1.1" 200 None
+2026-03-20 05:50:06 | DEBUG    | Starting new HTTP connection (1): api.waditu.com:80
+2026-03-20 05:50:06 | DEBUG    | http://api.waditu.com:80 "POST /dataapi/huanshui_zhuang HTTP/1.1" 200 78
+2026-03-20 05:50:06 | DEBUG    | Starting new HTTP connection (1): api.waditu.com:80
+2026-03-20 05:50:06 | DEBUG    | http://api.waditu.com:80 "POST /dataapi/margin_detail HTTP/1.1" 200 None
+2026-03-20 05:50:06 | DEBUG    | Starting new HTTP connection (1): api.waditu.com:80
+2026-03-20 05:50:06 | DEBUG    | http://api.waditu.com:80 "POST /dataapi/limit_list_d HTTP/1.1" 200 210
+2026-03-20 05:50:06 | INFO     | [Phase1]   OK | 涨停0家/跌停0家
+2026-03-20 05:50:06 | INFO     | [Phase1] 新闻分析师 → 300596
+2026-03-20 05:50:06 | DEBUG    | Starting new HTTP connection (1): api.waditu.com:80
+2026-03-20 05:50:06 | DEBUG    | http://api.waditu.com:80 "POST /dataapi/anns HTTP/1.1" 200 78
+2026-03-20 05:50:07 | INFO     | [Phase1]   OK | 新闻0条
+2026-03-20 05:50:07 | INFO     | [Phase1] 完成，耗时 2.3s
+2026-03-20 05:50:07 | INFO     | [Phase2] 开始 - 辩论 + 风控 + 组合 → 300596
+2026-03-20 05:50:07 | INFO     | [Phase2] 多头研究员 → 300596
+2026-03-20 05:50:07 | INFO     | [Phase2]   OK | 多头评分=65
+2026-03-20 05:50:07 | INFO     | [Phase2] 空头研究员 → 300596
+2026-03-20 05:50:07 | INFO     | [Phase2]   OK | 空头评分=50
+2026-03-20 05:50:07 | INFO     | [Phase2] 风险管理师 → 300596
+2026-03-20 05:50:07 | INFO     | [Phase2]   OK | 风险等级=高
+2026-03-20 05:50:07 | INFO     | [Phase2] 组合经理 → 300596
+2026-03-20 05:50:07 | INFO     | [Phase2]   OK | 决策=? | 综合评分=?
+2026-03-20 05:50:07 | INFO     | [Phase2] 完成，耗时 0.0s
+2026-03-20 05:50:07 | INFO     | [Phase3] 开始 - 生成研报...
+2026-03-20 05:50:07 | DEBUG    | Starting new HTTP connection (1): api.waditu.com:80
+2026-03-20 05:50:07 | DEBUG    | http://api.waditu.com:80 "POST /dataapi/forecast HTTP/1.1" 200 308
+2026-03-20 05:50:07 | INFO     | [Phase3] OK - 研报已保存: D:\openclaw_workspace\skills\multi-agent-research\reports\300596_300596\reports\300596_20260320_0550.md
+2026-03-20 05:50:07 | INFO     | [Phase3] Index updated (grouped): 300596
+2026-03-20 05:50:07 | INFO     | [Phase3] 完成，耗时 0.1s
+2026-03-20 05:50:07 | INFO     | REPORT_PATH: D:\openclaw_workspace\skills\multi-agent-research\reports\300596_300596\reports\300596_20260320_0550.md
+2026-03-20 05:50:07 | INFO     | [DONE] 分析完成: 300596(300596)
+2026-03-20 05:53:13 | DEBUG    | Using proactor: IocpProactor
+2026-03-20 05:53:13 | INFO     | ========================================
+2026-03-20 05:53:13 | INFO     | [START] Multi-Agent Research: 600096 600096
+2026-03-20 05:53:13 | INFO     | ========================================
+2026-03-20 05:53:13 | INFO     | [Phase1] 开始 - 基本面 + 技术分析 → 600096
+2026-03-20 05:53:13 | INFO     | [Phase1] 基本面分析师 → 600096
+2026-03-20 05:53:13 | DEBUG    | Starting new HTTP connection (1): api.waditu.com:80
+2026-03-20 05:53:13 | DEBUG    | http://api.waditu.com:80 "POST /dataapi/fina_indicator HTTP/1.1" 200 None
+2026-03-20 05:53:13 | DEBUG    | Starting new HTTP connection (1): api.waditu.com:80
+2026-03-20 05:53:13 | DEBUG    | http://api.waditu.com:80 "POST /dataapi/daily_basic HTTP/1.1" 200 None
+2026-03-20 05:53:13 | DEBUG    | Starting new HTTP connection (1): api.waditu.com:80
+2026-03-20 05:53:13 | DEBUG    | http://api.waditu.com:80 "POST /dataapi/income HTTP/1.1" 200 None
+2026-03-20 05:53:13 | DEBUG    | Starting new HTTP connection (1): api.waditu.com:80
+2026-03-20 05:53:13 | DEBUG    | http://api.waditu.com:80 "POST /dataapi/stock_basic HTTP/1.1" 200 239
+2026-03-20 05:53:13 | INFO     | [Phase1]   OK | 云天化 | PE=? | ROE=?%
+2026-03-20 05:53:13 | INFO     | [Phase1] 技术分析师 → 600096
+2026-03-20 05:53:13 | DEBUG    | Starting new HTTP connection (1): api.waditu.com:80
+2026-03-20 05:53:13 | DEBUG    | http://api.waditu.com:80 "POST /dataapi/trade_cal HTTP/1.1" 200 None
+2026-03-20 05:53:13 | DEBUG    | Starting new HTTP connection (1): api.waditu.com:80
+2026-03-20 05:53:14 | DEBUG    | http://api.waditu.com:80 "POST /dataapi/daily HTTP/1.1" 200 None
+2026-03-20 05:53:14 | INFO     | [Phase1]   OK | Price=36.96 | 混乱排列
+2026-03-20 05:53:14 | INFO     | [Phase1] 情绪分析师 → 600096
+2026-03-20 05:53:14 | DEBUG    | Starting new HTTP connection (1): api.waditu.com:80
+2026-03-20 05:53:14 | DEBUG    | http://api.waditu.com:80 "POST /dataapi/moneyflow HTTP/1.1" 200 None
+2026-03-20 05:53:14 | DEBUG    | Starting new HTTP connection (1): api.waditu.com:80
+2026-03-20 05:53:14 | DEBUG    | http://api.waditu.com:80 "POST /dataapi/huanshui_zhuang HTTP/1.1" 200 78
+2026-03-20 05:53:14 | DEBUG    | Starting new HTTP connection (1): api.waditu.com:80
+2026-03-20 05:53:14 | DEBUG    | http://api.waditu.com:80 "POST /dataapi/margin_detail HTTP/1.1" 200 None
+2026-03-20 05:53:14 | DEBUG    | Starting new HTTP connection (1): api.waditu.com:80
+2026-03-20 05:53:14 | DEBUG    | http://api.waditu.com:80 "POST /dataapi/limit_list_d HTTP/1.1" 200 210
+2026-03-20 05:53:14 | INFO     | [Phase1]   OK | 涨停0家/跌停0家
+2026-03-20 05:53:14 | INFO     | [Phase1] 新闻分析师 → 600096
+2026-03-20 05:53:14 | DEBUG    | Starting new HTTP connection (1): api.waditu.com:80
+2026-03-20 05:53:14 | DEBUG    | http://api.waditu.com:80 "POST /dataapi/anns HTTP/1.1" 200 78
+2026-03-20 05:53:15 | INFO     | [Phase1]   OK | 新闻0条
+2026-03-20 05:53:15 | INFO     | [Phase1] 完成，耗时 1.9s
+2026-03-20 05:53:15 | INFO     | [Phase2] 开始 - 辩论 + 风控 + 组合 → 600096
+2026-03-20 05:53:15 | INFO     | [Phase2] 多头研究员 → 600096
+2026-03-20 05:53:15 | INFO     | [Phase2]   OK | 多头评分=95
+2026-03-20 05:53:15 | INFO     | [Phase2] 空头研究员 → 600096
+2026-03-20 05:53:15 | INFO     | [Phase2]   OK | 空头评分=50
+2026-03-20 05:53:15 | INFO     | [Phase2] 风险管理师 → 600096
+2026-03-20 05:53:15 | INFO     | [Phase2]   OK | 风险等级=高
+2026-03-20 05:53:15 | INFO     | [Phase2] 组合经理 → 600096
+2026-03-20 05:53:15 | INFO     | [Phase2]   OK | 决策=? | 综合评分=?
+2026-03-20 05:53:15 | INFO     | [Phase2] 完成，耗时 0.0s
+2026-03-20 05:53:15 | INFO     | [Phase3] 开始 - 生成研报...
+2026-03-20 05:53:15 | DEBUG    | Starting new HTTP connection (1): api.waditu.com:80
+2026-03-20 05:53:15 | DEBUG    | http://api.waditu.com:80 "POST /dataapi/forecast HTTP/1.1" 200 308
+2026-03-20 05:53:15 | INFO     | [Phase3] OK - 研报已保存: D:\openclaw_workspace\skills\multi-agent-research\reports\600096_600096\reports\600096_20260320_0553.md
+2026-03-20 05:53:15 | INFO     | [Phase3] Index updated (grouped): 600096
+2026-03-20 05:53:15 | INFO     | [Phase3] 完成，耗时 0.2s
+2026-03-20 05:53:15 | INFO     | REPORT_PATH: D:\openclaw_workspace\skills\multi-agent-research\reports\600096_600096\reports\600096_20260320_0553.md
+2026-03-20 05:53:15 | INFO     | [DONE] 分析完成: 600096(600096)
+2026-03-20 18:08:39 | DEBUG    | Using proactor: IocpProactor
+2026-03-20 18:08:39 | INFO     | [Scheduler] max_concurrency=2 | FORCE_SERIAL=False | weekday_peak=False
+2026-03-20 18:08:39 | INFO     | ========================================
+2026-03-20 18:08:39 | INFO     | [START] Multi-Agent Research: 300277 300277
+2026-03-20 18:08:39 | INFO     | ========================================
+2026-03-20 18:08:39 | INFO     | [Phase1] 开始 - 基本面 + 技术分析 → 300277
+2026-03-20 18:08:39 | INFO     | [Phase1] 基本面分析师 → 300277
+2026-03-20 18:08:39 | DEBUG    | Starting new HTTP connection (1): api.waditu.com:80
+2026-03-20 18:08:40 | DEBUG    | http://api.waditu.com:80 "POST /dataapi/fina_indicator HTTP/1.1" 200 None
+2026-03-20 18:08:40 | DEBUG    | Starting new HTTP connection (1): api.waditu.com:80
+2026-03-20 18:08:40 | DEBUG    | http://api.waditu.com:80 "POST /dataapi/daily_basic HTTP/1.1" 200 None
+2026-03-20 18:08:40 | DEBUG    | Starting new HTTP connection (1): api.waditu.com:80
+2026-03-20 18:08:40 | DEBUG    | http://api.waditu.com:80 "POST /dataapi/income HTTP/1.1" 200 None
+2026-03-20 18:08:40 | DEBUG    | Starting new HTTP connection (1): api.waditu.com:80
+2026-03-20 18:08:40 | DEBUG    | http://api.waditu.com:80 "POST /dataapi/cashflow HTTP/1.1" 200 None
+2026-03-20 18:08:40 | DEBUG    | Starting new HTTP connection (1): api.waditu.com:80
+2026-03-20 18:08:40 | DEBUG    | http://api.waditu.com:80 "POST /dataapi/balancesheet HTTP/1.1" 200 None
+2026-03-20 18:08:40 | DEBUG    | Starting new HTTP connection (1): api.waditu.com:80
+2026-03-20 18:08:40 | DEBUG    | http://api.waditu.com:80 "POST /dataapi/express HTTP/1.1" 200 339
+2026-03-20 18:08:40 | DEBUG    | Starting new HTTP connection (1): api.waditu.com:80
+2026-03-20 18:08:40 | DEBUG    | http://api.waditu.com:80 "POST /dataapi/stock_basic HTTP/1.1" 200 242
+2026-03-20 18:08:40 | DEBUG    | Starting new HTTP connection (1): api.waditu.com:80
+2026-03-20 18:08:40 | DEBUG    | http://api.waditu.com:80 "POST /dataapi/daily_basic HTTP/1.1" 200 None
+2026-03-20 18:08:41 | DEBUG    | Starting new HTTP connection (1): api.waditu.com:80
+2026-03-20 18:08:41 | DEBUG    | http://api.waditu.com:80 "POST /dataapi/stock_basic HTTP/1.1" 200 None
+2026-03-20 18:08:41 | DEBUG    | Starting new HTTP connection (1): api.waditu.com:80
+2026-03-20 18:08:41 | DEBUG    | http://api.waditu.com:80 "POST /dataapi/forecast HTTP/1.1" 200 None
+2026-03-20 18:08:41 | INFO     | [Phase1]   OK | 海联讯 | PE=? | ROE=?%
+2026-03-20 18:08:41 | INFO     | [Phase1] 技术分析师 + 情绪分析师（并行）→ 300277
+2026-03-20 18:08:41 | DEBUG    | Starting new HTTP connection (1): api.waditu.com:80
+2026-03-20 18:08:41 | DEBUG    | Starting new HTTP connection (1): api.waditu.com:80
+2026-03-20 18:08:41 | DEBUG    | http://api.waditu.com:80 "POST /dataapi/stock_basic HTTP/1.1" 200 150
+2026-03-20 18:08:41 | DEBUG    | http://api.waditu.com:80 "POST /dataapi/trade_cal HTTP/1.1" 200 None
+2026-03-20 18:08:41 | DEBUG    | Starting new HTTP connection (1): api.waditu.com:80
+2026-03-20 18:08:41 | DEBUG    | http://api.waditu.com:80 "POST /dataapi/daily HTTP/1.1" 200 None
+2026-03-20 18:08:47 | INFO     | [Phase1]   OK | 技术 Price=19.08 | 混乱排列
+2026-03-20 18:08:47 | INFO     | [Phase1]   OK | 情绪 温度=54.9 | 涨停0家/跌停0家
+2026-03-20 18:08:47 | INFO     | [Phase1] 新闻分析师 → 300277
+2026-03-20 18:08:47 | DEBUG    | Starting new HTTP connection (1): api.waditu.com:80
+2026-03-20 18:08:47 | DEBUG    | http://api.waditu.com:80 "POST /dataapi/anns HTTP/1.1" 200 78
+2026-03-20 18:08:48 | INFO     | [Phase1]   OK | 新闻 15 条
+2026-03-20 18:08:48 | INFO     | [Phase1] 完成，耗时 8.6s
+2026-03-20 18:08:48 | INFO     | [Phase2] 开始 - 辩论 + 风控 + 组合 → 300277
+2026-03-20 18:08:48 | INFO     | [Phase2] 多头研究员 + 空头研究员（并行）→ 300277
+2026-03-20 18:08:48 | INFO     | [Phase2]   OK | 多头评分=43
+2026-03-20 18:08:48 | INFO     | [Phase2]   OK | 空头评分=93
+2026-03-20 18:08:48 | INFO     | [Phase2] 风险管理师 → 300277
+2026-03-20 18:08:48 | INFO     | [Phase2]   OK | 风险等级=高
+2026-03-20 18:08:48 | INFO     | [Phase2] 组合经理 → 300277
+2026-03-20 18:08:48 | INFO     | [Phase2]   OK | 决策=减仓 | 综合评分=38.5
+2026-03-20 18:08:48 | INFO     | [Phase2] 完成，耗时 0.0s
+2026-03-20 18:08:48 | INFO     | [Phase3] 开始 - 生成研报...
+2026-03-20 18:08:48 | INFO     | [Phase3] OK - 研报已保存: D:\openclaw_workspace\skills\multi-agent-research\reports\300277_20260320_1808.md
+2026-03-20 18:08:48 | INFO     | [Phase3] Index updated (grouped): 300277
+2026-03-20 18:08:48 | INFO     | [Phase3] 完成，耗时 0.0s
+2026-03-20 18:08:48 | INFO     | REPORT_PATH: D:\openclaw_workspace\skills\multi-agent-research\reports\300277_20260320_1808.md
+2026-03-20 18:08:48 | INFO     | [DONE] 分析完成: 300277(300277)
+2026-03-20 18:52:02 | DEBUG    | Using proactor: IocpProactor
+2026-03-20 18:52:02 | INFO     | [Scheduler] max_concurrency=2 | FORCE_SERIAL=False | weekday_peak=False
+2026-03-20 18:52:02 | INFO     | ========================================
+2026-03-20 18:52:02 | INFO     | [START] Multi-Agent Research: 300277 300277
+2026-03-20 18:52:02 | INFO     | ========================================
+2026-03-20 18:52:02 | INFO     | [Phase1] 开始 - 基本面 + 技术分析 → 300277
+2026-03-20 18:52:02 | INFO     | [Phase1] 基本面分析师 → 300277
+2026-03-20 18:52:02 | DEBUG    | Starting new HTTP connection (1): api.waditu.com:80
+2026-03-20 18:52:02 | DEBUG    | http://api.waditu.com:80 "POST /dataapi/fina_indicator HTTP/1.1" 200 None
+2026-03-20 18:52:02 | DEBUG    | Starting new HTTP connection (1): api.waditu.com:80
+2026-03-20 18:52:02 | DEBUG    | http://api.waditu.com:80 "POST /dataapi/daily_basic HTTP/1.1" 200 None
+2026-03-20 18:52:02 | DEBUG    | Starting new HTTP connection (1): api.waditu.com:80
+2026-03-20 18:52:03 | DEBUG    | http://api.waditu.com:80 "POST /dataapi/income HTTP/1.1" 200 None
+2026-03-20 18:52:03 | DEBUG    | Starting new HTTP connection (1): api.waditu.com:80
+2026-03-20 18:52:03 | DEBUG    | http://api.waditu.com:80 "POST /dataapi/cashflow HTTP/1.1" 200 None
+2026-03-20 18:52:03 | DEBUG    | Starting new HTTP connection (1): api.waditu.com:80
+2026-03-20 18:52:03 | DEBUG    | http://api.waditu.com:80 "POST /dataapi/balancesheet HTTP/1.1" 200 None
+2026-03-20 18:52:03 | DEBUG    | Starting new HTTP connection (1): api.waditu.com:80
+2026-03-20 18:52:03 | DEBUG    | http://api.waditu.com:80 "POST /dataapi/express HTTP/1.1" 200 339
+2026-03-20 18:52:03 | DEBUG    | Starting new HTTP connection (1): api.waditu.com:80
+2026-03-20 18:52:03 | DEBUG    | http://api.waditu.com:80 "POST /dataapi/stock_basic HTTP/1.1" 200 242
+2026-03-20 18:52:03 | DEBUG    | Starting new HTTP connection (1): api.waditu.com:80
+2026-03-20 18:52:03 | DEBUG    | http://api.waditu.com:80 "POST /dataapi/daily_basic HTTP/1.1" 200 None
+2026-03-20 18:52:03 | DEBUG    | Starting new HTTP connection (1): api.waditu.com:80
+2026-03-20 18:52:03 | DEBUG    | http://api.waditu.com:80 "POST /dataapi/stock_basic HTTP/1.1" 200 None
+2026-03-20 18:52:04 | DEBUG    | Starting new HTTP connection (1): api.waditu.com:80
+2026-03-20 18:52:04 | DEBUG    | http://api.waditu.com:80 "POST /dataapi/forecast HTTP/1.1" 200 None
+2026-03-20 18:52:04 | INFO     | [Phase1]   OK | 海联讯 | PE=? | ROE=?%
+2026-03-20 18:52:04 | INFO     | [Phase1] 技术分析师 + 情绪分析师（并行）→ 300277
+2026-03-20 18:52:04 | DEBUG    | Starting new HTTP connection (1): api.waditu.com:80
+2026-03-20 18:52:04 | DEBUG    | Starting new HTTP connection (1): api.waditu.com:80
+2026-03-20 18:52:04 | DEBUG    | http://api.waditu.com:80 "POST /dataapi/stock_basic HTTP/1.1" 200 150
+2026-03-20 18:52:04 | DEBUG    | http://api.waditu.com:80 "POST /dataapi/trade_cal HTTP/1.1" 200 None
+2026-03-20 18:52:04 | DEBUG    | Starting new HTTP connection (1): api.waditu.com:80
+2026-03-20 18:52:04 | DEBUG    | http://api.waditu.com:80 "POST /dataapi/daily HTTP/1.1" 200 None
+2026-03-20 18:52:13 | INFO     | [Phase1]   OK | 技术 Price=19.08 | 混乱排列
+2026-03-20 18:52:13 | INFO     | [Phase1]   OK | 情绪 温度=56.2 | 涨停0家/跌停0家
+2026-03-20 18:52:13 | INFO     | [Phase1] 新闻分析师 → 300277
+2026-03-20 18:52:13 | DEBUG    | Starting new HTTP connection (1): api.waditu.com:80
+2026-03-20 18:52:13 | DEBUG    | http://api.waditu.com:80 "POST /dataapi/anns HTTP/1.1" 200 78
+2026-03-20 18:52:14 | INFO     | [Phase1]   OK | 新闻 15 条
+2026-03-20 18:52:14 | INFO     | [Phase1] 完成，耗时 12.2s
+2026-03-20 18:52:14 | INFO     | [Phase2] 开始 - 辩论 + 风控 + 组合 → 300277
+2026-03-20 18:52:14 | INFO     | [Phase2] 多头研究员 + 空头研究员（并行）→ 300277
+2026-03-20 18:52:14 | INFO     | [Phase2]   OK | 多头评分=43
+2026-03-20 18:52:14 | INFO     | [Phase2]   OK | 空头评分=93
+2026-03-20 18:52:14 | INFO     | [Phase2] 风险管理师 → 300277
+2026-03-20 18:52:14 | INFO     | [Phase2]   OK | 风险等级=高
+2026-03-20 18:52:14 | INFO     | [Phase2] 组合经理 → 300277
+2026-03-20 18:52:14 | INFO     | [Phase2]   OK | 决策=减仓 | 综合评分=38.7
+2026-03-20 18:52:14 | INFO     | [Phase2] 完成，耗时 0.0s
+2026-03-20 18:52:14 | INFO     | [Phase3] 开始 - 生成研报...
+2026-03-20 18:52:15 | INFO     | [Phase3] OK - 研报已保存: D:\openclaw_workspace\skills\multi-agent-research\reports\300277_海联讯\reports\300277_20260320_1852.md
+2026-03-20 18:52:15 | INFO     | [Phase3] Index updated (grouped): 海联讯
+2026-03-20 18:52:15 | INFO     | [Phase3] 完成，耗时 0.1s
+2026-03-20 18:52:15 | INFO     | REPORT_PATH: D:\openclaw_workspace\skills\multi-agent-research\reports\300277_海联讯\reports\300277_20260320_1852.md
+2026-03-20 18:52:15 | INFO     | [DONE] 分析完成: 300277(300277)
+2026-03-20 19:12:31 | DEBUG    | Using proactor: IocpProactor
+2026-03-20 19:12:31 | INFO     | [Scheduler] max_concurrency=2 | FORCE_SERIAL=False | weekday_peak=False
+2026-03-20 19:12:31 | INFO     | ========================================
+2026-03-20 19:12:31 | INFO     | [START] Multi-Agent Research: 300277 300277
+2026-03-20 19:12:31 | INFO     | ========================================
+2026-03-20 19:12:31 | INFO     | [Phase1] 开始 - 基本面 + 技术分析 → 300277
+2026-03-20 19:12:31 | INFO     | [Phase1] 基本面分析师 → 300277
+2026-03-20 19:12:31 | DEBUG    | Starting new HTTP connection (1): api.waditu.com:80
+2026-03-20 19:12:31 | DEBUG    | http://api.waditu.com:80 "POST /dataapi/fina_indicator HTTP/1.1" 200 None
+2026-03-20 19:12:31 | DEBUG    | Starting new HTTP connection (1): api.waditu.com:80
+2026-03-20 19:12:31 | DEBUG    | http://api.waditu.com:80 "POST /dataapi/daily_basic HTTP/1.1" 200 None
+2026-03-20 19:12:31 | DEBUG    | Starting new HTTP connection (1): api.waditu.com:80
+2026-03-20 19:12:31 | DEBUG    | http://api.waditu.com:80 "POST /dataapi/income HTTP/1.1" 200 None
+2026-03-20 19:12:31 | DEBUG    | Starting new HTTP connection (1): api.waditu.com:80
+2026-03-20 19:12:31 | DEBUG    | http://api.waditu.com:80 "POST /dataapi/cashflow HTTP/1.1" 200 None
+2026-03-20 19:12:31 | DEBUG    | Starting new HTTP connection (1): api.waditu.com:80
+2026-03-20 19:12:31 | DEBUG    | http://api.waditu.com:80 "POST /dataapi/balancesheet HTTP/1.1" 200 None
+2026-03-20 19:12:31 | DEBUG    | Starting new HTTP connection (1): api.waditu.com:80
+2026-03-20 19:12:31 | DEBUG    | http://api.waditu.com:80 "POST /dataapi/express HTTP/1.1" 200 339
+2026-03-20 19:12:31 | DEBUG    | Starting new HTTP connection (1): api.waditu.com:80
+2026-03-20 19:12:32 | DEBUG    | http://api.waditu.com:80 "POST /dataapi/stock_basic HTTP/1.1" 200 242
+2026-03-20 19:12:32 | DEBUG    | Starting new HTTP connection (1): api.waditu.com:80
+2026-03-20 19:12:32 | DEBUG    | http://api.waditu.com:80 "POST /dataapi/daily_basic HTTP/1.1" 200 None
+2026-03-20 19:12:32 | DEBUG    | Starting new HTTP connection (1): api.waditu.com:80
+2026-03-20 19:12:32 | DEBUG    | http://api.waditu.com:80 "POST /dataapi/stock_basic HTTP/1.1" 200 None
+2026-03-20 19:12:32 | DEBUG    | Starting new HTTP connection (1): api.waditu.com:80
+2026-03-20 19:12:32 | DEBUG    | http://api.waditu.com:80 "POST /dataapi/forecast HTTP/1.1" 200 None
+2026-03-20 19:12:32 | INFO     | [Phase1]   OK | 海联讯 | PE=? | ROE=?%
+2026-03-20 19:12:32 | INFO     | [Phase1] 技术分析师 + 情绪分析师（并行）→ 300277
+2026-03-20 19:12:32 | DEBUG    | Starting new HTTP connection (1): api.waditu.com:80
+2026-03-20 19:12:32 | DEBUG    | Starting new HTTP connection (1): api.waditu.com:80
+2026-03-20 19:12:32 | DEBUG    | http://api.waditu.com:80 "POST /dataapi/stock_basic HTTP/1.1" 200 150
+2026-03-20 19:12:32 | DEBUG    | http://api.waditu.com:80 "POST /dataapi/trade_cal HTTP/1.1" 200 None
+2026-03-20 19:12:32 | DEBUG    | Starting new HTTP connection (1): api.waditu.com:80
+2026-03-20 19:12:32 | DEBUG    | http://api.waditu.com:80 "POST /dataapi/daily HTTP/1.1" 200 None
+2026-03-20 19:12:35 | INFO     | [Phase1]   OK | 技术 Price=19.08 | 混乱排列
+2026-03-20 19:12:35 | INFO     | [Phase1]   OK | 情绪 温度=56.2 | 涨停0家/跌停0家
+2026-03-20 19:12:35 | INFO     | [Phase1] 新闻分析师 → 300277
+2026-03-20 19:12:35 | DEBUG    | Starting new HTTP connection (1): api.waditu.com:80
+2026-03-20 19:12:35 | DEBUG    | http://api.waditu.com:80 "POST /dataapi/anns HTTP/1.1" 200 78
+2026-03-20 19:12:36 | INFO     | [Phase1]   OK | 新闻 15 条
+2026-03-20 19:12:36 | INFO     | [Phase1] 完成，耗时 5.4s
+2026-03-20 19:12:36 | INFO     | [Phase2] 开始 - 辩论 + 风控 + 组合 → 300277
+2026-03-20 19:12:36 | INFO     | [Phase2] 多头研究员 + 空头研究员（并行）→ 300277
+2026-03-20 19:12:36 | INFO     | [Phase2]   OK | 多头评分=43
+2026-03-20 19:12:36 | INFO     | [Phase2]   OK | 空头评分=93
+2026-03-20 19:12:36 | INFO     | [Phase2] 风险管理师 → 300277
+2026-03-20 19:12:36 | INFO     | [Phase2]   OK | 风险等级=高
+2026-03-20 19:12:36 | INFO     | [Phase2] 组合经理 → 300277
+2026-03-20 19:12:36 | INFO     | [Phase2]   OK | 决策=减仓 | 综合评分=38.7
+2026-03-20 19:12:36 | INFO     | [Phase2] 完成，耗时 0.0s
+2026-03-20 19:12:36 | INFO     | [Phase3] 开始 - 生成研报...
+2026-03-20 19:12:36 | INFO     | [Phase3] OK - 研报已保存: D:\openclaw_workspace\skills\multi-agent-research\reports\300277_海联讯\reports\300277_20260320_1912.md
+2026-03-20 19:12:36 | INFO     | [Phase3] Index updated (grouped): 海联讯
+2026-03-20 19:12:36 | INFO     | [Phase3] 完成，耗时 0.1s
+2026-03-20 19:12:36 | INFO     | REPORT_PATH: D:\openclaw_workspace\skills\multi-agent-research\reports\300277_海联讯\reports\300277_20260320_1912.md
+2026-03-20 19:12:36 | INFO     | [DONE] 分析完成: 300277(300277)
+2026-03-20 19:25:40 | DEBUG    | Using proactor: IocpProactor
+2026-03-20 19:25:40 | INFO     | [Scheduler] max_concurrency=2 | FORCE_SERIAL=False | weekday_peak=False
+2026-03-20 19:25:40 | INFO     | ========================================
+2026-03-20 19:25:40 | INFO     | [START] Multi-Agent Research: 300277 300277
+2026-03-20 19:25:40 | INFO     | ========================================
+2026-03-20 19:25:40 | INFO     | [Phase1] 开始 - 基本面 + 技术分析 → 300277
+2026-03-20 19:25:40 | INFO     | [Phase1] 基本面分析师 → 300277
+2026-03-20 19:25:40 | DEBUG    | Starting new HTTP connection (1): api.waditu.com:80
+2026-03-20 19:25:40 | DEBUG    | http://api.waditu.com:80 "POST /dataapi/fina_indicator HTTP/1.1" 200 None
+2026-03-20 19:25:40 | DEBUG    | Starting new HTTP connection (1): api.waditu.com:80
+2026-03-20 19:25:40 | DEBUG    | http://api.waditu.com:80 "POST /dataapi/daily_basic HTTP/1.1" 200 None
+2026-03-20 19:25:40 | DEBUG    | Starting new HTTP connection (1): api.waditu.com:80
+2026-03-20 19:25:41 | DEBUG    | http://api.waditu.com:80 "POST /dataapi/income HTTP/1.1" 200 None
+2026-03-20 19:25:41 | DEBUG    | Starting new HTTP connection (1): api.waditu.com:80
+2026-03-20 19:25:41 | DEBUG    | http://api.waditu.com:80 "POST /dataapi/cashflow HTTP/1.1" 200 None
+2026-03-20 19:25:41 | DEBUG    | Starting new HTTP connection (1): api.waditu.com:80
+2026-03-20 19:25:41 | DEBUG    | http://api.waditu.com:80 "POST /dataapi/balancesheet HTTP/1.1" 200 None
+2026-03-20 19:25:41 | DEBUG    | Starting new HTTP connection (1): api.waditu.com:80
+2026-03-20 19:25:41 | DEBUG    | http://api.waditu.com:80 "POST /dataapi/express HTTP/1.1" 200 339
+2026-03-20 19:25:41 | DEBUG    | Starting new HTTP connection (1): api.waditu.com:80
+2026-03-20 19:25:41 | DEBUG    | http://api.waditu.com:80 "POST /dataapi/stock_basic HTTP/1.1" 200 242
+2026-03-20 19:25:41 | DEBUG    | Starting new HTTP connection (1): api.waditu.com:80
+2026-03-20 19:25:41 | DEBUG    | http://api.waditu.com:80 "POST /dataapi/daily_basic HTTP/1.1" 200 None
+2026-03-20 19:25:41 | DEBUG    | Starting new HTTP connection (1): api.waditu.com:80
+2026-03-20 19:25:41 | DEBUG    | http://api.waditu.com:80 "POST /dataapi/stock_basic HTTP/1.1" 200 None
+2026-03-20 19:25:41 | DEBUG    | Starting new HTTP connection (1): api.waditu.com:80
+2026-03-20 19:25:41 | DEBUG    | http://api.waditu.com:80 "POST /dataapi/forecast HTTP/1.1" 200 None
+2026-03-20 19:25:41 | INFO     | [Phase1]   OK | 海联讯 | PE=? | ROE=?%
+2026-03-20 19:25:41 | INFO     | [Phase1] 技术分析师 + 情绪分析师（并行）→ 300277
+2026-03-20 19:25:41 | DEBUG    | Starting new HTTP connection (1): api.waditu.com:80
+2026-03-20 19:25:41 | DEBUG    | Starting new HTTP connection (1): api.waditu.com:80
+2026-03-20 19:25:41 | DEBUG    | http://api.waditu.com:80 "POST /dataapi/stock_basic HTTP/1.1" 200 150
+2026-03-20 19:25:41 | DEBUG    | http://api.waditu.com:80 "POST /dataapi/trade_cal HTTP/1.1" 200 None
+2026-03-20 19:25:41 | DEBUG    | Starting new HTTP connection (1): api.waditu.com:80
+2026-03-20 19:25:42 | DEBUG    | http://api.waditu.com:80 "POST /dataapi/daily HTTP/1.1" 200 None
+2026-03-20 19:25:58 | INFO     | [Phase1]   OK | 技术 Price=19.08 | 混乱排列
+2026-03-20 19:25:58 | INFO     | [Phase1]   OK | 情绪 温度=56.5 | 涨停0家/跌停0家
+2026-03-20 19:25:58 | INFO     | [Phase1] 新闻分析师 → 300277
+2026-03-20 19:25:58 | DEBUG    | Starting new HTTP connection (1): api.waditu.com:80
+2026-03-20 19:25:58 | DEBUG    | http://api.waditu.com:80 "POST /dataapi/anns HTTP/1.1" 200 78
+2026-03-20 19:25:59 | INFO     | [Phase1]   OK | 新闻 15 条
+2026-03-20 19:25:59 | INFO     | [Phase1] 完成，耗时 19.0s
+2026-03-20 19:25:59 | INFO     | [Phase2] 开始 - 辩论 + 风控 + 组合 → 300277
+2026-03-20 19:25:59 | INFO     | [Phase2] 多头研究员 + 空头研究员（并行）→ 300277
+2026-03-20 19:25:59 | INFO     | [Phase2]   OK | 多头评分=43
+2026-03-20 19:25:59 | INFO     | [Phase2]   OK | 空头评分=93
+2026-03-20 19:25:59 | INFO     | [Phase2] 风险管理师 → 300277
+2026-03-20 19:25:59 | INFO     | [Phase2]   OK | 风险等级=高
+2026-03-20 19:25:59 | INFO     | [Phase2] 组合经理 → 300277
+2026-03-20 19:25:59 | INFO     | [Phase2]   OK | 决策=减仓 | 综合评分=37.8
+2026-03-20 19:25:59 | INFO     | [Phase2] 完成，耗时 0.0s
+2026-03-20 19:25:59 | INFO     | [Phase3] 开始 - 生成研报...
+2026-03-20 19:25:59 | INFO     | [Phase3] OK - 研报已保存: D:\openclaw_workspace\skills\multi-agent-research\reports\300277_海联讯\reports\300277_20260321_0225.md
+2026-03-20 19:25:59 | INFO     | [Phase3] Index updated (grouped): 海联讯
+2026-03-20 19:25:59 | INFO     | [Phase3] 完成，耗时 0.1s
+2026-03-20 19:25:59 | INFO     | REPORT_PATH: D:\openclaw_workspace\skills\multi-agent-research\reports\300277_海联讯\reports\300277_20260321_0225.md
+2026-03-20 19:25:59 | INFO     | [DONE] 分析完成: 300277(300277)

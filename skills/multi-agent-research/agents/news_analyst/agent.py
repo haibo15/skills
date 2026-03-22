@@ -36,13 +36,13 @@ if _REPO_ROOT not in sys.path:
 
 from report_generator.time_utils import now_shanghai
 
-from data_fetcher import (
+from .data_fetcher import (
     search_news_tavily,
     fetch_xueqiu_announcements,
     fetch_xueqiu_news,
     _persist_news_snapshot,
 )
-from formatters import format_news_for_llm
+from .formatters import format_news_for_llm
 
 
 # ---------------------------------------------------------------------------

@@ -114,6 +114,23 @@ def _index_section_variants(stock_code: str) -> set:
     return {x for x in (stock_code, canon, plain) if x}
 
 
+def _is_markdown_table_separator_line(line: str) -> bool:
+    """
+    识别 GFM 表格分隔行。旧版索引曾用「| ---------------- | ...」，
+    仅用 |------| 会匹配失败，导致重复追加整段分组。
+    """
+    s = line.strip()
+    if not s.startswith("|"):
+        return False
+    cells = [c.strip() for c in s.split("|") if c.strip() != ""]
+    if len(cells) < 2:
+        return False
+    for c in cells:
+        if not all(ch in "-: " for ch in c):
+            return False
+    return True
+
+
 def _insert_index_entry(
     content: str,
     stock_code: str,
@@ -143,7 +160,7 @@ def _insert_index_entry(
         line = lines[j]
         if line.startswith("## ") and j > section_start:
             break
-        if line.startswith("|------|"):
+        if _is_markdown_table_separator_line(line):
             sep_idx = j
             break
 
