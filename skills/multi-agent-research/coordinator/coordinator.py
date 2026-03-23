@@ -161,6 +161,160 @@ def _strip_phase1_internal_flags(phase1: Dict[str, Any]) -> None:
 
 
 # ============================================================================
+# LLM 辅助：调用 MiniMax API 填充业务档案
+# ============================================================================
+async def _call_minimax_llm(
+    system_prompt: str,
+    user_prompt: str,
+    model: str = "MiniMax-Text-01",
+    timeout: int = 120,
+) -> str:
+    """
+    直接调用 MiniMax Chat Completions API（不经过 OpenClaw Tool）。
+    用于 Phase0 LLM 填充步骤。
+    自动重试：429 / 500 错误最多 3 次（指数退避）。
+    """
+    import urllib.request
+    import urllib.error
+    import json
+    import asyncio
+
+    api_key = os.environ.get("MINIMAX_API_KEY", "")
+    if not api_key:
+        _logger.warning("[LLM] MINIMAX_API_KEY 未配置，跳过 LLM 填充")
+        return ""
+
+    # 可通过环境变量 ENABLE_PHASE0_LLM_FILL=0 关闭 Phase0 LLM 填充（默认开启）
+    if os.environ.get("ENABLE_PHASE0_LLM_FILL", "1").strip().lower() in ("0", "false", "no"):
+        _logger.info("[LLM] ENABLE_PHASE0_LLM_FILL=0，已跳过 Phase0 LLM 填充")
+        return ""
+
+    url = "https://api.minimax.chat/v1/text/chatcompletion_v2"
+    headers = {
+        "Content-Type": "application/json",
+        "Authorization": f"Bearer {api_key}",
+    }
+    payload = {
+        "model": model,
+        "messages": [
+            {"role": "system", "content": system_prompt},
+            {"role": "user", "content": user_prompt},
+        ],
+        "max_tokens": 8192,
+        "temperature": 0.3,
+    }
+
+    for attempt in range(4):  # 初试 + 3 次重试
+        try:
+            req = urllib.request.Request(
+                url,
+                data=json.dumps(payload).encode("utf-8"),
+                headers=headers,
+                method="POST",
+            )
+            with urllib.request.urlopen(req, timeout=timeout) as resp:
+                raw = resp.read().decode("utf-8")
+                data = json.loads(raw)
+                content = data.get("choices", [{}])[0].get("message", {}).get("content", "")
+                return content.strip()
+
+        except urllib.error.HTTPError as e:
+            body = e.read().decode("utf-8", errors="replace")
+            if e.code in (429, 500, 502, 503, 504):
+                wait = (2 ** attempt) * 5
+                _logger.warning(f"[LLM] MiniMax HTTP {e.code}，{wait}s 后重试 ({attempt+1}/3)")
+                if attempt < 3:
+                    await asyncio.sleep(wait)
+                    continue
+            _logger.warning(f"[LLM] MiniMax HTTP {e.code} 非可重试错误: {body[:300]}")
+            break
+
+        except Exception as ex:
+            _logger.warning(f"[LLM] MiniMax 调用异常: {ex}")
+            break
+
+    return ""
+
+
+async def _fill_profile_with_llm(
+    skeleton_md: str,
+    stock_code: str,
+    stock_name: str,
+    basic_info: Dict[str, Any],
+    profile_path: str,
+) -> str:
+    """
+    Phase0 LLM 填充：读取骨架 + Tushare 数据 → LLM 搜索研究 → 填满业务档案 → 返回 Markdown
+    """
+    industry = basic_info.get("industry", "—")
+    market = basic_info.get("market", "—")
+    list_date = basic_info.get("list_date", "—")
+
+    system_prompt = f"""你是一名资深 A 股公司基本面研究员，擅长通过公开信息深度研究一家公司。
+
+你的任务是：根据提供的骨架档案和 Tushare 基础数据，研究清楚目标公司的业务本质，
+并将骨架中的「待研究填写」章节填满。
+
+【原则】
+1. **主要收入来源优先**：骨架表格中占比最大的业务（TOP 3-5）必须全部覆盖，按占比从高到低填写，不能只写新产品而忽略主要收入来源
+2. 具体不抽象：每个主要业务要写清具体产品/服务名称，不要泛泛而谈
+3. 逻辑链完整：利好/利空要写清楚「事件→业务→财务/估值→股价」的传导链
+4. 置信度诚实：不确定处标注「待核实」
+5. 催化要可监测：写能跟踪、对股价有实质影响的信号，**优先关注近期（6个月内）的事件**
+6. 不要复制无关的行业科普内容，专注目标公司本身
+
+【输出格式】
+直接输出一份完整填写的公司业务档案 Markdown，不含思考过程，不含「以下是答案」之类的废话。
+只输出 Markdown 本身，开头是 # 公司业务档案：..."""
+    user_prompt = f"""研究并填写以下公司业务档案骨架。
+
+【股票】{stock_name}（{stock_code}）
+【行业】{industry} | 【上市板块】{market} | 【上市日期】{list_date}
+
+【现有骨架】
+{skeleton_md}
+
+【最核心要求 — 主要收入来源必须覆盖】
+骨架中的"主营构成"表格列出了公司各业务板块的收入占比，
+**必须按收入占比从高到低，逐一填写每个主要业务板块的具体产品/服务**。
+占比大的业务（TOP 3-5）必须写清楚是什么产品/服务，不能遗漏。
+
+【近期动态补充】
+在覆盖主要业务的基础上，再搜索**2025-2026年的最新动态**：
+- 新上线的产品/服务
+- 新进入的市场或客户
+- 新签订的重大合同
+
+请仔细阅读以上骨架，通过搜索了解：
+1. 这家公司具体做什么产品/服务（**必须覆盖主营表格中所有占比大的业务，按占比从高到低写**）
+2. 主要收入来源是什么（靠什么赚钱）
+3. 核心竞争优势和主要竞争对手
+4. 主要风险和潜在催化因素（重点找近期6个月内的催化事件）
+
+然后填写骨架中所有「待研究填写」的部分，保留原有的格式和标题结构。
+只输出填好后的完整 Markdown，不要改动已有的数据表格内容。"""
+
+    _logger.info(f"[Phase0] 调用 MiniMax 深度研究 {stock_name}…")
+    result = await _call_minimax_llm(system_prompt, user_prompt)
+
+    if not result:
+        _logger.warning("[Phase0] LLM 返回为空，保留骨架")
+        return skeleton_md
+
+    # 清理可能的 markdown 代码块包裹
+    result = result.strip()
+    if result.startswith("```markdown"):
+        result = result[10:]
+    elif result.startswith("```"):
+        result = result[3:]
+    if result.endswith("```"):
+        result = result[:-3]
+    result = result.strip()
+
+    return result
+
+
+# ============================================================================
 # Phase 0：公司研究员 — 在所有分析师之前，先研究清楚公司业务本质
 # ============================================================================
 async def run_phase0(
@@ -202,9 +356,37 @@ async def run_phase0(
             results["success"] = True
             results["company_profile"] = profile_res.get("profile", profile_res.get("basic_info", {}))
             results["stock_name"] = profile_res.get("stock_name") or stock_name or ""
-            results["profile_md"] = profile_res.get("profile_md", "")
             results["profile_path"] = profile_res.get("profile_path", "")
             reused = profile_res.get("profile_reused_from_disk")
+            skeleton_md = profile_res.get("profile_md", "")
+
+            # ---- LLM 填充：骨架已生成但内容为空（或强制刷新）→ 调用 LLM 搜索填充 ----
+            needs_llm_fill = (
+                (fr or not reused) and skeleton_md
+                and "待研究填写" in skeleton_md
+            )
+            if needs_llm_fill:
+                _logger.info(f"[Phase0] LLM 搜索填充中…")
+                basic_info = profile_res.get("basic_info", {})
+                filled_md = await _fill_profile_with_llm(
+                    skeleton_md=skeleton_md,
+                    stock_code=stock_code,
+                    stock_name=results["stock_name"] or stock_name,
+                    basic_info=basic_info,
+                    profile_path=results["profile_path"],
+                )
+                if filled_md and filled_md.strip():
+                    skeleton_md = filled_md
+                    # 写回磁盘
+                    if results["profile_path"]:
+                        try:
+                            with open(results["profile_path"], "w", encoding="utf-8") as f:
+                                f.write(filled_md)
+                            _logger.info(f"[Phase0]   LLM 填充完成，已写回: {results['profile_path']}")
+                        except Exception as write_err:
+                            _logger.warning(f"[Phase0]   LLM 填充写回失败: {write_err}")
+
+            results["profile_md"] = skeleton_md
             if reused:
                 _logger.info(f"[Phase0]   OK | 档案已复用（未覆盖）: {results['profile_path']}")
             else:

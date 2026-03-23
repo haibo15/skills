@@ -1,0 +1,493 @@
+2026-03-22 10:34:37 | DEBUG    | Using proactor: IocpProactor
+2026-03-22 10:34:37 | INFO     | [Scheduler] max_concurrency=2 | FORCE_SERIAL=False | weekday_peak=False
+2026-03-22 10:34:37 | INFO     | ========================================
+2026-03-22 10:34:37 | INFO     | [START] Multi-Agent Research: 002602 002602
+2026-03-22 10:34:37 | INFO     | ========================================
+2026-03-22 10:34:37 | INFO     | [Phase1] 开始 - 基本面 + 技术分析 → 002602
+2026-03-22 10:34:37 | ERROR    | [ERROR] 分析异常: No module named 'data_fetcher'
+2026-03-22 10:35:13 | DEBUG    | Using proactor: IocpProactor
+2026-03-22 10:35:13 | INFO     | [Scheduler] max_concurrency=2 | FORCE_SERIAL=False | weekday_peak=False
+2026-03-22 10:35:13 | INFO     | ========================================
+2026-03-22 10:35:13 | INFO     | [START] Multi-Agent Research: 002602 002602
+2026-03-22 10:35:13 | INFO     | ========================================
+2026-03-22 10:35:13 | INFO     | [Phase1] 开始 - 基本面 + 技术分析 → 002602
+2026-03-22 10:35:13 | INFO     | [Phase1] 基本面分析师 → 002602
+2026-03-22 10:35:13 | DEBUG    | Starting new HTTP connection (1): api.waditu.com:80
+2026-03-22 10:35:13 | DEBUG    | http://api.waditu.com:80 "POST /dataapi/fina_indicator HTTP/1.1" 200 None
+2026-03-22 10:35:13 | DEBUG    | Starting new HTTP connection (1): api.waditu.com:80
+2026-03-22 10:35:13 | DEBUG    | http://api.waditu.com:80 "POST /dataapi/daily_basic HTTP/1.1" 200 None
+2026-03-22 10:35:13 | DEBUG    | Starting new HTTP connection (1): api.waditu.com:80
+2026-03-22 10:35:13 | DEBUG    | http://api.waditu.com:80 "POST /dataapi/income HTTP/1.1" 200 None
+2026-03-22 10:35:13 | DEBUG    | Starting new HTTP connection (1): api.waditu.com:80
+2026-03-22 10:35:13 | DEBUG    | http://api.waditu.com:80 "POST /dataapi/cashflow HTTP/1.1" 200 None
+2026-03-22 10:35:13 | DEBUG    | Starting new HTTP connection (1): api.waditu.com:80
+2026-03-22 10:35:14 | DEBUG    | http://api.waditu.com:80 "POST /dataapi/balancesheet HTTP/1.1" 200 None
+2026-03-22 10:35:14 | DEBUG    | Starting new HTTP connection (1): api.waditu.com:80
+2026-03-22 10:35:14 | DEBUG    | http://api.waditu.com:80 "POST /dataapi/express HTTP/1.1" 200 339
+2026-03-22 10:35:14 | DEBUG    | Starting new HTTP connection (1): api.waditu.com:80
+2026-03-22 10:35:14 | DEBUG    | http://api.waditu.com:80 "POST /dataapi/stock_basic HTTP/1.1" 200 239
+2026-03-22 10:35:14 | DEBUG    | Starting new HTTP connection (1): api.waditu.com:80
+2026-03-22 10:35:14 | DEBUG    | http://api.waditu.com:80 "POST /dataapi/daily_basic HTTP/1.1" 200 None
+2026-03-22 10:35:14 | DEBUG    | Starting new HTTP connection (1): api.waditu.com:80
+2026-03-22 10:35:14 | DEBUG    | http://api.waditu.com:80 "POST /dataapi/stock_basic HTTP/1.1" 200 None
+2026-03-22 10:35:14 | DEBUG    | Starting new HTTP connection (1): api.waditu.com:80
+2026-03-22 10:35:14 | DEBUG    | http://api.waditu.com:80 "POST /dataapi/forecast HTTP/1.1" 200 None
+2026-03-22 10:35:14 | INFO     | [Phase1]   OK | 世纪华通 | PE=? | ROE=?%
+2026-03-22 10:35:14 | INFO     | [Phase1] 技术分析师 + 情绪分析师（并行）→ 002602
+2026-03-22 10:35:14 | DEBUG    | Starting new HTTP connection (1): api.waditu.com:80
+2026-03-22 10:35:14 | DEBUG    | http://api.waditu.com:80 "POST /dataapi/trade_cal HTTP/1.1" 200 None
+2026-03-22 10:35:14 | DEBUG    | Starting new HTTP connection (1): api.waditu.com:80
+2026-03-22 10:35:14 | DEBUG    | http://api.waditu.com:80 "POST /dataapi/daily HTTP/1.1" 200 None
+2026-03-22 10:35:34 | INFO     | [Phase1]   OK | 技术 Price=16.18 | 空头排列
+2026-03-22 10:35:34 | INFO     | [Phase1]   OK | 情绪 温度=53.6 | 涨停0家/跌停0家
+2026-03-22 10:35:34 | INFO     | [Phase1] 新闻分析师 → 002602
+2026-03-22 10:36:03 | INFO     | [Phase1]   OK | 新闻 30 条
+2026-03-22 10:36:03 | INFO     | [Phase1] 完成，耗时 50.0s
+2026-03-22 10:36:03 | INFO     | [Phase2] 开始 - 辩论 + 风控 + 组合 → 002602
+2026-03-22 10:36:03 | INFO     | [Phase2] 现价 Tushare日线最新收盘(技术面) → 16.18
+2026-03-22 10:36:03 | INFO     | [Phase2] 多头研究员 + 空头研究员（并行）→ 002602
+2026-03-22 10:36:03 | INFO     | [Phase2]   OK | 多头评分=80
+2026-03-22 10:36:03 | INFO     | [Phase2]   OK | 空头评分=83
+2026-03-22 10:36:03 | INFO     | [Phase2] 风险管理师 → 002602
+2026-03-22 10:36:03 | INFO     | [Phase2]   OK | 风险等级=高
+2026-03-22 10:36:03 | INFO     | [Phase2] 组合经理 → 002602
+2026-03-22 10:36:03 | INFO     | [Phase2]   OK | 决策=持有 | 综合评分=52.9
+2026-03-22 10:36:03 | INFO     | [Phase2] 完成，耗时 0.0s
+2026-03-22 10:36:03 | INFO     | [Phase3] 开始 - 生成研报...
+2026-03-22 10:36:03 | INFO     | [Phase3] OK - 研报已保存: D:\openclaw_workspace\skills\multi-agent-research\reports\SZ002602_世纪华通\reports\SZ002602_20260322_1736.md
+2026-03-22 10:36:03 | INFO     | [Phase3] Index updated (grouped): 世纪华通
+2026-03-22 10:36:03 | INFO     | [Phase3] 完成，耗时 0.0s
+2026-03-22 10:36:03 | INFO     | REPORT_PATH: D:\openclaw_workspace\skills\multi-agent-research\reports\SZ002602_世纪华通\reports\SZ002602_20260322_1736.md
+2026-03-22 10:36:03 | INFO     | [DONE] 分析完成: 002602(002602)
+2026-03-22 10:46:08 | DEBUG    | Using proactor: IocpProactor
+2026-03-22 10:46:08 | INFO     | [Scheduler] max_concurrency=2 | FORCE_SERIAL=False | weekday_peak=False
+2026-03-22 10:46:08 | INFO     | ========================================
+2026-03-22 10:46:08 | INFO     | [START] Multi-Agent Research: 600096 600096
+2026-03-22 10:46:08 | INFO     | ========================================
+2026-03-22 10:46:08 | INFO     | [Phase1] 开始 - 基本面 + 技术分析 → 600096
+2026-03-22 10:46:08 | INFO     | [Phase1] 基本面分析师 → 600096
+2026-03-22 10:46:08 | DEBUG    | Starting new HTTP connection (1): api.waditu.com:80
+2026-03-22 10:46:08 | DEBUG    | http://api.waditu.com:80 "POST /dataapi/fina_indicator HTTP/1.1" 200 None
+2026-03-22 10:46:08 | DEBUG    | Starting new HTTP connection (1): api.waditu.com:80
+2026-03-22 10:46:08 | DEBUG    | http://api.waditu.com:80 "POST /dataapi/daily_basic HTTP/1.1" 200 None
+2026-03-22 10:46:09 | DEBUG    | Starting new HTTP connection (1): api.waditu.com:80
+2026-03-22 10:46:09 | DEBUG    | http://api.waditu.com:80 "POST /dataapi/income HTTP/1.1" 200 None
+2026-03-22 10:46:09 | DEBUG    | Starting new HTTP connection (1): api.waditu.com:80
+2026-03-22 10:46:09 | DEBUG    | http://api.waditu.com:80 "POST /dataapi/cashflow HTTP/1.1" 200 None
+2026-03-22 10:46:09 | DEBUG    | Starting new HTTP connection (1): api.waditu.com:80
+2026-03-22 10:46:09 | DEBUG    | http://api.waditu.com:80 "POST /dataapi/balancesheet HTTP/1.1" 200 None
+2026-03-22 10:46:09 | DEBUG    | Starting new HTTP connection (1): api.waditu.com:80
+2026-03-22 10:46:09 | DEBUG    | http://api.waditu.com:80 "POST /dataapi/express HTTP/1.1" 200 339
+2026-03-22 10:46:09 | DEBUG    | Starting new HTTP connection (1): api.waditu.com:80
+2026-03-22 10:46:09 | DEBUG    | http://api.waditu.com:80 "POST /dataapi/stock_basic HTTP/1.1" 200 239
+2026-03-22 10:46:09 | DEBUG    | Starting new HTTP connection (1): api.waditu.com:80
+2026-03-22 10:46:09 | DEBUG    | http://api.waditu.com:80 "POST /dataapi/daily_basic HTTP/1.1" 200 None
+2026-03-22 10:46:09 | DEBUG    | Starting new HTTP connection (1): api.waditu.com:80
+2026-03-22 10:46:09 | DEBUG    | http://api.waditu.com:80 "POST /dataapi/stock_basic HTTP/1.1" 200 None
+2026-03-22 10:46:09 | DEBUG    | Starting new HTTP connection (1): api.waditu.com:80
+2026-03-22 10:46:10 | DEBUG    | http://api.waditu.com:80 "POST /dataapi/forecast HTTP/1.1" 200 308
+2026-03-22 10:46:10 | INFO     | [Phase1]   OK | 云天化 | PE=? | ROE=?%
+2026-03-22 10:46:10 | INFO     | [Phase1] 技术分析师 + 情绪分析师（并行）→ 600096
+2026-03-22 10:46:10 | DEBUG    | Starting new HTTP connection (1): api.waditu.com:80
+2026-03-22 10:46:10 | DEBUG    | http://api.waditu.com:80 "POST /dataapi/trade_cal HTTP/1.1" 200 None
+2026-03-22 10:46:10 | DEBUG    | Starting new HTTP connection (1): api.waditu.com:80
+2026-03-22 10:46:10 | DEBUG    | http://api.waditu.com:80 "POST /dataapi/daily HTTP/1.1" 200 None
+2026-03-22 10:46:26 | INFO     | [Phase1]   OK | 技术 Price=37.21 | 混乱排列
+2026-03-22 10:46:26 | INFO     | [Phase1]   OK | 情绪 温度=55.5 | 涨停0家/跌停0家
+2026-03-22 10:46:26 | INFO     | [Phase1] 新闻分析师 → 600096
+2026-03-22 10:46:55 | INFO     | [Phase1]   OK | 新闻 30 条
+2026-03-22 10:46:55 | INFO     | [Phase1] 完成，耗时 46.7s
+2026-03-22 10:46:55 | INFO     | [Phase2] 开始 - 辩论 + 风控 + 组合 → 600096
+2026-03-22 10:46:55 | INFO     | [Phase2] 现价 Tushare日线最新收盘(技术面) → 37.21
+2026-03-22 10:46:55 | INFO     | [Phase2] 多头研究员 + 空头研究员（并行）→ 600096
+2026-03-22 10:46:55 | INFO     | [Phase2]   OK | 多头评分=100
+2026-03-22 10:46:55 | INFO     | [Phase2]   OK | 空头评分=68
+2026-03-22 10:46:55 | INFO     | [Phase2] 风险管理师 → 600096
+2026-03-22 10:46:55 | INFO     | [Phase2]   OK | 风险等级=高
+2026-03-22 10:46:55 | INFO     | [Phase2] 组合经理 → 600096
+2026-03-22 10:46:55 | INFO     | [Phase2]   OK | 决策=持有 | 综合评分=58.9
+2026-03-22 10:46:55 | INFO     | [Phase2] 完成，耗时 0.0s
+2026-03-22 10:46:55 | INFO     | [Phase3] 开始 - 生成研报...
+2026-03-22 10:46:55 | INFO     | [Phase3] OK - 研报已保存: D:\openclaw_workspace\skills\multi-agent-research\reports\SH600096_云天化\reports\SH600096_20260322_1746.md
+2026-03-22 10:46:55 | INFO     | [Phase3] Index updated (grouped): 云天化
+2026-03-22 10:46:55 | INFO     | [Phase3] 完成，耗时 0.1s
+2026-03-22 10:46:55 | INFO     | REPORT_PATH: D:\openclaw_workspace\skills\multi-agent-research\reports\SH600096_云天化\reports\SH600096_20260322_1746.md
+2026-03-22 10:46:55 | INFO     | [DONE] 分析完成: 600096(600096)
+2026-03-22 10:47:33 | DEBUG    | Using proactor: IocpProactor
+2026-03-22 10:47:33 | INFO     | [Scheduler] max_concurrency=2 | FORCE_SERIAL=False | weekday_peak=False
+2026-03-22 10:47:33 | INFO     | ========================================
+2026-03-22 10:47:33 | INFO     | [START] Multi-Agent Research: 601101 601101
+2026-03-22 10:47:33 | INFO     | ========================================
+2026-03-22 10:47:33 | INFO     | [Phase1] 开始 - 基本面 + 技术分析 → 601101
+2026-03-22 10:47:33 | INFO     | [Phase1] 基本面分析师 → 601101
+2026-03-22 10:47:33 | DEBUG    | Starting new HTTP connection (1): api.waditu.com:80
+2026-03-22 10:47:34 | DEBUG    | http://api.waditu.com:80 "POST /dataapi/fina_indicator HTTP/1.1" 200 None
+2026-03-22 10:47:34 | DEBUG    | Starting new HTTP connection (1): api.waditu.com:80
+2026-03-22 10:47:34 | DEBUG    | http://api.waditu.com:80 "POST /dataapi/daily_basic HTTP/1.1" 200 None
+2026-03-22 10:47:34 | DEBUG    | Starting new HTTP connection (1): api.waditu.com:80
+2026-03-22 10:47:34 | DEBUG    | http://api.waditu.com:80 "POST /dataapi/income HTTP/1.1" 200 None
+2026-03-22 10:47:34 | DEBUG    | Starting new HTTP connection (1): api.waditu.com:80
+2026-03-22 10:47:34 | DEBUG    | http://api.waditu.com:80 "POST /dataapi/cashflow HTTP/1.1" 200 None
+2026-03-22 10:47:34 | DEBUG    | Starting new HTTP connection (1): api.waditu.com:80
+2026-03-22 10:47:34 | DEBUG    | http://api.waditu.com:80 "POST /dataapi/balancesheet HTTP/1.1" 200 None
+2026-03-22 10:47:34 | DEBUG    | Starting new HTTP connection (1): api.waditu.com:80
+2026-03-22 10:47:34 | DEBUG    | http://api.waditu.com:80 "POST /dataapi/express HTTP/1.1" 200 491
+2026-03-22 10:47:34 | DEBUG    | Starting new HTTP connection (1): api.waditu.com:80
+2026-03-22 10:47:34 | DEBUG    | http://api.waditu.com:80 "POST /dataapi/stock_basic HTTP/1.1" 200 242
+2026-03-22 10:47:34 | DEBUG    | Starting new HTTP connection (1): api.waditu.com:80
+2026-03-22 10:47:34 | DEBUG    | http://api.waditu.com:80 "POST /dataapi/daily_basic HTTP/1.1" 200 None
+2026-03-22 10:47:34 | DEBUG    | Starting new HTTP connection (1): api.waditu.com:80
+2026-03-22 10:47:35 | DEBUG    | http://api.waditu.com:80 "POST /dataapi/stock_basic HTTP/1.1" 200 None
+2026-03-22 10:47:35 | DEBUG    | Starting new HTTP connection (1): api.waditu.com:80
+2026-03-22 10:47:35 | DEBUG    | http://api.waditu.com:80 "POST /dataapi/forecast HTTP/1.1" 200 None
+2026-03-22 10:47:35 | INFO     | [Phase1]   OK | 昊华能源 | PE=? | ROE=?%
+2026-03-22 10:47:35 | INFO     | [Phase1] 技术分析师 + 情绪分析师（并行）→ 601101
+2026-03-22 10:47:35 | DEBUG    | Starting new HTTP connection (1): api.waditu.com:80
+2026-03-22 10:47:35 | DEBUG    | http://api.waditu.com:80 "POST /dataapi/trade_cal HTTP/1.1" 200 None
+2026-03-22 10:47:35 | DEBUG    | Starting new HTTP connection (1): api.waditu.com:80
+2026-03-22 10:47:35 | DEBUG    | http://api.waditu.com:80 "POST /dataapi/daily HTTP/1.1" 200 None
+2026-03-22 10:47:55 | INFO     | [Phase1]   OK | 技术 Price=8.49 | 混乱排列
+2026-03-22 10:47:55 | INFO     | [Phase1]   OK | 情绪 温度=54.3 | 涨停0家/跌停0家
+2026-03-22 10:47:55 | INFO     | [Phase1] 新闻分析师 → 601101
+2026-03-22 10:48:31 | INFO     | [Phase1]   OK | 新闻 30 条
+2026-03-22 10:48:31 | INFO     | [Phase1] 完成，耗时 58.0s
+2026-03-22 10:48:31 | INFO     | [Phase2] 开始 - 辩论 + 风控 + 组合 → 601101
+2026-03-22 10:48:31 | INFO     | [Phase2] 现价 Tushare日线最新收盘(技术面) → 8.49
+2026-03-22 10:48:31 | INFO     | [Phase2] 多头研究员 + 空头研究员（并行）→ 601101
+2026-03-22 10:48:31 | INFO     | [Phase2]   OK | 多头评分=62
+2026-03-22 10:48:31 | INFO     | [Phase2]   OK | 空头评分=68
+2026-03-22 10:48:31 | INFO     | [Phase2] 风险管理师 → 601101
+2026-03-22 10:48:31 | INFO     | [Phase2]   OK | 风险等级=中
+2026-03-22 10:48:31 | INFO     | [Phase2] 组合经理 → 601101
+2026-03-22 10:48:31 | INFO     | [Phase2]   OK | 决策=减仓 | 综合评分=43.6
+2026-03-22 10:48:31 | INFO     | [Phase2] 完成，耗时 0.0s
+2026-03-22 10:48:31 | INFO     | [Phase3] 开始 - 生成研报...
+2026-03-22 10:48:32 | INFO     | [Phase3] OK - 研报已保存: D:\openclaw_workspace\skills\multi-agent-research\reports\SH601101_昊华能源\reports\SH601101_20260322_1748.md
+2026-03-22 10:48:32 | INFO     | [Phase3] Index updated (grouped): 昊华能源
+2026-03-22 10:48:32 | INFO     | [Phase3] 完成，耗时 0.1s
+2026-03-22 10:48:32 | INFO     | REPORT_PATH: D:\openclaw_workspace\skills\multi-agent-research\reports\SH601101_昊华能源\reports\SH601101_20260322_1748.md
+2026-03-22 10:48:32 | INFO     | [DONE] 分析完成: 601101(601101)
+2026-03-22 10:53:56 | DEBUG    | Using proactor: IocpProactor
+2026-03-22 10:53:56 | INFO     | [Scheduler] max_concurrency=2 | FORCE_SERIAL=False | weekday_peak=False
+2026-03-22 10:53:56 | INFO     | ========================================
+2026-03-22 10:53:56 | INFO     | [START] Multi-Agent Research: 300596 300596
+2026-03-22 10:53:56 | INFO     | ========================================
+2026-03-22 10:53:56 | INFO     | [Phase1] 开始 - 基本面 + 技术分析 → 300596
+2026-03-22 10:53:56 | INFO     | [Phase1] 基本面分析师 → 300596
+2026-03-22 10:53:56 | DEBUG    | Starting new HTTP connection (1): api.waditu.com:80
+2026-03-22 10:53:56 | DEBUG    | http://api.waditu.com:80 "POST /dataapi/fina_indicator HTTP/1.1" 200 None
+2026-03-22 10:53:56 | DEBUG    | Starting new HTTP connection (1): api.waditu.com:80
+2026-03-22 10:53:56 | DEBUG    | http://api.waditu.com:80 "POST /dataapi/daily_basic HTTP/1.1" 200 None
+2026-03-22 10:53:56 | DEBUG    | Starting new HTTP connection (1): api.waditu.com:80
+2026-03-22 10:53:56 | DEBUG    | http://api.waditu.com:80 "POST /dataapi/income HTTP/1.1" 200 None
+2026-03-22 10:53:56 | DEBUG    | Starting new HTTP connection (1): api.waditu.com:80
+2026-03-22 10:53:56 | DEBUG    | http://api.waditu.com:80 "POST /dataapi/cashflow HTTP/1.1" 200 None
+2026-03-22 10:53:56 | DEBUG    | Starting new HTTP connection (1): api.waditu.com:80
+2026-03-22 10:53:56 | DEBUG    | http://api.waditu.com:80 "POST /dataapi/balancesheet HTTP/1.1" 200 None
+2026-03-22 10:53:56 | DEBUG    | Starting new HTTP connection (1): api.waditu.com:80
+2026-03-22 10:53:57 | DEBUG    | http://api.waditu.com:80 "POST /dataapi/express HTTP/1.1" 200 339
+2026-03-22 10:53:57 | DEBUG    | Starting new HTTP connection (1): api.waditu.com:80
+2026-03-22 10:53:57 | DEBUG    | http://api.waditu.com:80 "POST /dataapi/stock_basic HTTP/1.1" 200 242
+2026-03-22 10:53:57 | DEBUG    | Starting new HTTP connection (1): api.waditu.com:80
+2026-03-22 10:53:57 | DEBUG    | http://api.waditu.com:80 "POST /dataapi/daily_basic HTTP/1.1" 200 None
+2026-03-22 10:53:57 | DEBUG    | Starting new HTTP connection (1): api.waditu.com:80
+2026-03-22 10:53:57 | DEBUG    | http://api.waditu.com:80 "POST /dataapi/stock_basic HTTP/1.1" 200 None
+2026-03-22 10:53:57 | DEBUG    | Starting new HTTP connection (1): api.waditu.com:80
+2026-03-22 10:53:57 | DEBUG    | http://api.waditu.com:80 "POST /dataapi/forecast HTTP/1.1" 200 308
+2026-03-22 10:53:57 | INFO     | [Phase1]   OK | 利安隆 | PE=? | ROE=?%
+2026-03-22 10:53:57 | INFO     | [Phase1] 技术分析师 + 情绪分析师（并行）→ 300596
+2026-03-22 10:53:57 | DEBUG    | Starting new HTTP connection (1): api.waditu.com:80
+2026-03-22 10:53:57 | DEBUG    | http://api.waditu.com:80 "POST /dataapi/trade_cal HTTP/1.1" 200 None
+2026-03-22 10:53:57 | DEBUG    | Starting new HTTP connection (1): api.waditu.com:80
+2026-03-22 10:53:57 | DEBUG    | http://api.waditu.com:80 "POST /dataapi/daily HTTP/1.1" 200 None
+2026-03-22 10:54:15 | INFO     | [Phase1]   OK | 技术 Price=42.1 | 混乱排列
+2026-03-22 10:54:15 | INFO     | [Phase1]   OK | 情绪 温度=56.4 | 涨停0家/跌停0家
+2026-03-22 10:54:15 | INFO     | [Phase1] 新闻分析师 → 300596
+2026-03-22 10:54:47 | INFO     | [Phase1]   OK | 新闻 30 条
+2026-03-22 10:54:47 | INFO     | [Phase1] 完成，耗时 51.4s
+2026-03-22 10:54:47 | INFO     | [Phase2] 开始 - 辩论 + 风控 + 组合 → 300596
+2026-03-22 10:54:47 | INFO     | [Phase2] 现价 Tushare日线最新收盘(技术面) → 42.1
+2026-03-22 10:54:47 | INFO     | [Phase2] 多头研究员 + 空头研究员（并行）→ 300596
+2026-03-22 10:54:47 | INFO     | [Phase2]   OK | 多头评分=62
+2026-03-22 10:54:47 | INFO     | [Phase2]   OK | 空头评分=66
+2026-03-22 10:54:47 | INFO     | [Phase2] 风险管理师 → 300596
+2026-03-22 10:54:47 | INFO     | [Phase2]   OK | 风险等级=高
+2026-03-22 10:54:47 | INFO     | [Phase2] 组合经理 → 300596
+2026-03-22 10:54:47 | INFO     | [Phase2]   OK | 决策=持有 | 综合评分=52.2
+2026-03-22 10:54:47 | INFO     | [Phase2] 完成，耗时 0.0s
+2026-03-22 10:54:47 | INFO     | [Phase3] 开始 - 生成研报...
+2026-03-22 10:54:47 | INFO     | [Phase3] OK - 研报已保存: D:\openclaw_workspace\skills\multi-agent-research\reports\SZ300596_利安隆\reports\SZ300596_20260322_1754.md
+2026-03-22 10:54:47 | INFO     | [Phase3] Index updated (grouped): 利安隆
+2026-03-22 10:54:47 | INFO     | [Phase3] 完成，耗时 0.1s
+2026-03-22 10:54:47 | INFO     | REPORT_PATH: D:\openclaw_workspace\skills\multi-agent-research\reports\SZ300596_利安隆\reports\SZ300596_20260322_1754.md
+2026-03-22 10:54:47 | INFO     | [DONE] 分析完成: 300596(300596)
+2026-03-22 10:55:50 | DEBUG    | Using proactor: IocpProactor
+2026-03-22 10:55:50 | INFO     | [Scheduler] max_concurrency=2 | FORCE_SERIAL=False | weekday_peak=False
+2026-03-22 10:55:50 | INFO     | ========================================
+2026-03-22 10:55:50 | INFO     | [START] Multi-Agent Research: 301108 301108
+2026-03-22 10:55:50 | INFO     | ========================================
+2026-03-22 10:55:50 | INFO     | [Phase1] 开始 - 基本面 + 技术分析 → 301108
+2026-03-22 10:55:50 | INFO     | [Phase1] 基本面分析师 → 301108
+2026-03-22 10:55:50 | DEBUG    | Starting new HTTP connection (1): api.waditu.com:80
+2026-03-22 10:55:50 | DEBUG    | http://api.waditu.com:80 "POST /dataapi/fina_indicator HTTP/1.1" 200 None
+2026-03-22 10:55:50 | DEBUG    | Starting new HTTP connection (1): api.waditu.com:80
+2026-03-22 10:55:50 | DEBUG    | http://api.waditu.com:80 "POST /dataapi/daily_basic HTTP/1.1" 200 None
+2026-03-22 10:55:50 | DEBUG    | Starting new HTTP connection (1): api.waditu.com:80
+2026-03-22 10:55:50 | DEBUG    | http://api.waditu.com:80 "POST /dataapi/income HTTP/1.1" 200 None
+2026-03-22 10:55:50 | DEBUG    | Starting new HTTP connection (1): api.waditu.com:80
+2026-03-22 10:55:51 | DEBUG    | http://api.waditu.com:80 "POST /dataapi/cashflow HTTP/1.1" 200 None
+2026-03-22 10:55:51 | DEBUG    | Starting new HTTP connection (1): api.waditu.com:80
+2026-03-22 10:55:51 | DEBUG    | http://api.waditu.com:80 "POST /dataapi/balancesheet HTTP/1.1" 200 None
+2026-03-22 10:55:51 | DEBUG    | Starting new HTTP connection (1): api.waditu.com:80
+2026-03-22 10:55:51 | DEBUG    | http://api.waditu.com:80 "POST /dataapi/express HTTP/1.1" 200 484
+2026-03-22 10:55:51 | DEBUG    | Starting new HTTP connection (1): api.waditu.com:80
+2026-03-22 10:55:51 | DEBUG    | http://api.waditu.com:80 "POST /dataapi/stock_basic HTTP/1.1" 200 245
+2026-03-22 10:55:51 | DEBUG    | Starting new HTTP connection (1): api.waditu.com:80
+2026-03-22 10:55:51 | DEBUG    | http://api.waditu.com:80 "POST /dataapi/daily_basic HTTP/1.1" 200 None
+2026-03-22 10:55:51 | DEBUG    | Starting new HTTP connection (1): api.waditu.com:80
+2026-03-22 10:55:51 | DEBUG    | http://api.waditu.com:80 "POST /dataapi/stock_basic HTTP/1.1" 200 None
+2026-03-22 10:55:51 | DEBUG    | Starting new HTTP connection (1): api.waditu.com:80
+2026-03-22 10:55:51 | DEBUG    | http://api.waditu.com:80 "POST /dataapi/forecast HTTP/1.1" 200 851
+2026-03-22 10:55:51 | INFO     | [Phase1]   OK | 洁雅股份 | PE=? | ROE=?%
+2026-03-22 10:55:51 | INFO     | [Phase1] 技术分析师 + 情绪分析师（并行）→ 301108
+2026-03-22 10:55:51 | DEBUG    | Starting new HTTP connection (1): api.waditu.com:80
+2026-03-22 10:55:51 | DEBUG    | http://api.waditu.com:80 "POST /dataapi/trade_cal HTTP/1.1" 200 None
+2026-03-22 10:55:51 | DEBUG    | Starting new HTTP connection (1): api.waditu.com:80
+2026-03-22 10:55:51 | DEBUG    | http://api.waditu.com:80 "POST /dataapi/daily HTTP/1.1" 200 None
+2026-03-22 10:56:10 | INFO     | [Phase1]   OK | 技术 Price=29.28 | 空头排列
+2026-03-22 10:56:10 | INFO     | [Phase1]   OK | 情绪 温度=54.7 | 涨停0家/跌停0家
+2026-03-22 10:56:10 | INFO     | [Phase1] 新闻分析师 → 301108
+2026-03-22 10:56:41 | INFO     | [Phase1]   OK | 新闻 30 条
+2026-03-22 10:56:41 | INFO     | [Phase1] 完成，耗时 50.6s
+2026-03-22 10:56:41 | INFO     | [Phase2] 开始 - 辩论 + 风控 + 组合 → 301108
+2026-03-22 10:56:41 | INFO     | [Phase2] 现价 Tushare日线最新收盘(技术面) → 29.28
+2026-03-22 10:56:41 | INFO     | [Phase2] 多头研究员 + 空头研究员（并行）→ 301108
+2026-03-22 10:56:41 | INFO     | [Phase2]   OK | 多头评分=58
+2026-03-22 10:56:41 | INFO     | [Phase2]   OK | 空头评分=100
+2026-03-22 10:56:41 | INFO     | [Phase2] 风险管理师 → 301108
+2026-03-22 10:56:41 | INFO     | [Phase2]   OK | 风险等级=高
+2026-03-22 10:56:41 | INFO     | [Phase2] 组合经理 → 301108
+2026-03-22 10:56:41 | INFO     | [Phase2]   OK | 决策=减仓 | 综合评分=41.2
+2026-03-22 10:56:41 | INFO     | [Phase2] 完成，耗时 0.0s
+2026-03-22 10:56:41 | INFO     | [Phase3] 开始 - 生成研报...
+2026-03-22 10:56:41 | INFO     | [Phase3] OK - 研报已保存: D:\openclaw_workspace\skills\multi-agent-research\reports\SZ301108_洁雅股份\reports\SZ301108_20260322_1756.md
+2026-03-22 10:56:41 | INFO     | [Phase3] Index updated (grouped): 洁雅股份
+2026-03-22 10:56:41 | INFO     | [Phase3] 完成，耗时 0.1s
+2026-03-22 10:56:41 | INFO     | REPORT_PATH: D:\openclaw_workspace\skills\multi-agent-research\reports\SZ301108_洁雅股份\reports\SZ301108_20260322_1756.md
+2026-03-22 10:56:41 | INFO     | [DONE] 分析完成: 301108(301108)
+2026-03-22 11:05:54 | DEBUG    | Using proactor: IocpProactor
+2026-03-22 11:05:54 | INFO     | [Scheduler] max_concurrency=2 | FORCE_SERIAL=False | weekday_peak=False
+2026-03-22 11:05:54 | INFO     | ========================================
+2026-03-22 11:05:54 | INFO     | [START] Multi-Agent Research: 300277 300277
+2026-03-22 11:05:54 | INFO     | ========================================
+2026-03-22 11:05:54 | INFO     | [Phase1] 开始 - 基本面 + 技术分析 → 300277
+2026-03-22 11:05:54 | INFO     | [Phase1] 基本面分析师 → 300277
+2026-03-22 11:05:54 | DEBUG    | Starting new HTTP connection (1): api.waditu.com:80
+2026-03-22 11:05:55 | DEBUG    | http://api.waditu.com:80 "POST /dataapi/fina_indicator HTTP/1.1" 200 None
+2026-03-22 11:05:55 | DEBUG    | Starting new HTTP connection (1): api.waditu.com:80
+2026-03-22 11:05:55 | DEBUG    | http://api.waditu.com:80 "POST /dataapi/daily_basic HTTP/1.1" 200 None
+2026-03-22 11:05:55 | DEBUG    | Starting new HTTP connection (1): api.waditu.com:80
+2026-03-22 11:05:55 | DEBUG    | http://api.waditu.com:80 "POST /dataapi/income HTTP/1.1" 200 None
+2026-03-22 11:05:55 | DEBUG    | Starting new HTTP connection (1): api.waditu.com:80
+2026-03-22 11:05:55 | DEBUG    | http://api.waditu.com:80 "POST /dataapi/cashflow HTTP/1.1" 200 None
+2026-03-22 11:05:55 | DEBUG    | Starting new HTTP connection (1): api.waditu.com:80
+2026-03-22 11:05:55 | DEBUG    | http://api.waditu.com:80 "POST /dataapi/balancesheet HTTP/1.1" 200 None
+2026-03-22 11:05:55 | DEBUG    | Starting new HTTP connection (1): api.waditu.com:80
+2026-03-22 11:05:55 | DEBUG    | http://api.waditu.com:80 "POST /dataapi/express HTTP/1.1" 200 339
+2026-03-22 11:05:55 | DEBUG    | Starting new HTTP connection (1): api.waditu.com:80
+2026-03-22 11:05:55 | DEBUG    | http://api.waditu.com:80 "POST /dataapi/stock_basic HTTP/1.1" 200 242
+2026-03-22 11:05:55 | DEBUG    | Starting new HTTP connection (1): api.waditu.com:80
+2026-03-22 11:05:55 | DEBUG    | http://api.waditu.com:80 "POST /dataapi/daily_basic HTTP/1.1" 200 None
+2026-03-22 11:05:55 | DEBUG    | Starting new HTTP connection (1): api.waditu.com:80
+2026-03-22 11:05:55 | DEBUG    | http://api.waditu.com:80 "POST /dataapi/stock_basic HTTP/1.1" 200 None
+2026-03-22 11:05:56 | DEBUG    | Starting new HTTP connection (1): api.waditu.com:80
+2026-03-22 11:05:56 | DEBUG    | http://api.waditu.com:80 "POST /dataapi/forecast HTTP/1.1" 200 None
+2026-03-22 11:05:56 | INFO     | [Phase1]   OK | 海联讯 | PE=? | ROE=?%
+2026-03-22 11:05:56 | INFO     | [Phase1] 技术分析师 + 情绪分析师（并行）→ 300277
+2026-03-22 11:05:56 | DEBUG    | Starting new HTTP connection (1): api.waditu.com:80
+2026-03-22 11:05:56 | DEBUG    | http://api.waditu.com:80 "POST /dataapi/trade_cal HTTP/1.1" 200 None
+2026-03-22 11:05:56 | DEBUG    | Starting new HTTP connection (1): api.waditu.com:80
+2026-03-22 11:05:56 | DEBUG    | http://api.waditu.com:80 "POST /dataapi/daily HTTP/1.1" 200 None
+2026-03-22 11:06:11 | INFO     | [Phase1]   OK | 技术 Price=19.08 | 混乱排列
+2026-03-22 11:06:11 | INFO     | [Phase1]   OK | 情绪 温度=55.3 | 涨停0家/跌停0家
+2026-03-22 11:06:11 | INFO     | [Phase1] 新闻分析师 → 300277
+2026-03-22 11:06:41 | INFO     | [Phase1]   OK | 新闻 30 条
+2026-03-22 11:06:41 | INFO     | [Phase1] 完成，耗时 46.5s
+2026-03-22 11:06:41 | INFO     | [Phase2] 开始 - 辩论 + 风控 + 组合 → 300277
+2026-03-22 11:06:41 | INFO     | [Phase2] 现价 Tushare日线最新收盘(技术面) → 19.08
+2026-03-22 11:06:41 | INFO     | [Phase2] 多头研究员 + 空头研究员（并行）→ 300277
+2026-03-22 11:06:41 | INFO     | [Phase2]   OK | 多头评分=55
+2026-03-22 11:06:41 | INFO     | [Phase2]   OK | 空头评分=100
+2026-03-22 11:06:41 | INFO     | [Phase2] 风险管理师 → 300277
+2026-03-22 11:06:41 | INFO     | [Phase2]   OK | 风险等级=高
+2026-03-22 11:06:41 | INFO     | [Phase2] 组合经理 → 300277
+2026-03-22 11:06:41 | INFO     | [Phase2]   OK | 决策=减仓 | 综合评分=38.0
+2026-03-22 11:06:41 | INFO     | [Phase2] 完成，耗时 0.0s
+2026-03-22 11:06:41 | INFO     | [Phase3] 开始 - 生成研报...
+2026-03-22 11:06:41 | INFO     | [Phase3] OK - 研报已保存: D:\openclaw_workspace\skills\multi-agent-research\reports\SZ300277_海联讯\reports\SZ300277_20260322_1806.md
+2026-03-22 11:06:41 | INFO     | [Phase3] Index updated (grouped): 海联讯
+2026-03-22 11:06:41 | INFO     | [Phase3] 完成，耗时 0.0s
+2026-03-22 11:06:41 | INFO     | REPORT_PATH: D:\openclaw_workspace\skills\multi-agent-research\reports\SZ300277_海联讯\reports\SZ300277_20260322_1806.md
+2026-03-22 11:06:41 | INFO     | [DONE] 分析完成: 300277(300277)
+2026-03-22 11:30:07 | DEBUG    | Using proactor: IocpProactor
+2026-03-22 11:30:07 | INFO     | [Scheduler] max_concurrency=2 | FORCE_SERIAL=False | weekday_peak=False
+2026-03-22 11:30:07 | INFO     | ========================================
+2026-03-22 11:30:07 | INFO     | [START] Multi-Agent Research: 300277 300277
+2026-03-22 11:30:07 | INFO     | ========================================
+2026-03-22 11:30:07 | INFO     | [Phase1] 开始 - 基本面 + 技术分析 → 300277
+2026-03-22 11:30:07 | INFO     | [Phase1] 基本面分析师 → 300277
+2026-03-22 11:30:07 | DEBUG    | Starting new HTTP connection (1): api.waditu.com:80
+2026-03-22 11:30:07 | DEBUG    | http://api.waditu.com:80 "POST /dataapi/fina_indicator HTTP/1.1" 200 None
+2026-03-22 11:30:07 | DEBUG    | Starting new HTTP connection (1): api.waditu.com:80
+2026-03-22 11:30:07 | DEBUG    | http://api.waditu.com:80 "POST /dataapi/daily_basic HTTP/1.1" 200 None
+2026-03-22 11:30:07 | DEBUG    | Starting new HTTP connection (1): api.waditu.com:80
+2026-03-22 11:30:07 | DEBUG    | http://api.waditu.com:80 "POST /dataapi/income HTTP/1.1" 200 None
+2026-03-22 11:30:07 | DEBUG    | Starting new HTTP connection (1): api.waditu.com:80
+2026-03-22 11:30:07 | DEBUG    | http://api.waditu.com:80 "POST /dataapi/cashflow HTTP/1.1" 200 None
+2026-03-22 11:30:07 | DEBUG    | Starting new HTTP connection (1): api.waditu.com:80
+2026-03-22 11:30:07 | DEBUG    | http://api.waditu.com:80 "POST /dataapi/balancesheet HTTP/1.1" 200 None
+2026-03-22 11:30:08 | DEBUG    | Starting new HTTP connection (1): api.waditu.com:80
+2026-03-22 11:30:08 | DEBUG    | http://api.waditu.com:80 "POST /dataapi/express HTTP/1.1" 200 339
+2026-03-22 11:30:08 | DEBUG    | Starting new HTTP connection (1): api.waditu.com:80
+2026-03-22 11:30:08 | DEBUG    | http://api.waditu.com:80 "POST /dataapi/stock_basic HTTP/1.1" 200 242
+2026-03-22 11:30:08 | DEBUG    | Starting new HTTP connection (1): api.waditu.com:80
+2026-03-22 11:30:08 | DEBUG    | http://api.waditu.com:80 "POST /dataapi/daily_basic HTTP/1.1" 200 None
+2026-03-22 11:30:08 | DEBUG    | Starting new HTTP connection (1): api.waditu.com:80
+2026-03-22 11:30:08 | DEBUG    | http://api.waditu.com:80 "POST /dataapi/stock_basic HTTP/1.1" 200 None
+2026-03-22 11:30:08 | DEBUG    | Starting new HTTP connection (1): api.waditu.com:80
+2026-03-22 11:30:08 | DEBUG    | http://api.waditu.com:80 "POST /dataapi/forecast HTTP/1.1" 200 None
+2026-03-22 11:30:08 | INFO     | [Phase1]   OK | 海联讯 | PE=? | ROE=?%
+2026-03-22 11:30:08 | INFO     | [Phase1] 技术分析师 + 情绪分析师（并行）→ 300277
+2026-03-22 11:30:08 | DEBUG    | Starting new HTTP connection (1): api.waditu.com:80
+2026-03-22 11:30:08 | DEBUG    | http://api.waditu.com:80 "POST /dataapi/trade_cal HTTP/1.1" 200 None
+2026-03-22 11:30:08 | DEBUG    | Starting new HTTP connection (1): api.waditu.com:80
+2026-03-22 11:30:08 | DEBUG    | http://api.waditu.com:80 "POST /dataapi/daily HTTP/1.1" 200 None
+2026-03-22 11:30:25 | INFO     | [Phase1]   OK | 技术 Price=19.08 | 混乱排列
+2026-03-22 11:30:25 | INFO     | [Phase1]   OK | 情绪 温度=55.3 | 涨停0家/跌停0家
+2026-03-22 11:30:25 | INFO     | [Phase1] 新闻分析师 → 300277
+2026-03-22 11:30:55 | INFO     | [Phase1]   OK | 新闻 30 条
+2026-03-22 11:30:55 | INFO     | [Phase1] 完成，耗时 48.2s
+2026-03-22 11:30:55 | INFO     | [Phase2] 开始 - 辩论 + 风控 + 组合 → 300277
+2026-03-22 11:30:55 | INFO     | [Phase2] 现价 Tushare日线最新收盘(技术面) → 19.08
+2026-03-22 11:30:55 | INFO     | [Phase2] 多头研究员 + 空头研究员（并行）→ 300277
+2026-03-22 11:30:55 | INFO     | [Phase2]   OK | 多头评分=55
+2026-03-22 11:30:55 | INFO     | [Phase2]   OK | 空头评分=100
+2026-03-22 11:30:55 | INFO     | [Phase2] 风险管理师 → 300277
+2026-03-22 11:30:55 | INFO     | [Phase2]   OK | 风险等级=高
+2026-03-22 11:30:55 | INFO     | [Phase2] 组合经理 → 300277
+2026-03-22 11:30:55 | INFO     | [Phase2]   OK | 决策=减仓 | 综合评分=38.0
+2026-03-22 11:30:55 | INFO     | [Phase2] 完成，耗时 0.0s
+2026-03-22 11:30:55 | INFO     | [Phase3] 开始 - 生成研报...
+2026-03-22 11:30:55 | INFO     | [Phase3] OK - 研报已保存: D:\openclaw_workspace\skills\multi-agent-research\reports\SZ300277_海联讯\reports\SZ300277_20260322_1830.md
+2026-03-22 11:30:55 | INFO     | [Phase3] Index updated (grouped): 海联讯
+2026-03-22 11:30:55 | INFO     | [Phase3] 完成，耗时 0.1s
+2026-03-22 11:30:55 | INFO     | REPORT_PATH: D:\openclaw_workspace\skills\multi-agent-research\reports\SZ300277_海联讯\reports\SZ300277_20260322_1830.md
+2026-03-22 11:30:55 | INFO     | [DONE] 分析完成: 300277(300277)
+2026-03-22 11:32:42 | DEBUG    | Using proactor: IocpProactor
+2026-03-22 11:32:42 | INFO     | [Scheduler] max_concurrency=2 | FORCE_SERIAL=False | weekday_peak=False
+2026-03-22 11:32:42 | INFO     | ========================================
+2026-03-22 11:32:42 | INFO     | [START] Multi-Agent Research: 300277 300277
+2026-03-22 11:32:42 | INFO     | ========================================
+2026-03-22 11:32:42 | INFO     | [Phase1] 开始 - 基本面 + 技术分析 → 300277
+2026-03-22 11:32:42 | INFO     | [Phase1] 基本面分析师 → 300277
+2026-03-22 11:32:42 | DEBUG    | Starting new HTTP connection (1): api.waditu.com:80
+2026-03-22 11:32:42 | DEBUG    | http://api.waditu.com:80 "POST /dataapi/fina_indicator HTTP/1.1" 200 None
+2026-03-22 11:32:42 | DEBUG    | Starting new HTTP connection (1): api.waditu.com:80
+2026-03-22 11:32:42 | DEBUG    | http://api.waditu.com:80 "POST /dataapi/daily_basic HTTP/1.1" 200 None
+2026-03-22 11:32:42 | DEBUG    | Starting new HTTP connection (1): api.waditu.com:80
+2026-03-22 11:32:42 | DEBUG    | http://api.waditu.com:80 "POST /dataapi/income HTTP/1.1" 200 None
+2026-03-22 11:32:42 | DEBUG    | Starting new HTTP connection (1): api.waditu.com:80
+2026-03-22 11:32:42 | DEBUG    | http://api.waditu.com:80 "POST /dataapi/cashflow HTTP/1.1" 200 None
+2026-03-22 11:32:42 | DEBUG    | Starting new HTTP connection (1): api.waditu.com:80
+2026-03-22 11:32:43 | DEBUG    | http://api.waditu.com:80 "POST /dataapi/balancesheet HTTP/1.1" 200 None
+2026-03-22 11:32:43 | DEBUG    | Starting new HTTP connection (1): api.waditu.com:80
+2026-03-22 11:32:43 | DEBUG    | http://api.waditu.com:80 "POST /dataapi/express HTTP/1.1" 200 339
+2026-03-22 11:32:43 | DEBUG    | Starting new HTTP connection (1): api.waditu.com:80
+2026-03-22 11:32:43 | DEBUG    | http://api.waditu.com:80 "POST /dataapi/stock_basic HTTP/1.1" 200 242
+2026-03-22 11:32:43 | DEBUG    | Starting new HTTP connection (1): api.waditu.com:80
+2026-03-22 11:32:43 | DEBUG    | http://api.waditu.com:80 "POST /dataapi/daily_basic HTTP/1.1" 200 None
+2026-03-22 11:32:43 | DEBUG    | Starting new HTTP connection (1): api.waditu.com:80
+2026-03-22 11:32:43 | DEBUG    | http://api.waditu.com:80 "POST /dataapi/stock_basic HTTP/1.1" 200 None
+2026-03-22 11:32:43 | DEBUG    | Starting new HTTP connection (1): api.waditu.com:80
+2026-03-22 11:32:43 | DEBUG    | http://api.waditu.com:80 "POST /dataapi/forecast HTTP/1.1" 200 None
+2026-03-22 11:32:43 | INFO     | [Phase1]   OK | 海联讯 | PE=? | ROE=?%
+2026-03-22 11:32:43 | INFO     | [Phase1] 技术分析师 + 情绪分析师（并行）→ 300277
+2026-03-22 11:32:43 | DEBUG    | Starting new HTTP connection (1): api.waditu.com:80
+2026-03-22 11:32:43 | DEBUG    | http://api.waditu.com:80 "POST /dataapi/trade_cal HTTP/1.1" 200 None
+2026-03-22 11:32:43 | DEBUG    | Starting new HTTP connection (1): api.waditu.com:80
+2026-03-22 11:32:44 | DEBUG    | http://api.waditu.com:80 "POST /dataapi/daily HTTP/1.1" 200 None
+2026-03-22 11:32:58 | INFO     | [Phase1]   OK | 技术 Price=19.08 | 混乱排列
+2026-03-22 11:32:58 | INFO     | [Phase1]   OK | 情绪 温度=55.3 | 涨停0家/跌停0家
+2026-03-22 11:32:58 | INFO     | [Phase1] 新闻分析师 → 300277
+2026-03-22 11:33:28 | INFO     | [Phase1]   OK | 新闻 30 条
+2026-03-22 11:33:28 | INFO     | [Phase1] 完成，耗时 46.2s
+2026-03-22 11:33:28 | INFO     | [Phase2] 开始 - 辩论 + 风控 + 组合 → 300277
+2026-03-22 11:33:28 | INFO     | [Phase2] 现价 Tushare日线最新收盘(技术面) → 19.08
+2026-03-22 11:33:28 | INFO     | [Phase2] 多头研究员 + 空头研究员（并行）→ 300277
+2026-03-22 11:33:28 | INFO     | [Phase2]   OK | 多头评分=55
+2026-03-22 11:33:28 | INFO     | [Phase2]   OK | 空头评分=100
+2026-03-22 11:33:28 | INFO     | [Phase2] 风险管理师 → 300277
+2026-03-22 11:33:28 | INFO     | [Phase2]   OK | 风险等级=高
+2026-03-22 11:33:28 | INFO     | [Phase2] 组合经理 → 300277
+2026-03-22 11:33:28 | INFO     | [Phase2]   OK | 决策=减仓 | 综合评分=38.0
+2026-03-22 11:33:28 | INFO     | [Phase2] 完成，耗时 0.0s
+2026-03-22 11:33:28 | INFO     | [Phase3] 开始 - 生成研报...
+2026-03-22 11:33:28 | INFO     | [Phase3] OK - 研报已保存: D:\openclaw_workspace\skills\multi-agent-research\reports\SZ300277_海联讯\reports\SZ300277_20260322_1833.md
+2026-03-22 11:33:28 | INFO     | [Phase3] Index updated (grouped): 海联讯
+2026-03-22 11:33:28 | INFO     | [Phase3] 完成，耗时 0.1s
+2026-03-22 11:33:28 | INFO     | REPORT_PATH: D:\openclaw_workspace\skills\multi-agent-research\reports\SZ300277_海联讯\reports\SZ300277_20260322_1833.md
+2026-03-22 11:33:28 | INFO     | [DONE] 分析完成: 300277(300277)
+2026-03-22 11:38:37 | DEBUG    | Using proactor: IocpProactor
+2026-03-22 11:38:37 | INFO     | [Scheduler] max_concurrency=2 | FORCE_SERIAL=False | weekday_peak=False
+2026-03-22 11:38:37 | INFO     | ========================================
+2026-03-22 11:38:37 | INFO     | [START] Multi-Agent Research: 300277 300277
+2026-03-22 11:38:37 | INFO     | ========================================
+2026-03-22 11:38:37 | INFO     | [Phase1] 开始 - 基本面 + 技术分析 → 300277
+2026-03-22 11:38:37 | INFO     | [Phase1] 基本面分析师 → 300277
+2026-03-22 11:38:37 | DEBUG    | Starting new HTTP connection (1): api.waditu.com:80
+2026-03-22 11:38:37 | DEBUG    | http://api.waditu.com:80 "POST /dataapi/fina_indicator HTTP/1.1" 200 None
+2026-03-22 11:38:37 | DEBUG    | Starting new HTTP connection (1): api.waditu.com:80
+2026-03-22 11:38:37 | DEBUG    | http://api.waditu.com:80 "POST /dataapi/daily_basic HTTP/1.1" 200 None
+2026-03-22 11:38:37 | DEBUG    | Starting new HTTP connection (1): api.waditu.com:80
+2026-03-22 11:38:37 | DEBUG    | http://api.waditu.com:80 "POST /dataapi/income HTTP/1.1" 200 None
+2026-03-22 11:38:37 | DEBUG    | Starting new HTTP connection (1): api.waditu.com:80
+2026-03-22 11:38:37 | DEBUG    | http://api.waditu.com:80 "POST /dataapi/cashflow HTTP/1.1" 200 None
+2026-03-22 11:38:37 | DEBUG    | Starting new HTTP connection (1): api.waditu.com:80
+2026-03-22 11:38:38 | DEBUG    | http://api.waditu.com:80 "POST /dataapi/balancesheet HTTP/1.1" 200 None
+2026-03-22 11:38:38 | DEBUG    | Starting new HTTP connection (1): api.waditu.com:80
+2026-03-22 11:38:38 | DEBUG    | http://api.waditu.com:80 "POST /dataapi/express HTTP/1.1" 200 339
+2026-03-22 11:38:38 | DEBUG    | Starting new HTTP connection (1): api.waditu.com:80
+2026-03-22 11:38:38 | DEBUG    | http://api.waditu.com:80 "POST /dataapi/stock_basic HTTP/1.1" 200 242
+2026-03-22 11:38:38 | DEBUG    | Starting new HTTP connection (1): api.waditu.com:80
+2026-03-22 11:38:38 | DEBUG    | http://api.waditu.com:80 "POST /dataapi/daily_basic HTTP/1.1" 200 None
+2026-03-22 11:38:38 | DEBUG    | Starting new HTTP connection (1): api.waditu.com:80
+2026-03-22 11:38:38 | DEBUG    | http://api.waditu.com:80 "POST /dataapi/stock_basic HTTP/1.1" 200 None
+2026-03-22 11:38:38 | DEBUG    | Starting new HTTP connection (1): api.waditu.com:80
+2026-03-22 11:38:38 | DEBUG    | http://api.waditu.com:80 "POST /dataapi/forecast HTTP/1.1" 200 None
+2026-03-22 11:38:38 | INFO     | [Phase1]   OK | 海联讯 | PE=? | ROE=?%
+2026-03-22 11:38:38 | INFO     | [Phase1] 技术分析师 + 情绪分析师（并行）→ 300277
+2026-03-22 11:38:38 | DEBUG    | Starting new HTTP connection (1): api.waditu.com:80
+2026-03-22 11:38:39 | DEBUG    | http://api.waditu.com:80 "POST /dataapi/trade_cal HTTP/1.1" 200 None
+2026-03-22 11:38:39 | DEBUG    | Starting new HTTP connection (1): api.waditu.com:80
+2026-03-22 11:38:39 | DEBUG    | http://api.waditu.com:80 "POST /dataapi/daily HTTP/1.1" 200 None
+2026-03-22 11:39:07 | INFO     | [Phase1]   OK | 技术 Price=19.08 | 混乱排列
+2026-03-22 11:39:07 | INFO     | [Phase1]   OK | 情绪 温度=55.0 | 涨停0家/跌停0家
+2026-03-22 11:39:07 | INFO     | [Phase1] 新闻分析师 → 300277
+2026-03-22 11:39:41 | INFO     | [Phase1]   OK | 新闻 30 条
+2026-03-22 11:39:41 | INFO     | [Phase1] 完成，耗时 64.0s
+2026-03-22 11:39:41 | INFO     | [Phase2] 开始 - 辩论 + 风控 + 组合 → 300277
+2026-03-22 11:39:41 | INFO     | [Phase2] 现价 Tushare日线最新收盘(技术面) → 19.08
+2026-03-22 11:39:41 | INFO     | [Phase2] 多头研究员 + 空头研究员（并行）→ 300277
+2026-03-22 11:39:41 | INFO     | [Phase2]   OK | 多头评分=55
+2026-03-22 11:39:41 | INFO     | [Phase2]   OK | 空头评分=100
+2026-03-22 11:39:41 | INFO     | [Phase2] 风险管理师 → 300277
+2026-03-22 11:39:41 | INFO     | [Phase2]   OK | 风险等级=高
+2026-03-22 11:39:41 | INFO     | [Phase2] 组合经理 → 300277
+2026-03-22 11:39:41 | INFO     | [Phase2]   OK | 决策=减仓 | 综合评分=37.9
+2026-03-22 11:39:41 | INFO     | [Phase2] 完成，耗时 0.0s
+2026-03-22 11:39:41 | INFO     | [Phase3] 开始 - 生成研报...
+2026-03-22 11:39:41 | INFO     | [Phase3] OK - 研报已保存: D:\openclaw_workspace\skills\multi-agent-research\reports\SZ300277_海联讯\reports\SZ300277_20260322_1839.md
+2026-03-22 11:39:41 | INFO     | [Phase3] Index updated (grouped): 海联讯
+2026-03-22 11:39:41 | INFO     | [Phase3] 完成，耗时 0.1s
+2026-03-22 11:39:41 | INFO     | REPORT_PATH: D:\openclaw_workspace\skills\multi-agent-research\reports\SZ300277_海联讯\reports\SZ300277_20260322_1839.md
+2026-03-22 11:39:41 | INFO     | [DONE] 分析完成: 300277(300277)

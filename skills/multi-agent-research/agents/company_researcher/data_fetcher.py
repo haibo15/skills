@@ -3,7 +3,7 @@
 ======================
 获取：
 1. Tushare stock_basic（基本信息：名称、行业、上市时间等）
-2. Tushare fina_main_index（主要财务指标，用于了解业务结构）
+2. Tushare fina_mainbz（主营业务构成，用于了解收入结构）
 """
 
 import os
@@ -54,19 +54,19 @@ def fetch_basic_info(ts_code: str) -> Dict[str, Any]:
     return result
 
 
-def fetch_main_index(ts_code: str) -> Dict[str, Any]:
-    """获取主要财务指标（fina_main_index）。"""
+def fetch_main_business(ts_code: str) -> Dict[str, Any]:
+    """获取主营业务构成（fina_mainbz）。"""
     result: Dict[str, Any] = {"has_data": False, "items": [], "ann_date": "", "reason": ""}
     pro = _get_pro()
     try:
-        df = pro.fina_main_index(ts_code=ts_code)
+        df = pro.fina_mainbz(ts_code=ts_code)
         if df is not None and len(df) > 0:
             result["has_data"] = True
             result["items"] = df.to_dict("records")
             if "ann_date" in df.columns:
                 result["ann_date"] = str(df.iloc[0].get("ann_date", ""))
         else:
-            result["reason"] = "fina_main_index returned empty"
+            result["reason"] = "fina_mainbz returned empty"
     except Exception as e:
         result["reason"] = f"error: {e}"
     return result
@@ -89,7 +89,14 @@ def get_company_data(stock_code: str) -> Dict[str, Any]:
         result["error"] = basic["error"]
         return result
 
-    main_index = fetch_main_index(ts_code)
-    result["main_index"] = main_index
+    main_business = fetch_main_business(ts_code)
+    # fina_mainbz 的数据用 main_items 承接（与 business_profile_md 期望的字段一致）
+    result["main_index"] = {
+        "has_data": main_business.get("has_data", False),
+        "items": main_business.get("items", []),
+        "ann_date": main_business.get("ann_date", ""),
+        "reason": main_business.get("reason", ""),
+        "main_items": main_business.get("items", []),
+    }
     result["success"] = True
     return result

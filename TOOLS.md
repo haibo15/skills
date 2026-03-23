@@ -175,6 +175,11 @@ Copy-Item .env.163 .env.current
 - **模型路径**: `C:\Users\bangsun\.cache\huggingface\models--Systran--faster-whisper-base\snapshots\ebe41f70d5b6dfa9166e2c581c45c9c0cfc57b66`
 - **用法**: 用户发语音 → 用完整模型路径转文字 → 回复
 
+### MiniMax TTS HD 方案 (已放弃 2026-03-23)
+- Token Plan 的 TTS HD 额度有限（每日4000字符），edge-tts 免费无限制
+- edge-tts 效果已足够好，保留 MiniMax TTS HD 脚本备用
+- 备用脚本: `D:\openclaw_workspace\scripts\minimax-tts-hd.js`
+
 ###约定
 - 用户发语音 → 我用语音回复
 - 用户发文字 → 我用文字回复
@@ -266,3 +271,9 @@ sessions_spawn(
 ---
 
 添加任何对你有帮助的内容。这是你的速查表。
+
+## 输出目录
+
+- **通用输出目录**: `D:\openclaw_workspace\output`
+- 生成的图片、音频等文件默认保存到此目录
+- 文件名带时间戳避免覆盖

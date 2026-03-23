@@ -24,11 +24,18 @@ def _ensure_dir(path: str) -> None:
 
 def _format_main_index_table(main_index: Dict[str, Any]) -> str:
     """
-    将主营构成数据格式化为 Markdown 表格。
-    main_index 包含：
-        has_data: bool
-        main_items: list of dict
-        ann_date: str
+    将 fina_mainbz 数据格式化为 Markdown 表格。
+
+    fina_mainbz 字段说明：
+    - bz_item: 业务板块名称
+    - bz_code: P=产品(有数据), I=行业(仅汇总), D=其他
+    - bz_sales: 营业收入（元）
+    - bz_profit: 营业利润（元，可能为 NaN）
+    - bz_cost: 营业成本（元，可能为 NaN）
+    - end_date: 报告期
+
+    占比 = bz_sales / 该期总营收 × 100%
+    只展示 bz_code=P（产品）的记录（行业汇总/I记录无细分数据）。
     """
     if not main_index.get("has_data"):
         reason = main_index.get("reason", "无数据")
@@ -38,21 +45,58 @@ def _format_main_index_table(main_index: Dict[str, Any]) -> str:
     if not items:
         return "_（主营构成数据暂无）_"
 
+    # 取最新报告期
+    latest_date = max((str(i.get("end_date", "")) for i in items), default="")
+    latest_items = [i for i in items if str(i.get("end_date", "")) == latest_date]
+
+    # 只取产品记录（bz_code=P），排除行业汇总（I）和其它（D）
+    product_items = [i for i in latest_items if str(i.get("bz_code", "")) == "P"]
+    if not product_items:
+        product_items = latest_items
+
+    # 计算总收入（用于算占比）
+    total_sales = sum(
+        float(i.get("bz_sales") or 0)
+        for i in product_items
+        if i.get("bz_sales") is not None
+    )
+
+    if not product_items:
+        return f"_（主营构成数据暂无，当前报告期 {latest_date} 无产品记录）_"
+
     lines = [
-        "| 业务板块 | 收入占比 | 利润占比 | 备注 |",
-        "|---------|---------|---------|------|",
+        "| 业务板块 | 收入(亿元) | 收入占比 | 营业利润(亿元) | 备注 |",
+        "|---------|-----------|---------|-------------|------|",
     ]
 
-    for item in items[:10]:  # 最多10条
-        name = str(item.get("name") or item.get("b掰块名称") or "—")
-        revenue_ratio = item.get("revenue_ratio") or item.get("收入占比") or "—"
-        profit_ratio = item.get("profit_ratio") or item.get("利润占比") or "—"
-        note = str(item.get("note") or item.get("备注") or "—")
-        lines.append(f"| {name} | {revenue_ratio}% | {profit_ratio}% | {note} |")
+    def safe_yi(val):
+        """将元转为亿元，保留2位小数；NaN/None返回'—'"""
+        if val is None:
+            return "—"
+        try:
+            v = float(val)
+            if str(v) == "nan":
+                return "—"
+            return f"{v / 1e8:.2f}"
+        except (TypeError, ValueError):
+            return "—"
 
-    ann_date = main_index.get("ann_date", "")
-    if ann_date:
-        lines.append(f"\n_数据来源：主营构成公告日期 {ann_date}_")
+    for item in product_items[:10]:  # 最多10条
+        name = str(item.get("bz_item") or "—").strip()
+        bz_sales = float(item.get("bz_sales") or 0)
+        bz_profit = item.get("bz_profit")
+        bz_code = str(item.get("bz_code", "P"))
+
+        sales_yi = bz_sales / 1e8
+        rate_pct = (bz_sales / total_sales * 100) if total_sales > 0 else 0
+
+        lines.append(
+            f"| {name} | {sales_yi:.2f} | {rate_pct:.1f}% | {safe_yi(bz_profit)} | 类型:{bz_code} |"
+        )
+
+    lines.append(
+        f"\n_数据来源：fina_mainbz | 报告期：{latest_date} | 共 {len(product_items)} 个产品板块_"
+    )
 
     return "\n".join(lines)
 
