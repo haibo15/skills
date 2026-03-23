@@ -10,10 +10,10 @@
 
 功能：
 1. 解析用户输入（股票代码、公司名称）
-2. Phase 1：基本面优先；非高峰时可并行「技术+情绪」，新闻单独串行（避免与情绪同时打 Tavily）
-3. Phase 2：非高峰时可并行「多头+空头」；风控与组合经理始终串行
-4. 自适应并发：工作日 15:00–17:30 或 FORCE_SERIAL=true 时 max_concurrency=1，其余时段 max_concurrency=2
-5. 生成完整研报，保存到 reports/ 目录（Phase 3）
+2. Phase 1：基本面优先；默认可并行「技术+情绪」，新闻单独串行（避免与情绪同时打 Tavily）
+4. Phase 2：默认可并行「多头+空头」；风控与组合经理始终串行
+5. 并发：FORCE_SERIAL=true 时 max_concurrency=1，否则为 2（不再按时段降并发）
+6. 生成完整研报，保存到 reports/ 目录（Phase 3）
 
 使用方法：
     python coordinator.py 002602
@@ -28,6 +28,7 @@ import asyncio
 import logging
 from datetime import datetime
 from typing import Dict, Tuple, Optional, Any
+from zoneinfo import ZoneInfo
 
 # 路径设置
 _COORD_DIR = os.path.dirname(os.path.abspath(__file__))
@@ -99,8 +100,11 @@ from agents.shared.business_profile_loader import resolve_business_profile_md
 
 
 # ============================================================================
-# 自适应并发调度（高峰 / FORCE_SERIAL / 默认）
+# MiniMax 高峰窗口（仅拦任务，不降并发）与并发调度（FORCE_SERIAL / 默认）
 # ============================================================================
+_BJ_TZ = ZoneInfo("Asia/Shanghai")
+
+
 def _env_truthy(name: str) -> bool:
     v = os.environ.get(name, "").strip().lower()
     return v in ("1", "true", "yes", "on")
@@ -117,12 +121,20 @@ def _resolve_business_profile_force_refresh(explicit: Optional[bool]) -> bool:
     return _env_truthy("BUSINESS_PROFILE_FORCE_REFRESH")
 
 
-def is_weekday_peak_hours(now: Optional[datetime] = None) -> bool:
+def is_beijing_weekday_peak_hours(now: Optional[datetime] = None) -> bool:
     """
-    工作日（周一至周五）本地时间 15:00–17:30（含边界）视为高峰，max_concurrency=1。
-    使用本机时区（datetime.now()）。
+    工作日（周一至周五）北京时间 15:00–17:30（含边界）。
+    用于任务开始前拦截；与 max_concurrency 无关。
+    - now 为 None：取当前北京时间；
+    - now 为 naive：按北京时间 wall clock 解释。
     """
-    n = now or datetime.now()
+    tz = _BJ_TZ
+    if now is None:
+        n = datetime.now(tz)
+    elif now.tzinfo is None:
+        n = now.replace(tzinfo=tz)
+    else:
+        n = now.astimezone(tz)
     if n.weekday() >= 5:
         return False
     minutes = n.hour * 60 + n.minute
@@ -131,15 +143,15 @@ def is_weekday_peak_hours(now: Optional[datetime] = None) -> bool:
     return start <= minutes <= end
 
 
-def get_effective_max_concurrency(now: Optional[datetime] = None) -> int:
+# 高峰期判断函数 is_beijing_weekday_peak_hours() 见上方（供主会话调用）
+
+
+def get_effective_max_concurrency() -> int:
     """
     - FORCE_SERIAL=true -> 1（全串行）
-    - 工作日 15:00–17:30 -> 1
-    - 其他 -> 2（允许 Phase1: 技术+情绪并行；Phase2: 多头+空头并行；新闻与情绪不并行以避免 Tavily 叠加）
+    - 其他 -> 2（Phase1: 技术+情绪并行；Phase2: 多头+空头并行；新闻与情绪不并行以避免 Tavily 叠加）
     """
     if _env_truthy("FORCE_SERIAL"):
-        return 1
-    if is_weekday_peak_hours(now):
         return 1
     return 2
 
@@ -148,7 +160,7 @@ def log_scheduler_mode(max_concurrency: int) -> None:
     _logger.info(
         f"[Scheduler] max_concurrency={max_concurrency} | "
         f"FORCE_SERIAL={_env_truthy('FORCE_SERIAL')} | "
-        f"weekday_peak={is_weekday_peak_hours()}"
+        f"beijing_peak_window={is_beijing_weekday_peak_hours()}"
     )
 
 
@@ -666,6 +678,7 @@ async def analyze_stock(
         - True/False：显式指定是否 ``force_refresh``（覆盖环境变量）。
     """
     stock_code, stock_name = parse_stock_input(stock_input)
+
     max_concurrency = get_effective_max_concurrency()
     log_scheduler_mode(max_concurrency)
 
@@ -768,6 +781,7 @@ if __name__ == "__main__":
 ║    --refresh-profile, --refresh-bp  强制重写 Phase0 业务  ║
 ║    档案（覆盖磁盘）；否则默认复用已有档案。                ║
 ║    亦可设环境变量 BUSINESS_PROFILE_FORCE_REFRESH=1       ║
+
 ║                                                          ║
 ║  Examples:                                               ║
 ║    python coordinator.py 002602                          ║

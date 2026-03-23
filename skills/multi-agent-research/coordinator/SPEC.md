@@ -31,6 +31,8 @@ coordinator/
     ↓
 parse_stock_input() 解析代码+名称
     ↓
+工作日北京时间 15:00–17:30 且未设 SKIP_MINIMAX_PEAK_GATE？→ 中止，返回 `user_message`
+    ↓
 get_effective_max_concurrency() → 决定并发数
     ↓
 Phase1（基本面优先，失败则整单终止）
@@ -50,13 +52,14 @@ Phase3（仅基本面成功时）
 
 ---
 
-## 3. 自适应并发调度
+## 3. 并发调度与 MiniMax 高峰拦截
 
 | 条件 | max_concurrency |
 |------|----------------|
 | `FORCE_SERIAL=true` | 1 |
-| 工作日 15:00–17:30 | 1 |
-| 其他时段 | 2 |
+| 其他 | 2 |
+
+**工作日北京时间 15:00–17:30**：不修改 max_concurrency；在 `analyze_stock` 开头**直接中止**，返回 `user_message`（`abort_reason=minimax_peak_window`）。飞书/网页等应展示该字段。自动化可设 `SKIP_MINIMAX_PEAK_GATE=1` 或 `ALLOW_PEAK_RESEARCH=1`。
 
 **Phase1 内**：技术 + 情绪并行；新闻单独串行（避免与情绪同时打 Tavily 触发 429）
 **Phase2 内**：先解析现价，再多头 + 空头并行；风控 + 组合串行（均依赖现价）

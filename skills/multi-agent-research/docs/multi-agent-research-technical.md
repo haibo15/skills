@@ -33,14 +33,16 @@
 
 ---
 
-## 2. 自适应并发调度
+## 2. 并发调度与 MiniMax 高峰拦截
 
 ```python
 # coordinator.py
-def get_effective_max_concurrency(now=None) -> int:
-    if FORCE_SERIAL=true:        return 1   # 全串行
-    if 工作日 and 15:00–17:30:  return 1   # 收盘高峰，全串行
-    return 2                                  # 有限并行
+def get_effective_max_concurrency() -> int:
+    if FORCE_SERIAL: return 1
+    return 2
+
+# 工作日北京时间 15:00–17:30：analyze_stock 开头中止，返回 user_message（abort_reason=minimax_peak_window）
+# 环境变量 SKIP_MINIMAX_PEAK_GATE=1 可跳过拦截
 ```
 
 **Phase1 调度（max_concurrency=2 时）：**

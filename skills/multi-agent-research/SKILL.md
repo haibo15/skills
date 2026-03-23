@@ -78,6 +78,12 @@
 
 ---
 
+## MiniMax 高峰窗口（飞书 / 网页 / OpenClaw）
+
+工作日 **北京时间 15:00–17:30** 会中止跑数（`abort_reason=minimax_peak_window`）。返回结果含 **`user_message`**：**请把该字段原样作为对话回复**（无桌面弹窗；命令行 `main()` 也会打印到 stdout）。自动化可设 `SKIP_MINIMAX_PEAK_GATE=1`。
+
+---
+
 ## 评分体系
 
 ### 综合评分

@@ -50,13 +50,14 @@ python coordinator/coordinator.py --refresh-profile 002602
 
 ---
 
-## 自适应调度
+## 并发调度与 MiniMax 高峰
 
 | 条件 | 并发数 |
 |------|--------|
 | `FORCE_SERIAL=true` | 1 |
-| 工作日 15:00–17:30 | 1 |
-| 其他时段 | 2 |
+| 其他 | 2 |
+
+**工作日北京时间 15:00–17:30**：任务在启动时**中止**，返回结果含 **`user_message`**（请当作用户可见回复；多智能体与 MiniMax 单路策略冲突）。调试/自动化可设 `SKIP_MINIMAX_PEAK_GATE=1`。
 
 ---
 
