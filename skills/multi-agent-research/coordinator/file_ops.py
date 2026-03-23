@@ -285,7 +285,8 @@ def _persist_fundamental_archive(phase1: Dict, stock_code: str, display_name: st
 
 def save_report(stock_code: str, stock_name: str,
                 phase1: Dict, bull: Dict, bear: Dict,
-                risk: Dict, port: Dict) -> Tuple[str, str]:
+                risk: Dict, port: Dict,
+                phase0: Dict = None) -> Tuple[str, str]:
     """调用 generator 生成研报并保存"""
 
     reports_dir = os.path.join(_COORD_DIR, "reports")
@@ -309,6 +310,7 @@ def save_report(stock_code: str, stock_name: str,
                 bear=bear,
                 risk=risk,
                 port=port,
+                phase0=phase0,
             )
             if path:
                 _logger.info(f"[Phase3] OK - 研报已保存: {path}")
@@ -319,14 +321,15 @@ def save_report(stock_code: str, stock_name: str,
 
     # Fallback: 简单文本报告
     return _save_report_fallback(
-        stock_code, stock_name, phase1, bull, bear, risk, port, reports_dir, ts
+        stock_code, stock_name, phase1, bull, bear, risk, port, reports_dir, ts, phase0
     )
 
 
 def _save_report_fallback(stock_code: str, stock_name: str,
                           phase1: Dict, bull: Dict, bear: Dict,
                           risk: Dict, port: Dict,
-                          reports_dir: str, ts: str) -> Tuple[str, str]:
+                          reports_dir: str, ts: str,
+                          phase0: Dict = None) -> Tuple[str, str]:
     """降级研报生成（generator 不可用时）"""
     resolved_name = _resolve_display_name(stock_code, stock_name, phase1)
     key = canonical_reports_folder_code(stock_code)

@@ -47,6 +47,7 @@ def generate(
     bear=None,
     risk=None,
     port=None,
+    phase0=None,
 ) -> Tuple[str, Optional[str]]:
     now = now_shanghai()
     out = _report_dir_for_stock(stock_code, stock_name, fund)
@@ -66,6 +67,7 @@ def generate(
         bear=bear,
         risk=risk,
         port=port,
+        phase0=phase0,
     )
 
     ts = vars_dict.get("_ts", now.strftime("%Y%m%d_%H%M"))

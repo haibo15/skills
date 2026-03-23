@@ -150,7 +150,8 @@ def calculate_risk_metrics(stock_code: str, stock_name: str,
                           fundamental_data: Dict = None,
                           technical_data: Dict = None,
                           bullish_data: Dict = None,
-                          bearish_data: Dict = None) -> Dict:
+                          bearish_data: Dict = None,
+                          business_profile_md: str = "") -> Dict:
     """
     计算风控指标
     
@@ -162,6 +163,7 @@ def calculate_risk_metrics(stock_code: str, stock_name: str,
         technical_data: 技术面数据
         bullish_data: 多头数据
         bearish_data: 空头数据
+        business_profile_md: Phase0 公司业务档案（用于监测清单与业务风险提醒）
     """
     # 多空情景是否齐全（缺一则用中性默认胜率，且标记 inputs_degraded）
     has_bull = bool(bullish_data and bullish_data.get("bull_case"))
@@ -344,6 +346,14 @@ def calculate_risk_metrics(stock_code: str, stock_name: str,
     
     result["risk_confidence"] = conf_score
     result["risk_confidence_note"] = conf_reason
+
+    result["business_profile_available"] = bool(business_profile_md and business_profile_md.strip())
+    if result["business_profile_available"]:
+        mm = result.get("monitoring_metrics") or {}
+        alerts = list(mm.get("alerts") or [])
+        alerts.append("对照业务档案中的政策/单品/客户依赖等因子")
+        mm["alerts"] = alerts
+        result["monitoring_metrics"] = mm
 
     invalid = kelly_result.get("kelly_invalid_reason")
     if invalid:

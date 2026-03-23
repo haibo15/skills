@@ -17,6 +17,8 @@ import tushare as ts
 from datetime import datetime, timedelta
 from typing import Dict, List, Optional
 
+from agents.shared.business_profile_loader import truncate_profile_md
+
 # 确保 Tushare token 设置
 TUSHARE_TOKEN = os.environ.get("TUSHARE_TOKEN", "")
 
@@ -25,12 +27,13 @@ from .metrics import format_ts_code
 from .calculator import format_express, format_forecast
 
 
-def get_fundamental_data(stock_code: str) -> Dict:
+def get_fundamental_data(stock_code: str, business_profile_md: str = "") -> Dict:
     """
     获取股票基本面数据（扩展版：支持8期季度历史）
 
     Args:
         stock_code: 股票代码，如 "600519" 或 "600519.SH"
+        business_profile_md: Phase0 公司业务档案（供下游/LLM 与财务数据对照，不参与数值计算）
 
     Returns:
         Dict with success flag and raw data from Tushare；成功时 ``data`` 内含
@@ -180,6 +183,8 @@ def get_fundamental_data(stock_code: str) -> Dict:
             result["data"]["forecast_error"] = str(e)
 
         result["success"] = True
+        if business_profile_md and business_profile_md.strip():
+            result["data"]["business_profile_context"] = truncate_profile_md(business_profile_md)
 
     except Exception as e:
         result["error"] = str(e)

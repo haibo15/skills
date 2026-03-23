@@ -47,6 +47,7 @@ def analyze_bearish(
     technical_data: Dict = None,
     sentiment_data: Dict = None,
     news_data: Dict = None,
+    business_profile_md: str = "",
 ) -> Dict:
     """
     空头分析
@@ -58,11 +59,13 @@ def analyze_bearish(
         technical_data: 技术面数据
         sentiment_data: 情绪面数据（sentiment_temperature / sentiment_label）
         news_data: 新闻面数据（公告与新闻标题参与利空关键词扫描）
+        business_profile_md: Phase0 公司业务档案（用于业务层利空与集中度风险）
     """
     result = {
         "stock_code": stock_code,
         "stock_name": stock_name,
         "role": "bearish",
+        "business_profile_available": bool(business_profile_md and str(business_profile_md).strip()),
     }
 
     metrics = get_fundamental_metrics(fundamental_data, technical_data)
@@ -146,6 +149,17 @@ def analyze_bearish(
         tech_risk_item,
         industry_risk_item,
     ]
+    if business_profile_md and str(business_profile_md).strip():
+        result["key_risks"].insert(
+            0,
+            {
+                "risk": "业务结构与政策/行业依赖（详见公司业务档案「业务风险」「利空催化」）",
+                "severity": "中",
+                "probability": 50,
+                "potential_impact": "-10%~-35%（依主业集中度）",
+                "early_warning_signals": ["政策与监管变化", "核心产品或 IP 波动", "主业收入集中度"],
+            },
+        )
     if sentiment_risks:
         result["key_risks"].extend(sentiment_risks)
     if news_risks:

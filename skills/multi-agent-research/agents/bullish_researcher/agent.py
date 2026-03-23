@@ -35,6 +35,7 @@ def analyze_bullish(
     technical_data: Dict = None,
     sentiment_data: Dict = None,
     news_data: Dict = None,
+    business_profile_md: str = "",
 ) -> Dict:
     """
     多头分析
@@ -46,11 +47,13 @@ def analyze_bullish(
         technical_data: 技术面数据
         sentiment_data: 情绪面数据
         news_data: 新闻面数据
+        business_profile_md: Phase0 公司业务档案全文或摘要
     """
     result: Dict = {
         "stock_code": stock_code,
         "stock_name": stock_name,
         "role": "bullish",
+        "business_profile_available": bool(business_profile_md and str(business_profile_md).strip()),
     }
 
     metrics = get_fundamental_metrics(fundamental_data, technical_data)
@@ -94,7 +97,9 @@ def analyze_bullish(
     if fundamental_data and fundamental_data.get("success"):
         industry = fundamental_data.get("data", {}).get("basic_info", {}).get("industry") or None
 
-    result["catalysts"] = build_catalysts(news_payload, industry, technical_data)
+    result["catalysts"] = build_catalysts(
+        news_payload, industry, technical_data, business_profile_md
+    )
 
     if pe_main is not None:
         if pe_main < 25:

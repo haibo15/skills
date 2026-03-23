@@ -1,0 +1,95 @@
+"""
+公司研究员 - 数据获取
+======================
+获取：
+1. Tushare stock_basic（基本信息：名称、行业、上市时间等）
+2. Tushare fina_main_index（主要财务指标，用于了解业务结构）
+"""
+
+import os
+import tushare as ts
+from typing import Dict, Any
+
+
+def _normalize_ts_code(code: str) -> str:
+    """将股票代码规范化为 tushare 格式（如 002602 → 002602.SZ）"""
+    code = code.strip()
+    if code.isdigit() and len(code) == 6:
+        if code.startswith(("000", "001", "002", "003", "300", "301")):
+            return f"{code}.SZ"
+        elif code.startswith(("600", "601", "603", "605", "688")):
+            return f"{code}.SH"
+        elif code.startswith(("8", "4", "9")):
+            return f"{code}.BJ"
+    if "." in code:
+        return code.upper()
+    return code
+
+
+def _get_pro():
+    """获取 Tushare Pro API 实例。"""
+    token = os.environ.get("TUSHARE_TOKEN", "")
+    if token:
+        ts.set_token(token)
+    return ts.pro_api()
+
+
+def fetch_basic_info(ts_code: str) -> Dict[str, Any]:
+    """获取股票基本信息（名称、行业、上市时间等）。"""
+    result: Dict[str, Any] = {}
+    pro = _get_pro()
+    try:
+        df = pro.stock_basic(ts_code=ts_code, fields="ts_code,name,industry,market,list_date")
+        if df is not None and len(df) > 0:
+            row = df.iloc[0]
+            result["ts_code"] = str(row.get("ts_code", ""))
+            result["name"] = str(row.get("name", ""))
+            result["industry"] = str(row.get("industry", "")) if row.get("industry") else ""
+            result["market"] = str(row.get("market", ""))
+            result["list_date"] = str(row.get("list_date", ""))
+        else:
+            result["error"] = "stock_basic returned empty"
+    except Exception as e:
+        result["error"] = str(e)
+    return result
+
+
+def fetch_main_index(ts_code: str) -> Dict[str, Any]:
+    """获取主要财务指标（fina_main_index）。"""
+    result: Dict[str, Any] = {"has_data": False, "items": [], "ann_date": "", "reason": ""}
+    pro = _get_pro()
+    try:
+        df = pro.fina_main_index(ts_code=ts_code)
+        if df is not None and len(df) > 0:
+            result["has_data"] = True
+            result["items"] = df.to_dict("records")
+            if "ann_date" in df.columns:
+                result["ann_date"] = str(df.iloc[0].get("ann_date", ""))
+        else:
+            result["reason"] = "fina_main_index returned empty"
+    except Exception as e:
+        result["reason"] = f"error: {e}"
+    return result
+
+
+def get_company_data(stock_code: str) -> Dict[str, Any]:
+    """主入口：获取公司基本信息和主营构成。"""
+    ts_code = _normalize_ts_code(stock_code)
+    result: Dict[str, Any] = {
+        "stock_code": stock_code,
+        "ts_code": ts_code,
+        "success": False,
+    }
+
+    basic = fetch_basic_info(ts_code)
+    result["basic_info"] = basic
+    result["stock_name"] = basic.get("name", stock_code)
+
+    if basic.get("error"):
+        result["error"] = basic["error"]
+        return result
+
+    main_index = fetch_main_index(ts_code)
+    result["main_index"] = main_index
+    result["success"] = True
+    return result

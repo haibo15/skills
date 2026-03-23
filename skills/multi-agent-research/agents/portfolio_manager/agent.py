@@ -109,7 +109,8 @@ def make_portfolio_decision(
     news_data: Dict = None,
     bullish_data: Dict = None,
     bearish_data: Dict = None,
-    risk_data: Dict = None
+    risk_data: Dict = None,
+    business_profile_md: str = "",
 ) -> Dict:
     """
     投资组合决策
@@ -125,6 +126,7 @@ def make_portfolio_decision(
         bullish_data: 多头数据
         bearish_data: 空头数据
         risk_data: 风控数据
+        business_profile_md: Phase0 公司业务档案（监测与风险提醒）
     """
     result = {
         "stock_code": stock_code,
@@ -319,6 +321,17 @@ def make_portfolio_decision(
     )
     
     result["disclaimer"] = "本报告仅供参考，不构成投资建议。股市有风险，投资需谨慎。"
+
+    result["business_profile_available"] = bool(business_profile_md and business_profile_md.strip())
+    if result["business_profile_available"]:
+        mp = result.get("monitoring_plan") or {}
+        weekly = list(mp.get("weekly") or [])
+        weekly.append("业务档案中的催化与利空清单")
+        mp["weekly"] = weekly
+        result["monitoring_plan"] = mp
+        ra = list(result.get("risk_alerts") or [])
+        ra.append("关注业务档案列示的主业与政策风险")
+        result["risk_alerts"] = ra
     
     return result
 

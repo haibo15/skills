@@ -7,8 +7,20 @@ def build_catalysts(
     news_payload: Dict[str, Any],
     industry: Optional[str],
     technical_data: Optional[Dict],
+    business_profile_md: Optional[str] = None,
 ) -> List[Dict[str, Any]]:
     out: List[Dict[str, Any]] = []
+
+    if business_profile_md and str(business_profile_md).strip():
+        out.append(
+            {
+                "event": "公司业务档案（Phase0）已加载：优先验证档案「潜在利好催化」与公告/新闻是否一致",
+                "probability": 58,
+                "potential_impact": "+5~25%（依主业弹性）",
+                "confidence": "中",
+                "source": "business_profile",
+            }
+        )
 
     pos_kw = news_payload.get("positive_keywords") or []
     ph = int(news_payload.get("positive_hits") or 0)

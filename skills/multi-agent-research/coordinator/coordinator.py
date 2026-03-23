@@ -18,6 +18,8 @@
 使用方法：
     python coordinator.py 002602
     python coordinator.py 世纪华通(002602)
+    python coordinator.py --refresh-profile 002602   # 强制重写 Phase0 业务档案（覆盖磁盘）
+    # 或环境变量 BUSINESS_PROFILE_FORCE_REFRESH=1
 """
 
 import os
@@ -37,6 +39,16 @@ from coordinator.logging_utils import setup_logging
 
 # 获取本模块 logger（在 logging_utils 初始化之后）
 _logger = logging.getLogger(__name__)
+
+# ============================================================================
+# 导入 Phase 0：公司研究员
+# ============================================================================
+try:
+    from agents.company_researcher.agent import research_company
+    _PHASE0_OK = True
+except ImportError as e:
+    _PHASE0_OK = False
+    _logger.warning(f"[WARN] Phase 0 (company researcher) import failed: {e}")
 
 # ============================================================================
 # 导入 Phase 1 分析师
@@ -83,6 +95,8 @@ from coordinator.file_ops import parse_stock_input, save_report, _resolve_displa
 from coordinator.quote_fallback import resolve_current_price
 from coordinator.retry_policy import RetryContext, run_thread_with_retries
 
+from agents.shared.business_profile_loader import resolve_business_profile_md
+
 
 # ============================================================================
 # 自适应并发调度（高峰 / FORCE_SERIAL / 默认）
@@ -90,6 +104,17 @@ from coordinator.retry_policy import RetryContext, run_thread_with_retries
 def _env_truthy(name: str) -> bool:
     v = os.environ.get(name, "").strip().lower()
     return v in ("1", "true", "yes", "on")
+
+
+def _resolve_business_profile_force_refresh(explicit: Optional[bool]) -> bool:
+    """
+    是否强制重新生成 Phase0 业务档案（覆盖磁盘）。
+    - explicit 为 True/False 时以调用方为准（如 CLI --refresh-profile）；
+    - explicit 为 None 时读环境变量 BUSINESS_PROFILE_FORCE_REFRESH。
+    """
+    if explicit is not None:
+        return bool(explicit)
+    return _env_truthy("BUSINESS_PROFILE_FORCE_REFRESH")
 
 
 def is_weekday_peak_hours(now: Optional[datetime] = None) -> bool:
@@ -136,9 +161,66 @@ def _strip_phase1_internal_flags(phase1: Dict[str, Any]) -> None:
 
 
 # ============================================================================
+# Phase 0：公司研究员 — 在所有分析师之前，先研究清楚公司业务本质
+# ============================================================================
+async def run_phase0(
+    stock_code: str,
+    stock_name: str = "",
+    force_refresh: Optional[bool] = None,
+) -> Dict:
+    """
+    Phase 0：先搞清楚公司做什么业务、怎么赚钱，生成 Business Profile。
+    所有后续分析师（Phase 1/2）共享此档案。
+
+    强制用最新 Tushare 数据重写档案：``force_refresh=True``，或环境变量
+    ``BUSINESS_PROFILE_FORCE_REFRESH=1``，或命令行 ``--refresh-profile``（见 analyze_stock/main）。
+    """
+    results: Dict[str, Any] = {
+        "company_profile": {},
+        "stock_name": "",
+        "profile_md": "",
+        "profile_path": "",
+        "success": False,
+    }
+
+    if not _PHASE0_OK:
+        _logger.warning("[Phase0] 公司研究员不可用，跳过")
+        return results
+
+    fr = _resolve_business_profile_force_refresh(force_refresh)
+    if fr:
+        _logger.info("[Phase0] 业务档案：强制刷新（将覆盖已有文件）")
+
+    try:
+        _logger.info(f"[Phase0] 公司研究员 → {stock_name or stock_code}")
+        import asyncio
+        profile_res = await asyncio.get_event_loop().run_in_executor(
+            None,  # 使用默认线程池
+            lambda: research_company(stock_code, stock_name, force_refresh=fr),
+        )
+        if profile_res.get("success"):
+            results["success"] = True
+            results["company_profile"] = profile_res.get("profile", profile_res.get("basic_info", {}))
+            results["stock_name"] = profile_res.get("stock_name") or stock_name or ""
+            results["profile_md"] = profile_res.get("profile_md", "")
+            results["profile_path"] = profile_res.get("profile_path", "")
+            reused = profile_res.get("profile_reused_from_disk")
+            if reused:
+                _logger.info(f"[Phase0]   OK | 档案已复用（未覆盖）: {results['profile_path']}")
+            else:
+                _logger.info(f"[Phase0]   OK | 档案已写入: {results['profile_path']}")
+        else:
+            _logger.warning(f"[Phase0]   FAIL - {profile_res.get('error', '未知错误')}")
+    except Exception as e:
+        _logger.warning(f"[Phase0] WARN - 公司研究员异常: {e}")
+
+    return results
+
+
+# ============================================================================
 # Phase 1：基本面优先；可选并行「技术+情绪」；新闻始终单独（避免 Tavily 与情绪并发）
 # ============================================================================
-async def run_phase1(stock_code: str, stock_name: str, max_concurrency: int = 1) -> Dict:
+async def run_phase1(stock_code: str, stock_name: str, max_concurrency: int = 1, phase0_results: Dict = None) -> Dict:
     """Phase 1：先基本面（失败则整段短路）；再按 max_concurrency 决定技术/情绪是否并行；新闻最后串行并带重试。"""
     results: Dict[str, Any] = {
         "fundamental": {"success": False},
@@ -155,12 +237,13 @@ async def run_phase1(stock_code: str, stock_name: str, max_concurrency: int = 1)
     from agents.news_analyst.agent import get_news_data
 
     ctx = RetryContext()
+    bp_md, _bp_ok = resolve_business_profile_md(stock_code, phase0_results)
 
     # ---- 基本面（带重试；仍失败则整单终止，不再跑后续 agent）----
     try:
         _logger.info(f"[Phase1] 基本面分析师 → {stock_name}")
         fund_res = await run_thread_with_retries(
-            "fundamental", get_fundamental_data, (stock_code,), mode="fundamental", ctx=ctx
+            "fundamental", get_fundamental_data, (stock_code, bp_md), mode="fundamental", ctx=ctx
         )
         results["fundamental"] = fund_res if fund_res else {"success": False}
         if results["fundamental"].get("success"):
@@ -178,12 +261,12 @@ async def run_phase1(stock_code: str, stock_name: str, max_concurrency: int = 1)
 
     async def _tech():
         return await run_thread_with_retries(
-            "technical", get_technical_data, (stock_code,), mode="dict_success", ctx=ctx
+            "technical", get_technical_data, (stock_code, "daily", bp_md), mode="dict_success", ctx=ctx
         )
 
     async def _sent():
         return await run_thread_with_retries(
-            "sentiment", get_sentiment_data, (stock_code, stock_name), mode="raise_only", ctx=ctx
+            "sentiment", get_sentiment_data, (stock_code, stock_name, 7, bp_md), mode="raise_only", ctx=ctx
         )
 
     # ---- 技术 + 情绪 ----
@@ -234,7 +317,11 @@ async def run_phase1(stock_code: str, stock_name: str, max_concurrency: int = 1)
         # 与研报/存档目录一致：优先基本面 basic_info.name，避免仅传代码时落到 SZ300596_300596
         news_display_name = _resolve_display_name(stock_code, stock_name, results)
         news_res = await run_thread_with_retries(
-            "news", get_news_data, (stock_code, news_display_name), mode="dict_success", ctx=ctx
+            "news",
+            get_news_data,
+            (stock_code, news_display_name, 90, 30, 30, True, bp_md),
+            mode="dict_success",
+            ctx=ctx,
         )
         results["news"] = news_res if news_res else {"success": False}
         nc = results["news"].get("data", {}).get("news_count", results["news"].get("news_count", 0))
@@ -253,7 +340,8 @@ async def run_phase1(stock_code: str, stock_name: str, max_concurrency: int = 1)
 # Phase 2: 辩论 + 风控 + 组合决策
 # ============================================================================
 async def run_phase2(stock_code: str, stock_name: str,
-                      phase1_results: Dict, max_concurrency: int = 1) -> Tuple[Dict, Dict, Dict, Dict]:
+                      phase1_results: Dict, max_concurrency: int = 1,
+                      phase0_results: Dict = None) -> Tuple[Dict, Dict, Dict, Dict]:
     """Phase 2：多头/空头在 max_concurrency>=2 时可并行；风控与组合经理始终串行。"""
     bull_data = {}
     bear_data = {}
@@ -264,6 +352,8 @@ async def run_phase2(stock_code: str, stock_name: str,
     tech = phase1_results.get("technical", {})
     sent = phase1_results.get("sentiment", {})
     news = phase1_results.get("news", {})
+
+    bp_md, _bp_ok = resolve_business_profile_md(stock_code, phase0_results)
 
     # 现价：Tushare 最近收盘(技术面) → Tushare 兜底 → 新浪 →（可选）终端；见 quote_fallback.py
     current_price, _price_src = resolve_current_price(tech, stock_code)
@@ -280,13 +370,13 @@ async def run_phase2(stock_code: str, stock_name: str,
                 run_thread_with_retries(
                     "bullish",
                     analyze_bullish,
-                    (stock_code, stock_name, fund, tech, sent, news),
+                    (stock_code, stock_name, fund, tech, sent, news, bp_md),
                     mode="raise_only",
                 ),
                 run_thread_with_retries(
                     "bearish",
                     analyze_bearish,
-                    (stock_code, stock_name, fund, tech, sent, news),
+                    (stock_code, stock_name, fund, tech, sent, news, bp_md),
                     mode="raise_only",
                 ),
                 return_exceptions=True,
@@ -308,7 +398,7 @@ async def run_phase2(stock_code: str, stock_name: str,
                     bull_data = await run_thread_with_retries(
                         "bullish",
                         analyze_bullish,
-                        (stock_code, stock_name, fund, tech, sent, news),
+                        (stock_code, stock_name, fund, tech, sent, news, bp_md),
                         mode="raise_only",
                     )
                     if bull_data:
@@ -321,7 +411,7 @@ async def run_phase2(stock_code: str, stock_name: str,
                     bear_data = await run_thread_with_retries(
                         "bearish",
                         analyze_bearish,
-                        (stock_code, stock_name, fund, tech, sent, news),
+                        (stock_code, stock_name, fund, tech, sent, news, bp_md),
                         mode="raise_only",
                     )
                     if bear_data:
@@ -338,7 +428,7 @@ async def run_phase2(stock_code: str, stock_name: str,
             risk_data = await run_thread_with_retries(
                 "risk",
                 calculate_risk_metrics,
-                (stock_code, stock_name, current_price, fund, tech, bull_data, bear_data),
+                (stock_code, stock_name, current_price, fund, tech, bull_data, bear_data, bp_md),
                 mode="raise_only",
             )
             if risk_data:
@@ -352,7 +442,19 @@ async def run_phase2(stock_code: str, stock_name: str,
             port_data = await run_thread_with_retries(
                 "portfolio",
                 make_portfolio_decision,
-                (stock_code, stock_name, current_price, fund, tech, sent, news, bull_data, bear_data, risk_data),
+                (
+                    stock_code,
+                    stock_name,
+                    current_price,
+                    fund,
+                    tech,
+                    sent,
+                    news,
+                    bull_data,
+                    bear_data,
+                    risk_data,
+                    bp_md,
+                ),
                 mode="raise_only",
             )
             if port_data:
@@ -370,8 +472,17 @@ async def run_phase2(stock_code: str, stock_name: str,
 # ============================================================================
 # 主流程
 # ============================================================================
-async def analyze_stock(stock_input: str, save: bool = True) -> Dict:
-    """完整分析流程：Phase 1 → Phase 2 → Phase 3；基本面失败则跳过后续阶段。"""
+async def analyze_stock(
+    stock_input: str,
+    save: bool = True,
+    refresh_business_profile: Optional[bool] = None,
+) -> Dict:
+    """完整分析流程：Phase 0 → Phase 1 → Phase 2 → Phase 3；基本面失败则跳过后续阶段。
+
+    refresh_business_profile:
+        - None：是否刷新 Phase0 档案由环境变量 ``BUSINESS_PROFILE_FORCE_REFRESH`` 决定；
+        - True/False：显式指定是否 ``force_refresh``（覆盖环境变量）。
+    """
     stock_code, stock_name = parse_stock_input(stock_input)
     max_concurrency = get_effective_max_concurrency()
     log_scheduler_mode(max_concurrency)
@@ -380,10 +491,16 @@ async def analyze_stock(stock_input: str, save: bool = True) -> Dict:
     _logger.info(f"[START] Multi-Agent Research: {stock_code} {stock_name}")
     _logger.info("=" * 40)
 
+    # ---- Phase 0：公司研究员 ----
+    _logger.info(f"[Phase0] 开始 - 公司业务研究 → {stock_name}")
+    t_phase0 = datetime.now()
+    phase0 = await run_phase0(stock_code, stock_name, force_refresh=refresh_business_profile)
+    _logger.info(f"[Phase0] 完成，耗时 {(datetime.now()-t_phase0).total_seconds():.1f}s")
+
     # ---- Phase 1 ----
     _logger.info(f"[Phase1] 开始 - 基本面 + 技术分析 → {stock_name}")
     t0 = datetime.now()
-    phase1 = await run_phase1(stock_code, stock_name, max_concurrency)
+    phase1 = await run_phase1(stock_code, stock_name, max_concurrency, phase0)
     _logger.info(f"[Phase1] 完成，耗时 {(datetime.now()-t0).total_seconds():.1f}s")
 
     if not phase1.get("fundamental", {}).get("success"):
@@ -391,6 +508,7 @@ async def analyze_stock(stock_input: str, save: bool = True) -> Dict:
         return {
             "stock_code": stock_code,
             "stock_name": stock_name,
+            "phase0": phase0,
             "phase1": phase1,
             "bull": {},
             "bear": {},
@@ -404,7 +522,7 @@ async def analyze_stock(stock_input: str, save: bool = True) -> Dict:
     # ---- Phase 2 ----
     _logger.info(f"[Phase2] 开始 - 辩论 + 风控 + 组合 → {stock_name}")
     t1 = datetime.now()
-    bull, bear, risk, port = await run_phase2(stock_code, stock_name, phase1, max_concurrency)
+    bull, bear, risk, port = await run_phase2(stock_code, stock_name, phase1, max_concurrency, phase0)
     _logger.info(f"[Phase2] 完成，耗时 {(datetime.now()-t1).total_seconds():.1f}s")
 
     # ---- Phase 3 ----
@@ -412,13 +530,14 @@ async def analyze_stock(stock_input: str, save: bool = True) -> Dict:
     if save:
         _logger.info("[Phase3] 开始 - 生成研报...")
         t2 = datetime.now()
-        md, report_path = save_report(stock_code, stock_name, phase1, bull, bear, risk, port)
+        md, report_path = save_report(stock_code, stock_name, phase1, bull, bear, risk, port, phase0)
         _logger.info(f"[Phase3] 完成，耗时 {(datetime.now()-t2).total_seconds():.1f}s")
         _logger.info(f"REPORT_PATH: {report_path}")
 
     return {
         "stock_code": stock_code,
         "stock_name": stock_name,
+        "phase0": phase0,
         "phase1": phase1,
         "bull": bull,
         "bear": bear,
@@ -429,10 +548,10 @@ async def analyze_stock(stock_input: str, save: bool = True) -> Dict:
     }
 
 
-def main(stock_input: str):
-    """同步入口"""
+def main(stock_input: str, refresh_business_profile: Optional[bool] = None):
+    """同步入口。refresh_business_profile 为 True 时等价于命令行 ``--refresh-profile``。"""
     try:
-        result = asyncio.run(analyze_stock(stock_input))
+        result = asyncio.run(analyze_stock(stock_input, refresh_business_profile=refresh_business_profile))
         if result and result.get("aborted"):
             _logger.error(
                 f"[DONE] 已终止: {result.get('abort_reason')} | {result['stock_name']}({result['stock_code']})"
@@ -447,19 +566,34 @@ def main(stock_input: str):
 
 
 if __name__ == "__main__":
-    if len(sys.argv) < 2:
+    argv = sys.argv[1:]
+    refresh_bp: Optional[bool] = None
+    filtered: list = []
+    for a in argv:
+        if a in ("--refresh-profile", "--refresh-bp"):
+            refresh_bp = True
+        else:
+            filtered.append(a)
+
+    if not filtered:
         print("""
 ╔══════════════════════════════════════════════════════════╗
 ║     Multi-Agent Research Framework - Coordinator        ║
 ╠══════════════════════════════════════════════════════════╣
-║  Usage: python coordinator.py <stock>                   ║
+║  Usage: python coordinator.py [options] <stock>          ║
 ║                                                          ║
-║  Examples:                                              ║
+║  Options:                                                ║
+║    --refresh-profile, --refresh-bp  强制重写 Phase0 业务  ║
+║    档案（覆盖磁盘）；否则默认复用已有档案。                ║
+║    亦可设环境变量 BUSINESS_PROFILE_FORCE_REFRESH=1       ║
+║                                                          ║
+║  Examples:                                               ║
 ║    python coordinator.py 002602                          ║
+║    python coordinator.py --refresh-profile 002602        ║
 ║    python coordinator.py 世纪华通(002602)                 ║
 ╚══════════════════════════════════════════════════════════╝
         """)
         sys.exit(1)
 
-    stock = " ".join(sys.argv[1:])
-    main(stock)
+    stock = " ".join(filtered)
+    main(stock, refresh_business_profile=refresh_bp)

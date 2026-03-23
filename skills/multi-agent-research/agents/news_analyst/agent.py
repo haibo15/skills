@@ -56,6 +56,7 @@ def get_news_data(
     tavily_days: int = 30,
     xueqiu_days: int = 30,
     persist_snapshot: bool = True,
+    business_profile_md: str = "",
 ) -> dict:
     """
     获取新闻数据并格式化为 LLM 可直接分析的文本。
@@ -67,6 +68,7 @@ def get_news_data(
         tavily_days: Tavily 时间窗口（默认30天，记录用）
         xueqiu_days: 雪球资讯时间窗口（默认30天）
         persist_snapshot: 是否写入快照
+        business_profile_md: Phase0 公司业务档案（用于催化关联性与 LLM 评分 prompt）
 
     Returns:
         {
@@ -134,8 +136,10 @@ def get_news_data(
         news=news,
         xueqiu_news=xq_items,
         stock_name=stock_name or stock_code,
+        business_profile_md=business_profile_md or "",
     )
     result["formatted_for_llm"] = formatted
+    result["business_profile_available"] = bool(business_profile_md and business_profile_md.strip())
     # 重组检测结果提升到顶层，方便 report_builder 读取
     result["restructuring"] = formatted.get("restructuring", {})
 

@@ -122,6 +122,7 @@ def build_report_vars_dict(
     bear: Any = None,
     risk: Any = None,
     port: Any = None,
+    phase0: Any = None,
 ) -> Dict[str, Any]:
     """
     组装研报模板所需的 ``vars_dict``（占位符与 ``templates/template.md`` 一致）。
@@ -399,6 +400,12 @@ def build_report_vars_dict(
 
     code_display = canonical_reports_folder_code(stock_code) or stock_code
 
+    # Phase 0: Business Profile
+    business_profile_md = ""
+    if phase0 and phase0.get("success"):
+        business_profile_md = phase0.get("profile_md", "")
+    business_profile_available = bool(business_profile_md)
+
     return {
         "stock_name": fname2,
         "stock_code": code_display,
@@ -418,6 +425,8 @@ def build_report_vars_dict(
         "quality_score_val": quality_score_val,
         "fundamental_status": fs_status,
         "fundamental_summary": fund_summary,
+        "business_profile": business_profile_md,
+        "business_profile_available": business_profile_available,
         "technical_score": ts_s,
         "technical_status": ts_status,
         "technical_summary": tech_summary,

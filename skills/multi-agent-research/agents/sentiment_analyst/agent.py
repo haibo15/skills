@@ -29,6 +29,8 @@ import urllib.request
 from datetime import datetime, timedelta
 from typing import List, Tuple
 
+from agents.shared.business_profile_loader import truncate_profile_md
+
 TUSHARE_TOKEN = os.environ.get("TUSHARE_TOKEN", "")
 TAVILY_API_KEY = os.environ.get("TAVILY_API_KEY", "")
 XQ_A_TOKEN = os.environ.get("XQ_A_TOKEN", "")
@@ -291,7 +293,12 @@ def _fetch_xueqiu_search(stock_name: str, stock_code: str) -> dict:
 # 主函数
 # ─────────────────────────────────────────
 
-def get_sentiment_data(stock_code: str, stock_name: str = "", days: int = 7) -> dict:
+def get_sentiment_data(
+    stock_code: str,
+    stock_name: str = "",
+    days: int = 7,
+    business_profile_md: str = "",
+) -> dict:
     """
     获取情绪数据
 
@@ -299,6 +306,7 @@ def get_sentiment_data(stock_code: str, stock_name: str = "", days: int = 7) -> 
         stock_code: 股票代码，如 "600519"
         stock_name: 股票名称，如 "贵州茅台"（可选，不填则从 Tushare 查）
         days: 统计天数（预留参数）
+        business_profile_md: Phase0 公司业务档案（用于判断讨论是否贴合主业）
     """
     result = {
         "stock_code": stock_code,
@@ -443,6 +451,13 @@ def get_sentiment_data(stock_code: str, stock_name: str = "", days: int = 7) -> 
         result["sentiment_label"] = "极度恐慌"
 
     result["success"] = True
+    if business_profile_md and business_profile_md.strip():
+        result["business_profile_context"] = truncate_profile_md(business_profile_md)
+        result["business_profile_available"] = True
+    else:
+        result["business_profile_context"] = ""
+        result["business_profile_available"] = False
+
     print(f"[INFO] 综合情绪温度: {final_temp} ({result['sentiment_label']})")
     return result
 

@@ -203,12 +203,22 @@ def format_xueqiu_news(xueqiu_news: List[dict]) -> str:
 # 汇总格式化
 # ---------------------------------------------------------------------------
 
-def build_scoring_prompt(stock_name: str) -> str:
+def build_scoring_prompt(stock_name: str, business_profile_md: str = "") -> str:
     """
     构建评分 prompt，供 LLM 按指定格式输出分析结果
     """
-    return f"""你是一名资深A股财经新闻分析师，请对以下「{{stock_name}}」的新闻和公告进行分析打分。
+    bp_block = ""
+    if business_profile_md and business_profile_md.strip():
+        bp_block = """
 
+【公司业务档案（Phase0，用于判断新闻与主业/催化的关联度）】
+请逐条对照下列档案，判断事件对公司主营业务是「直接相关 / 间接 / 无关」，并评估催化强度（1-10）。
+（档案可能为骨架，仍以公告原文为准。）
+---
+""" + business_profile_md.strip()[:8000] + "\n---\n"
+
+    return f"""你是一名资深A股财经新闻分析师，请对以下「{{stock_name}}」的新闻和公告进行分析打分。
+{bp_block}
 【评分体系】
 - 范围：-100 ~ +100（0为中心）
 - 分级：
@@ -268,6 +278,7 @@ def format_news_for_llm(
     news: List[dict],
     xueqiu_news: List[dict],
     stock_name: str,
+    business_profile_md: str = "",
 ) -> dict:
     """
     核心函数：将三类原始数据格式化为 LLM 易读的文本
@@ -279,11 +290,22 @@ def format_news_for_llm(
         "news_text": "...",           # Tavily 新闻
         "xueqiu_news_text": "...",    # 雪球资讯
         "scoring_prompt": "...",       # 评分 prompt
+        "business_profile_section": "...",  # 公司业务档案（如有）
     }
     """
     ann_count = len(announcements) if announcements else 0
     news_count = len([n for n in news if isinstance(n, dict) and 'error' not in n]) if news else 0
     xq_count = len(xueqiu_news) if xueqiu_news else 0
+
+    bp_section = ""
+    if business_profile_md and business_profile_md.strip():
+        bp_section = (
+            "【公司业务档案 Phase0】\n"
+            "用于判断新闻/公告与主业、催化、风险敞口的关联；分析时请引用「直接/间接/无关」。\n"
+            "---\n"
+            + business_profile_md.strip()[:8000]
+            + "\n---\n"
+        )
 
     # 总览文字
     summary_lines = [
@@ -291,18 +313,25 @@ def format_news_for_llm(
         f"- 公司公告：{ann_count} 条",
         f"- 网络新闻：{news_count} 条",
         f"- 雪球资讯：{xq_count} 条",
+    ]
+    if bp_section:
+        summary_lines.append("")
+        summary_lines.append("✅ 已加载公司业务档案（见下方 business_profile_section / 附录）")
+    summary_lines.extend([
         "",
         "（详细数据见下方各渠道内容，请按权重优先阅读）",
-    ]
+    ])
     summary_text = "\n".join(summary_lines)
+    if bp_section:
+        summary_text = bp_section + "\n" + summary_text
 
     # 各渠道详情
     announcements_text = format_announcements(announcements or [])
     news_text = format_tavily_news(news or [])
     xueqiu_news_text = format_xueqiu_news(xueqiu_news or [])
 
-    # 评分 prompt（动态注入股票名称）
-    scoring_prompt = build_scoring_prompt(stock_name)
+    # 评分 prompt（动态注入股票名称 + 可选业务档案）
+    scoring_prompt = build_scoring_prompt(stock_name, business_profile_md)
     
     # 重组/借壳检测
     restructuring_info = detect_restructuring(announcements, news)
@@ -313,6 +342,7 @@ def format_news_for_llm(
         "news_text": news_text,
         "xueqiu_news_text": xueqiu_news_text,
         "scoring_prompt": scoring_prompt,
+        "business_profile_section": bp_section,
         "counts": {
             "announcements": ann_count,
             "news": news_count,

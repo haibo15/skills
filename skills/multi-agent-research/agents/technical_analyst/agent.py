@@ -18,6 +18,8 @@ import tushare as ts
 import numpy as np
 from datetime import datetime, timedelta
 
+from agents.shared.business_profile_loader import truncate_profile_md
+
 TUSHARE_TOKEN = os.environ.get("TUSHARE_TOKEN", "")
 
 
@@ -120,13 +122,14 @@ def pd_series(data: list):
     return pd.Series(data)
 
 
-def get_technical_data(stock_code: str, period: str = "daily"):
+def get_technical_data(stock_code: str, period: str = "daily", business_profile_md: str = ""):
     """
     获取技术分析数据
     
     Args:
         stock_code: 股票代码
         period: daily / weekly / monthly
+        business_profile_md: Phase0 公司业务档案（供展示/LLM，不参与指标计算）
     """
     if not TUSHARE_TOKEN:
         return {"error": "TUSHARE_TOKEN 未设置"}
@@ -299,6 +302,8 @@ def get_technical_data(stock_code: str, period: str = "daily"):
         }
         
         result["success"] = True
+        if business_profile_md and business_profile_md.strip():
+            result["business_profile_context"] = truncate_profile_md(business_profile_md)
         
     except Exception as e:
         result["error"] = str(e)
