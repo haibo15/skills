@@ -1,0 +1,14 @@
+{
+  "stock_code": "000751",
+  "period": "2022_Q2",
+  "end_date": "20220630",
+  "end_type": "2",
+  "ann_date": "",
+  "revenue_cumulative": 4634816528.1,
+  "revenue_single": 4634816528.1,
+  "n_income_cumulative": 25098627.319999997,
+  "n_income_single": 25098627.319999997,
+  "basic_eps": 0.0178,
+  "source": "tushare",
+  "fetched_at": "2026-03-24T16:13:36+08:00"
+}

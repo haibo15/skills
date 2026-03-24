@@ -1,0 +1,31 @@
+{
+  "stock_code": "000789",
+  "period": "2023_Q4",
+  "end_date": "20231231",
+  "yoy_revenue": -80.45,
+  "yoy_net_profit": -122.27,
+  "yoy_eps": -120.67,
+  "qoq_revenue": 17.34,
+  "qoq_net_profit": -344.05,
+  "eps_qoq": -291.25,
+  "revenue_trend": "volatile",
+  "net_profit_trend": "decelerating",
+  "eps_trend": "decelerating",
+  "pe_dynamic_est": 434.54,
+  "pe_ttm": 327.6948,
+  "pe": 340.3206,
+  "pb": 0.6958,
+  "ps_ttm": 0.851,
+  "dv_ttm": 2.5403,
+  "eps_annual_est": 0.0129,
+  "roe": 0.111,
+  "gross_margin": null,
+  "financial_score": 22.4,
+  "financial_score_breakdown": {
+    "growth": 0,
+    "profitability": 32,
+    "valuation": 20,
+    "quality": 78
+  },
+  "calculated_at": "2026-03-24T16:28:24+08:00"
+}

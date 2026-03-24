@@ -1,0 +1,31 @@
+{
+  "stock_code": "000543",
+  "period": "2022_Q4",
+  "end_date": "20221231",
+  "yoy_revenue": null,
+  "yoy_net_profit": null,
+  "yoy_eps": null,
+  "qoq_revenue": -12.37,
+  "qoq_net_profit": -261.59,
+  "eps_qoq": -101.66,
+  "revenue_trend": "decelerating",
+  "net_profit_trend": "decelerating",
+  "eps_trend": "decelerating",
+  "pe_dynamic_est": 7.15,
+  "pe_ttm": 7.6167,
+  "pe": 8.81,
+  "pb": 1.0583,
+  "ps_ttm": 0.6199,
+  "dv_ttm": 3.9776,
+  "eps_annual_est": 1.1211,
+  "roe": 11.5507,
+  "gross_margin": null,
+  "financial_score": 52.2,
+  "financial_score_breakdown": {
+    "growth": 23,
+    "profitability": 53,
+    "valuation": 85,
+    "quality": 70
+  },
+  "calculated_at": "2026-03-24T14:46:55+08:00"
+}

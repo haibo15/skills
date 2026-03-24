@@ -1,0 +1,14 @@
+{
+  "stock_code": "000652",
+  "period": "2024_Q3",
+  "end_date": "20240930",
+  "end_type": "3",
+  "ann_date": "",
+  "revenue_cumulative": 4255792364.0599995,
+  "revenue_single": 4255792364.0599995,
+  "n_income_cumulative": 3301761.7299999967,
+  "n_income_single": 3301761.7299999967,
+  "basic_eps": 0.025999999999999995,
+  "source": "tushare",
+  "fetched_at": "2026-03-24T15:32:37+08:00"
+}

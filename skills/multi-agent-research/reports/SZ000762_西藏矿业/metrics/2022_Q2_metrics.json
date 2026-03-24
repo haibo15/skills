@@ -1,0 +1,31 @@
+{
+  "stock_code": "000762",
+  "period": "2022_Q2",
+  "end_date": "20220630",
+  "yoy_revenue": null,
+  "yoy_net_profit": null,
+  "yoy_eps": null,
+  "qoq_revenue": 146.01,
+  "qoq_net_profit": 161.56,
+  "eps_qoq": 159.76,
+  "revenue_trend": "insufficient_data",
+  "net_profit_trend": "insufficient_data",
+  "eps_trend": "insufficient_data",
+  "pe_dynamic_est": null,
+  "pe_ttm": null,
+  "pe": 129.711,
+  "pb": 4.9361,
+  "ps_ttm": 60.9356,
+  "dv_ttm": 0.1798,
+  "eps_annual_est": -0.0187,
+  "roe": -0.2439,
+  "gross_margin": null,
+  "financial_score": 35.0,
+  "financial_score_breakdown": {
+    "growth": 55,
+    "profitability": 32,
+    "valuation": 10,
+    "quality": 36
+  },
+  "calculated_at": "2026-03-24T16:19:44+08:00"
+}

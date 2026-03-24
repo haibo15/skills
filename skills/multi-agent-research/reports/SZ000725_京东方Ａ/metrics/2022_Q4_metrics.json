@@ -1,0 +1,31 @@
+{
+  "stock_code": "000725",
+  "period": "2022_Q4",
+  "end_date": "20221231",
+  "yoy_revenue": null,
+  "yoy_net_profit": null,
+  "yoy_eps": null,
+  "qoq_revenue": null,
+  "qoq_net_profit": null,
+  "eps_qoq": null,
+  "revenue_trend": "insufficient_data",
+  "net_profit_trend": "insufficient_data",
+  "eps_trend": "insufficient_data",
+  "pe_dynamic_est": 26.75,
+  "pe_ttm": 23.9683,
+  "pe": 29.7844,
+  "pb": 1.1985,
+  "ps_ttm": 0.7579,
+  "dv_ttm": 1.1801,
+  "eps_annual_est": 0.16,
+  "roe": 3.4503,
+  "gross_margin": null,
+  "financial_score": 53.4,
+  "financial_score_breakdown": {
+    "growth": 50,
+    "profitability": 32,
+    "valuation": 74,
+    "quality": 78
+  },
+  "calculated_at": "2026-03-24T16:05:17+08:00"
+}

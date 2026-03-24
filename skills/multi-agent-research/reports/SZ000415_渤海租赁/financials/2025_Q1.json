@@ -1,0 +1,14 @@
+{
+  "stock_code": "000415",
+  "period": "2025_Q1",
+  "end_date": "20250331",
+  "end_type": "1",
+  "ann_date": "",
+  "revenue_cumulative": 17117220000.0,
+  "revenue_single": 17117220000.0,
+  "n_income_cumulative": 1013085000.0,
+  "n_income_single": 1013085000.0,
+  "basic_eps": 0.1082,
+  "source": "tushare",
+  "fetched_at": "2026-03-24T14:17:05+08:00"
+}

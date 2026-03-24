@@ -1,0 +1,31 @@
+{
+  "stock_code": "000725",
+  "period": "2024_Q1",
+  "end_date": "20240331",
+  "yoy_revenue": 20.84,
+  "yoy_net_profit": 139.09,
+  "yoy_eps": 766.67,
+  "qoq_revenue": -4.46,
+  "qoq_net_profit": -72.66,
+  "eps_qoq": -35.0,
+  "revenue_trend": "accelerating",
+  "net_profit_trend": "accelerating",
+  "eps_trend": "decelerating",
+  "pe_dynamic_est": 26.75,
+  "pe_ttm": 23.9683,
+  "pe": 29.7844,
+  "pb": 1.1985,
+  "ps_ttm": 0.7579,
+  "dv_ttm": 1.1801,
+  "eps_annual_est": 0.16,
+  "roe": 3.4503,
+  "gross_margin": null,
+  "financial_score": 70.2,
+  "financial_score_breakdown": {
+    "growth": 98,
+    "profitability": 32,
+    "valuation": 74,
+    "quality": 78
+  },
+  "calculated_at": "2026-03-24T16:05:17+08:00"
+}

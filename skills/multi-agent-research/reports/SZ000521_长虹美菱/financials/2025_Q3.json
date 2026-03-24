@@ -1,0 +1,14 @@
+{
+  "stock_code": "000521",
+  "period": "2025_Q3",
+  "end_date": "20250930",
+  "end_type": "3",
+  "ann_date": "",
+  "revenue_cumulative": 7321413995.48,
+  "revenue_single": 7321413995.48,
+  "n_income_cumulative": 73968674.50999999,
+  "n_income_single": 73968674.50999999,
+  "basic_eps": 0.06919999999999998,
+  "source": "tushare",
+  "fetched_at": "2026-03-24T14:35:40+08:00"
+}

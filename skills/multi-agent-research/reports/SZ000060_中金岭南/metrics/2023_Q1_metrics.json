@@ -1,0 +1,31 @@
+{
+  "stock_code": "000060",
+  "period": "2023_Q1",
+  "end_date": "20230331",
+  "yoy_revenue": null,
+  "yoy_net_profit": null,
+  "yoy_eps": null,
+  "qoq_revenue": null,
+  "qoq_net_profit": null,
+  "eps_qoq": null,
+  "revenue_trend": "insufficient_data",
+  "net_profit_trend": "insufficient_data",
+  "eps_trend": "insufficient_data",
+  "pe_dynamic_est": 25.06,
+  "pe_ttm": 29.0609,
+  "pe": 30.1725,
+  "pb": 1.7207,
+  "ps_ttm": 0.5216,
+  "dv_ttm": 0.9962,
+  "eps_annual_est": 0.2933,
+  "roe": 5.485,
+  "gross_margin": null,
+  "financial_score": 51.2,
+  "financial_score_breakdown": {
+    "growth": 50,
+    "profitability": 42,
+    "valuation": 59,
+    "quality": 64
+  },
+  "calculated_at": "2026-03-24T12:55:41+08:00"
+}

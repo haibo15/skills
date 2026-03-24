@@ -1,0 +1,14 @@
+{
+  "stock_code": "000632",
+  "period": "2024_Q4",
+  "end_date": "20241231",
+  "end_type": "4",
+  "ann_date": "",
+  "revenue_cumulative": 1048183590.5900002,
+  "revenue_single": 1048183590.5900002,
+  "n_income_cumulative": -456972758.06,
+  "n_income_single": -456972758.06,
+  "basic_eps": -0.9458,
+  "source": "tushare",
+  "fetched_at": "2026-03-24T15:27:17+08:00"
+}

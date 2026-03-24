@@ -1,0 +1,14 @@
+{
+  "stock_code": "000537",
+  "period": "2023_Q2",
+  "end_date": "20230630",
+  "end_type": "2",
+  "ann_date": "",
+  "revenue_cumulative": 1043895033.2,
+  "revenue_single": 1043895033.2,
+  "n_income_cumulative": 351134946.2099999,
+  "n_income_single": 351134946.2099999,
+  "basic_eps": 0.16999999999999998,
+  "source": "tushare",
+  "fetched_at": "2026-03-24T14:44:12+08:00"
+}

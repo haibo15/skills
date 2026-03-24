@@ -1,0 +1,31 @@
+{
+  "stock_code": "000731",
+  "period": "2024_Q2",
+  "end_date": "20240630",
+  "yoy_revenue": 10.25,
+  "yoy_net_profit": 19.2,
+  "yoy_eps": 8.37,
+  "qoq_revenue": 29.8,
+  "qoq_net_profit": 27.66,
+  "eps_qoq": 19.7,
+  "revenue_trend": "volatile",
+  "net_profit_trend": "volatile",
+  "eps_trend": "volatile",
+  "pe_dynamic_est": null,
+  "pe_ttm": 51.6899,
+  "pe": 14.2792,
+  "pb": 0.9929,
+  "ps_ttm": 0.8813,
+  "dv_ttm": 3.8653,
+  "eps_annual_est": -0.0175,
+  "roe": -0.1774,
+  "gross_margin": null,
+  "financial_score": 49.2,
+  "financial_score_breakdown": {
+    "growth": 61,
+    "profitability": 32,
+    "valuation": 42,
+    "quality": 78
+  },
+  "calculated_at": "2026-03-24T16:08:33+08:00"
+}

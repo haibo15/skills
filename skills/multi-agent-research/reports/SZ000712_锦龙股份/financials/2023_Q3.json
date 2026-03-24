@@ -1,0 +1,14 @@
+{
+  "stock_code": "000712",
+  "period": "2023_Q3",
+  "end_date": "20230930",
+  "end_type": "3",
+  "ann_date": "",
+  "revenue_cumulative": 3982748.899999976,
+  "revenue_single": 3982748.899999976,
+  "n_income_cumulative": -124730329.60999998,
+  "n_income_single": -124730329.60999998,
+  "basic_eps": -0.11999999999999997,
+  "source": "tushare",
+  "fetched_at": "2026-03-24T15:57:30+08:00"
+}

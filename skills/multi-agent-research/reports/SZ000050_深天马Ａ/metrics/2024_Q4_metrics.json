@@ -1,0 +1,31 @@
+{
+  "stock_code": "000050",
+  "period": "2024_Q4",
+  "end_date": "20241231",
+  "yoy_revenue": 25.21,
+  "yoy_net_profit": 30.78,
+  "yoy_eps": 36.29,
+  "qoq_revenue": 16.79,
+  "qoq_net_profit": -1436.63,
+  "eps_qoq": -1272.06,
+  "revenue_trend": "volatile",
+  "net_profit_trend": "volatile",
+  "eps_trend": "volatile",
+  "pe_dynamic_est": 143.4,
+  "pe_ttm": 205.1615,
+  "pe": NaN,
+  "pb": 0.874,
+  "ps_ttm": 0.665,
+  "dv_ttm": null,
+  "eps_annual_est": 0.0682,
+  "roe": 0.6142,
+  "gross_margin": null,
+  "financial_score": 50.2,
+  "financial_score_breakdown": {
+    "growth": 71,
+    "profitability": 32,
+    "valuation": 32,
+    "quality": 78
+  },
+  "calculated_at": "2026-03-24T12:51:27+08:00"
+}

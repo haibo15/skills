@@ -1,0 +1,14 @@
+{
+  "stock_code": "001696",
+  "period": "2023_Q4",
+  "end_date": "20231231",
+  "end_type": "4",
+  "ann_date": "",
+  "revenue_cumulative": 2246629066.63,
+  "revenue_single": 2246629066.63,
+  "n_income_cumulative": -20351235.20999998,
+  "n_income_single": -20351235.20999998,
+  "basic_eps": -0.010000000000000009,
+  "source": "tushare",
+  "fetched_at": "2026-03-24T15:48:49+08:00"
+}

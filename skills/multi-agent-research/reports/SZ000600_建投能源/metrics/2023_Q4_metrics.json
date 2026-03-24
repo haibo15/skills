@@ -1,0 +1,31 @@
+{
+  "stock_code": "000600",
+  "period": "2023_Q4",
+  "end_date": "20231231",
+  "yoy_revenue": 26.95,
+  "yoy_net_profit": 89.18,
+  "yoy_eps": 67.65,
+  "qoq_revenue": 31.1,
+  "qoq_net_profit": -117.91,
+  "eps_qoq": -141.77,
+  "revenue_trend": "stable",
+  "net_profit_trend": "volatile",
+  "eps_trend": "volatile",
+  "pe_dynamic_est": 7.4,
+  "pe_ttm": 9.2952,
+  "pe": 29.3659,
+  "pb": 1.3418,
+  "ps_ttm": 0.6438,
+  "dv_ttm": 2.664,
+  "eps_annual_est": 1.1693,
+  "roe": 13.6045,
+  "gross_margin": null,
+  "financial_score": 69.8,
+  "financial_score_breakdown": {
+    "growth": 82,
+    "profitability": 53,
+    "valuation": 75,
+    "quality": 64
+  },
+  "calculated_at": "2026-03-24T15:14:34+08:00"
+}

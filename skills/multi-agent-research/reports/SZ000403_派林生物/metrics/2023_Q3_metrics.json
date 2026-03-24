@@ -1,0 +1,31 @@
+{
+  "stock_code": "000403",
+  "period": "2023_Q3",
+  "end_date": "20230930",
+  "yoy_revenue": 32.51,
+  "yoy_net_profit": 41.77,
+  "yoy_eps": 42.32,
+  "qoq_revenue": 48.53,
+  "qoq_net_profit": 110.66,
+  "eps_qoq": 110.78,
+  "revenue_trend": "volatile",
+  "net_profit_trend": "accelerating",
+  "eps_trend": "accelerating",
+  "pe_dynamic_est": 26.78,
+  "pe_ttm": 23.0397,
+  "pe": 17.3038,
+  "pb": 1.6069,
+  "ps_ttm": 5.413,
+  "dv_ttm": 1.984,
+  "eps_annual_est": 0.5067,
+  "roe": 4.4786,
+  "gross_margin": null,
+  "financial_score": 63.6,
+  "financial_score_breakdown": {
+    "growth": 100,
+    "profitability": 32,
+    "valuation": 59,
+    "quality": 42
+  },
+  "calculated_at": "2026-03-24T13:17:28+08:00"
+}

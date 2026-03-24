@@ -1,0 +1,31 @@
+{
+  "stock_code": "000633",
+  "period": "2023_Q1",
+  "end_date": "20230331",
+  "yoy_revenue": null,
+  "yoy_net_profit": null,
+  "yoy_eps": null,
+  "qoq_revenue": -28.49,
+  "qoq_net_profit": 259.44,
+  "eps_qoq": 255.0,
+  "revenue_trend": "decelerating",
+  "net_profit_trend": "volatile",
+  "eps_trend": "volatile",
+  "pe_dynamic_est": 316.76,
+  "pe_ttm": 194.6581,
+  "pe": 261.8408,
+  "pb": 15.5621,
+  "ps_ttm": 8.5328,
+  "dv_ttm": null,
+  "eps_annual_est": 0.0251,
+  "roe": 3.7654,
+  "gross_margin": null,
+  "financial_score": 33.0,
+  "financial_score_breakdown": {
+    "growth": 43,
+    "profitability": 32,
+    "valuation": 0,
+    "quality": 84
+  },
+  "calculated_at": "2026-03-24T15:27:58+08:00"
+}

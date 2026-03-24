@@ -1,0 +1,14 @@
+{
+  "stock_code": "000037",
+  "period": "2023_Q1",
+  "end_date": "20230331",
+  "end_type": "1",
+  "ann_date": "",
+  "revenue_cumulative": 111067616.64,
+  "revenue_single": 111067616.64,
+  "n_income_cumulative": -33871666.6,
+  "n_income_single": -33871666.6,
+  "basic_eps": -0.0517,
+  "source": "tushare",
+  "fetched_at": "2026-03-24T12:45:38+08:00"
+}

@@ -1,0 +1,31 @@
+{
+  "stock_code": "000531",
+  "period": "2023_Q2",
+  "end_date": "20230630",
+  "yoy_revenue": null,
+  "yoy_net_profit": null,
+  "yoy_eps": null,
+  "qoq_revenue": 12.42,
+  "qoq_net_profit": 9.35,
+  "eps_qoq": -5.05,
+  "revenue_trend": "volatile",
+  "net_profit_trend": "accelerating",
+  "eps_trend": "volatile",
+  "pe_dynamic_est": 11.37,
+  "pe_ttm": 15.8888,
+  "pe": 40.2486,
+  "pb": 0.9714,
+  "ps_ttm": 1.6205,
+  "dv_ttm": 2.1539,
+  "eps_annual_est": 0.5663,
+  "roe": 6.4655,
+  "gross_margin": null,
+  "financial_score": 55.7,
+  "financial_score_breakdown": {
+    "growth": 51,
+    "profitability": 42,
+    "valuation": 73,
+    "quality": 70
+  },
+  "calculated_at": "2026-03-24T14:41:06+08:00"
+}

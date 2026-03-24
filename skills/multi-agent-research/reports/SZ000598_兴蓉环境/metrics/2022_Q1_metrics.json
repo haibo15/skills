@@ -1,0 +1,31 @@
+{
+  "stock_code": "000598",
+  "period": "2022_Q1",
+  "end_date": "20220331",
+  "yoy_revenue": null,
+  "yoy_net_profit": null,
+  "yoy_eps": null,
+  "qoq_revenue": null,
+  "qoq_net_profit": null,
+  "eps_qoq": null,
+  "revenue_trend": "insufficient_data",
+  "net_profit_trend": "insufficient_data",
+  "eps_trend": "insufficient_data",
+  "pe_dynamic_est": 9.09,
+  "pe_ttm": 10.025,
+  "pe": 10.7185,
+  "pb": 1.0983,
+  "ps_ttm": 2.28,
+  "dv_ttm": 2.6085,
+  "eps_annual_est": 0.7891,
+  "roe": 9.3734,
+  "gross_margin": null,
+  "financial_score": 56.4,
+  "financial_score_breakdown": {
+    "growth": 50,
+    "profitability": 42,
+    "valuation": 77,
+    "quality": 70
+  },
+  "calculated_at": "2026-03-24T15:13:18+08:00"
+}

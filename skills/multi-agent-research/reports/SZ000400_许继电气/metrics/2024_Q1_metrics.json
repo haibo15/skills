@@ -1,0 +1,31 @@
+{
+  "stock_code": "000400",
+  "period": "2024_Q1",
+  "end_date": "20240331",
+  "yoy_revenue": -13.92,
+  "yoy_net_profit": 47.86,
+  "yoy_eps": 58.7,
+  "qoq_revenue": -56.08,
+  "qoq_net_profit": -5.83,
+  "eps_qoq": 1.64,
+  "revenue_trend": "decelerating",
+  "net_profit_trend": "decelerating",
+  "eps_trend": "volatile",
+  "pe_dynamic_est": 26.54,
+  "pe_ttm": 28.5734,
+  "pe": 28.7459,
+  "pb": 2.7674,
+  "ps_ttm": 1.8935,
+  "dv_ttm": 1.231,
+  "eps_annual_est": 1.1877,
+  "roe": 7.7913,
+  "gross_margin": null,
+  "financial_score": 50.9,
+  "financial_score_breakdown": {
+    "growth": 43,
+    "profitability": 42,
+    "valuation": 65,
+    "quality": 70
+  },
+  "calculated_at": "2026-03-24T13:15:26+08:00"
+}

@@ -1,0 +1,14 @@
+{
+  "stock_code": "000810",
+  "period": "2022_Q4",
+  "end_date": "20221231",
+  "end_type": "4",
+  "ann_date": "",
+  "revenue_cumulative": 2979165157.619999,
+  "revenue_single": 2979165157.619999,
+  "n_income_cumulative": 109457558.79999995,
+  "n_income_single": 109457558.79999995,
+  "basic_eps": 0.09760000000000002,
+  "source": "tushare",
+  "fetched_at": "2026-03-24T16:38:30+08:00"
+}

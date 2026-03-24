@@ -1,0 +1,31 @@
+{
+  "stock_code": "000807",
+  "period": "2025_Q2",
+  "end_date": "20250630",
+  "yoy_revenue": 10.36,
+  "yoy_net_profit": 27.37,
+  "yoy_eps": 33.08,
+  "qoq_revenue": 1.78,
+  "qoq_net_profit": 84.25,
+  "eps_qoq": 84.7,
+  "revenue_trend": "stable",
+  "net_profit_trend": "volatile",
+  "eps_trend": "volatile",
+  "pe_dynamic_est": 17.97,
+  "pe_ttm": 21.1139,
+  "pe": 23.8813,
+  "pb": 3.3755,
+  "ps_ttm": 1.7756,
+  "dv_ttm": 1.6458,
+  "eps_annual_est": 1.6907,
+  "roe": 14.5054,
+  "gross_margin": null,
+  "financial_score": 66.5,
+  "financial_score_breakdown": {
+    "growth": 80,
+    "profitability": 53,
+    "valuation": 56,
+    "quality": 86
+  },
+  "calculated_at": "2026-03-24T16:37:10+08:00"
+}

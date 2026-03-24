@@ -1,0 +1,31 @@
+{
+  "stock_code": "000402",
+  "period": "2024_Q3",
+  "end_date": "20240930",
+  "yoy_revenue": -21.39,
+  "yoy_net_profit": -13.81,
+  "yoy_eps": 0.0,
+  "qoq_revenue": -42.04,
+  "qoq_net_profit": 59.97,
+  "eps_qoq": 63.16,
+  "revenue_trend": "volatile",
+  "net_profit_trend": "decelerating",
+  "eps_trend": "volatile",
+  "pe_dynamic_est": null,
+  "pe_ttm": null,
+  "pe": null,
+  "pb": 0.358,
+  "ps_ttm": 0.6164,
+  "dv_ttm": null,
+  "eps_annual_est": -0.6,
+  "roe": -5.5738,
+  "gross_margin": null,
+  "financial_score": 27.6,
+  "financial_score_breakdown": {
+    "growth": 0,
+    "profitability": 32,
+    "valuation": 67,
+    "quality": 12
+  },
+  "calculated_at": "2026-03-24T13:16:52+08:00"
+}

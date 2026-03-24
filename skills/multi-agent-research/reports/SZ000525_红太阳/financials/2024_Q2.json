@@ -1,0 +1,14 @@
+{
+  "stock_code": "000525",
+  "period": "2024_Q2",
+  "end_date": "20240630",
+  "end_type": "2",
+  "ann_date": "",
+  "revenue_cumulative": 796690555.47,
+  "revenue_single": 796690555.47,
+  "n_income_cumulative": 874901.4100000001,
+  "n_income_single": 874901.4100000001,
+  "basic_eps": 0.0020000000000000018,
+  "source": "tushare",
+  "fetched_at": "2026-03-24T14:37:45+08:00"
+}

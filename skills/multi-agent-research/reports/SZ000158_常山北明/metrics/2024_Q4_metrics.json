@@ -1,0 +1,31 @@
+{
+  "stock_code": "000158",
+  "period": "2024_Q4",
+  "end_date": "20241231",
+  "yoy_revenue": -10.31,
+  "yoy_net_profit": -1332.92,
+  "yoy_eps": -993.02,
+  "qoq_revenue": 86.69,
+  "qoq_net_profit": -559.25,
+  "eps_qoq": -650.0,
+  "revenue_trend": "volatile",
+  "net_profit_trend": "volatile",
+  "eps_trend": "volatile",
+  "pe_dynamic_est": null,
+  "pe_ttm": null,
+  "pe": null,
+  "pb": 6.1742,
+  "ps_ttm": 3.5662,
+  "dv_ttm": null,
+  "eps_annual_est": -0.1296,
+  "roe": -2.9337,
+  "gross_margin": null,
+  "financial_score": 25.4,
+  "financial_score_breakdown": {
+    "growth": 0,
+    "profitability": 32,
+    "valuation": 44,
+    "quality": 48
+  },
+  "calculated_at": "2026-03-24T13:12:45+08:00"
+}

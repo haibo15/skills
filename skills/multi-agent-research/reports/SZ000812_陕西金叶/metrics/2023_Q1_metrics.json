@@ -1,0 +1,31 @@
+{
+  "stock_code": "000812",
+  "period": "2023_Q1",
+  "end_date": "20230331",
+  "yoy_revenue": null,
+  "yoy_net_profit": null,
+  "yoy_eps": null,
+  "qoq_revenue": -18.97,
+  "qoq_net_profit": 176.13,
+  "eps_qoq": 156.7,
+  "revenue_trend": "decelerating",
+  "net_profit_trend": "decelerating",
+  "eps_trend": "decelerating",
+  "pe_dynamic_est": 215.75,
+  "pe_ttm": null,
+  "pe": 81.0486,
+  "pb": 1.8941,
+  "ps_ttm": 2.3912,
+  "dv_ttm": 0.6321,
+  "eps_annual_est": 0.0205,
+  "roe": 0.6548,
+  "gross_margin": null,
+  "financial_score": 34.2,
+  "financial_score_breakdown": {
+    "growth": 35,
+    "profitability": 32,
+    "valuation": 27,
+    "quality": 56
+  },
+  "calculated_at": "2026-03-24T16:39:46+08:00"
+}

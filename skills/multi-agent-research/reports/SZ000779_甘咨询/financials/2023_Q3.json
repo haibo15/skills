@@ -1,0 +1,14 @@
+{
+  "stock_code": "000779",
+  "period": "2023_Q3",
+  "end_date": "20230930",
+  "end_type": "3",
+  "ann_date": "",
+  "revenue_cumulative": 516294226.29999995,
+  "revenue_single": 516294226.29999995,
+  "n_income_cumulative": 60263057.94999999,
+  "n_income_single": 60263057.94999999,
+  "basic_eps": 0.1593,
+  "source": "tushare",
+  "fetched_at": "2026-03-24T16:24:29+08:00"
+}

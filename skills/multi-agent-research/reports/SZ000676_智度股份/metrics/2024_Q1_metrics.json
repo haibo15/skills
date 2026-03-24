@@ -1,0 +1,31 @@
+{
+  "stock_code": "000676",
+  "period": "2024_Q1",
+  "end_date": "20240331",
+  "yoy_revenue": 12.55,
+  "yoy_net_profit": 19.81,
+  "yoy_eps": 20.53,
+  "qoq_revenue": -9.4,
+  "qoq_net_profit": -57.13,
+  "eps_qoq": -63.51,
+  "revenue_trend": "stable",
+  "net_profit_trend": "volatile",
+  "eps_trend": "volatile",
+  "pe_dynamic_est": 71.06,
+  "pe_ttm": 64.3028,
+  "pe": 53.4304,
+  "pb": 2.6604,
+  "ps_ttm": 2.813,
+  "dv_ttm": null,
+  "eps_annual_est": 0.1269,
+  "roe": 2.8293,
+  "gross_margin": null,
+  "financial_score": 43.3,
+  "financial_score_breakdown": {
+    "growth": 57,
+    "profitability": 32,
+    "valuation": 36,
+    "quality": 48
+  },
+  "calculated_at": "2026-03-24T15:39:19+08:00"
+}

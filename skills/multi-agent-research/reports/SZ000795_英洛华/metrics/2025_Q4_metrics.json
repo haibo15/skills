@@ -1,0 +1,31 @@
+{
+  "stock_code": "000795",
+  "period": "2025_Q4",
+  "end_date": "20251231",
+  "yoy_revenue": 1.4,
+  "yoy_net_profit": 16.67,
+  "yoy_eps": 19.47,
+  "qoq_revenue": 16.54,
+  "qoq_net_profit": -15.2,
+  "eps_qoq": -13.51,
+  "revenue_trend": "accelerating",
+  "net_profit_trend": "stable",
+  "eps_trend": "stable",
+  "pe_dynamic_est": 45.43,
+  "pe_ttm": 48.5002,
+  "pe": 47.3802,
+  "pb": 4.515,
+  "ps_ttm": 3.0333,
+  "dv_ttm": 2.4503,
+  "eps_annual_est": 0.2278,
+  "roe": 9.3656,
+  "gross_margin": null,
+  "financial_score": 56.0,
+  "financial_score_breakdown": {
+    "growth": 62,
+    "profitability": 49,
+    "valuation": 47,
+    "quality": 78
+  },
+  "calculated_at": "2026-03-24T16:31:10+08:00"
+}

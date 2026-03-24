@@ -1,0 +1,31 @@
+{
+  "stock_code": "000042",
+  "period": "2023_Q2",
+  "end_date": "20230630",
+  "yoy_revenue": null,
+  "yoy_net_profit": null,
+  "yoy_eps": null,
+  "qoq_revenue": -53.6,
+  "qoq_net_profit": -367.63,
+  "eps_qoq": -232.31,
+  "revenue_trend": "decelerating",
+  "net_profit_trend": "decelerating",
+  "eps_trend": "decelerating",
+  "pe_dynamic_est": 73.14,
+  "pe_ttm": null,
+  "pe": null,
+  "pb": 1.8191,
+  "ps_ttm": 2.3908,
+  "dv_ttm": null,
+  "eps_annual_est": 0.1233,
+  "roe": 1.8714,
+  "gross_margin": null,
+  "financial_score": 29.4,
+  "financial_score_breakdown": {
+    "growth": 23,
+    "profitability": 32,
+    "valuation": 28,
+    "quality": 48
+  },
+  "calculated_at": "2026-03-24T12:47:11+08:00"
+}

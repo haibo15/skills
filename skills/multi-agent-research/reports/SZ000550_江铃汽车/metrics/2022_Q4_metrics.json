@@ -1,0 +1,31 @@
+{
+  "stock_code": "000550",
+  "period": "2022_Q4",
+  "end_date": "20221231",
+  "yoy_revenue": null,
+  "yoy_net_profit": null,
+  "yoy_eps": null,
+  "qoq_revenue": 3.33,
+  "qoq_net_profit": -28.57,
+  "eps_qoq": -25.81,
+  "revenue_trend": "volatile",
+  "net_profit_trend": "decelerating",
+  "eps_trend": "decelerating",
+  "pe_dynamic_est": 15.81,
+  "pe_ttm": 13.326,
+  "pe": 10.2992,
+  "pb": 1.353,
+  "ps_ttm": 0.4042,
+  "dv_ttm": 3.8822,
+  "eps_annual_est": 1.16,
+  "roe": 6.6444,
+  "gross_margin": null,
+  "financial_score": 46.0,
+  "financial_score_breakdown": {
+    "growth": 28,
+    "profitability": 42,
+    "valuation": 80,
+    "quality": 36
+  },
+  "calculated_at": "2026-03-24T14:51:00+08:00"
+}

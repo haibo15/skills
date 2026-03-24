@@ -1,0 +1,31 @@
+{
+  "stock_code": "000800",
+  "period": "2023_Q2",
+  "end_date": "20230630",
+  "yoy_revenue": null,
+  "yoy_net_profit": null,
+  "yoy_eps": null,
+  "qoq_revenue": 35.19,
+  "qoq_net_profit": 449.57,
+  "eps_qoq": 455.64,
+  "revenue_trend": "volatile",
+  "net_profit_trend": "volatile",
+  "eps_trend": "volatile",
+  "pe_dynamic_est": 69.54,
+  "pe_ttm": 54.6791,
+  "pe": 55.4252,
+  "pb": 1.3061,
+  "ps_ttm": 0.6006,
+  "dv_ttm": 0.7133,
+  "eps_annual_est": 0.1008,
+  "roe": 1.4115,
+  "gross_margin": null,
+  "financial_score": 42.4,
+  "financial_score_breakdown": {
+    "growth": 48,
+    "profitability": 32,
+    "valuation": 35,
+    "quality": 72
+  },
+  "calculated_at": "2026-03-24T16:34:31+08:00"
+}

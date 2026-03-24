@@ -1,0 +1,31 @@
+{
+  "stock_code": "001872",
+  "period": "2022_Q4",
+  "end_date": "20221231",
+  "yoy_revenue": null,
+  "yoy_net_profit": null,
+  "yoy_eps": null,
+  "qoq_revenue": null,
+  "qoq_net_profit": null,
+  "eps_qoq": null,
+  "revenue_trend": "insufficient_data",
+  "net_profit_trend": "insufficient_data",
+  "eps_trend": "insufficient_data",
+  "pe_dynamic_est": 9.75,
+  "pe_ttm": 10.7565,
+  "pe": 10.9244,
+  "pb": 0.7801,
+  "ps_ttm": 2.9498,
+  "dv_ttm": 3.7296,
+  "eps_annual_est": 2.04,
+  "roe": 6.0838,
+  "gross_margin": null,
+  "financial_score": 58.6,
+  "financial_score_breakdown": {
+    "growth": 50,
+    "profitability": 42,
+    "valuation": 85,
+    "quality": 72
+  },
+  "calculated_at": "2026-03-24T11:03:28+08:00"
+}

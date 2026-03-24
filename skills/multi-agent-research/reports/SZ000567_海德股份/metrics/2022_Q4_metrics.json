@@ -1,0 +1,31 @@
+{
+  "stock_code": "000567",
+  "period": "2022_Q4",
+  "end_date": "20221231",
+  "yoy_revenue": null,
+  "yoy_net_profit": null,
+  "yoy_eps": null,
+  "qoq_revenue": null,
+  "qoq_net_profit": null,
+  "eps_qoq": null,
+  "revenue_trend": "insufficient_data",
+  "net_profit_trend": "insufficient_data",
+  "eps_trend": "insufficient_data",
+  "pe_dynamic_est": 49.0,
+  "pe_ttm": null,
+  "pe": 33.8084,
+  "pb": 2.0697,
+  "ps_ttm": 24.0985,
+  "dv_ttm": null,
+  "eps_annual_est": 0.1165,
+  "roe": 3.2202,
+  "gross_margin": null,
+  "financial_score": 43.1,
+  "financial_score_breakdown": {
+    "growth": 50,
+    "profitability": 32,
+    "valuation": 35,
+    "quality": 72
+  },
+  "calculated_at": "2026-03-24T15:01:30+08:00"
+}

@@ -1,0 +1,14 @@
+{
+  "stock_code": "000572",
+  "period": "2025_Q2",
+  "end_date": "20250630",
+  "end_type": "2",
+  "ann_date": "",
+  "revenue_cumulative": 386888787.4100001,
+  "revenue_single": 386888787.4100001,
+  "n_income_cumulative": -99485718.38,
+  "n_income_single": -99485718.38,
+  "basic_eps": -0.0271,
+  "source": "tushare",
+  "fetched_at": "2026-03-24T15:04:17+08:00"
+}

@@ -1,0 +1,31 @@
+{
+  "stock_code": "000809",
+  "period": "2022_Q4",
+  "end_date": "20221231",
+  "yoy_revenue": null,
+  "yoy_net_profit": null,
+  "yoy_eps": null,
+  "qoq_revenue": 1490.98,
+  "qoq_net_profit": 267.94,
+  "eps_qoq": 265.85,
+  "revenue_trend": "accelerating",
+  "net_profit_trend": "accelerating",
+  "eps_trend": "accelerating",
+  "pe_dynamic_est": null,
+  "pe_ttm": null,
+  "pe": null,
+  "pb": 1.0779,
+  "ps_ttm": 7.1877,
+  "dv_ttm": null,
+  "eps_annual_est": -0.0813,
+  "roe": -1.8514,
+  "gross_margin": null,
+  "financial_score": 53.5,
+  "financial_score_breakdown": {
+    "growth": 67,
+    "profitability": 32,
+    "valuation": 54,
+    "quality": 70
+  },
+  "calculated_at": "2026-03-24T16:37:51+08:00"
+}

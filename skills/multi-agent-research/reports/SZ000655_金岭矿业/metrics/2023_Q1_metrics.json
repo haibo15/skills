@@ -1,0 +1,31 @@
+{
+  "stock_code": "000655",
+  "period": "2023_Q1",
+  "end_date": "20230331",
+  "yoy_revenue": null,
+  "yoy_net_profit": null,
+  "yoy_eps": null,
+  "qoq_revenue": 7.51,
+  "qoq_net_profit": 840.18,
+  "eps_qoq": 366.67,
+  "revenue_trend": "volatile",
+  "net_profit_trend": "volatile",
+  "eps_trend": "volatile",
+  "pe_dynamic_est": 21.31,
+  "pe_ttm": 22.812,
+  "pe": 30.7064,
+  "pb": 1.8152,
+  "ps_ttm": 3.7087,
+  "dv_ttm": 1.9962,
+  "eps_annual_est": 0.4937,
+  "roe": 6.4219,
+  "gross_margin": null,
+  "financial_score": 52.7,
+  "financial_score_breakdown": {
+    "growth": 48,
+    "profitability": 42,
+    "valuation": 62,
+    "quality": 78
+  },
+  "calculated_at": "2026-03-24T15:33:19+08:00"
+}

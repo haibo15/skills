@@ -1,0 +1,31 @@
+{
+  "stock_code": "000811",
+  "period": "2022_Q2",
+  "end_date": "20220630",
+  "yoy_revenue": null,
+  "yoy_net_profit": null,
+  "yoy_eps": null,
+  "qoq_revenue": null,
+  "qoq_net_profit": null,
+  "eps_qoq": null,
+  "revenue_trend": "insufficient_data",
+  "net_profit_trend": "insufficient_data",
+  "eps_trend": "insufficient_data",
+  "pe_dynamic_est": 33.19,
+  "pe_ttm": 32.4399,
+  "pe": 30.0702,
+  "pb": 3.0734,
+  "ps_ttm": 2.8996,
+  "dv_ttm": 0.6064,
+  "eps_annual_est": 0.5733,
+  "roe": 7.16,
+  "gross_margin": null,
+  "financial_score": 47.1,
+  "financial_score_breakdown": {
+    "growth": 50,
+    "profitability": 42,
+    "valuation": 47,
+    "quality": 52
+  },
+  "calculated_at": "2026-03-24T16:39:07+08:00"
+}

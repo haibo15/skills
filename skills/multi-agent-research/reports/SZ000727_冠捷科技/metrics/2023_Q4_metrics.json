@@ -1,0 +1,31 @@
+{
+  "stock_code": "000727",
+  "period": "2023_Q4",
+  "end_date": "20231231",
+  "yoy_revenue": -5.7,
+  "yoy_net_profit": 7.49,
+  "yoy_eps": -3.64,
+  "qoq_revenue": 3.91,
+  "qoq_net_profit": 272.86,
+  "eps_qoq": 581.82,
+  "revenue_trend": "accelerating",
+  "net_profit_trend": "volatile",
+  "eps_trend": "volatile",
+  "pe_dynamic_est": null,
+  "pe_ttm": null,
+  "pe": 126.4309,
+  "pb": 5.1095,
+  "ps_ttm": 0.2228,
+  "dv_ttm": null,
+  "eps_annual_est": -0.1771,
+  "roe": -22.7375,
+  "gross_margin": null,
+  "financial_score": 32.8,
+  "financial_score_breakdown": {
+    "growth": 37,
+    "profitability": 32,
+    "valuation": 22,
+    "quality": 48
+  },
+  "calculated_at": "2026-03-24T16:06:40+08:00"
+}

@@ -1,0 +1,31 @@
+{
+  "stock_code": "000782",
+  "period": "2023_Q2",
+  "end_date": "20230630",
+  "yoy_revenue": -56.06,
+  "yoy_net_profit": -161.93,
+  "yoy_eps": -163.64,
+  "qoq_revenue": 10.84,
+  "qoq_net_profit": -114.3,
+  "eps_qoq": -133.33,
+  "revenue_trend": "decelerating",
+  "net_profit_trend": "decelerating",
+  "eps_trend": "decelerating",
+  "pe_dynamic_est": null,
+  "pe_ttm": null,
+  "pe": null,
+  "pb": 2.5718,
+  "ps_ttm": 1.6696,
+  "dv_ttm": null,
+  "eps_annual_est": -0.1067,
+  "roe": -3.2638,
+  "gross_margin": null,
+  "financial_score": 32.4,
+  "financial_score_breakdown": {
+    "growth": 0,
+    "profitability": 32,
+    "valuation": 60,
+    "quality": 78
+  },
+  "calculated_at": "2026-03-24T16:25:08+08:00"
+}

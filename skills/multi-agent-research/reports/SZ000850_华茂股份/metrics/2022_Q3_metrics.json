@@ -1,0 +1,31 @@
+{
+  "stock_code": "000850",
+  "period": "2022_Q3",
+  "end_date": "20220930",
+  "yoy_revenue": null,
+  "yoy_net_profit": null,
+  "yoy_eps": null,
+  "qoq_revenue": null,
+  "qoq_net_profit": null,
+  "eps_qoq": null,
+  "revenue_trend": "insufficient_data",
+  "net_profit_trend": "insufficient_data",
+  "eps_trend": "insufficient_data",
+  "pe_dynamic_est": 22.98,
+  "pe_ttm": 17.729,
+  "pe": 18.9352,
+  "pb": 1.1936,
+  "ps_ttm": 1.6135,
+  "dv_ttm": 1.6807,
+  "eps_annual_est": 0.2507,
+  "roe": 3.8186,
+  "gross_margin": null,
+  "financial_score": 51.6,
+  "financial_score_breakdown": {
+    "growth": 50,
+    "profitability": 32,
+    "valuation": 69,
+    "quality": 72
+  },
+  "calculated_at": "2026-03-24T16:53:10+08:00"
+}

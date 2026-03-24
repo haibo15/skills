@@ -1,0 +1,31 @@
+{
+  "stock_code": "000659",
+  "period": "2023_Q2",
+  "end_date": "20230630",
+  "yoy_revenue": -35.62,
+  "yoy_net_profit": 448.54,
+  "yoy_eps": 455.42,
+  "qoq_revenue": 60.38,
+  "qoq_net_profit": 417.43,
+  "eps_qoq": 418.92,
+  "revenue_trend": "stable",
+  "net_profit_trend": "accelerating",
+  "eps_trend": "accelerating",
+  "pe_dynamic_est": null,
+  "pe_ttm": null,
+  "pe": null,
+  "pb": 35.2429,
+  "ps_ttm": 6.0154,
+  "dv_ttm": null,
+  "eps_annual_est": -0.0556,
+  "roe": -27.2913,
+  "gross_margin": null,
+  "financial_score": 41.4,
+  "financial_score_breakdown": {
+    "growth": 74,
+    "profitability": 32,
+    "valuation": 22,
+    "quality": 4
+  },
+  "calculated_at": "2026-03-24T15:34:38+08:00"
+}

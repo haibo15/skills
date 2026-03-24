@@ -1,0 +1,31 @@
+{
+  "stock_code": "000681",
+  "period": "2024_Q4",
+  "end_date": "20241231",
+  "yoy_revenue": -1.63,
+  "yoy_net_profit": 61.66,
+  "yoy_eps": 61.09,
+  "qoq_revenue": -2.89,
+  "qoq_net_profit": 15.36,
+  "eps_qoq": 19.91,
+  "revenue_trend": "stable",
+  "net_profit_trend": "decelerating",
+  "eps_trend": "decelerating",
+  "pe_dynamic_est": 187.96,
+  "pe_ttm": 166.6705,
+  "pe": 156.3481,
+  "pb": 5.1378,
+  "ps_ttm": 22.9128,
+  "dv_ttm": 0.0901,
+  "eps_annual_est": 0.1415,
+  "roe": 2.0655,
+  "gross_margin": null,
+  "financial_score": 39.7,
+  "financial_score_breakdown": {
+    "growth": 66,
+    "profitability": 32,
+    "valuation": 0,
+    "quality": 70
+  },
+  "calculated_at": "2026-03-24T15:42:52+08:00"
+}

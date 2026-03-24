@@ -1,0 +1,14 @@
+{
+  "stock_code": "000710",
+  "period": "2023_Q2",
+  "end_date": "20230630",
+  "end_type": "2",
+  "ann_date": "",
+  "revenue_cumulative": 280488248.51,
+  "revenue_single": 280488248.51,
+  "n_income_cumulative": -73673482.94999999,
+  "n_income_single": -73673482.94999999,
+  "basic_eps": -0.20900000000000002,
+  "source": "tushare",
+  "fetched_at": "2026-03-24T15:56:09+08:00"
+}

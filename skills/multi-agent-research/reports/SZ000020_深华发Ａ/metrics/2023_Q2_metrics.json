@@ -1,0 +1,31 @@
+{
+  "stock_code": "000020",
+  "period": "2023_Q2",
+  "end_date": "20230630",
+  "yoy_revenue": null,
+  "yoy_net_profit": null,
+  "yoy_eps": null,
+  "qoq_revenue": 14.29,
+  "qoq_net_profit": -77.54,
+  "eps_qoq": -77.53,
+  "revenue_trend": "accelerating",
+  "net_profit_trend": "decelerating",
+  "eps_trend": "decelerating",
+  "pe_dynamic_est": 153.4,
+  "pe_ttm": 99.3862,
+  "pe": 118.3876,
+  "pb": 10.2356,
+  "ps_ttm": 4.8685,
+  "dv_ttm": null,
+  "eps_annual_est": 0.1001,
+  "roe": 5.1333,
+  "gross_margin": null,
+  "financial_score": 29.8,
+  "financial_score_breakdown": {
+    "growth": 36,
+    "profitability": 42,
+    "valuation": 4,
+    "quality": 36
+  },
+  "calculated_at": "2026-03-24T11:01:40+08:00"
+}

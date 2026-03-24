@@ -1,0 +1,31 @@
+{
+  "stock_code": "000065",
+  "period": "2024_Q1",
+  "end_date": "20240331",
+  "yoy_revenue": 4.63,
+  "yoy_net_profit": 24.03,
+  "yoy_eps": 36.05,
+  "qoq_revenue": -26.88,
+  "qoq_net_profit": 38.94,
+  "eps_qoq": 14.52,
+  "revenue_trend": "volatile",
+  "net_profit_trend": "stable",
+  "eps_trend": "volatile",
+  "pe_dynamic_est": 19.78,
+  "pe_ttm": 18.1401,
+  "pe": 13.4237,
+  "pb": 1.2652,
+  "ps_ttm": 0.9472,
+  "dv_ttm": 1.1247,
+  "eps_annual_est": 0.6133,
+  "roe": 4.9358,
+  "gross_margin": null,
+  "financial_score": 59.1,
+  "financial_score_breakdown": {
+    "growth": 75,
+    "profitability": 32,
+    "valuation": 65,
+    "quality": 70
+  },
+  "calculated_at": "2026-03-24T12:58:48+08:00"
+}

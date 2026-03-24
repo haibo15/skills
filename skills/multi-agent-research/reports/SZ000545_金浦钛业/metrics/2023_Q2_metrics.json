@@ -1,0 +1,31 @@
+{
+  "stock_code": "000545",
+  "period": "2023_Q2",
+  "end_date": "20230630",
+  "yoy_revenue": null,
+  "yoy_net_profit": null,
+  "yoy_eps": null,
+  "qoq_revenue": -9.95,
+  "qoq_net_profit": 90.55,
+  "eps_qoq": 90.65,
+  "revenue_trend": "decelerating",
+  "net_profit_trend": "accelerating",
+  "eps_trend": "accelerating",
+  "pe_dynamic_est": null,
+  "pe_ttm": null,
+  "pe": null,
+  "pb": 3.3647,
+  "ps_ttm": 1.7555,
+  "dv_ttm": null,
+  "eps_annual_est": -0.3144,
+  "roe": -22.6011,
+  "gross_margin": null,
+  "financial_score": 45.2,
+  "financial_score_breakdown": {
+    "growth": 54,
+    "profitability": 32,
+    "valuation": 55,
+    "quality": 30
+  },
+  "calculated_at": "2026-03-24T14:48:12+08:00"
+}

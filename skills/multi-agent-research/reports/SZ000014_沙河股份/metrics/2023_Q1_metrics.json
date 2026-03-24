@@ -1,0 +1,31 @@
+{
+  "stock_code": "000014",
+  "period": "2023_Q1",
+  "end_date": "20230331",
+  "yoy_revenue": null,
+  "yoy_net_profit": null,
+  "yoy_eps": null,
+  "qoq_revenue": -0.86,
+  "qoq_net_profit": 153.92,
+  "eps_qoq": 152.26,
+  "revenue_trend": "stable",
+  "net_profit_trend": "volatile",
+  "eps_trend": "volatile",
+  "pe_dynamic_est": null,
+  "pe_ttm": null,
+  "pe": 207.2216,
+  "pb": 2.1416,
+  "ps_ttm": 63.5303,
+  "dv_ttm": null,
+  "eps_annual_est": -0.62,
+  "roe": -9.7107,
+  "gross_margin": null,
+  "financial_score": 36.4,
+  "financial_score_breakdown": {
+    "growth": 51,
+    "profitability": 32,
+    "valuation": 16,
+    "quality": 50
+  },
+  "calculated_at": "2026-03-24T10:58:25+08:00"
+}

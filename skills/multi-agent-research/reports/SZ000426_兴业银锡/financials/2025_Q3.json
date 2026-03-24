@@ -1,0 +1,14 @@
+{
+  "stock_code": "000426",
+  "period": "2025_Q3",
+  "end_date": "20250930",
+  "end_type": "3",
+  "ann_date": "",
+  "revenue_cumulative": 1626326649.8200002,
+  "revenue_single": 1626326649.8200002,
+  "n_income_cumulative": 570595051.25,
+  "n_income_single": 570595051.25,
+  "basic_eps": 0.3201,
+  "source": "tushare",
+  "fetched_at": "2026-03-24T14:22:39+08:00"
+}

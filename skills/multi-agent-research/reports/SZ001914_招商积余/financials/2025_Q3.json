@@ -1,0 +1,14 @@
+{
+  "stock_code": "001914",
+  "period": "2025_Q3",
+  "end_date": "20250930",
+  "end_type": "3",
+  "ann_date": "",
+  "revenue_cumulative": 4834913560.01,
+  "revenue_single": 4834913560.01,
+  "n_income_cumulative": 203438640.83000004,
+  "n_income_single": 203438640.83000004,
+  "basic_eps": 0.20040000000000002,
+  "source": "tushare",
+  "fetched_at": "2026-03-24T12:48:04+08:00"
+}

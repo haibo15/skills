@@ -1,0 +1,31 @@
+{
+  "stock_code": "000630",
+  "period": "2022_Q2",
+  "end_date": "20220630",
+  "yoy_revenue": null,
+  "yoy_net_profit": null,
+  "yoy_eps": null,
+  "qoq_revenue": null,
+  "qoq_net_profit": null,
+  "eps_qoq": null,
+  "revenue_trend": "insufficient_data",
+  "net_profit_trend": "insufficient_data",
+  "eps_trend": "insufficient_data",
+  "pe_dynamic_est": 40.23,
+  "pe_ttm": 54.4589,
+  "pe": 35.856,
+  "pb": 2.8407,
+  "ps_ttm": 0.625,
+  "dv_ttm": 1.9333,
+  "eps_annual_est": 0.1867,
+  "roe": 5.0579,
+  "gross_margin": null,
+  "financial_score": 46.6,
+  "financial_score_breakdown": {
+    "growth": 50,
+    "profitability": 42,
+    "valuation": 46,
+    "quality": 50
+  },
+  "calculated_at": "2026-03-24T15:25:58+08:00"
+}

@@ -1,0 +1,14 @@
+{
+  "stock_code": "000157",
+  "period": "2024_Q1",
+  "end_date": "20240331",
+  "end_type": "1",
+  "ann_date": "",
+  "revenue_cumulative": 11773145944.65,
+  "revenue_single": 11773145944.65,
+  "n_income_cumulative": 1020477772.43,
+  "n_income_single": 1020477772.43,
+  "basic_eps": 0.11,
+  "source": "tushare",
+  "fetched_at": "2026-03-24T13:12:01+08:00"
+}

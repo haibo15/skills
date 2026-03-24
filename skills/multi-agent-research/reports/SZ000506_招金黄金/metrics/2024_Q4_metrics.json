@@ -1,0 +1,31 @@
+{
+  "stock_code": "000506",
+  "period": "2024_Q4",
+  "end_date": "20241231",
+  "yoy_revenue": 170.74,
+  "yoy_net_profit": 38.26,
+  "yoy_eps": 42.61,
+  "qoq_revenue": 218.4,
+  "qoq_net_profit": -41.83,
+  "eps_qoq": 0.0,
+  "revenue_trend": "volatile",
+  "net_profit_trend": "volatile",
+  "eps_trend": "volatile",
+  "pe_dynamic_est": 169.5,
+  "pe_ttm": 421.6323,
+  "pe": null,
+  "pb": 29.5102,
+  "ps_ttm": 36.4576,
+  "dv_ttm": null,
+  "eps_annual_est": 0.12,
+  "roe": 14.0477,
+  "gross_margin": null,
+  "financial_score": 48.9,
+  "financial_score_breakdown": {
+    "growth": 80,
+    "profitability": 53,
+    "valuation": 0,
+    "quality": 50
+  },
+  "calculated_at": "2026-03-24T14:28:53+08:00"
+}

@@ -1,0 +1,31 @@
+{
+  "stock_code": "000045",
+  "period": "2022_Q2",
+  "end_date": "20220630",
+  "yoy_revenue": null,
+  "yoy_net_profit": null,
+  "yoy_eps": null,
+  "qoq_revenue": 15.51,
+  "qoq_net_profit": 105.09,
+  "eps_qoq": 40.8,
+  "revenue_trend": "insufficient_data",
+  "net_profit_trend": "insufficient_data",
+  "eps_trend": "insufficient_data",
+  "pe_dynamic_est": 84.14,
+  "pe_ttm": 95.4146,
+  "pe": 74.6426,
+  "pb": 2.2421,
+  "ps_ttm": 2.0349,
+  "dv_ttm": 0.5391,
+  "eps_annual_est": 0.1565,
+  "roe": 2.0058,
+  "gross_margin": null,
+  "financial_score": 44.2,
+  "financial_score_breakdown": {
+    "growth": 55,
+    "profitability": 32,
+    "valuation": 27,
+    "quality": 86
+  },
+  "calculated_at": "2026-03-24T12:48:52+08:00"
+}

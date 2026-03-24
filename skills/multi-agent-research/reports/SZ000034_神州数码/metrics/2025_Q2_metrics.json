@@ -1,0 +1,31 @@
+{
+  "stock_code": "000034",
+  "period": "2025_Q2",
+  "end_date": "20250630",
+  "yoy_revenue": 19.57,
+  "yoy_net_profit": -22.02,
+  "yoy_eps": -28.9,
+  "qoq_revenue": 25.26,
+  "qoq_net_profit": -9.35,
+  "eps_qoq": -7.31,
+  "revenue_trend": "stable",
+  "net_profit_trend": "volatile",
+  "eps_trend": "volatile",
+  "pe_dynamic_est": 28.29,
+  "pe_ttm": 51.2648,
+  "pe": 36.0427,
+  "pb": 2.4431,
+  "ps_ttm": 0.1952,
+  "dv_ttm": 0.6939,
+  "eps_annual_est": 1.3255,
+  "roe": 6.5852,
+  "gross_margin": null,
+  "financial_score": 36.1,
+  "financial_score_breakdown": {
+    "growth": 18,
+    "profitability": 42,
+    "valuation": 64,
+    "quality": 12
+  },
+  "calculated_at": "2026-03-24T12:43:15+08:00"
+}

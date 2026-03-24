@@ -1,0 +1,14 @@
+{
+  "stock_code": "000513",
+  "period": "2024_Q4",
+  "end_date": "20241231",
+  "end_type": "4",
+  "ann_date": "",
+  "revenue_cumulative": 2730735066.3199997,
+  "revenue_single": 2730735066.3199997,
+  "n_income_cumulative": 358590052.9299998,
+  "n_income_single": 358590052.9299998,
+  "basic_eps": 0.43000000000000016,
+  "source": "tushare",
+  "fetched_at": "2026-03-24T14:31:30+08:00"
+}

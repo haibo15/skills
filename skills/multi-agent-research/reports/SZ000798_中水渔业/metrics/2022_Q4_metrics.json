@@ -1,0 +1,31 @@
+{
+  "stock_code": "000798",
+  "period": "2022_Q4",
+  "end_date": "20221231",
+  "yoy_revenue": null,
+  "yoy_net_profit": null,
+  "yoy_eps": null,
+  "qoq_revenue": -61.27,
+  "qoq_net_profit": -1607.86,
+  "eps_qoq": -859.84,
+  "revenue_trend": "accelerating",
+  "net_profit_trend": "decelerating",
+  "eps_trend": "decelerating",
+  "pe_dynamic_est": 63.65,
+  "pe_ttm": null,
+  "pe": null,
+  "pb": 11.0689,
+  "ps_ttm": 0.9745,
+  "dv_ttm": null,
+  "eps_annual_est": 0.1947,
+  "roe": 13.852,
+  "gross_margin": null,
+  "financial_score": 38.1,
+  "financial_score_breakdown": {
+    "growth": 36,
+    "profitability": 53,
+    "valuation": 16,
+    "quality": 56
+  },
+  "calculated_at": "2026-03-24T16:33:13+08:00"
+}

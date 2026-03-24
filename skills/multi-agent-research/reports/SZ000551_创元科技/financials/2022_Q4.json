@@ -1,0 +1,14 @@
+{
+  "stock_code": "000551",
+  "period": "2022_Q4",
+  "end_date": "20221231",
+  "end_type": "4",
+  "ann_date": "",
+  "revenue_cumulative": 4180377563.1,
+  "revenue_single": 4180377563.1,
+  "n_income_cumulative": 272512725.79,
+  "n_income_single": 272512725.79,
+  "basic_eps": 0.4097,
+  "source": "tushare",
+  "fetched_at": "2026-03-24T14:51:46+08:00"
+}

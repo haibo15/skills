@@ -1,0 +1,31 @@
+{
+  "stock_code": "000532",
+  "period": "2024_Q1",
+  "end_date": "20240331",
+  "yoy_revenue": 17.95,
+  "yoy_net_profit": 463.96,
+  "yoy_eps": 639.91,
+  "qoq_revenue": -21.35,
+  "qoq_net_profit": 284.8,
+  "eps_qoq": 274.35,
+  "revenue_trend": "accelerating",
+  "net_profit_trend": "accelerating",
+  "eps_trend": "accelerating",
+  "pe_dynamic_est": 40.92,
+  "pe_ttm": 25.2412,
+  "pe": 36.0923,
+  "pb": 3.6026,
+  "ps_ttm": 10.5607,
+  "dv_ttm": 0.3661,
+  "eps_annual_est": 0.4005,
+  "roe": 6.7816,
+  "gross_margin": null,
+  "financial_score": 62.2,
+  "financial_score_breakdown": {
+    "growth": 100,
+    "profitability": 42,
+    "valuation": 25,
+    "quality": 84
+  },
+  "calculated_at": "2026-03-24T14:41:44+08:00"
+}

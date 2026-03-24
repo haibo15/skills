@@ -1,0 +1,31 @@
+{
+  "stock_code": "000546",
+  "period": "2024_Q3",
+  "end_date": "20240930",
+  "yoy_revenue": 197.79,
+  "yoy_net_profit": -25.93,
+  "yoy_eps": -40.91,
+  "qoq_revenue": 9.98,
+  "qoq_net_profit": -156.25,
+  "eps_qoq": -140.22,
+  "revenue_trend": "volatile",
+  "net_profit_trend": "volatile",
+  "eps_trend": "volatile",
+  "pe_dynamic_est": null,
+  "pe_ttm": null,
+  "pe": 115.9194,
+  "pb": 1.1343,
+  "ps_ttm": 0.5123,
+  "dv_ttm": null,
+  "eps_annual_est": -0.1747,
+  "roe": -2.478,
+  "gross_margin": null,
+  "financial_score": 34.0,
+  "financial_score_breakdown": {
+    "growth": 22,
+    "profitability": 32,
+    "valuation": 39,
+    "quality": 70
+  },
+  "calculated_at": "2026-03-24T14:48:57+08:00"
+}

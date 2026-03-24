@@ -1,0 +1,14 @@
+{
+  "stock_code": "000790",
+  "period": "2025_Q1",
+  "end_date": "20250331",
+  "end_type": "1",
+  "ann_date": "",
+  "revenue_cumulative": 126911245.23,
+  "revenue_single": 126911245.23,
+  "n_income_cumulative": -14501128.77,
+  "n_income_single": -14501128.77,
+  "basic_eps": -0.0234,
+  "source": "tushare",
+  "fetched_at": "2026-03-24T16:29:04+08:00"
+}

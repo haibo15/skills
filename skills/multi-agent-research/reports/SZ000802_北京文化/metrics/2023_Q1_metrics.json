@@ -1,0 +1,31 @@
+{
+  "stock_code": "000802",
+  "period": "2023_Q1",
+  "end_date": "20230331",
+  "yoy_revenue": null,
+  "yoy_net_profit": null,
+  "yoy_eps": null,
+  "qoq_revenue": 13.63,
+  "qoq_net_profit": 47.63,
+  "eps_qoq": 47.1,
+  "revenue_trend": "accelerating",
+  "net_profit_trend": "accelerating",
+  "eps_trend": "accelerating",
+  "pe_dynamic_est": null,
+  "pe_ttm": null,
+  "pe": null,
+  "pb": 4.1333,
+  "ps_ttm": 6.8923,
+  "dv_ttm": null,
+  "eps_annual_est": -0.5687,
+  "roe": -32.758,
+  "gross_margin": null,
+  "financial_score": 47.1,
+  "financial_score_breakdown": {
+    "growth": 67,
+    "profitability": 32,
+    "valuation": 45,
+    "quality": 28
+  },
+  "calculated_at": "2026-03-24T16:35:46+08:00"
+}

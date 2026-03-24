@@ -1,0 +1,31 @@
+{
+  "stock_code": "000697",
+  "period": "2023_Q1",
+  "end_date": "20230331",
+  "yoy_revenue": null,
+  "yoy_net_profit": null,
+  "yoy_eps": null,
+  "qoq_revenue": 11.6,
+  "qoq_net_profit": 82.71,
+  "eps_qoq": 82.76,
+  "revenue_trend": "accelerating",
+  "net_profit_trend": "accelerating",
+  "eps_trend": "accelerating",
+  "pe_dynamic_est": null,
+  "pe_ttm": null,
+  "pe": null,
+  "pb": NaN,
+  "ps_ttm": 6.8043,
+  "dv_ttm": null,
+  "eps_annual_est": -0.5104,
+  "roe": -30.0789,
+  "gross_margin": null,
+  "financial_score": 46.8,
+  "financial_score_breakdown": {
+    "growth": 67,
+    "profitability": 32,
+    "valuation": 30,
+    "quality": 62
+  },
+  "calculated_at": "2026-03-24T15:49:28+08:00"
+}

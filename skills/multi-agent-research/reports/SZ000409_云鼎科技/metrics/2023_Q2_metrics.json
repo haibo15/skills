@@ -1,0 +1,31 @@
+{
+  "stock_code": "000409",
+  "period": "2023_Q2",
+  "end_date": "20230630",
+  "yoy_revenue": null,
+  "yoy_net_profit": null,
+  "yoy_eps": null,
+  "qoq_revenue": -18.96,
+  "qoq_net_profit": -43.28,
+  "eps_qoq": -54.67,
+  "revenue_trend": "decelerating",
+  "net_profit_trend": "decelerating",
+  "eps_trend": "decelerating",
+  "pe_dynamic_est": 115.6,
+  "pe_ttm": 127.3371,
+  "pe": 85.9701,
+  "pb": 5.0674,
+  "ps_ttm": 5.7588,
+  "dv_ttm": null,
+  "eps_annual_est": 0.1017,
+  "roe": 3.2818,
+  "gross_margin": null,
+  "financial_score": 24.8,
+  "financial_score_breakdown": {
+    "growth": 23,
+    "profitability": 32,
+    "valuation": 12,
+    "quality": 42
+  },
+  "calculated_at": "2026-03-24T14:15:09+08:00"
+}

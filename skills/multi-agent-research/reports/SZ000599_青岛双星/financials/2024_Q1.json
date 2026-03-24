@@ -1,0 +1,14 @@
+{
+  "stock_code": "000599",
+  "period": "2024_Q1",
+  "end_date": "20240331",
+  "end_type": "1",
+  "ann_date": "",
+  "revenue_cumulative": 1180623058.62,
+  "revenue_single": 1180623058.62,
+  "n_income_cumulative": -36480607.42,
+  "n_income_single": -36480607.42,
+  "basic_eps": -0.03,
+  "source": "tushare",
+  "fetched_at": "2026-03-24T15:13:54+08:00"
+}

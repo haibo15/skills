@@ -1,0 +1,31 @@
+{
+  "stock_code": "000685",
+  "period": "2024_Q1",
+  "end_date": "20240331",
+  "yoy_revenue": 2.41,
+  "yoy_net_profit": -33.03,
+  "yoy_eps": -35.0,
+  "qoq_revenue": -57.96,
+  "qoq_net_profit": 25.33,
+  "eps_qoq": 30.0,
+  "revenue_trend": "accelerating",
+  "net_profit_trend": "decelerating",
+  "eps_trend": "decelerating",
+  "pe_dynamic_est": 10.71,
+  "pe_ttm": 12.5913,
+  "pe": 14.5811,
+  "pb": 0.9724,
+  "ps_ttm": 3.1584,
+  "dv_ttm": 0.6885,
+  "eps_annual_est": 1.1067,
+  "roe": 6.8262,
+  "gross_margin": null,
+  "financial_score": 41.0,
+  "financial_score_breakdown": {
+    "growth": 19,
+    "profitability": 42,
+    "valuation": 70,
+    "quality": 42
+  },
+  "calculated_at": "2026-03-24T15:44:48+08:00"
+}

@@ -1,0 +1,14 @@
+{
+  "stock_code": "000762",
+  "period": "2023_Q1",
+  "end_date": "20230331",
+  "end_type": "1",
+  "ann_date": "",
+  "revenue_cumulative": 90036967.69,
+  "revenue_single": 90036967.69,
+  "n_income_cumulative": 36052565.5,
+  "n_income_single": 36052565.5,
+  "basic_eps": 0.033,
+  "source": "tushare",
+  "fetched_at": "2026-03-24T16:19:44+08:00"
+}

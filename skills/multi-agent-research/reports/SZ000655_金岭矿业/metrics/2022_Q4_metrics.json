@@ -1,0 +1,31 @@
+{
+  "stock_code": "000655",
+  "period": "2022_Q4",
+  "end_date": "20221231",
+  "yoy_revenue": null,
+  "yoy_net_profit": null,
+  "yoy_eps": null,
+  "qoq_revenue": -78.3,
+  "qoq_net_profit": -99.13,
+  "eps_qoq": -98.21,
+  "revenue_trend": "insufficient_data",
+  "net_profit_trend": "insufficient_data",
+  "eps_trend": "insufficient_data",
+  "pe_dynamic_est": 21.31,
+  "pe_ttm": 22.812,
+  "pe": 30.7064,
+  "pb": 1.8152,
+  "ps_ttm": 3.7087,
+  "dv_ttm": 1.9962,
+  "eps_annual_est": 0.4937,
+  "roe": 6.4219,
+  "gross_margin": null,
+  "financial_score": 51.0,
+  "financial_score_breakdown": {
+    "growth": 43,
+    "profitability": 42,
+    "valuation": 62,
+    "quality": 78
+  },
+  "calculated_at": "2026-03-24T15:33:19+08:00"
+}

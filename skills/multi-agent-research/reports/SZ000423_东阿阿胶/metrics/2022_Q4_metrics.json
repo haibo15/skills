@@ -1,0 +1,31 @@
+{
+  "stock_code": "000423",
+  "period": "2022_Q4",
+  "end_date": "20221231",
+  "yoy_revenue": null,
+  "yoy_net_profit": null,
+  "yoy_eps": null,
+  "qoq_revenue": -18.46,
+  "qoq_net_profit": 30.71,
+  "eps_qoq": 30.11,
+  "revenue_trend": "decelerating",
+  "net_profit_trend": "stable",
+  "eps_trend": "stable",
+  "pe_dynamic_est": 20.43,
+  "pe_ttm": 21.1548,
+  "pe": 22.8101,
+  "pb": 3.5701,
+  "ps_ttm": 5.586,
+  "dv_ttm": 4.6038,
+  "eps_annual_est": 2.7,
+  "roe": 16.843,
+  "gross_margin": null,
+  "financial_score": 56.0,
+  "financial_score_breakdown": {
+    "growth": 47,
+    "profitability": 60,
+    "valuation": 55,
+    "quality": 78
+  },
+  "calculated_at": "2026-03-24T14:21:03+08:00"
+}

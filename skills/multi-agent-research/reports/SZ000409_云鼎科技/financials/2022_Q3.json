@@ -1,0 +1,14 @@
+{
+  "stock_code": "000409",
+  "period": "2022_Q3",
+  "end_date": "20220930",
+  "end_type": "3",
+  "ann_date": "",
+  "revenue_cumulative": 559008768.51,
+  "revenue_single": 559008768.51,
+  "n_income_cumulative": 42290330.77,
+  "n_income_single": 42290330.77,
+  "basic_eps": 0.0329,
+  "source": "tushare",
+  "fetched_at": "2026-03-24T14:15:09+08:00"
+}

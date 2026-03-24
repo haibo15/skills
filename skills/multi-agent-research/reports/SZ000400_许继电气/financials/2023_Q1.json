@@ -1,0 +1,14 @@
+{
+  "stock_code": "000400",
+  "period": "2023_Q1",
+  "end_date": "20230331",
+  "end_type": "1",
+  "ann_date": "",
+  "revenue_cumulative": 3263671574.37,
+  "revenue_single": 3263671574.37,
+  "n_income_cumulative": 178242006.28,
+  "n_income_single": 178242006.28,
+  "basic_eps": 0.1482,
+  "source": "tushare",
+  "fetched_at": "2026-03-24T13:15:26+08:00"
+}

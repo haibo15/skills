@@ -1,0 +1,31 @@
+{
+  "stock_code": "000628",
+  "period": "2025_Q2",
+  "end_date": "20250630",
+  "yoy_revenue": -4.98,
+  "yoy_net_profit": 235.76,
+  "yoy_eps": 163.77,
+  "qoq_revenue": 145.31,
+  "qoq_net_profit": 1660.37,
+  "eps_qoq": 2175.0,
+  "revenue_trend": "volatile",
+  "net_profit_trend": "volatile",
+  "eps_trend": "volatile",
+  "pe_dynamic_est": 146.33,
+  "pe_ttm": 512.7775,
+  "pe": 302.3984,
+  "pb": 8.4655,
+  "ps_ttm": 3.0967,
+  "dv_ttm": 0.1044,
+  "eps_annual_est": 0.36,
+  "roe": 4.4236,
+  "gross_margin": null,
+  "financial_score": 36.9,
+  "financial_score_breakdown": {
+    "growth": 73,
+    "profitability": 32,
+    "valuation": 0,
+    "quality": 18
+  },
+  "calculated_at": "2026-03-24T15:24:41+08:00"
+}

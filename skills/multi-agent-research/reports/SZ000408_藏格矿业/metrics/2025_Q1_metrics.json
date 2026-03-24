@@ -1,0 +1,31 @@
+{
+  "stock_code": "000408",
+  "period": "2025_Q1",
+  "end_date": "20250331",
+  "yoy_revenue": -10.12,
+  "yoy_net_profit": 41.47,
+  "yoy_eps": 41.18,
+  "qoq_revenue": -40.45,
+  "qoq_net_profit": 5.17,
+  "eps_qoq": 6.52,
+  "revenue_trend": "decelerating",
+  "net_profit_trend": "volatile",
+  "eps_trend": "volatile",
+  "pe_dynamic_est": 33.98,
+  "pe_ttm": 37.9084,
+  "pe": 50.8805,
+  "pb": 8.6874,
+  "ps_ttm": 39.4372,
+  "dv_ttm": 1.1952,
+  "eps_annual_est": 2.46,
+  "roe": 25.5897,
+  "gross_margin": null,
+  "financial_score": 50.8,
+  "financial_score_breakdown": {
+    "growth": 51,
+    "profitability": 75,
+    "valuation": 13,
+    "quality": 72
+  },
+  "calculated_at": "2026-03-24T14:14:15+08:00"
+}

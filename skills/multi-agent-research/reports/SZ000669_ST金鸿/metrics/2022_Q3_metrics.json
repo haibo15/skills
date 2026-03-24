@@ -1,0 +1,31 @@
+{
+  "stock_code": "000669",
+  "period": "2022_Q3",
+  "end_date": "20220930",
+  "yoy_revenue": null,
+  "yoy_net_profit": null,
+  "yoy_eps": null,
+  "qoq_revenue": null,
+  "qoq_net_profit": null,
+  "eps_qoq": null,
+  "revenue_trend": "insufficient_data",
+  "net_profit_trend": "insufficient_data",
+  "eps_trend": "insufficient_data",
+  "pe_dynamic_est": null,
+  "pe_ttm": null,
+  "pe": null,
+  "pb": null,
+  "ps_ttm": 2.113,
+  "dv_ttm": null,
+  "eps_annual_est": -0.0905,
+  "roe": -356.298,
+  "gross_margin": null,
+  "financial_score": 40.5,
+  "financial_score_breakdown": {
+    "growth": 50,
+    "profitability": 32,
+    "valuation": 52,
+    "quality": 4
+  },
+  "calculated_at": "2026-03-24T15:37:17+08:00"
+}

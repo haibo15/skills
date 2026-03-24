@@ -1,0 +1,14 @@
+{
+  "stock_code": "001914",
+  "period": "2022_Q3",
+  "end_date": "20220930",
+  "end_type": "3",
+  "ann_date": "",
+  "revenue_cumulative": 9177021032.94,
+  "revenue_single": 9177021032.94,
+  "n_income_cumulative": 469142349.16,
+  "n_income_single": 469142349.16,
+  "basic_eps": 0.4456,
+  "source": "tushare",
+  "fetched_at": "2026-03-24T12:48:04+08:00"
+}

@@ -1,0 +1,14 @@
+{
+  "stock_code": "000036",
+  "period": "2025_Q2",
+  "end_date": "20250630",
+  "end_type": "2",
+  "ann_date": "",
+  "revenue_cumulative": 104159739.61999999,
+  "revenue_single": 104159739.61999999,
+  "n_income_cumulative": 534564.3499999996,
+  "n_income_single": 534564.3499999996,
+  "basic_eps": -0.0024999999999999996,
+  "source": "tushare",
+  "fetched_at": "2026-03-24T12:44:52+08:00"
+}

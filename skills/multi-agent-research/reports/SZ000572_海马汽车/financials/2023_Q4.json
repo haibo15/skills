@@ -1,0 +1,14 @@
+{
+  "stock_code": "000572",
+  "period": "2023_Q4",
+  "end_date": "20231231",
+  "end_type": "4",
+  "ann_date": "",
+  "revenue_cumulative": 632618183.8699999,
+  "revenue_single": 632618183.8699999,
+  "n_income_cumulative": -33681494.74000001,
+  "n_income_single": -33681494.74000001,
+  "basic_eps": -0.032,
+  "source": "tushare",
+  "fetched_at": "2026-03-24T15:04:17+08:00"
+}

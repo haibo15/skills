@@ -1,0 +1,31 @@
+{
+  "stock_code": "000762",
+  "period": "2023_Q1",
+  "end_date": "20230331",
+  "yoy_revenue": -74.48,
+  "yoy_net_profit": -85.1,
+  "yoy_eps": -86.98,
+  "qoq_revenue": -89.81,
+  "qoq_net_profit": -93.71,
+  "eps_qoq": -94.61,
+  "revenue_trend": "volatile",
+  "net_profit_trend": "volatile",
+  "eps_trend": "volatile",
+  "pe_dynamic_est": null,
+  "pe_ttm": null,
+  "pe": 129.711,
+  "pb": 4.9361,
+  "ps_ttm": 60.9356,
+  "dv_ttm": 0.1798,
+  "eps_annual_est": -0.0187,
+  "roe": -0.2439,
+  "gross_margin": null,
+  "financial_score": 15.7,
+  "financial_score_breakdown": {
+    "growth": 0,
+    "profitability": 32,
+    "valuation": 10,
+    "quality": 36
+  },
+  "calculated_at": "2026-03-24T16:19:44+08:00"
+}

@@ -1,0 +1,31 @@
+{
+  "stock_code": "000722",
+  "period": "2023_Q3",
+  "end_date": "20230930",
+  "yoy_revenue": -45.22,
+  "yoy_net_profit": -105.89,
+  "yoy_eps": -50.0,
+  "qoq_revenue": -54.11,
+  "qoq_net_profit": -101.18,
+  "eps_qoq": -87.5,
+  "revenue_trend": "decelerating",
+  "net_profit_trend": "decelerating",
+  "eps_trend": "decelerating",
+  "pe_dynamic_est": 69.38,
+  "pe_ttm": 85.3592,
+  "pe": 88.653,
+  "pb": 1.91,
+  "ps_ttm": 16.1399,
+  "dv_ttm": 0.3861,
+  "eps_annual_est": 0.1867,
+  "roe": 2.0484,
+  "gross_margin": null,
+  "financial_score": 19.9,
+  "financial_score_breakdown": {
+    "growth": 0,
+    "profitability": 32,
+    "valuation": 10,
+    "quality": 78
+  },
+  "calculated_at": "2026-03-24T16:03:49+08:00"
+}

@@ -1,0 +1,31 @@
+{
+  "stock_code": "000766",
+  "period": "2022_Q2",
+  "end_date": "20220630",
+  "yoy_revenue": null,
+  "yoy_net_profit": null,
+  "yoy_eps": null,
+  "qoq_revenue": -5.98,
+  "qoq_net_profit": -73.26,
+  "eps_qoq": -70.0,
+  "revenue_trend": "insufficient_data",
+  "net_profit_trend": "insufficient_data",
+  "eps_trend": "insufficient_data",
+  "pe_dynamic_est": 683.72,
+  "pe_ttm": 395.4963,
+  "pe": 402.7823,
+  "pb": 9.8783,
+  "ps_ttm": 18.2407,
+  "dv_ttm": null,
+  "eps_annual_est": 0.0344,
+  "roe": 1.0957,
+  "gross_margin": null,
+  "financial_score": 32.5,
+  "financial_score_breakdown": {
+    "growth": 43,
+    "profitability": 32,
+    "valuation": 0,
+    "quality": 78
+  },
+  "calculated_at": "2026-03-24T16:20:25+08:00"
+}

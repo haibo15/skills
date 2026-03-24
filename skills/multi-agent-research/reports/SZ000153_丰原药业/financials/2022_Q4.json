@@ -1,0 +1,14 @@
+{
+  "stock_code": "000153",
+  "period": "2022_Q4",
+  "end_date": "20221231",
+  "end_type": "4",
+  "ann_date": "",
+  "revenue_cumulative": 1138544301.71,
+  "revenue_single": 1138544301.71,
+  "n_income_cumulative": 25054864.14,
+  "n_income_single": 25054864.14,
+  "basic_eps": 0.0816,
+  "source": "tushare",
+  "fetched_at": "2026-03-24T13:09:36+08:00"
+}

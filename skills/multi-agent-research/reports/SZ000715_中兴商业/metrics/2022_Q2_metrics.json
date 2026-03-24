@@ -1,0 +1,31 @@
+{
+  "stock_code": "000715",
+  "period": "2022_Q2",
+  "end_date": "20220630",
+  "yoy_revenue": null,
+  "yoy_net_profit": null,
+  "yoy_eps": null,
+  "qoq_revenue": -28.66,
+  "qoq_net_profit": -75.9,
+  "eps_qoq": -80.0,
+  "revenue_trend": "insufficient_data",
+  "net_profit_trend": "insufficient_data",
+  "eps_trend": "insufficient_data",
+  "pe_dynamic_est": 37.04,
+  "pe_ttm": 30.5545,
+  "pe": 34.5582,
+  "pb": 1.7661,
+  "ps_ttm": 4.5715,
+  "dv_ttm": 1.1982,
+  "eps_annual_est": 0.1733,
+  "roe": 3.5149,
+  "gross_margin": null,
+  "financial_score": 46.0,
+  "financial_score_breakdown": {
+    "growth": 43,
+    "profitability": 32,
+    "valuation": 52,
+    "quality": 84
+  },
+  "calculated_at": "2026-03-24T15:58:58+08:00"
+}

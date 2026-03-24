@@ -1,0 +1,31 @@
+{
+  "stock_code": "000792",
+  "period": "2024_Q4",
+  "end_date": "20241231",
+  "yoy_revenue": -19.05,
+  "yoy_net_profit": -34.67,
+  "yoy_eps": -33.9,
+  "qoq_revenue": 45.88,
+  "qoq_net_profit": 46.17,
+  "eps_qoq": 63.87,
+  "revenue_trend": "volatile",
+  "net_profit_trend": "stable",
+  "eps_trend": "volatile",
+  "pe_dynamic_est": 31.43,
+  "pe_ttm": 31.321,
+  "pe": 40.466,
+  "pb": 4.5957,
+  "ps_ttm": 11.9458,
+  "dv_ttm": null,
+  "eps_annual_est": 1.1345,
+  "roe": 11.6,
+  "gross_margin": null,
+  "financial_score": 32.0,
+  "financial_score_breakdown": {
+    "growth": 2,
+    "profitability": 53,
+    "valuation": 28,
+    "quality": 84
+  },
+  "calculated_at": "2026-03-24T16:30:30+08:00"
+}

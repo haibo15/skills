@@ -1,0 +1,14 @@
+{
+  "stock_code": "000792",
+  "period": "2024_Q3",
+  "end_date": "20240930",
+  "end_type": "3",
+  "ann_date": "",
+  "revenue_cumulative": 3211953893.4900007,
+  "revenue_single": 3211953893.4900007,
+  "n_income_cumulative": 1037562936.98,
+  "n_income_single": 1037562936.98,
+  "basic_eps": 0.1755,
+  "source": "tushare",
+  "fetched_at": "2026-03-24T16:30:30+08:00"
+}

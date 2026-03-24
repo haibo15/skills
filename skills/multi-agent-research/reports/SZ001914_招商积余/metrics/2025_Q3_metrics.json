@@ -1,0 +1,31 @@
+{
+  "stock_code": "001914",
+  "period": "2025_Q3",
+  "end_date": "20250930",
+  "yoy_revenue": 11.89,
+  "yoy_net_profit": 8.09,
+  "yoy_eps": 15.11,
+  "qoq_revenue": 4.16,
+  "qoq_net_profit": -22.74,
+  "eps_qoq": -16.64,
+  "revenue_trend": "accelerating",
+  "net_profit_trend": "volatile",
+  "eps_trend": "stable",
+  "pe_dynamic_est": 18.35,
+  "pe_ttm": 13.1879,
+  "pe": 14.2293,
+  "pb": 1.1108,
+  "ps_ttm": 0.631,
+  "dv_ttm": 2.1258,
+  "eps_annual_est": 0.6185,
+  "roe": 6.1918,
+  "gross_margin": null,
+  "financial_score": 59.9,
+  "financial_score_breakdown": {
+    "growth": 58,
+    "profitability": 42,
+    "valuation": 79,
+    "quality": 72
+  },
+  "calculated_at": "2026-03-24T12:48:04+08:00"
+}

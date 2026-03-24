@@ -1,0 +1,31 @@
+{
+  "stock_code": "000031",
+  "period": "2022_Q4",
+  "end_date": "20221231",
+  "yoy_revenue": null,
+  "yoy_net_profit": null,
+  "yoy_eps": null,
+  "qoq_revenue": 49.35,
+  "qoq_net_profit": -4328.4,
+  "eps_qoq": null,
+  "revenue_trend": "volatile",
+  "net_profit_trend": "decelerating",
+  "eps_trend": "decelerating",
+  "pe_dynamic_est": null,
+  "pe_ttm": null,
+  "pe": null,
+  "pb": 1.4847,
+  "ps_ttm": 0.4184,
+  "dv_ttm": null,
+  "eps_annual_est": -0.16,
+  "roe": -5.1423,
+  "gross_margin": null,
+  "financial_score": 38.6,
+  "financial_score_breakdown": {
+    "growth": 35,
+    "profitability": 32,
+    "valuation": 60,
+    "quality": 18
+  },
+  "calculated_at": "2026-03-24T12:41:26+08:00"
+}

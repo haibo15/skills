@@ -1,0 +1,31 @@
+{
+  "stock_code": "000488",
+  "period": "2025_Q2",
+  "end_date": "20250630",
+  "yoy_revenue": -81.62,
+  "yoy_net_profit": -6022.54,
+  "yoy_eps": -8100.0,
+  "qoq_revenue": 64.27,
+  "qoq_net_profit": -53.7,
+  "eps_qoq": -67.35,
+  "revenue_trend": "volatile",
+  "net_profit_trend": "decelerating",
+  "eps_trend": "decelerating",
+  "pe_dynamic_est": null,
+  "pe_ttm": null,
+  "pe": null,
+  "pb": 2.0702,
+  "ps_ttm": 1.0585,
+  "dv_ttm": null,
+  "eps_annual_est": -2.7333,
+  "roe": -97.269,
+  "gross_margin": null,
+  "financial_score": 25.0,
+  "financial_score_breakdown": {
+    "growth": 0,
+    "profitability": 32,
+    "valuation": 60,
+    "quality": 4
+  },
+  "calculated_at": "2026-03-24T14:25:15+08:00"
+}

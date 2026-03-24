@@ -1,0 +1,14 @@
+{
+  "stock_code": "000498",
+  "period": "2022_Q3",
+  "end_date": "20220930",
+  "end_type": "3",
+  "ann_date": "",
+  "revenue_cumulative": 14212399307.899998,
+  "revenue_single": 14212399307.899998,
+  "n_income_cumulative": 601040628.3699999,
+  "n_income_single": 601040628.3699999,
+  "basic_eps": 0.23299999999999998,
+  "source": "tushare",
+  "fetched_at": "2026-03-24T14:26:06+08:00"
+}

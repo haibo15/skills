@@ -1,0 +1,14 @@
+{
+  "stock_code": "000731",
+  "period": "2024_Q1",
+  "end_date": "20240331",
+  "end_type": "1",
+  "ann_date": "",
+  "revenue_cumulative": 861534610.79,
+  "revenue_single": 861534610.79,
+  "n_income_cumulative": 75310917.79,
+  "n_income_single": 75310917.79,
+  "basic_eps": 0.132,
+  "source": "tushare",
+  "fetched_at": "2026-03-24T16:08:33+08:00"
+}

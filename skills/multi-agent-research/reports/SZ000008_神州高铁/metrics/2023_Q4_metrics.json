@@ -1,0 +1,31 @@
+{
+  "stock_code": "000008",
+  "period": "2023_Q4",
+  "end_date": "20231231",
+  "yoy_revenue": 45.72,
+  "yoy_net_profit": -0.39,
+  "yoy_eps": -4.52,
+  "qoq_revenue": 148.4,
+  "qoq_net_profit": -987.58,
+  "eps_qoq": -1030.4,
+  "revenue_trend": "volatile",
+  "net_profit_trend": "decelerating",
+  "eps_trend": "decelerating",
+  "pe_dynamic_est": null,
+  "pe_ttm": null,
+  "pe": null,
+  "pb": 2.8079,
+  "ps_ttm": 3.8662,
+  "dv_ttm": null,
+  "eps_annual_est": -0.0428,
+  "roe": -2.926,
+  "gross_margin": null,
+  "financial_score": 38.0,
+  "financial_score_breakdown": {
+    "growth": 34,
+    "profitability": 32,
+    "valuation": 57,
+    "quality": 22
+  },
+  "calculated_at": "2026-03-24T10:50:54+08:00"
+}

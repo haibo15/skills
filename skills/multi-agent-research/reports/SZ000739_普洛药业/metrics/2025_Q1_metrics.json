@@ -1,0 +1,31 @@
+{
+  "stock_code": "000739",
+  "period": "2025_Q1",
+  "end_date": "20250331",
+  "yoy_revenue": -14.63,
+  "yoy_net_profit": 2.0,
+  "yoy_eps": 2.02,
+  "qoq_revenue": -0.05,
+  "qoq_net_profit": 53.96,
+  "eps_qoq": 52.07,
+  "revenue_trend": "volatile",
+  "net_profit_trend": "stable",
+  "eps_trend": "stable",
+  "pe_dynamic_est": 23.4,
+  "pe_ttm": 24.2918,
+  "pe": 20.3013,
+  "pb": 3.2272,
+  "ps_ttm": 1.9945,
+  "dv_ttm": 3.8812,
+  "eps_annual_est": 0.7723,
+  "roe": 13.6185,
+  "gross_margin": null,
+  "financial_score": 53.2,
+  "financial_score_breakdown": {
+    "growth": 38,
+    "profitability": 53,
+    "valuation": 65,
+    "quality": 78
+  },
+  "calculated_at": "2026-03-24T16:12:17+08:00"
+}

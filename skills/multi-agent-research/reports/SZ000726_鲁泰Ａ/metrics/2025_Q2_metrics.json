@@ -1,0 +1,31 @@
+{
+  "stock_code": "000726",
+  "period": "2025_Q2",
+  "end_date": "20250630",
+  "yoy_revenue": -5.07,
+  "yoy_net_profit": 112.09,
+  "yoy_eps": 100.0,
+  "qoq_revenue": -5.39,
+  "qoq_net_profit": 47.31,
+  "eps_qoq": 44.44,
+  "revenue_trend": "volatile",
+  "net_profit_trend": "stable",
+  "eps_trend": "stable",
+  "pe_dynamic_est": 9.19,
+  "pe_ttm": 9.9362,
+  "pe": 15.1382,
+  "pb": 0.647,
+  "ps_ttm": 1.0371,
+  "dv_ttm": 2.6316,
+  "eps_annual_est": 0.8267,
+  "roe": 5.2384,
+  "gross_margin": null,
+  "financial_score": 63.8,
+  "financial_score_breakdown": {
+    "growth": 64,
+    "profitability": 42,
+    "valuation": 87,
+    "quality": 70
+  },
+  "calculated_at": "2026-03-24T16:05:58+08:00"
+}

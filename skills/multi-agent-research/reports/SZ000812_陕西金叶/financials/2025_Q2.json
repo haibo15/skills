@@ -1,0 +1,14 @@
+{
+  "stock_code": "000812",
+  "period": "2025_Q2",
+  "end_date": "20250630",
+  "end_type": "2",
+  "ann_date": "",
+  "revenue_cumulative": 314543285.49999994,
+  "revenue_single": 314543285.49999994,
+  "n_income_cumulative": 10235231.559999999,
+  "n_income_single": 10235231.559999999,
+  "basic_eps": 0.0115,
+  "source": "tushare",
+  "fetched_at": "2026-03-24T16:39:46+08:00"
+}

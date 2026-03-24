@@ -1,0 +1,31 @@
+{
+  "stock_code": "000543",
+  "period": "2024_Q2",
+  "end_date": "20240630",
+  "yoy_revenue": 9.12,
+  "yoy_net_profit": 46.92,
+  "yoy_eps": 35.0,
+  "qoq_revenue": 0.44,
+  "qoq_net_profit": 24.66,
+  "eps_qoq": 35.0,
+  "revenue_trend": "volatile",
+  "net_profit_trend": "accelerating",
+  "eps_trend": "accelerating",
+  "pe_dynamic_est": 7.15,
+  "pe_ttm": 7.6167,
+  "pe": 8.81,
+  "pb": 1.0583,
+  "ps_ttm": 0.6199,
+  "dv_ttm": 3.9776,
+  "eps_annual_est": 1.1211,
+  "roe": 11.5507,
+  "gross_margin": null,
+  "financial_score": 76.3,
+  "financial_score_breakdown": {
+    "growth": 92,
+    "profitability": 53,
+    "valuation": 85,
+    "quality": 70
+  },
+  "calculated_at": "2026-03-24T14:46:55+08:00"
+}

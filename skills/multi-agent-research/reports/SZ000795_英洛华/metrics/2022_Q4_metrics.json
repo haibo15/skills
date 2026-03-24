@@ -1,0 +1,31 @@
+{
+  "stock_code": "000795",
+  "period": "2022_Q4",
+  "end_date": "20221231",
+  "yoy_revenue": null,
+  "yoy_net_profit": null,
+  "yoy_eps": null,
+  "qoq_revenue": -66.85,
+  "qoq_net_profit": -72.83,
+  "eps_qoq": -77.11,
+  "revenue_trend": "insufficient_data",
+  "net_profit_trend": "insufficient_data",
+  "eps_trend": "insufficient_data",
+  "pe_dynamic_est": 45.43,
+  "pe_ttm": 48.5002,
+  "pe": 47.3802,
+  "pb": 4.515,
+  "ps_ttm": 3.0333,
+  "dv_ttm": 2.4503,
+  "eps_annual_est": 0.2278,
+  "roe": 9.3656,
+  "gross_margin": null,
+  "financial_score": 47.2,
+  "financial_score_breakdown": {
+    "growth": 43,
+    "profitability": 42,
+    "valuation": 47,
+    "quality": 78
+  },
+  "calculated_at": "2026-03-24T16:31:10+08:00"
+}

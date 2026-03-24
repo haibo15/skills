@@ -1,0 +1,31 @@
+{
+  "stock_code": "000726",
+  "period": "2023_Q3",
+  "end_date": "20230930",
+  "yoy_revenue": -71.13,
+  "yoy_net_profit": -84.27,
+  "yoy_eps": -83.75,
+  "qoq_revenue": 2.78,
+  "qoq_net_profit": -6.17,
+  "eps_qoq": -13.33,
+  "revenue_trend": "volatile",
+  "net_profit_trend": "decelerating",
+  "eps_trend": "decelerating",
+  "pe_dynamic_est": 9.19,
+  "pe_ttm": 9.9362,
+  "pe": 15.1382,
+  "pb": 0.647,
+  "ps_ttm": 1.0371,
+  "dv_ttm": 2.6316,
+  "eps_annual_est": 0.8267,
+  "roe": 5.2384,
+  "gross_margin": null,
+  "financial_score": 41.4,
+  "financial_score_breakdown": {
+    "growth": 0,
+    "profitability": 42,
+    "valuation": 87,
+    "quality": 70
+  },
+  "calculated_at": "2026-03-24T16:05:58+08:00"
+}

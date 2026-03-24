@@ -1,0 +1,31 @@
+{
+  "stock_code": "000623",
+  "period": "2023_Q4",
+  "end_date": "20231231",
+  "yoy_revenue": 14.64,
+  "yoy_net_profit": -80.92,
+  "yoy_eps": -79.06,
+  "qoq_revenue": 42.1,
+  "qoq_net_profit": -19.35,
+  "eps_qoq": -11.16,
+  "revenue_trend": "volatile",
+  "net_profit_trend": "decelerating",
+  "eps_trend": "decelerating",
+  "pe_dynamic_est": 7.27,
+  "pe_ttm": 8.6952,
+  "pe": 14.3918,
+  "pb": 0.7361,
+  "ps_ttm": 9.536,
+  "dv_ttm": 2.6254,
+  "eps_annual_est": 2.5683,
+  "roe": 7.5861,
+  "gross_margin": null,
+  "financial_score": 38.1,
+  "financial_score_breakdown": {
+    "growth": 3,
+    "profitability": 42,
+    "valuation": 77,
+    "quality": 52
+  },
+  "calculated_at": "2026-03-24T15:22:22+08:00"
+}

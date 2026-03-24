@@ -1,0 +1,31 @@
+{
+  "stock_code": "000548",
+  "period": "2023_Q2",
+  "end_date": "20230630",
+  "yoy_revenue": null,
+  "yoy_net_profit": null,
+  "yoy_eps": null,
+  "qoq_revenue": -4.21,
+  "qoq_net_profit": -8.53,
+  "eps_qoq": -10.51,
+  "revenue_trend": "decelerating",
+  "net_profit_trend": "decelerating",
+  "eps_trend": "decelerating",
+  "pe_dynamic_est": 39.61,
+  "pe_ttm": 63.0576,
+  "pe": 35.6218,
+  "pb": 1.4026,
+  "ps_ttm": 5.8541,
+  "dv_ttm": 0.8606,
+  "eps_annual_est": 0.1467,
+  "roe": 2.7468,
+  "gross_margin": null,
+  "financial_score": 26.1,
+  "financial_score_breakdown": {
+    "growth": 23,
+    "profitability": 32,
+    "valuation": 17,
+    "quality": 42
+  },
+  "calculated_at": "2026-03-24T14:50:16+08:00"
+}

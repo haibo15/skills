@@ -1,0 +1,31 @@
+{
+  "stock_code": "000766",
+  "period": "2024_Q1",
+  "end_date": "20240331",
+  "yoy_revenue": -4.21,
+  "yoy_net_profit": 36.37,
+  "yoy_eps": 31.94,
+  "qoq_revenue": -31.12,
+  "qoq_net_profit": -67.7,
+  "eps_qoq": -71.98,
+  "revenue_trend": "decelerating",
+  "net_profit_trend": "volatile",
+  "eps_trend": "volatile",
+  "pe_dynamic_est": 683.72,
+  "pe_ttm": 395.4963,
+  "pe": 402.7823,
+  "pb": 9.8783,
+  "ps_ttm": 18.2407,
+  "dv_ttm": null,
+  "eps_annual_est": 0.0344,
+  "roe": 1.0957,
+  "gross_margin": null,
+  "financial_score": 34.2,
+  "financial_score_breakdown": {
+    "growth": 48,
+    "profitability": 32,
+    "valuation": 0,
+    "quality": 78
+  },
+  "calculated_at": "2026-03-24T16:20:25+08:00"
+}

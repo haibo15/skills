@@ -1,0 +1,31 @@
+{
+  "stock_code": "000039",
+  "period": "2024_Q4",
+  "end_date": "20241231",
+  "yoy_revenue": 48.98,
+  "yoy_net_profit": 256.57,
+  "yoy_eps": 1594.62,
+  "qoq_revenue": -2.33,
+  "qoq_net_profit": 10.34,
+  "eps_qoq": 10.59,
+  "revenue_trend": "stable",
+  "net_profit_trend": "volatile",
+  "eps_trend": "accelerating",
+  "pe_dynamic_est": 32.27,
+  "pe_ttm": 23.9983,
+  "pe": 21.8796,
+  "pb": 1.3383,
+  "ps_ttm": 0.3924,
+  "dv_ttm": 1.4594,
+  "eps_annual_est": 0.3737,
+  "roe": 3.0034,
+  "gross_margin": null,
+  "financial_score": 67.8,
+  "financial_score_breakdown": {
+    "growth": 97,
+    "profitability": 32,
+    "valuation": 69,
+    "quality": 70
+  },
+  "calculated_at": "2026-03-24T12:46:22+08:00"
+}

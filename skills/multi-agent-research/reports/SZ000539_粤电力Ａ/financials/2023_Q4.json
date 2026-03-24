@@ -1,0 +1,14 @@
+{
+  "stock_code": "000539",
+  "period": "2023_Q4",
+  "end_date": "20231231",
+  "end_type": "4",
+  "ann_date": "",
+  "revenue_cumulative": 14533174079.0,
+  "revenue_single": 14533174079.0,
+  "n_income_cumulative": -809905453.0,
+  "n_income_single": -809905453.0,
+  "basic_eps": -0.13890000000000002,
+  "source": "tushare",
+  "fetched_at": "2026-03-24T14:45:30+08:00"
+}

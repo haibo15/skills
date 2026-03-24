@@ -1,0 +1,31 @@
+{
+  "stock_code": "000833",
+  "period": "2023_Q1",
+  "end_date": "20230331",
+  "yoy_revenue": null,
+  "yoy_net_profit": null,
+  "yoy_eps": null,
+  "qoq_revenue": -65.77,
+  "qoq_net_profit": -86.22,
+  "eps_qoq": -86.47,
+  "revenue_trend": "insufficient_data",
+  "net_profit_trend": "insufficient_data",
+  "eps_trend": "insufficient_data",
+  "pe_dynamic_est": 32.19,
+  "pe_ttm": 38.279,
+  "pe": 68.384,
+  "pb": 4.8805,
+  "ps_ttm": 6.5258,
+  "dv_ttm": 0.5137,
+  "eps_annual_est": 0.7379,
+  "roe": 11.9019,
+  "gross_margin": null,
+  "financial_score": 48.6,
+  "financial_score_breakdown": {
+    "growth": 43,
+    "profitability": 53,
+    "valuation": 45,
+    "quality": 64
+  },
+  "calculated_at": "2026-03-24T16:49:46+08:00"
+}

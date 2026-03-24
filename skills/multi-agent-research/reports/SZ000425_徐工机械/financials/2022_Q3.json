@@ -1,0 +1,14 @@
+{
+  "stock_code": "000425",
+  "period": "2022_Q3",
+  "end_date": "20220930",
+  "end_type": "3",
+  "ann_date": "",
+  "revenue_cumulative": 36850135347.68,
+  "revenue_single": 36850135347.68,
+  "n_income_cumulative": 2393382692.31,
+  "n_income_single": 2393382692.31,
+  "basic_eps": 0.1038,
+  "source": "tushare",
+  "fetched_at": "2026-03-24T14:21:55+08:00"
+}

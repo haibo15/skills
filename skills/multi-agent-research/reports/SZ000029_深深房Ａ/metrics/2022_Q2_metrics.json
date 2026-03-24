@@ -1,0 +1,31 @@
+{
+  "stock_code": "000029",
+  "period": "2022_Q2",
+  "end_date": "20220630",
+  "yoy_revenue": null,
+  "yoy_net_profit": null,
+  "yoy_eps": null,
+  "qoq_revenue": null,
+  "qoq_net_profit": null,
+  "eps_qoq": null,
+  "revenue_trend": "insufficient_data",
+  "net_profit_trend": "insufficient_data",
+  "eps_trend": "insufficient_data",
+  "pe_dynamic_est": 233.2,
+  "pe_ttm": NaN,
+  "pe": NaN,
+  "pb": 6.3626,
+  "ps_ttm": 21.2352,
+  "dv_ttm": null,
+  "eps_annual_est": 0.0988,
+  "roe": 2.806,
+  "gross_margin": null,
+  "financial_score": 32.7,
+  "financial_score_breakdown": {
+    "growth": 50,
+    "profitability": 32,
+    "valuation": 0,
+    "quality": 56
+  },
+  "calculated_at": "2026-03-24T12:39:22+08:00"
+}

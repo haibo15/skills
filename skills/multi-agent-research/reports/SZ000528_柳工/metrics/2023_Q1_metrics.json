@@ -1,0 +1,31 @@
+{
+  "stock_code": "000528",
+  "period": "2023_Q1",
+  "end_date": "20230331",
+  "yoy_revenue": null,
+  "yoy_net_profit": null,
+  "yoy_eps": null,
+  "qoq_revenue": 20.88,
+  "qoq_net_profit": 765.93,
+  "eps_qoq": 1500.0,
+  "revenue_trend": "volatile",
+  "net_profit_trend": "volatile",
+  "eps_trend": "volatile",
+  "pe_dynamic_est": 12.23,
+  "pe_ttm": 16.4239,
+  "pe": 18.1191,
+  "pb": 1.3169,
+  "ps_ttm": 0.7294,
+  "dv_ttm": 2.2299,
+  "eps_annual_est": 0.9659,
+  "roe": 8.1233,
+  "gross_margin": null,
+  "financial_score": 52.9,
+  "financial_score_breakdown": {
+    "growth": 48,
+    "profitability": 42,
+    "valuation": 79,
+    "quality": 38
+  },
+  "calculated_at": "2026-03-24T14:39:00+08:00"
+}

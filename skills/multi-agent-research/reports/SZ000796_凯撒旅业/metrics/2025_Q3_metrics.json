@@ -1,0 +1,31 @@
+{
+  "stock_code": "000796",
+  "period": "2025_Q3",
+  "end_date": "20250930",
+  "yoy_revenue": 19.81,
+  "yoy_net_profit": 241.17,
+  "yoy_eps": -100.0,
+  "qoq_revenue": 26.71,
+  "qoq_net_profit": 125.15,
+  "eps_qoq": 86.99,
+  "revenue_trend": "volatile",
+  "net_profit_trend": "volatile",
+  "eps_trend": "volatile",
+  "pe_dynamic_est": null,
+  "pe_ttm": null,
+  "pe": null,
+  "pb": 11.5656,
+  "ps_ttm": 13.9712,
+  "dv_ttm": null,
+  "eps_annual_est": -0.0223,
+  "roe": -3.3962,
+  "gross_margin": null,
+  "financial_score": 39.1,
+  "financial_score_breakdown": {
+    "growth": 67,
+    "profitability": 8,
+    "valuation": 25,
+    "quality": 70
+  },
+  "calculated_at": "2026-03-24T16:31:57+08:00"
+}

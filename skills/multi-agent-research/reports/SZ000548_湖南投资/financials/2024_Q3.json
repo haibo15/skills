@@ -1,0 +1,14 @@
+{
+  "stock_code": "000548",
+  "period": "2024_Q3",
+  "end_date": "20240930",
+  "end_type": "3",
+  "ann_date": "",
+  "revenue_cumulative": 129491619.63999999,
+  "revenue_single": 129491619.63999999,
+  "n_income_cumulative": 28163523.08,
+  "n_income_single": 28163523.08,
+  "basic_eps": 0.05399999999999999,
+  "source": "tushare",
+  "fetched_at": "2026-03-24T14:50:16+08:00"
+}

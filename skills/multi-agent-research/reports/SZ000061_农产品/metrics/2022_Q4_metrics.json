@@ -1,0 +1,31 @@
+{
+  "stock_code": "000061",
+  "period": "2022_Q4",
+  "end_date": "20221231",
+  "yoy_revenue": null,
+  "yoy_net_profit": null,
+  "yoy_eps": null,
+  "qoq_revenue": 48.77,
+  "qoq_net_profit": 560.01,
+  "eps_qoq": 1033.33,
+  "revenue_trend": "stable",
+  "net_profit_trend": "volatile",
+  "eps_trend": "volatile",
+  "pe_dynamic_est": 44.18,
+  "pe_ttm": 54.3176,
+  "pe": 47.3281,
+  "pb": 2.1643,
+  "ps_ttm": 2.5625,
+  "dv_ttm": 0.6533,
+  "eps_annual_est": 0.2073,
+  "roe": 3.5867,
+  "gross_margin": null,
+  "financial_score": 43.3,
+  "financial_score_breakdown": {
+    "growth": 51,
+    "profitability": 32,
+    "valuation": 38,
+    "quality": 64
+  },
+  "calculated_at": "2026-03-24T12:56:30+08:00"
+}

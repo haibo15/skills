@@ -1,0 +1,31 @@
+{
+  "stock_code": "000802",
+  "period": "2022_Q3",
+  "end_date": "20220930",
+  "yoy_revenue": null,
+  "yoy_net_profit": null,
+  "yoy_eps": null,
+  "qoq_revenue": -54.69,
+  "qoq_net_profit": 20.09,
+  "eps_qoq": 44.44,
+  "revenue_trend": "insufficient_data",
+  "net_profit_trend": "insufficient_data",
+  "eps_trend": "insufficient_data",
+  "pe_dynamic_est": null,
+  "pe_ttm": null,
+  "pe": null,
+  "pb": 4.1333,
+  "ps_ttm": 6.8923,
+  "dv_ttm": null,
+  "eps_annual_est": -0.5687,
+  "roe": -32.758,
+  "gross_margin": null,
+  "financial_score": 42.9,
+  "financial_score_breakdown": {
+    "growth": 55,
+    "profitability": 32,
+    "valuation": 45,
+    "quality": 28
+  },
+  "calculated_at": "2026-03-24T16:35:46+08:00"
+}

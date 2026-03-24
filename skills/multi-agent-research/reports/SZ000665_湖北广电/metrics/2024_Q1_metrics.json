@@ -1,0 +1,31 @@
+{
+  "stock_code": "000665",
+  "period": "2024_Q1",
+  "end_date": "20240331",
+  "yoy_revenue": -8.09,
+  "yoy_net_profit": -4.14,
+  "yoy_eps": -12.5,
+  "qoq_revenue": -9.42,
+  "qoq_net_profit": 65.53,
+  "eps_qoq": 65.38,
+  "revenue_trend": "volatile",
+  "net_profit_trend": "decelerating",
+  "eps_trend": "decelerating",
+  "pe_dynamic_est": null,
+  "pe_ttm": null,
+  "pe": null,
+  "pb": 1.5581,
+  "ps_ttm": 4.414,
+  "dv_ttm": null,
+  "eps_annual_est": -0.4533,
+  "roe": -9.2152,
+  "gross_margin": null,
+  "financial_score": 28.2,
+  "financial_score_breakdown": {
+    "growth": 4,
+    "profitability": 32,
+    "valuation": 61,
+    "quality": 20
+  },
+  "calculated_at": "2026-03-24T15:36:38+08:00"
+}

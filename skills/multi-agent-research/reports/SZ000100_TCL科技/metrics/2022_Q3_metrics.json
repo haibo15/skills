@@ -1,0 +1,31 @@
+{
+  "stock_code": "000100",
+  "period": "2022_Q3",
+  "end_date": "20220930",
+  "yoy_revenue": null,
+  "yoy_net_profit": null,
+  "yoy_eps": null,
+  "qoq_revenue": null,
+  "qoq_net_profit": null,
+  "eps_qoq": null,
+  "revenue_trend": "insufficient_data",
+  "net_profit_trend": "insufficient_data",
+  "eps_trend": "insufficient_data",
+  "pe_dynamic_est": 22.44,
+  "pe_ttm": 32.3583,
+  "pe": 63.8344,
+  "pb": 1.6387,
+  "ps_ttm": 0.5617,
+  "dv_ttm": 0.9898,
+  "eps_annual_est": 0.2139,
+  "roe": 5.3407,
+  "gross_margin": null,
+  "financial_score": 53.6,
+  "financial_score_breakdown": {
+    "growth": 50,
+    "profitability": 42,
+    "valuation": 69,
+    "quality": 62
+  },
+  "calculated_at": "2026-03-24T13:07:56+08:00"
+}

@@ -1,0 +1,14 @@
+{
+  "stock_code": "000629",
+  "period": "2025_Q3",
+  "end_date": "20250930",
+  "end_type": "3",
+  "ann_date": "",
+  "revenue_cumulative": 2277866291.3099995,
+  "revenue_single": 2277866291.3099995,
+  "n_income_cumulative": 33508029.340000004,
+  "n_income_single": 33508029.340000004,
+  "basic_eps": 0.005499999999999998,
+  "source": "tushare",
+  "fetched_at": "2026-03-24T15:25:19+08:00"
+}

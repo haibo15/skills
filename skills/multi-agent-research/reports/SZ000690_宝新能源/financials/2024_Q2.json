@@ -1,0 +1,14 @@
+{
+  "stock_code": "000690",
+  "period": "2024_Q2",
+  "end_date": "20240630",
+  "end_type": "2",
+  "ann_date": "",
+  "revenue_cumulative": 1586734829.3299997,
+  "revenue_single": 1586734829.3299997,
+  "n_income_cumulative": 156940331.92000002,
+  "n_income_single": 156940331.92000002,
+  "basic_eps": 0.07,
+  "source": "tushare",
+  "fetched_at": "2026-03-24T15:46:48+08:00"
+}

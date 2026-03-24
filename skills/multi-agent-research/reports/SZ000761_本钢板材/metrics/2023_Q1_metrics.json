@@ -1,0 +1,31 @@
+{
+  "stock_code": "000761",
+  "period": "2023_Q1",
+  "end_date": "20230331",
+  "yoy_revenue": null,
+  "yoy_net_profit": null,
+  "yoy_eps": null,
+  "qoq_revenue": 6.81,
+  "qoq_net_profit": 105.6,
+  "eps_qoq": 104.17,
+  "revenue_trend": "volatile",
+  "net_profit_trend": "volatile",
+  "eps_trend": "volatile",
+  "pe_dynamic_est": null,
+  "pe_ttm": null,
+  "pe": null,
+  "pb": 1.7474,
+  "ps_ttm": 0.3283,
+  "dv_ttm": null,
+  "eps_annual_est": -0.7187,
+  "roe": -20.5796,
+  "gross_margin": null,
+  "financial_score": 44.2,
+  "financial_score_breakdown": {
+    "growth": 48,
+    "profitability": 32,
+    "valuation": 60,
+    "quality": 28
+  },
+  "calculated_at": "2026-03-24T16:19:03+08:00"
+}

@@ -1,0 +1,31 @@
+{
+  "stock_code": "000858",
+  "period": "2022_Q4",
+  "end_date": "20221231",
+  "yoy_revenue": null,
+  "yoy_net_profit": null,
+  "yoy_eps": null,
+  "qoq_revenue": -67.39,
+  "qoq_net_profit": -66.55,
+  "eps_qoq": -66.49,
+  "revenue_trend": "insufficient_data",
+  "net_profit_trend": "insufficient_data",
+  "eps_trend": "insufficient_data",
+  "pe_dynamic_est": 14.23,
+  "pe_ttm": 14.3559,
+  "pe": 12.8147,
+  "pb": 3.0809,
+  "ps_ttm": 4.9655,
+  "dv_ttm": 5.465,
+  "eps_annual_est": 7.3893,
+  "roe": 15.6003,
+  "gross_margin": null,
+  "financial_score": 59.6,
+  "financial_score_breakdown": {
+    "growth": 43,
+    "profitability": 60,
+    "valuation": 75,
+    "quality": 78
+  },
+  "calculated_at": "2026-03-24T16:55:09+08:00"
+}

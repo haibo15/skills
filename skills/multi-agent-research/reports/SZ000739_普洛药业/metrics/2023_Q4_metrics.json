@@ -1,0 +1,31 @@
+{
+  "stock_code": "000739",
+  "period": "2023_Q4",
+  "end_date": "20231231",
+  "yoy_revenue": -71.8,
+  "yoy_net_profit": -79.38,
+  "yoy_eps": -79.3,
+  "qoq_revenue": 16.83,
+  "qoq_net_profit": -18.49,
+  "eps_qoq": -18.54,
+  "revenue_trend": "decelerating",
+  "net_profit_trend": "decelerating",
+  "eps_trend": "decelerating",
+  "pe_dynamic_est": 23.4,
+  "pe_ttm": 24.2918,
+  "pe": 20.3013,
+  "pb": 3.2272,
+  "ps_ttm": 1.9945,
+  "dv_ttm": 3.8812,
+  "eps_annual_est": 0.7723,
+  "roe": 13.6185,
+  "gross_margin": null,
+  "financial_score": 40.0,
+  "financial_score_breakdown": {
+    "growth": 0,
+    "profitability": 53,
+    "valuation": 65,
+    "quality": 78
+  },
+  "calculated_at": "2026-03-24T16:12:17+08:00"
+}

@@ -1,0 +1,14 @@
+{
+  "stock_code": "000636",
+  "period": "2022_Q3",
+  "end_date": "20220930",
+  "end_type": "3",
+  "ann_date": "",
+  "revenue_cumulative": 800745660.8299999,
+  "revenue_single": 800745660.8299999,
+  "n_income_cumulative": -53759678.129999995,
+  "n_income_single": -53759678.129999995,
+  "basic_eps": -0.07,
+  "source": "tushare",
+  "fetched_at": "2026-03-24T15:29:13+08:00"
+}

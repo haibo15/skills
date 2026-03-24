@@ -1,0 +1,31 @@
+{
+  "stock_code": "000719",
+  "period": "2023_Q4",
+  "end_date": "20231231",
+  "yoy_revenue": 2.16,
+  "yoy_net_profit": 87.46,
+  "yoy_eps": 91.67,
+  "qoq_revenue": 38.76,
+  "qoq_net_profit": 215.52,
+  "eps_qoq": 228.57,
+  "revenue_trend": "decelerating",
+  "net_profit_trend": "decelerating",
+  "eps_trend": "decelerating",
+  "pe_dynamic_est": 13.59,
+  "pe_ttm": 10.0339,
+  "pe": 13.1439,
+  "pb": 1.1062,
+  "ps_ttm": 1.4476,
+  "dv_ttm": 4.5351,
+  "eps_annual_est": 0.9733,
+  "roe": 6.4581,
+  "gross_margin": null,
+  "financial_score": 65.8,
+  "financial_score_breakdown": {
+    "growth": 68,
+    "profitability": 42,
+    "valuation": 89,
+    "quality": 72
+  },
+  "calculated_at": "2026-03-24T16:01:50+08:00"
+}

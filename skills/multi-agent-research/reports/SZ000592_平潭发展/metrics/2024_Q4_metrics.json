@@ -1,0 +1,31 @@
+{
+  "stock_code": "000592",
+  "period": "2024_Q4",
+  "end_date": "20241231",
+  "yoy_revenue": 10.52,
+  "yoy_net_profit": -5.45,
+  "yoy_eps": 57.27,
+  "qoq_revenue": 47.46,
+  "qoq_net_profit": -8893.65,
+  "eps_qoq": -18250.0,
+  "revenue_trend": "volatile",
+  "net_profit_trend": "volatile",
+  "eps_trend": "volatile",
+  "pe_dynamic_est": 496.82,
+  "pe_ttm": null,
+  "pe": null,
+  "pb": 11.0084,
+  "ps_ttm": 14.9863,
+  "dv_ttm": null,
+  "eps_annual_est": 0.022,
+  "roe": 1.6416,
+  "gross_margin": null,
+  "financial_score": 32.5,
+  "financial_score_breakdown": {
+    "growth": 43,
+    "profitability": 32,
+    "valuation": 0,
+    "quality": 78
+  },
+  "calculated_at": "2026-03-24T15:10:21+08:00"
+}

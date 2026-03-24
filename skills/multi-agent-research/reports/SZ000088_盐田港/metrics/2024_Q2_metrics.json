@@ -1,0 +1,31 @@
+{
+  "stock_code": "000088",
+  "period": "2024_Q2",
+  "end_date": "20240630",
+  "yoy_revenue": -11.81,
+  "yoy_net_profit": 64.77,
+  "yoy_eps": -5.05,
+  "qoq_revenue": 4.53,
+  "qoq_net_profit": 42.37,
+  "eps_qoq": 44.17,
+  "revenue_trend": "volatile",
+  "net_profit_trend": "volatile",
+  "eps_trend": "volatile",
+  "pe_dynamic_est": 16.29,
+  "pe_ttm": 16.7417,
+  "pe": 17.5714,
+  "pb": 1.3411,
+  "ps_ttm": 29.7651,
+  "dv_ttm": 4.7807,
+  "eps_annual_est": 0.28,
+  "roe": 5.9495,
+  "gross_margin": null,
+  "financial_score": 47.4,
+  "financial_score_breakdown": {
+    "growth": 48,
+    "profitability": 42,
+    "valuation": 51,
+    "quality": 52
+  },
+  "calculated_at": "2026-03-24T13:03:50+08:00"
+}

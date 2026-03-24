@@ -1,0 +1,31 @@
+{
+  "stock_code": "000525",
+  "period": "2024_Q3",
+  "end_date": "20240930",
+  "yoy_revenue": 0.93,
+  "yoy_net_profit": -59.62,
+  "yoy_eps": 1.06,
+  "qoq_revenue": 33.07,
+  "qoq_net_profit": 43.65,
+  "eps_qoq": 375.0,
+  "revenue_trend": "volatile",
+  "net_profit_trend": "decelerating",
+  "eps_trend": "decelerating",
+  "pe_dynamic_est": null,
+  "pe_ttm": 91.5597,
+  "pe": 21.1899,
+  "pb": 3.1221,
+  "ps_ttm": 3.124,
+  "dv_ttm": null,
+  "eps_annual_est": -0.2789,
+  "roe": -9.9174,
+  "gross_margin": null,
+  "financial_score": 23.5,
+  "financial_score_breakdown": {
+    "growth": 22,
+    "profitability": 32,
+    "valuation": 17,
+    "quality": 20
+  },
+  "calculated_at": "2026-03-24T14:37:45+08:00"
+}

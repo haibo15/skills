@@ -1,0 +1,14 @@
+{
+  "stock_code": "000811",
+  "period": "2024_Q1",
+  "end_date": "20240331",
+  "end_type": "1",
+  "ann_date": "",
+  "revenue_cumulative": 1635333353.78,
+  "revenue_single": 1635333353.78,
+  "n_income_cumulative": 128025925.56,
+  "n_income_single": 128025925.56,
+  "basic_eps": 0.16,
+  "source": "tushare",
+  "fetched_at": "2026-03-24T16:39:07+08:00"
+}

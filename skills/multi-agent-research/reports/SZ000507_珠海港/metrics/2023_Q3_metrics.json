@@ -1,0 +1,31 @@
+{
+  "stock_code": "000507",
+  "period": "2023_Q3",
+  "end_date": "20230930",
+  "yoy_revenue": 6.29,
+  "yoy_net_profit": 16.28,
+  "yoy_eps": -33.18,
+  "qoq_revenue": -1.84,
+  "qoq_net_profit": -52.32,
+  "eps_qoq": -72.69,
+  "revenue_trend": "volatile",
+  "net_profit_trend": "stable",
+  "eps_trend": "decelerating",
+  "pe_dynamic_est": 16.58,
+  "pe_ttm": 16.7364,
+  "pe": 17.2866,
+  "pb": 0.9225,
+  "ps_ttm": 1.1647,
+  "dv_ttm": 1.1658,
+  "eps_annual_est": 0.3311,
+  "roe": 3.8521,
+  "gross_margin": null,
+  "financial_score": 51.1,
+  "financial_score_breakdown": {
+    "growth": 40,
+    "profitability": 32,
+    "valuation": 82,
+    "quality": 70
+  },
+  "calculated_at": "2026-03-24T14:29:31+08:00"
+}

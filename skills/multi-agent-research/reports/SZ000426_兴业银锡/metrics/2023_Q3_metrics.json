@@ -1,0 +1,31 @@
+{
+  "stock_code": "000426",
+  "period": "2023_Q3",
+  "end_date": "20230930",
+  "yoy_revenue": null,
+  "yoy_net_profit": null,
+  "yoy_eps": null,
+  "qoq_revenue": 49.76,
+  "qoq_net_profit": 243.72,
+  "eps_qoq": 245.67,
+  "revenue_trend": "accelerating",
+  "net_profit_trend": "accelerating",
+  "eps_trend": "accelerating",
+  "pe_dynamic_est": 49.93,
+  "pe_ttm": 56.9641,
+  "pe": 59.3558,
+  "pb": 9.9151,
+  "ps_ttm": 17.8986,
+  "dv_ttm": 0.1369,
+  "eps_annual_est": 1.0243,
+  "roe": 15.9925,
+  "gross_margin": null,
+  "financial_score": 49.8,
+  "financial_score_breakdown": {
+    "growth": 67,
+    "profitability": 60,
+    "valuation": 2,
+    "quality": 78
+  },
+  "calculated_at": "2026-03-24T14:22:39+08:00"
+}

@@ -1,0 +1,31 @@
+{
+  "stock_code": "000716",
+  "period": "2023_Q2",
+  "end_date": "20230630",
+  "yoy_revenue": null,
+  "yoy_net_profit": null,
+  "yoy_eps": null,
+  "qoq_revenue": -1.92,
+  "qoq_net_profit": -22.33,
+  "eps_qoq": -35.71,
+  "revenue_trend": "decelerating",
+  "net_profit_trend": "decelerating",
+  "eps_trend": "decelerating",
+  "pe_dynamic_est": 506.67,
+  "pe_ttm": 106.9405,
+  "pe": 58.8844,
+  "pb": 1.7972,
+  "ps_ttm": 1.952,
+  "dv_ttm": 0.823,
+  "eps_annual_est": 0.012,
+  "roe": 0.2667,
+  "gross_margin": null,
+  "financial_score": 29.0,
+  "financial_score_breakdown": {
+    "growth": 23,
+    "profitability": 32,
+    "valuation": 20,
+    "quality": 64
+  },
+  "calculated_at": "2026-03-24T15:59:46+08:00"
+}

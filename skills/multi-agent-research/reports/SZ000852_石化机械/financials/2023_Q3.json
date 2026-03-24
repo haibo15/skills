@@ -1,0 +1,14 @@
+{
+  "stock_code": "000852",
+  "period": "2023_Q3",
+  "end_date": "20230930",
+  "end_type": "3",
+  "ann_date": "",
+  "revenue_cumulative": 1862779462.3700004,
+  "revenue_single": 1862779462.3700004,
+  "n_income_cumulative": 27705086.120000005,
+  "n_income_single": 27705086.120000005,
+  "basic_eps": 0.02439999999999999,
+  "source": "tushare",
+  "fetched_at": "2026-03-24T16:53:54+08:00"
+}

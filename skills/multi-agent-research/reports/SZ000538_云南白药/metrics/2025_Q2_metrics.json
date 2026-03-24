@@ -1,0 +1,31 @@
+{
+  "stock_code": "000538",
+  "period": "2025_Q2",
+  "end_date": "20250630",
+  "yoy_revenue": 7.59,
+  "yoy_net_profit": 15.17,
+  "yoy_eps": 14.29,
+  "qoq_revenue": -3.92,
+  "qoq_net_profit": -10.92,
+  "eps_qoq": -11.11,
+  "revenue_trend": "volatile",
+  "net_profit_trend": "decelerating",
+  "eps_trend": "decelerating",
+  "pe_dynamic_est": 15.84,
+  "pe_ttm": 19.4252,
+  "pe": 21.2673,
+  "pb": 2.5421,
+  "ps_ttm": 2.4773,
+  "dv_ttm": 3.8933,
+  "eps_annual_est": 3.5733,
+  "roe": 12.1609,
+  "gross_margin": null,
+  "financial_score": 53.9,
+  "financial_score_breakdown": {
+    "growth": 39,
+    "profitability": 53,
+    "valuation": 67,
+    "quality": 76
+  },
+  "calculated_at": "2026-03-24T14:44:50+08:00"
+}

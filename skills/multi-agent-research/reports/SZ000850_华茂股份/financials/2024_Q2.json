@@ -1,0 +1,14 @@
+{
+  "stock_code": "000850",
+  "period": "2024_Q2",
+  "end_date": "20240630",
+  "end_type": "2",
+  "ann_date": "",
+  "revenue_cumulative": 876469003.99,
+  "revenue_single": 876469003.99,
+  "n_income_cumulative": 40107102.980000004,
+  "n_income_single": 40107102.980000004,
+  "basic_eps": 0.043,
+  "source": "tushare",
+  "fetched_at": "2026-03-24T16:53:10+08:00"
+}

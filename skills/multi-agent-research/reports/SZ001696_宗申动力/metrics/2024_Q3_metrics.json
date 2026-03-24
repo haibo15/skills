@@ -1,0 +1,31 @@
+{
+  "stock_code": "001696",
+  "period": "2024_Q3",
+  "end_date": "20240930",
+  "yoy_revenue": 44.01,
+  "yoy_net_profit": 1.38,
+  "yoy_eps": -4.22,
+  "qoq_revenue": 4.6,
+  "qoq_net_profit": -29.32,
+  "eps_qoq": -32.44,
+  "revenue_trend": "stable",
+  "net_profit_trend": "volatile",
+  "eps_trend": "volatile",
+  "pe_dynamic_est": 23.76,
+  "pe_ttm": 28.9897,
+  "pe": 52.0204,
+  "pb": 4.3771,
+  "ps_ttm": 1.8955,
+  "dv_ttm": 0.9542,
+  "eps_annual_est": 0.8823,
+  "roe": 14.47,
+  "gross_margin": null,
+  "financial_score": 55.5,
+  "financial_score_breakdown": {
+    "growth": 56,
+    "profitability": 53,
+    "valuation": 55,
+    "quality": 62
+  },
+  "calculated_at": "2026-03-24T15:48:49+08:00"
+}

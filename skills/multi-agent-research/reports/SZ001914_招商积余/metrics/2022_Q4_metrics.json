@@ -1,0 +1,31 @@
+{
+  "stock_code": "001914",
+  "period": "2022_Q4",
+  "end_date": "20221231",
+  "yoy_revenue": null,
+  "yoy_net_profit": null,
+  "yoy_eps": null,
+  "qoq_revenue": -58.08,
+  "qoq_net_profit": -78.76,
+  "eps_qoq": -74.39,
+  "revenue_trend": "insufficient_data",
+  "net_profit_trend": "insufficient_data",
+  "eps_trend": "insufficient_data",
+  "pe_dynamic_est": 18.35,
+  "pe_ttm": 13.1879,
+  "pe": 14.2293,
+  "pb": 1.1108,
+  "ps_ttm": 0.631,
+  "dv_ttm": 2.1258,
+  "eps_annual_est": 0.6185,
+  "roe": 6.1918,
+  "gross_margin": null,
+  "financial_score": 54.6,
+  "financial_score_breakdown": {
+    "growth": 43,
+    "profitability": 42,
+    "valuation": 79,
+    "quality": 72
+  },
+  "calculated_at": "2026-03-24T12:48:04+08:00"
+}

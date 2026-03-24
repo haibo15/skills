@@ -1,0 +1,31 @@
+{
+  "stock_code": "000859",
+  "period": "2025_Q3",
+  "end_date": "20250930",
+  "yoy_revenue": -5.19,
+  "yoy_net_profit": 26.43,
+  "yoy_eps": 22.68,
+  "qoq_revenue": 5.63,
+  "qoq_net_profit": -59.78,
+  "eps_qoq": -200.0,
+  "revenue_trend": "accelerating",
+  "net_profit_trend": "volatile",
+  "eps_trend": "volatile",
+  "pe_dynamic_est": null,
+  "pe_ttm": null,
+  "pe": null,
+  "pb": 4.0102,
+  "ps_ttm": 4.8453,
+  "dv_ttm": null,
+  "eps_annual_est": -0.0933,
+  "roe": -2.3782,
+  "gross_margin": null,
+  "financial_score": 43.2,
+  "financial_score_breakdown": {
+    "growth": 44,
+    "profitability": 34,
+    "valuation": 52,
+    "quality": 46
+  },
+  "calculated_at": "2026-03-24T16:55:48+08:00"
+}

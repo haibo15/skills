@@ -1,0 +1,31 @@
+{
+  "stock_code": "000404",
+  "period": "2022_Q4",
+  "end_date": "20221231",
+  "yoy_revenue": null,
+  "yoy_net_profit": null,
+  "yoy_eps": null,
+  "qoq_revenue": null,
+  "qoq_net_profit": null,
+  "eps_qoq": null,
+  "revenue_trend": "insufficient_data",
+  "net_profit_trend": "insufficient_data",
+  "eps_trend": "insufficient_data",
+  "pe_dynamic_est": 9.83,
+  "pe_ttm": 11.0804,
+  "pe": 11.1771,
+  "pb": 1.1834,
+  "ps_ttm": 0.4327,
+  "dv_ttm": 4.1494,
+  "eps_annual_est": 0.7355,
+  "roe": 9.0816,
+  "gross_margin": null,
+  "financial_score": 59.4,
+  "financial_score_breakdown": {
+    "growth": 50,
+    "profitability": 42,
+    "valuation": 89,
+    "quality": 70
+  },
+  "calculated_at": "2026-03-24T14:13:00+08:00"
+}

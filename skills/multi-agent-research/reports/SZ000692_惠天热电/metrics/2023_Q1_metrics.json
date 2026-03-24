@@ -1,0 +1,31 @@
+{
+  "stock_code": "000692",
+  "period": "2023_Q1",
+  "end_date": "20230331",
+  "yoy_revenue": null,
+  "yoy_net_profit": null,
+  "yoy_eps": null,
+  "qoq_revenue": 35.16,
+  "qoq_net_profit": 67.27,
+  "eps_qoq": 69.07,
+  "revenue_trend": "stable",
+  "net_profit_trend": "accelerating",
+  "eps_trend": "accelerating",
+  "pe_dynamic_est": null,
+  "pe_ttm": null,
+  "pe": null,
+  "pb": null,
+  "ps_ttm": 1.0256,
+  "dv_ttm": null,
+  "eps_annual_est": -0.7923,
+  "roe": -1164.1937,
+  "gross_margin": null,
+  "financial_score": 49.0,
+  "financial_score_breakdown": {
+    "growth": 62,
+    "profitability": 32,
+    "valuation": 55,
+    "quality": 40
+  },
+  "calculated_at": "2026-03-24T15:47:27+08:00"
+}

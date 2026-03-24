@@ -1,0 +1,31 @@
+{
+  "stock_code": "000428",
+  "period": "2022_Q4",
+  "end_date": "20221231",
+  "yoy_revenue": null,
+  "yoy_net_profit": null,
+  "yoy_eps": null,
+  "qoq_revenue": -46.7,
+  "qoq_net_profit": -123.73,
+  "eps_qoq": -136.93,
+  "revenue_trend": "decelerating",
+  "net_profit_trend": "volatile",
+  "eps_trend": "volatile",
+  "pe_dynamic_est": null,
+  "pe_ttm": null,
+  "pe": null,
+  "pb": 2.7853,
+  "ps_ttm": 7.098,
+  "dv_ttm": null,
+  "eps_annual_est": -0.2044,
+  "roe": -10.6126,
+  "gross_margin": null,
+  "financial_score": 33.4,
+  "financial_score_breakdown": {
+    "growth": 31,
+    "profitability": 32,
+    "valuation": 50,
+    "quality": 4
+  },
+  "calculated_at": "2026-03-24T14:23:18+08:00"
+}

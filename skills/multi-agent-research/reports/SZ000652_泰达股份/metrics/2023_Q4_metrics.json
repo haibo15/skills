@@ -1,0 +1,31 @@
+{
+  "stock_code": "000652",
+  "period": "2023_Q4",
+  "end_date": "20231231",
+  "yoy_revenue": 35.19,
+  "yoy_net_profit": -76.1,
+  "yoy_eps": 10.07,
+  "qoq_revenue": 81.35,
+  "qoq_net_profit": 39.58,
+  "eps_qoq": 23.83,
+  "revenue_trend": "decelerating",
+  "net_profit_trend": "decelerating",
+  "eps_trend": "decelerating",
+  "pe_dynamic_est": 66.16,
+  "pe_ttm": 132.3866,
+  "pe": 54.1816,
+  "pb": 1.0799,
+  "ps_ttm": 0.3299,
+  "dv_ttm": 0.716,
+  "eps_annual_est": 0.0633,
+  "roe": 1.222,
+  "gross_margin": null,
+  "financial_score": 27.4,
+  "financial_score_breakdown": {
+    "growth": 32,
+    "profitability": 32,
+    "valuation": 21,
+    "quality": 14
+  },
+  "calculated_at": "2026-03-24T15:32:37+08:00"
+}

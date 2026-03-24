@@ -1,0 +1,31 @@
+{
+  "stock_code": "000821",
+  "period": "2024_Q3",
+  "end_date": "20240930",
+  "yoy_revenue": 72.65,
+  "yoy_net_profit": 224.69,
+  "yoy_eps": 200.0,
+  "qoq_revenue": 36.38,
+  "qoq_net_profit": 25.48,
+  "eps_qoq": 22.73,
+  "revenue_trend": "decelerating",
+  "net_profit_trend": "volatile",
+  "eps_trend": "volatile",
+  "pe_dynamic_est": 24.39,
+  "pe_ttm": 33.2095,
+  "pe": 21.7314,
+  "pb": 2.1741,
+  "ps_ttm": 1.2416,
+  "dv_ttm": 0.4679,
+  "eps_annual_est": 0.6133,
+  "roe": 6.8401,
+  "gross_margin": null,
+  "financial_score": 64.3,
+  "financial_score_breakdown": {
+    "growth": 91,
+    "profitability": 42,
+    "valuation": 65,
+    "quality": 36
+  },
+  "calculated_at": "2026-03-24T16:43:52+08:00"
+}

@@ -1,0 +1,14 @@
+{
+  "stock_code": "000768",
+  "period": "2023_Q1",
+  "end_date": "20230331",
+  "end_type": "1",
+  "ann_date": "",
+  "revenue_cumulative": 7942644881.55,
+  "revenue_single": 7942644881.55,
+  "n_income_cumulative": 235559661.42,
+  "n_income_single": 235559661.42,
+  "basic_eps": 0.0851,
+  "source": "tushare",
+  "fetched_at": "2026-03-24T16:21:46+08:00"
+}

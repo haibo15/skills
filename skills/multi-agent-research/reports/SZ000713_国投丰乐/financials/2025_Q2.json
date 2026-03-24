@@ -1,0 +1,14 @@
+{
+  "stock_code": "000713",
+  "period": "2025_Q2",
+  "end_date": "20250630",
+  "end_type": "2",
+  "ann_date": "",
+  "revenue_cumulative": 602049602.5999999,
+  "revenue_single": 602049602.5999999,
+  "n_income_cumulative": -18010194.009999998,
+  "n_income_single": -18010194.009999998,
+  "basic_eps": -0.0284,
+  "source": "tushare",
+  "fetched_at": "2026-03-24T15:58:13+08:00"
+}

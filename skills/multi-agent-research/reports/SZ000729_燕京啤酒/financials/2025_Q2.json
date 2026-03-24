@@ -1,0 +1,14 @@
+{
+  "stock_code": "000729",
+  "period": "2025_Q2",
+  "end_date": "20250630",
+  "end_type": "2",
+  "ann_date": "",
+  "revenue_cumulative": 4731413442.08,
+  "revenue_single": 4731413442.08,
+  "n_income_cumulative": 1042118998.51,
+  "n_income_single": 1042118998.51,
+  "basic_eps": 0.3344,
+  "source": "tushare",
+  "fetched_at": "2026-03-24T16:07:58+08:00"
+}

@@ -1,0 +1,14 @@
+{
+  "stock_code": "000798",
+  "period": "2024_Q2",
+  "end_date": "20240630",
+  "end_type": "2",
+  "ann_date": "",
+  "revenue_cumulative": 957025188.0000001,
+  "revenue_single": 957025188.0000001,
+  "n_income_cumulative": 118200463.35,
+  "n_income_single": 118200463.35,
+  "basic_eps": 0.27380000000000004,
+  "source": "tushare",
+  "fetched_at": "2026-03-24T16:33:13+08:00"
+}

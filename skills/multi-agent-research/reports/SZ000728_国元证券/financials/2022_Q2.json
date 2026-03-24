@@ -1,0 +1,14 @@
+{
+  "stock_code": "000728",
+  "period": "2022_Q2",
+  "end_date": "20220630",
+  "end_type": "2",
+  "ann_date": "",
+  "revenue_cumulative": 2445903875.25,
+  "revenue_single": 2445903875.25,
+  "n_income_cumulative": 748879779.99,
+  "n_income_single": 748879779.99,
+  "basic_eps": 0.17,
+  "source": "tushare",
+  "fetched_at": "2026-03-24T16:07:20+08:00"
+}

@@ -1,0 +1,31 @@
+{
+  "stock_code": "000552",
+  "period": "2024_Q4",
+  "end_date": "20241231",
+  "yoy_revenue": -32.06,
+  "yoy_net_profit": 2.96,
+  "yoy_eps": 16.98,
+  "qoq_revenue": -17.17,
+  "qoq_net_profit": 36.74,
+  "eps_qoq": 48.21,
+  "revenue_trend": "volatile",
+  "net_profit_trend": "decelerating",
+  "eps_trend": "decelerating",
+  "pe_dynamic_est": null,
+  "pe_ttm": null,
+  "pe": 11.1062,
+  "pb": 0.8251,
+  "ps_ttm": 1.7024,
+  "dv_ttm": 2.6984,
+  "eps_annual_est": -0.0687,
+  "roe": -1.6417,
+  "gross_margin": null,
+  "financial_score": 45.2,
+  "financial_score_breakdown": {
+    "growth": 29,
+    "profitability": 32,
+    "valuation": 77,
+    "quality": 62
+  },
+  "calculated_at": "2026-03-24T14:52:24+08:00"
+}

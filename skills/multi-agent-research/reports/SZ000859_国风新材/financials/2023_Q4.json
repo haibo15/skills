@@ -1,0 +1,14 @@
+{
+  "stock_code": "000859",
+  "period": "2023_Q4",
+  "end_date": "20231231",
+  "end_type": "4",
+  "ann_date": "",
+  "revenue_cumulative": 598948200.3100002,
+  "revenue_single": 598948200.3100002,
+  "n_income_cumulative": -12264534.17,
+  "n_income_single": -12264534.17,
+  "basic_eps": -0.011699999999999999,
+  "source": "tushare",
+  "fetched_at": "2026-03-24T16:55:48+08:00"
+}

@@ -1,0 +1,31 @@
+{
+  "stock_code": "000839",
+  "period": "2024_Q4",
+  "end_date": "20241231",
+  "yoy_revenue": 4.19,
+  "yoy_net_profit": -106.08,
+  "yoy_eps": -88.93,
+  "qoq_revenue": 11.53,
+  "qoq_net_profit": -58825.05,
+  "eps_qoq": -2952.63,
+  "revenue_trend": "volatile",
+  "net_profit_trend": "decelerating",
+  "eps_trend": "decelerating",
+  "pe_dynamic_est": 1169.32,
+  "pe_ttm": null,
+  "pe": null,
+  "pb": 8.7664,
+  "ps_ttm": 4.1385,
+  "dv_ttm": null,
+  "eps_annual_est": 0.0029,
+  "roe": 0.5772,
+  "gross_margin": null,
+  "financial_score": 17.0,
+  "financial_score_breakdown": {
+    "growth": 0,
+    "profitability": 32,
+    "valuation": 8,
+    "quality": 54
+  },
+  "calculated_at": "2026-03-24T16:51:47+08:00"
+}

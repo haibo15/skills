@@ -1,0 +1,31 @@
+{
+  "stock_code": "000776",
+  "period": "2024_Q4",
+  "end_date": "20241231",
+  "yoy_revenue": 52.51,
+  "yoy_net_profit": 129.82,
+  "yoy_eps": 169.23,
+  "qoq_revenue": 9.55,
+  "qoq_net_profit": 10.36,
+  "eps_qoq": 25.0,
+  "revenue_trend": "accelerating",
+  "net_profit_trend": "stable",
+  "eps_trend": "stable",
+  "pe_dynamic_est": 11.75,
+  "pe_ttm": 11.896,
+  "pe": 17.0433,
+  "pb": 1.2662,
+  "ps_ttm": 4.7988,
+  "dv_ttm": 2.3821,
+  "eps_annual_est": 1.7867,
+  "roe": 7.2627,
+  "gross_margin": null,
+  "financial_score": 66.1,
+  "financial_score_breakdown": {
+    "growth": 100,
+    "profitability": 42,
+    "valuation": 67,
+    "quality": 18
+  },
+  "calculated_at": "2026-03-24T16:22:27+08:00"
+}

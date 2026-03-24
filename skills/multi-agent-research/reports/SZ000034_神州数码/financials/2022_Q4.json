@@ -1,0 +1,14 @@
+{
+  "stock_code": "000034",
+  "period": "2022_Q4",
+  "end_date": "20221231",
+  "end_type": "4",
+  "ann_date": "",
+  "revenue_cumulative": 115880020611.9,
+  "revenue_single": 115880020611.9,
+  "n_income_cumulative": 1036024522.67,
+  "n_income_single": 1036024522.67,
+  "basic_eps": 1.5652,
+  "source": "tushare",
+  "fetched_at": "2026-03-24T12:43:15+08:00"
+}

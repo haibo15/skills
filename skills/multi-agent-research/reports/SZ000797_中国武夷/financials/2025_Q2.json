@@ -1,0 +1,14 @@
+{
+  "stock_code": "000797",
+  "period": "2025_Q2",
+  "end_date": "20250630",
+  "end_type": "2",
+  "ann_date": "",
+  "revenue_cumulative": 719463005.8,
+  "revenue_single": 719463005.8,
+  "n_income_cumulative": -55166524.730000004,
+  "n_income_single": -55166524.730000004,
+  "basic_eps": -0.030300000000000004,
+  "source": "tushare",
+  "fetched_at": "2026-03-24T16:32:36+08:00"
+}

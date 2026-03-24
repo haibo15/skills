@@ -1,0 +1,31 @@
+{
+  "stock_code": "000156",
+  "period": "2024_Q2",
+  "end_date": "20240630",
+  "yoy_revenue": -0.36,
+  "yoy_net_profit": -37.01,
+  "yoy_eps": -36.55,
+  "qoq_revenue": 12.46,
+  "qoq_net_profit": 20.84,
+  "eps_qoq": 18.33,
+  "revenue_trend": "accelerating",
+  "net_profit_trend": "stable",
+  "eps_trend": "decelerating",
+  "pe_dynamic_est": 34.48,
+  "pe_ttm": 30.0628,
+  "pe": 29.9106,
+  "pb": 1.0681,
+  "ps_ttm": 1.6896,
+  "dv_ttm": 2.0882,
+  "eps_annual_est": 0.25,
+  "roe": 3.1091,
+  "gross_margin": null,
+  "financial_score": 42.8,
+  "financial_score_breakdown": {
+    "growth": 21,
+    "profitability": 32,
+    "valuation": 69,
+    "quality": 86
+  },
+  "calculated_at": "2026-03-24T13:11:11+08:00"
+}

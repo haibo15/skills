@@ -1,0 +1,14 @@
+{
+  "stock_code": "000725",
+  "period": "2024_Q4",
+  "end_date": "20241231",
+  "end_type": "4",
+  "ann_date": "",
+  "revenue_cumulative": 54649078699.0,
+  "revenue_single": 54649078699.0,
+  "n_income_cumulative": 2207988039.0,
+  "n_income_single": 2207988039.0,
+  "basic_eps": 0.05000000000000002,
+  "source": "tushare",
+  "fetched_at": "2026-03-24T16:05:17+08:00"
+}

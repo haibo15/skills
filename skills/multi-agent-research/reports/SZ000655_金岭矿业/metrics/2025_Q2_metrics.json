@@ -1,0 +1,31 @@
+{
+  "stock_code": "000655",
+  "period": "2025_Q2",
+  "end_date": "20250630",
+  "yoy_revenue": -1.14,
+  "yoy_net_profit": 72.42,
+  "yoy_eps": 75.26,
+  "qoq_revenue": 15.65,
+  "qoq_net_profit": 106.67,
+  "eps_qoq": 106.06,
+  "revenue_trend": "stable",
+  "net_profit_trend": "volatile",
+  "eps_trend": "volatile",
+  "pe_dynamic_est": 21.31,
+  "pe_ttm": 22.812,
+  "pe": 30.7064,
+  "pb": 1.8152,
+  "ps_ttm": 3.7087,
+  "dv_ttm": 1.9962,
+  "eps_annual_est": 0.4937,
+  "roe": 6.4219,
+  "gross_margin": null,
+  "financial_score": 62.5,
+  "financial_score_breakdown": {
+    "growth": 76,
+    "profitability": 42,
+    "valuation": 62,
+    "quality": 78
+  },
+  "calculated_at": "2026-03-24T15:33:19+08:00"
+}

@@ -1,0 +1,31 @@
+{
+  "stock_code": "000488",
+  "period": "2023_Q2",
+  "end_date": "20230630",
+  "yoy_revenue": null,
+  "yoy_net_profit": null,
+  "yoy_eps": null,
+  "qoq_revenue": 4.11,
+  "qoq_net_profit": -59.42,
+  "eps_qoq": -47.52,
+  "revenue_trend": "decelerating",
+  "net_profit_trend": "decelerating",
+  "eps_trend": "decelerating",
+  "pe_dynamic_est": null,
+  "pe_ttm": null,
+  "pe": null,
+  "pb": 2.0702,
+  "ps_ttm": 1.0585,
+  "dv_ttm": null,
+  "eps_annual_est": -2.7333,
+  "roe": -97.269,
+  "gross_margin": null,
+  "financial_score": 33.0,
+  "financial_score_breakdown": {
+    "growth": 23,
+    "profitability": 32,
+    "valuation": 60,
+    "quality": 4
+  },
+  "calculated_at": "2026-03-24T14:25:15+08:00"
+}

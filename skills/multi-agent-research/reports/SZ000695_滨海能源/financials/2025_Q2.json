@@ -1,0 +1,14 @@
+{
+  "stock_code": "000695",
+  "period": "2025_Q2",
+  "end_date": "20250630",
+  "end_type": "2",
+  "ann_date": "",
+  "revenue_cumulative": 138842362.07,
+  "revenue_single": 138842362.07,
+  "n_income_cumulative": -27396628.5,
+  "n_income_single": -27396628.5,
+  "basic_eps": -0.1227,
+  "source": "tushare",
+  "fetched_at": "2026-03-24T15:48:06+08:00"
+}

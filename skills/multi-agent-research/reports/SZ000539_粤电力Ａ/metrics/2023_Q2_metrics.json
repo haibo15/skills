@@ -1,0 +1,31 @@
+{
+  "stock_code": "000539",
+  "period": "2023_Q2",
+  "end_date": "20230630",
+  "yoy_revenue": null,
+  "yoy_net_profit": null,
+  "yoy_eps": null,
+  "qoq_revenue": 17.23,
+  "qoq_net_profit": 1182.36,
+  "eps_qoq": 770.83,
+  "revenue_trend": "volatile",
+  "net_profit_trend": "accelerating",
+  "eps_trend": "accelerating",
+  "pe_dynamic_est": 32.85,
+  "pe_ttm": 315.2644,
+  "pe": 26.5171,
+  "pb": 1.0911,
+  "ps_ttm": 0.4883,
+  "dv_ttm": 0.4107,
+  "eps_annual_est": 0.1483,
+  "roe": 2.5208,
+  "gross_margin": null,
+  "financial_score": 44.9,
+  "financial_score_breakdown": {
+    "growth": 59,
+    "profitability": 32,
+    "valuation": 37,
+    "quality": 54
+  },
+  "calculated_at": "2026-03-24T14:45:30+08:00"
+}

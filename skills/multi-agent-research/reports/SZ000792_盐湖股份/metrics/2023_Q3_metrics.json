@@ -1,0 +1,31 @@
+{
+  "stock_code": "000792",
+  "period": "2023_Q3",
+  "end_date": "20230930",
+  "yoy_revenue": null,
+  "yoy_net_profit": null,
+  "yoy_eps": null,
+  "qoq_revenue": 11.15,
+  "qoq_net_profit": -72.11,
+  "eps_qoq": -82.24,
+  "revenue_trend": "accelerating",
+  "net_profit_trend": "decelerating",
+  "eps_trend": "decelerating",
+  "pe_dynamic_est": 31.43,
+  "pe_ttm": 31.321,
+  "pe": 40.466,
+  "pb": 4.5957,
+  "ps_ttm": 11.9458,
+  "dv_ttm": null,
+  "eps_annual_est": 1.1345,
+  "roe": 11.6,
+  "gross_margin": null,
+  "financial_score": 43.9,
+  "financial_score_breakdown": {
+    "growth": 36,
+    "profitability": 53,
+    "valuation": 28,
+    "quality": 84
+  },
+  "calculated_at": "2026-03-24T16:30:30+08:00"
+}

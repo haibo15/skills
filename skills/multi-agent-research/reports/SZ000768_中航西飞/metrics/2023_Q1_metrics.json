@@ -1,0 +1,31 @@
+{
+  "stock_code": "000768",
+  "period": "2023_Q1",
+  "end_date": "20230331",
+  "yoy_revenue": null,
+  "yoy_net_profit": null,
+  "yoy_eps": null,
+  "qoq_revenue": -78.91,
+  "qoq_net_profit": -54.99,
+  "eps_qoq": -54.97,
+  "revenue_trend": "insufficient_data",
+  "net_profit_trend": "insufficient_data",
+  "eps_trend": "insufficient_data",
+  "pe_dynamic_est": 63.93,
+  "pe_ttm": 79.0724,
+  "pe": 82.8283,
+  "pb": 3.8877,
+  "ps_ttm": 1.899,
+  "dv_ttm": 0.3937,
+  "eps_annual_est": 0.4768,
+  "roe": 4.6341,
+  "gross_margin": null,
+  "financial_score": 34.8,
+  "financial_score_breakdown": {
+    "growth": 43,
+    "profitability": 32,
+    "valuation": 30,
+    "quality": 26
+  },
+  "calculated_at": "2026-03-24T16:21:46+08:00"
+}

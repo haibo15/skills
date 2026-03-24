@@ -1,0 +1,31 @@
+{
+  "stock_code": "000530",
+  "period": "2023_Q2",
+  "end_date": "20230630",
+  "yoy_revenue": null,
+  "yoy_net_profit": null,
+  "yoy_eps": null,
+  "qoq_revenue": 17.01,
+  "qoq_net_profit": 32.32,
+  "eps_qoq": 33.33,
+  "revenue_trend": "accelerating",
+  "net_profit_trend": "accelerating",
+  "eps_trend": "accelerating",
+  "pe_dynamic_est": 46.64,
+  "pe_ttm": 54.3836,
+  "pe": 52.2732,
+  "pb": 1.8124,
+  "ps_ttm": 1.302,
+  "dv_ttm": 0.731,
+  "eps_annual_est": 0.1467,
+  "roe": 2.8599,
+  "gross_margin": null,
+  "financial_score": 48.7,
+  "financial_score_breakdown": {
+    "growth": 67,
+    "profitability": 32,
+    "valuation": 49,
+    "quality": 34
+  },
+  "calculated_at": "2026-03-24T14:40:25+08:00"
+}

@@ -1,0 +1,31 @@
+{
+  "stock_code": "000677",
+  "period": "2023_Q3",
+  "end_date": "20230930",
+  "yoy_revenue": 10.54,
+  "yoy_net_profit": 19.71,
+  "yoy_eps": 22.14,
+  "qoq_revenue": -0.08,
+  "qoq_net_profit": -5.89,
+  "eps_qoq": -7.07,
+  "revenue_trend": "volatile",
+  "net_profit_trend": "decelerating",
+  "eps_trend": "decelerating",
+  "pe_dynamic_est": 963.28,
+  "pe_ttm": 481.5582,
+  "pe": 80.9227,
+  "pb": 6.9926,
+  "ps_ttm": 3.3426,
+  "dv_ttm": null,
+  "eps_annual_est": 0.0043,
+  "roe": 0.5426,
+  "gross_margin": null,
+  "financial_score": 34.9,
+  "financial_score_breakdown": {
+    "growth": 50,
+    "profitability": 32,
+    "valuation": 0,
+    "quality": 78
+  },
+  "calculated_at": "2026-03-24T15:39:59+08:00"
+}

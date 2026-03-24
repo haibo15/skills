@@ -1,0 +1,31 @@
+{
+  "stock_code": "000698",
+  "period": "2022_Q3",
+  "end_date": "20220930",
+  "yoy_revenue": null,
+  "yoy_net_profit": null,
+  "yoy_eps": null,
+  "qoq_revenue": null,
+  "qoq_net_profit": null,
+  "eps_qoq": null,
+  "revenue_trend": "insufficient_data",
+  "net_profit_trend": "insufficient_data",
+  "eps_trend": "insufficient_data",
+  "pe_dynamic_est": 27.58,
+  "pe_ttm": 30.3101,
+  "pe": null,
+  "pb": 2.2134,
+  "ps_ttm": 0.6036,
+  "dv_ttm": null,
+  "eps_annual_est": 0.1447,
+  "roe": 6.227,
+  "gross_margin": null,
+  "financial_score": 50.7,
+  "financial_score_breakdown": {
+    "growth": 50,
+    "profitability": 42,
+    "valuation": 60,
+    "quality": 56
+  },
+  "calculated_at": "2026-03-24T15:50:08+08:00"
+}

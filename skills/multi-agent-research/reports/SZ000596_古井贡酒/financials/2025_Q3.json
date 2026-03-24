@@ -1,0 +1,14 @@
+{
+  "stock_code": "000596",
+  "period": "2025_Q3",
+  "end_date": "20250930",
+  "end_type": "3",
+  "ann_date": "",
+  "revenue_cumulative": 2544788530.16,
+  "revenue_single": 2544788530.16,
+  "n_income_cumulative": 305955766.3000002,
+  "n_income_single": 305955766.3000002,
+  "basic_eps": 0.5600000000000005,
+  "source": "tushare",
+  "fetched_at": "2026-03-24T15:11:54+08:00"
+}

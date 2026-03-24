@@ -1,0 +1,31 @@
+{
+  "stock_code": "000570",
+  "period": "2022_Q4",
+  "end_date": "20221231",
+  "yoy_revenue": null,
+  "yoy_net_profit": null,
+  "yoy_eps": null,
+  "qoq_revenue": -16.02,
+  "qoq_net_profit": -138.05,
+  "eps_qoq": -139.28,
+  "revenue_trend": "decelerating",
+  "net_profit_trend": "volatile",
+  "eps_trend": "volatile",
+  "pe_dynamic_est": 71.79,
+  "pe_ttm": 256.0166,
+  "pe": 230.1433,
+  "pb": 1.2381,
+  "ps_ttm": 1.6884,
+  "dv_ttm": 0.1658,
+  "eps_annual_est": 0.084,
+  "roe": 1.3086,
+  "gross_margin": null,
+  "financial_score": 31.2,
+  "financial_score_breakdown": {
+    "growth": 31,
+    "profitability": 32,
+    "valuation": 24,
+    "quality": 48
+  },
+  "calculated_at": "2026-03-24T15:02:55+08:00"
+}

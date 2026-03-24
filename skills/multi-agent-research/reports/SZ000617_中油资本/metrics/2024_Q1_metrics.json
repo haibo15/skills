@@ -1,0 +1,31 @@
+{
+  "stock_code": "000617",
+  "period": "2024_Q1",
+  "end_date": "20240331",
+  "yoy_revenue": 3.74,
+  "yoy_net_profit": -3.74,
+  "yoy_eps": -17.65,
+  "qoq_revenue": -9.88,
+  "qoq_net_profit": 211.16,
+  "eps_qoq": 566.67,
+  "revenue_trend": "volatile",
+  "net_profit_trend": "decelerating",
+  "eps_trend": "decelerating",
+  "pe_dynamic_est": 20.93,
+  "pe_ttm": 26.212,
+  "pe": 24.2677,
+  "pb": 1.0837,
+  "ps_ttm": 127.1331,
+  "dv_ttm": 1.2542,
+  "eps_annual_est": 0.4267,
+  "roe": 3.8698,
+  "gross_margin": null,
+  "financial_score": 32.1,
+  "financial_score_breakdown": {
+    "growth": 25,
+    "profitability": 32,
+    "valuation": 50,
+    "quality": 12
+  },
+  "calculated_at": "2026-03-24T15:20:09+08:00"
+}

@@ -1,0 +1,14 @@
+{
+  "stock_code": "000635",
+  "period": "2022_Q4",
+  "end_date": "20221231",
+  "end_type": "4",
+  "ann_date": "",
+  "revenue_cumulative": 387566560.23,
+  "revenue_single": 387566560.23,
+  "n_income_cumulative": -247267946.98000002,
+  "n_income_single": -247267946.98000002,
+  "basic_eps": -0.81,
+  "source": "tushare",
+  "fetched_at": "2026-03-24T15:28:35+08:00"
+}

@@ -1,0 +1,31 @@
+{
+  "stock_code": "000822",
+  "period": "2024_Q1",
+  "end_date": "20240331",
+  "yoy_revenue": -22.05,
+  "yoy_net_profit": -35.05,
+  "yoy_eps": -37.04,
+  "qoq_revenue": -16.97,
+  "qoq_net_profit": -58.9,
+  "eps_qoq": -60.47,
+  "revenue_trend": "decelerating",
+  "net_profit_trend": "volatile",
+  "eps_trend": "volatile",
+  "pe_dynamic_est": null,
+  "pe_ttm": null,
+  "pe": 151.0964,
+  "pb": 1.2352,
+  "ps_ttm": 1.2456,
+  "dv_ttm": null,
+  "eps_annual_est": -1.55,
+  "roe": -30.738,
+  "gross_margin": null,
+  "financial_score": 24.6,
+  "financial_score_breakdown": {
+    "growth": 0,
+    "profitability": 32,
+    "valuation": 39,
+    "quality": 52
+  },
+  "calculated_at": "2026-03-24T16:44:30+08:00"
+}

@@ -1,0 +1,14 @@
+{
+  "stock_code": "000597",
+  "period": "2025_Q1",
+  "end_date": "20250331",
+  "end_type": "1",
+  "ann_date": "",
+  "revenue_cumulative": 1947277598.78,
+  "revenue_single": 1947277598.78,
+  "n_income_cumulative": 35371414.93,
+  "n_income_single": 35371414.93,
+  "basic_eps": 0.025,
+  "source": "tushare",
+  "fetched_at": "2026-03-24T15:12:35+08:00"
+}

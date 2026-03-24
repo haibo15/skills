@@ -1,0 +1,31 @@
+{
+  "stock_code": "000720",
+  "period": "2023_Q3",
+  "end_date": "20230930",
+  "yoy_revenue": null,
+  "yoy_net_profit": null,
+  "yoy_eps": null,
+  "qoq_revenue": 9.54,
+  "qoq_net_profit": 2.88,
+  "eps_qoq": -2.59,
+  "revenue_trend": "decelerating",
+  "net_profit_trend": "accelerating",
+  "eps_trend": "accelerating",
+  "pe_dynamic_est": null,
+  "pe_ttm": null,
+  "pe": null,
+  "pb": 2.0571,
+  "ps_ttm": 3.4664,
+  "dv_ttm": null,
+  "eps_annual_est": -0.0043,
+  "roe": -0.1682,
+  "gross_margin": null,
+  "financial_score": 42.9,
+  "financial_score_breakdown": {
+    "growth": 46,
+    "profitability": 32,
+    "valuation": 61,
+    "quality": 20
+  },
+  "calculated_at": "2026-03-24T16:02:31+08:00"
+}

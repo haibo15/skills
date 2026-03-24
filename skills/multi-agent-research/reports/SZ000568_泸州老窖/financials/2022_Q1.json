@@ -1,0 +1,14 @@
+{
+  "stock_code": "000568",
+  "period": "2022_Q1",
+  "end_date": "20220331",
+  "end_type": "1",
+  "ann_date": "",
+  "revenue_cumulative": 6311964675.84,
+  "revenue_single": 6311964675.84,
+  "n_income_cumulative": 2891232690.56,
+  "n_income_single": 2891232690.56,
+  "basic_eps": 1.96,
+  "source": "tushare",
+  "fetched_at": "2026-03-24T15:02:11+08:00"
+}

@@ -1,0 +1,31 @@
+{
+  "stock_code": "000573",
+  "period": "2022_Q2",
+  "end_date": "20220630",
+  "yoy_revenue": null,
+  "yoy_net_profit": null,
+  "yoy_eps": null,
+  "qoq_revenue": 78.64,
+  "qoq_net_profit": 378.57,
+  "eps_qoq": 456.57,
+  "revenue_trend": "insufficient_data",
+  "net_profit_trend": "insufficient_data",
+  "eps_trend": "insufficient_data",
+  "pe_dynamic_est": 28.85,
+  "pe_ttm": 43.724,
+  "pe": null,
+  "pb": 1.7343,
+  "ps_ttm": 6.5632,
+  "dv_ttm": 1.1186,
+  "eps_annual_est": 0.1549,
+  "roe": 4.5955,
+  "gross_margin": null,
+  "financial_score": 46.2,
+  "financial_score_breakdown": {
+    "growth": 55,
+    "profitability": 32,
+    "valuation": 50,
+    "quality": 48
+  },
+  "calculated_at": "2026-03-24T15:05:02+08:00"
+}

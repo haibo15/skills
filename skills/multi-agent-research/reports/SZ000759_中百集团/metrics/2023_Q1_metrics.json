@@ -1,0 +1,31 @@
+{
+  "stock_code": "000759",
+  "period": "2023_Q1",
+  "end_date": "20230331",
+  "yoy_revenue": null,
+  "yoy_net_profit": null,
+  "yoy_eps": null,
+  "qoq_revenue": 17.6,
+  "qoq_net_profit": 105.42,
+  "eps_qoq": 105.75,
+  "revenue_trend": "volatile",
+  "net_profit_trend": "volatile",
+  "eps_trend": "volatile",
+  "pe_dynamic_est": null,
+  "pe_ttm": null,
+  "pe": null,
+  "pb": 3.8322,
+  "ps_ttm": 0.5276,
+  "dv_ttm": null,
+  "eps_annual_est": -1.16,
+  "roe": -38.6427,
+  "gross_margin": null,
+  "financial_score": 41.4,
+  "financial_score_breakdown": {
+    "growth": 48,
+    "profitability": 32,
+    "valuation": 55,
+    "quality": 12
+  },
+  "calculated_at": "2026-03-24T16:18:25+08:00"
+}

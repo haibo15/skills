@@ -1,0 +1,31 @@
+{
+  "stock_code": "000717",
+  "period": "2025_Q1",
+  "end_date": "20250331",
+  "yoy_revenue": -29.55,
+  "yoy_net_profit": 57.16,
+  "yoy_eps": 57.18,
+  "qoq_revenue": -30.06,
+  "qoq_net_profit": 62.5,
+  "eps_qoq": 62.53,
+  "revenue_trend": "decelerating",
+  "net_profit_trend": "volatile",
+  "eps_trend": "volatile",
+  "pe_dynamic_est": null,
+  "pe_ttm": null,
+  "pe": null,
+  "pb": 0.8098,
+  "ps_ttm": 0.2259,
+  "dv_ttm": null,
+  "eps_annual_est": -0.0369,
+  "roe": -0.8538,
+  "gross_margin": null,
+  "financial_score": 48.0,
+  "financial_score_breakdown": {
+    "growth": 55,
+    "profitability": 32,
+    "valuation": 63,
+    "quality": 34
+  },
+  "calculated_at": "2026-03-24T16:00:29+08:00"
+}

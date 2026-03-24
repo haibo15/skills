@@ -1,0 +1,31 @@
+{
+  "stock_code": "000407",
+  "period": "2023_Q2",
+  "end_date": "20230630",
+  "yoy_revenue": null,
+  "yoy_net_profit": null,
+  "yoy_eps": null,
+  "qoq_revenue": -15.42,
+  "qoq_net_profit": 104.03,
+  "eps_qoq": 148.84,
+  "revenue_trend": "decelerating",
+  "net_profit_trend": "volatile",
+  "eps_trend": "volatile",
+  "pe_dynamic_est": 28.89,
+  "pe_ttm": 35.8679,
+  "pe": 39.0343,
+  "pb": 1.5089,
+  "ps_ttm": 1.1262,
+  "dv_ttm": 1.0962,
+  "eps_annual_est": 0.18,
+  "roe": 5.2662,
+  "gross_margin": null,
+  "financial_score": 49.9,
+  "financial_score_breakdown": {
+    "growth": 43,
+    "profitability": 42,
+    "valuation": 60,
+    "quality": 72
+  },
+  "calculated_at": "2026-03-24T14:13:36+08:00"
+}

@@ -1,0 +1,31 @@
+{
+  "stock_code": "000676",
+  "period": "2025_Q3",
+  "end_date": "20250930",
+  "yoy_revenue": 5.18,
+  "yoy_net_profit": -37.2,
+  "yoy_eps": -31.47,
+  "qoq_revenue": -10.83,
+  "qoq_net_profit": -4.23,
+  "eps_qoq": -2.97,
+  "revenue_trend": "volatile",
+  "net_profit_trend": "decelerating",
+  "eps_trend": "volatile",
+  "pe_dynamic_est": 71.06,
+  "pe_ttm": 64.3028,
+  "pe": 53.4304,
+  "pb": 2.6604,
+  "ps_ttm": 2.813,
+  "dv_ttm": null,
+  "eps_annual_est": 0.1269,
+  "roe": 2.8293,
+  "gross_margin": null,
+  "financial_score": 22.4,
+  "financial_score_breakdown": {
+    "growth": 3,
+    "profitability": 25,
+    "valuation": 36,
+    "quality": 48
+  },
+  "calculated_at": "2026-03-24T15:39:19+08:00"
+}

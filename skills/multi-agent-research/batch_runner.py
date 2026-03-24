@@ -36,16 +36,24 @@ import time
 import asyncio
 import signal
 import argparse
-from datetime import datetime, timedelta
+from datetime import datetime, timedelta, timezone
 from pathlib import Path
 from typing import Optional
 
+# ─── 北京时区 ───────────────────────────────────────────────────────────────
+def _beijing_now() -> datetime:
+    """返回北京时间（UTC+8）"""
+    try:
+        from zoneinfo import ZoneInfo
+        return datetime.now(ZoneInfo("Asia/Shanghai"))
+    except ImportError:
+        # Python < 3.9 fallback
+        return datetime.utcnow() + timedelta(hours=8)
+
 # ─── 路径设置 ───────────────────────────────────────────────────────────────
 _BATCH_DIR = os.path.dirname(os.path.abspath(__file__))
-_COORD_DIR = os.path.join(_BATCH_DIR, "coordinator")
 _BASE_DIR = os.path.dirname(_BATCH_DIR)
 sys.path.insert(0, _BATCH_DIR)
-sys.path.insert(0, _COORD_DIR)
 
 # ─── 常量 ───────────────────────────────────────────────────────────────────
 MANIFEST_PATH = os.path.join(_BATCH_DIR, "reports", "batch_manifest.json")
@@ -82,35 +90,53 @@ def is_in_window(now: datetime, start: str, end: str) -> bool:
         return now_mins >= start_mins or now_mins < end_mins
 
 
-def time_to_stop(now: datetime, window_end: str) -> bool:
-    """判断是否已过窗口结束时间（不检查是否在窗口内）"""
-    _, _, eh, em = parse_window(window_end, window_end)
+def time_to_stop(now: datetime, window_start: str, window_end: str) -> bool:
+    """
+    判断是否已过窗口结束时间。
+    跨午夜窗口（如22:00-09:00）：永远认为还没到结束时间（正在窗口内）
+    同日窗口（如09:00-15:00）：直接比较小时分钟
+    """
+    sh, sm, eh, em = parse_window(window_start, window_end)
+    start_mins = sh * 60 + sm
     end_mins = eh * 60 + em
     now_mins = now.hour * 60 + now.minute
 
-    # 如果窗口跨午夜，当前时间又不跨午夜，则"已过"
-    sh, sm, _, _ = parse_window(window_end, window_end)  # reuse trick
-    # 更简单：只比较小时分钟
-    return now_mins >= end_mins
+    if start_mins <= end_mins:
+        # 同日内窗口：直接比较
+        return now_mins >= end_mins
+    else:
+        # 跨午夜窗口（如22:00-09:00）：当前时间还没到结束时间，视为窗口内
+        return False
 
 
-def wait_until_window_start(window_start: str):
-    """sleep 到窗口开始时间"""
-    now = datetime.now()
-    sh, sm, _, _ = parse_window(window_start, window_start)
+def wait_until_window_start(window_start: str, window_end: str = "09:00"):
+    """
+    sleep 直到窗口开始时间。
+    正确处理跨午夜窗口（如 22:00-09:00）。
+    """
+    sh, sm, eh, em = parse_window(window_start, window_end)
+    now = _beijing_now()
     target = now.replace(hour=sh, minute=sm, second=0, microsecond=0)
 
-    if target <= now:
-        target += timedelta(days=1)
+    # 跨午夜窗口（如 22:00-09:00）：start > end
+    if sh > eh:
+        # 如果当前时间在 end 时间之后，说明今天窗口已过（现在是 09:00-22:00）
+        today_end = now.replace(hour=eh, minute=em, second=0, microsecond=0)
+        if now >= today_end and target <= now:
+            target += timedelta(days=1)
+    else:
+        # 普通窗口（如同一天 09:00-15:00）
+        if target <= now:
+            target += timedelta(days=1)
 
     wait_secs = (target - now).total_seconds()
     print(f"[BATCH] 窗口 {window_start} 才开始，当前时间 {now.strftime('%H:%M')}，等待 {wait_secs/3600:.1f}h ...")
-    time.sleep(wait_secs)
+    time.sleep(max(0, wait_secs))
 
 
 def sleep_until_window_end(window_end: str):
     """sleep 到窗口结束时间"""
-    now = datetime.now()
+    now = _beijing_now()
     _, _, eh, em = parse_window(window_end, window_end)
     target = now.replace(hour=eh, minute=em, second=0, microsecond=0)
 
@@ -222,7 +248,7 @@ def new_empty_manifest() -> dict:
 
 def save_manifest(manifest: dict):
     """持久化清单"""
-    manifest['last_updated'] = datetime.now().strftime('%Y-%m-%d %H:%M:%S')
+    manifest['last_updated'] = _beijing_now().strftime('%Y-%m-%d %H:%M:%S')
     os.makedirs(os.path.dirname(MANIFEST_PATH), exist_ok=True)
     with open(MANIFEST_PATH, 'w', encoding='utf-8') as f:
         json.dump(manifest, f, ensure_ascii=False, indent=2)
@@ -254,8 +280,13 @@ def run_single_stock(code: str, name: str, force_refresh: bool = False) -> dict:
     返回 {"success": bool, "error": str, "report_path": str}
     """
     try:
-        # 动态导入，避免顶层报错导致整个 batch_runner 无法启动
-        from coordinator import analyze_stock
+        import sys
+        # 将 multi-agent-research/ 根目录加入 sys.path（这样 coordinator.coordinator 等绝对导入才能工作）
+        if _BATCH_DIR not in sys.path:
+            sys.path.insert(0, _BATCH_DIR)
+
+        # coordinator.coordinator 作为模块导入（不是从 coordinator 包导入，因为 __init__.py 为空）
+        from coordinator.coordinator import analyze_stock
 
         # 判断是否需要生成/刷新档案
         # Phase0 骨架：每只股票只生成一次骨架（force_refresh 控制）
@@ -342,8 +373,8 @@ def run_batch(
             break
 
         # 检查窗口
-        now = datetime.now()
-        if time_to_stop(now, window_end):
+        now = _beijing_now()
+        if time_to_stop(now, window_start, window_end):
             print(f"\n[BATCH] 窗口结束时间已到（{window_end}），停止开启新任务")
             stopped_early = True
             break
@@ -371,7 +402,7 @@ def run_batch(
         # 更新 manifest
         m = m_stocks[code]
         m['attempts'] = m.get('attempts', 0) + 1
-        m['last_attempt'] = datetime.now().strftime('%Y-%m-%d %H:%M:%S')
+        m['last_attempt'] = _beijing_now().strftime('%Y-%m-%d %H:%M:%S')
 
         if result['success']:
             m['status'] = 'completed'
@@ -380,14 +411,14 @@ def run_batch(
             manifest['completed'] = manifest.get('completed', 0) + 1
             manifest['pending'] = max(0, manifest.get('pending', 0) - 1)
             manifest['last_completed_code'] = f"{name}({code})"
-            print(f" ✅ {result['report_path']}")
+            print(f" [OK] {result['report_path']}")
             consecutive_errors = 0
         else:
             m['status'] = 'failed'
             m['error'] = result['error'][:200]
             manifest['failed'] = manifest.get('failed', 0) + 1
             manifest['pending'] = max(0, manifest.get('pending', 0) - 1)
-            print(f" ❌ {result['error'][:80]}")
+            print(f" [FAIL] {result['error'][:80]}")
             consecutive_errors += 1
 
         manifest['stocks'] = m_stocks
@@ -401,7 +432,7 @@ def run_batch(
 
     # 最终统计
     manifest['stocks'] = m_stocks
-    manifest['last_updated'] = datetime.now().strftime('%Y-%m-%d %H:%M:%S')
+    manifest['last_updated'] = _beijing_now().strftime('%Y-%m-%d %H:%M:%S')
     save_manifest(manifest)
     print_manifest_summary(manifest)
 
@@ -492,9 +523,9 @@ def main():
 
     # 窗口判断
     if not args.no_sleep:
-        now = datetime.now()
+        now = _beijing_now()
         if not is_in_window(now, args.window_start, args.window_end):
-            wait_until_window_start(args.window_start)
+            wait_until_window_start(args.window_start, args.window_end)
         else:
             print(f"[BATCH] 当前在窗口内（{args.window_start}-{args.window_end}），立即开始")
     else:

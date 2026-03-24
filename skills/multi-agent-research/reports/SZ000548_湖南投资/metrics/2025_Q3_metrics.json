@@ -1,0 +1,31 @@
+{
+  "stock_code": "000548",
+  "period": "2025_Q3",
+  "end_date": "20250930",
+  "yoy_revenue": -10.53,
+  "yoy_net_profit": -27.56,
+  "yoy_eps": -25.93,
+  "qoq_revenue": -24.91,
+  "qoq_net_profit": 26.13,
+  "eps_qoq": 33.33,
+  "revenue_trend": "decelerating",
+  "net_profit_trend": "volatile",
+  "eps_trend": "decelerating",
+  "pe_dynamic_est": 39.61,
+  "pe_ttm": 63.0576,
+  "pe": 35.6218,
+  "pb": 1.4026,
+  "ps_ttm": 5.8541,
+  "dv_ttm": 0.8606,
+  "eps_annual_est": 0.1467,
+  "roe": 2.7468,
+  "gross_margin": null,
+  "financial_score": 14.4,
+  "financial_score_breakdown": {
+    "growth": 0,
+    "profitability": 20,
+    "valuation": 17,
+    "quality": 42
+  },
+  "calculated_at": "2026-03-24T14:50:16+08:00"
+}

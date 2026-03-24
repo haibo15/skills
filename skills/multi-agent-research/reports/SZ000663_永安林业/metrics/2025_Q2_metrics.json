@@ -1,0 +1,31 @@
+{
+  "stock_code": "000663",
+  "period": "2025_Q2",
+  "end_date": "20250630",
+  "yoy_revenue": -2.73,
+  "yoy_net_profit": 112.24,
+  "yoy_eps": 133.33,
+  "qoq_revenue": 40.87,
+  "qoq_net_profit": 107.33,
+  "eps_qoq": 116.67,
+  "revenue_trend": "accelerating",
+  "net_profit_trend": "volatile",
+  "eps_trend": "stable",
+  "pe_dynamic_est": null,
+  "pe_ttm": null,
+  "pe": null,
+  "pb": 2.7496,
+  "ps_ttm": 8.6616,
+  "dv_ttm": null,
+  "eps_annual_est": -0.08,
+  "roe": -1.9585,
+  "gross_margin": null,
+  "financial_score": 56.8,
+  "financial_score_breakdown": {
+    "growth": 81,
+    "profitability": 32,
+    "valuation": 50,
+    "quality": 64
+  },
+  "calculated_at": "2026-03-24T15:35:58+08:00"
+}

@@ -1,0 +1,14 @@
+{
+  "stock_code": "000863",
+  "period": "2024_Q4",
+  "end_date": "20241231",
+  "end_type": "4",
+  "ann_date": "",
+  "revenue_cumulative": 229720498.34000015,
+  "revenue_single": 229720498.34000015,
+  "n_income_cumulative": -80991991.37,
+  "n_income_single": -80991991.37,
+  "basic_eps": -0.039999999999999994,
+  "source": "tushare",
+  "fetched_at": "2026-03-24T16:57:51+08:00"
+}

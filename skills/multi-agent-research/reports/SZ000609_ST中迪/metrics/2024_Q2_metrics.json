@@ -1,0 +1,31 @@
+{
+  "stock_code": "000609",
+  "period": "2024_Q2",
+  "end_date": "20240630",
+  "yoy_revenue": 2484539.22,
+  "yoy_net_profit": -71.74,
+  "yoy_eps": -75.0,
+  "qoq_revenue": 543.56,
+  "qoq_net_profit": -23.23,
+  "eps_qoq": -27.27,
+  "revenue_trend": "decelerating",
+  "net_profit_trend": "accelerating",
+  "eps_trend": "accelerating",
+  "pe_dynamic_est": null,
+  "pe_ttm": null,
+  "pe": null,
+  "pb": null,
+  "ps_ttm": 19.1878,
+  "dv_ttm": null,
+  "eps_annual_est": -0.68,
+  "roe": -227.508,
+  "gross_margin": null,
+  "financial_score": 30.6,
+  "financial_score_breakdown": {
+    "growth": 28,
+    "profitability": 32,
+    "valuation": 40,
+    "quality": 12
+  },
+  "calculated_at": "2026-03-24T15:18:09+08:00"
+}

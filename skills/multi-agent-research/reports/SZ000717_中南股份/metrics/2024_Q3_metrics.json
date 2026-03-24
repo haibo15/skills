@@ -1,0 +1,31 @@
+{
+  "stock_code": "000717",
+  "period": "2024_Q3",
+  "end_date": "20240930",
+  "yoy_revenue": -32.99,
+  "yoy_net_profit": -271.96,
+  "yoy_eps": -271.75,
+  "qoq_revenue": -17.56,
+  "qoq_net_profit": -187.14,
+  "eps_qoq": -187.35,
+  "revenue_trend": "decelerating",
+  "net_profit_trend": "volatile",
+  "eps_trend": "volatile",
+  "pe_dynamic_est": null,
+  "pe_ttm": null,
+  "pe": null,
+  "pb": 0.8098,
+  "ps_ttm": 0.2259,
+  "dv_ttm": null,
+  "eps_annual_est": -0.0369,
+  "roe": -0.8538,
+  "gross_margin": null,
+  "financial_score": 28.8,
+  "financial_score_breakdown": {
+    "growth": 0,
+    "profitability": 32,
+    "valuation": 63,
+    "quality": 34
+  },
+  "calculated_at": "2026-03-24T16:00:29+08:00"
+}

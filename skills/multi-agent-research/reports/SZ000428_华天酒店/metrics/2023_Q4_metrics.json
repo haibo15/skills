@@ -1,0 +1,31 @@
+{
+  "stock_code": "000428",
+  "period": "2023_Q4",
+  "end_date": "20231231",
+  "yoy_revenue": 105.6,
+  "yoy_net_profit": 80.94,
+  "yoy_eps": 77.39,
+  "qoq_revenue": -12.32,
+  "qoq_net_profit": -2.12,
+  "eps_qoq": -42.23,
+  "revenue_trend": "stable",
+  "net_profit_trend": "accelerating",
+  "eps_trend": "accelerating",
+  "pe_dynamic_est": null,
+  "pe_ttm": null,
+  "pe": null,
+  "pb": 2.7853,
+  "ps_ttm": 7.098,
+  "dv_ttm": null,
+  "eps_annual_est": -0.2044,
+  "roe": -10.6126,
+  "gross_margin": null,
+  "financial_score": 56.8,
+  "financial_score_breakdown": {
+    "growth": 98,
+    "profitability": 32,
+    "valuation": 50,
+    "quality": 4
+  },
+  "calculated_at": "2026-03-24T14:23:18+08:00"
+}

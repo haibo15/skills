@@ -1,0 +1,14 @@
+{
+  "stock_code": "000601",
+  "period": "2024_Q1",
+  "end_date": "20240331",
+  "end_type": "1",
+  "ann_date": "",
+  "revenue_cumulative": 956386128.28,
+  "revenue_single": 956386128.28,
+  "n_income_cumulative": 27183604.99,
+  "n_income_single": 27183604.99,
+  "basic_eps": 0.0223,
+  "source": "tushare",
+  "fetched_at": "2026-03-24T15:15:17+08:00"
+}

@@ -1,0 +1,14 @@
+{
+  "stock_code": "000404",
+  "period": "2024_Q3",
+  "end_date": "20240930",
+  "end_type": "3",
+  "ann_date": "",
+  "revenue_cumulative": 2956916029.4700003,
+  "revenue_single": 2956916029.4700003,
+  "n_income_cumulative": 201263333.93,
+  "n_income_single": 201263333.93,
+  "basic_eps": 0.2142,
+  "source": "tushare",
+  "fetched_at": "2026-03-24T14:13:00+08:00"
+}

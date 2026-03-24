@@ -1,0 +1,31 @@
+{
+  "stock_code": "000520",
+  "period": "2023_Q2",
+  "end_date": "20230630",
+  "yoy_revenue": null,
+  "yoy_net_profit": null,
+  "yoy_eps": null,
+  "qoq_revenue": 10.02,
+  "qoq_net_profit": 101.23,
+  "eps_qoq": 101.19,
+  "revenue_trend": "decelerating",
+  "net_profit_trend": "decelerating",
+  "eps_trend": "decelerating",
+  "pe_dynamic_est": null,
+  "pe_ttm": null,
+  "pe": null,
+  "pb": 11.5091,
+  "ps_ttm": 6.8094,
+  "dv_ttm": null,
+  "eps_annual_est": -0.0739,
+  "roe": -12.9113,
+  "gross_margin": null,
+  "financial_score": 32.6,
+  "financial_score_breakdown": {
+    "growth": 35,
+    "profitability": 32,
+    "valuation": 22,
+    "quality": 52
+  },
+  "calculated_at": "2026-03-24T14:34:56+08:00"
+}

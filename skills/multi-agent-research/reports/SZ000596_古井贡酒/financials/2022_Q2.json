@@ -1,0 +1,14 @@
+{
+  "stock_code": "000596",
+  "period": "2022_Q2",
+  "end_date": "20220630",
+  "end_type": "2",
+  "ann_date": "",
+  "revenue_cumulative": 9002005923.42,
+  "revenue_single": 9002005923.42,
+  "n_income_cumulative": 1972562616.63,
+  "n_income_single": 1972562616.63,
+  "basic_eps": 3.63,
+  "source": "tushare",
+  "fetched_at": "2026-03-24T15:11:54+08:00"
+}

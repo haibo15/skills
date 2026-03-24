@@ -1,0 +1,31 @@
+{
+  "stock_code": "000063",
+  "period": "2023_Q1",
+  "end_date": "20230331",
+  "yoy_revenue": null,
+  "yoy_net_profit": null,
+  "yoy_eps": null,
+  "qoq_revenue": -76.3,
+  "qoq_net_profit": -66.45,
+  "eps_qoq": -67.25,
+  "revenue_trend": "insufficient_data",
+  "net_profit_trend": "insufficient_data",
+  "eps_trend": "insufficient_data",
+  "pe_dynamic_est": 32.28,
+  "pe_ttm": 30.9354,
+  "pe": 21.4455,
+  "pb": 2.4061,
+  "ps_ttm": 1.3711,
+  "dv_ttm": 1.6336,
+  "eps_annual_est": 1.17,
+  "roe": 7.5796,
+  "gross_margin": null,
+  "financial_score": 51.0,
+  "financial_score_breakdown": {
+    "growth": 43,
+    "profitability": 42,
+    "valuation": 74,
+    "quality": 48
+  },
+  "calculated_at": "2026-03-24T12:58:01+08:00"
+}

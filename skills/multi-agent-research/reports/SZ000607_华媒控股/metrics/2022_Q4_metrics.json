@@ -1,0 +1,31 @@
+{
+  "stock_code": "000607",
+  "period": "2022_Q4",
+  "end_date": "20221231",
+  "yoy_revenue": null,
+  "yoy_net_profit": null,
+  "yoy_eps": null,
+  "qoq_revenue": 40.14,
+  "qoq_net_profit": 114.13,
+  "eps_qoq": 200.0,
+  "revenue_trend": "volatile",
+  "net_profit_trend": "volatile",
+  "eps_trend": "volatile",
+  "pe_dynamic_est": null,
+  "pe_ttm": null,
+  "pe": null,
+  "pb": 3.0922,
+  "ps_ttm": 4.0637,
+  "dv_ttm": null,
+  "eps_annual_est": -0.08,
+  "roe": -3.6784,
+  "gross_margin": null,
+  "financial_score": 47.2,
+  "financial_score_breakdown": {
+    "growth": 48,
+    "profitability": 32,
+    "valuation": 52,
+    "quality": 78
+  },
+  "calculated_at": "2026-03-24T15:17:31+08:00"
+}

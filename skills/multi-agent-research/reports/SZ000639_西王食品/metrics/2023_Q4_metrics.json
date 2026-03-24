@@ -1,0 +1,31 @@
+{
+  "stock_code": "000639",
+  "period": "2023_Q4",
+  "end_date": "20231231",
+  "yoy_revenue": -6.4,
+  "yoy_net_profit": 94.94,
+  "yoy_eps": 95.8,
+  "qoq_revenue": -4.28,
+  "qoq_net_profit": -163.49,
+  "eps_qoq": -138.35,
+  "revenue_trend": "decelerating",
+  "net_profit_trend": "volatile",
+  "eps_trend": "volatile",
+  "pe_dynamic_est": 1039.29,
+  "pe_ttm": null,
+  "pe": null,
+  "pb": 1.0816,
+  "ps_ttm": 0.6732,
+  "dv_ttm": null,
+  "eps_annual_est": 0.0028,
+  "roe": 0.0764,
+  "gross_margin": null,
+  "financial_score": 42.2,
+  "financial_score_breakdown": {
+    "growth": 43,
+    "profitability": 32,
+    "valuation": 39,
+    "quality": 78
+  },
+  "calculated_at": "2026-03-24T15:30:34+08:00"
+}

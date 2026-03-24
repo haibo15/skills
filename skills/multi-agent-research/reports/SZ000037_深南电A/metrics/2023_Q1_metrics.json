@@ -1,0 +1,31 @@
+{
+  "stock_code": "000037",
+  "period": "2023_Q1",
+  "end_date": "20230331",
+  "yoy_revenue": null,
+  "yoy_net_profit": null,
+  "yoy_eps": null,
+  "qoq_revenue": -84.0,
+  "qoq_net_profit": 81.74,
+  "eps_qoq": 80.54,
+  "revenue_trend": "insufficient_data",
+  "net_profit_trend": "insufficient_data",
+  "eps_trend": "insufficient_data",
+  "pe_dynamic_est": null,
+  "pe_ttm": 123.2279,
+  "pe": 267.6948,
+  "pb": 3.9894,
+  "ps_ttm": 16.714,
+  "dv_ttm": null,
+  "eps_annual_est": -0.0441,
+  "roe": -1.3496,
+  "gross_margin": null,
+  "financial_score": 36.7,
+  "financial_score_breakdown": {
+    "growth": 55,
+    "profitability": 32,
+    "valuation": 0,
+    "quality": 78
+  },
+  "calculated_at": "2026-03-24T12:45:38+08:00"
+}

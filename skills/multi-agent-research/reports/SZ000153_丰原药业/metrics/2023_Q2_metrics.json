@@ -1,0 +1,31 @@
+{
+  "stock_code": "000153",
+  "period": "2023_Q2",
+  "end_date": "20230630",
+  "yoy_revenue": null,
+  "yoy_net_profit": null,
+  "yoy_eps": null,
+  "qoq_revenue": -10.51,
+  "qoq_net_profit": 24.1,
+  "eps_qoq": 23.81,
+  "revenue_trend": "decelerating",
+  "net_profit_trend": "accelerating",
+  "eps_trend": "accelerating",
+  "pe_dynamic_est": 23.32,
+  "pe_ttm": 27.3954,
+  "pe": 19.3866,
+  "pb": 1.4839,
+  "ps_ttm": 0.7516,
+  "dv_ttm": 1.4906,
+  "eps_annual_est": 0.2877,
+  "roe": 4.8668,
+  "gross_margin": null,
+  "financial_score": 50.8,
+  "financial_score_breakdown": {
+    "growth": 54,
+    "profitability": 32,
+    "valuation": 69,
+    "quality": 50
+  },
+  "calculated_at": "2026-03-24T13:09:36+08:00"
+}

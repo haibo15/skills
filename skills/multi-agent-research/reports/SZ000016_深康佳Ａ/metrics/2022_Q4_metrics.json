@@ -1,0 +1,31 @@
+{
+  "stock_code": "000016",
+  "period": "2022_Q4",
+  "end_date": "20221231",
+  "yoy_revenue": null,
+  "yoy_net_profit": null,
+  "yoy_eps": null,
+  "qoq_revenue": -34.92,
+  "qoq_net_profit": -3891.68,
+  "eps_qoq": -4205.81,
+  "revenue_trend": "decelerating",
+  "net_profit_trend": "decelerating",
+  "eps_trend": "decelerating",
+  "pe_dynamic_est": null,
+  "pe_ttm": null,
+  "pe": null,
+  "pb": 7.4199,
+  "ps_ttm": 0.8798,
+  "dv_ttm": null,
+  "eps_annual_est": -0.5435,
+  "roe": -53.9993,
+  "gross_margin": null,
+  "financial_score": 31.4,
+  "financial_score_breakdown": {
+    "growth": 23,
+    "profitability": 32,
+    "valuation": 39,
+    "quality": 40
+  },
+  "calculated_at": "2026-03-24T10:59:17+08:00"
+}

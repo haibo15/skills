@@ -1,0 +1,31 @@
+{
+  "stock_code": "000586",
+  "period": "2023_Q2",
+  "end_date": "20230630",
+  "yoy_revenue": null,
+  "yoy_net_profit": null,
+  "yoy_eps": null,
+  "qoq_revenue": 24.19,
+  "qoq_net_profit": 82.61,
+  "eps_qoq": 92.31,
+  "revenue_trend": "volatile",
+  "net_profit_trend": "volatile",
+  "eps_trend": "volatile",
+  "pe_dynamic_est": 152.36,
+  "pe_ttm": 373.2798,
+  "pe": null,
+  "pb": 8.854,
+  "ps_ttm": 5.9221,
+  "dv_ttm": null,
+  "eps_annual_est": 0.1017,
+  "roe": 4.4568,
+  "gross_margin": null,
+  "financial_score": 33.4,
+  "financial_score_breakdown": {
+    "growth": 48,
+    "profitability": 32,
+    "valuation": 0,
+    "quality": 70
+  },
+  "calculated_at": "2026-03-24T15:07:43+08:00"
+}

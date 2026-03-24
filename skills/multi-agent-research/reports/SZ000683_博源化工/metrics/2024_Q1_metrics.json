@@ -1,0 +1,31 @@
+{
+  "stock_code": "000683",
+  "period": "2024_Q1",
+  "end_date": "20240331",
+  "yoy_revenue": 31.03,
+  "yoy_net_profit": 9.55,
+  "yoy_eps": -16.67,
+  "qoq_revenue": -18.1,
+  "qoq_net_profit": 214.37,
+  "eps_qoq": 600.0,
+  "revenue_trend": "stable",
+  "net_profit_trend": "volatile",
+  "eps_trend": "volatile",
+  "pe_dynamic_est": 22.37,
+  "pe_ttm": 30.0862,
+  "pe": 17.751,
+  "pb": 2.2126,
+  "ps_ttm": 2.7841,
+  "dv_ttm": 3.47,
+  "eps_annual_est": 0.3867,
+  "roe": 7.3161,
+  "gross_margin": null,
+  "financial_score": 59.3,
+  "financial_score_breakdown": {
+    "growth": 62,
+    "profitability": 42,
+    "valuation": 72,
+    "quality": 70
+  },
+  "calculated_at": "2026-03-24T15:44:11+08:00"
+}

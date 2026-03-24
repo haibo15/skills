@@ -1,0 +1,14 @@
+{
+  "stock_code": "000045",
+  "period": "2023_Q4",
+  "end_date": "20231231",
+  "end_type": "4",
+  "ann_date": "",
+  "revenue_cumulative": 762293062.6899996,
+  "revenue_single": 762293062.6899996,
+  "n_income_cumulative": 28132113.310000002,
+  "n_income_single": 28132113.310000002,
+  "basic_eps": 0.028499999999999998,
+  "source": "tushare",
+  "fetched_at": "2026-03-24T12:48:52+08:00"
+}

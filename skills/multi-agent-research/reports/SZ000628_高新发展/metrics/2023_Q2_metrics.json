@@ -1,0 +1,31 @@
+{
+  "stock_code": "000628",
+  "period": "2023_Q2",
+  "end_date": "20230630",
+  "yoy_revenue": null,
+  "yoy_net_profit": null,
+  "yoy_eps": null,
+  "qoq_revenue": 111.64,
+  "qoq_net_profit": 141.72,
+  "eps_qoq": 97.75,
+  "revenue_trend": "decelerating",
+  "net_profit_trend": "accelerating",
+  "eps_trend": "accelerating",
+  "pe_dynamic_est": 146.33,
+  "pe_ttm": 512.7775,
+  "pe": 302.3984,
+  "pb": 8.4655,
+  "ps_ttm": 3.0967,
+  "dv_ttm": 0.1044,
+  "eps_annual_est": 0.36,
+  "roe": 4.4236,
+  "gross_margin": null,
+  "financial_score": 30.3,
+  "financial_score_breakdown": {
+    "growth": 54,
+    "profitability": 32,
+    "valuation": 0,
+    "quality": 18
+  },
+  "calculated_at": "2026-03-24T15:24:41+08:00"
+}

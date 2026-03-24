@@ -1,0 +1,31 @@
+{
+  "stock_code": "000026",
+  "period": "2024_Q2",
+  "end_date": "20240630",
+  "yoy_revenue": -13.15,
+  "yoy_net_profit": -14.92,
+  "yoy_eps": -13.52,
+  "qoq_revenue": -5.06,
+  "qoq_net_profit": -5.11,
+  "eps_qoq": -4.81,
+  "revenue_trend": "volatile",
+  "net_profit_trend": "decelerating",
+  "eps_trend": "decelerating",
+  "pe_dynamic_est": 73.01,
+  "pe_ttm": 43.173,
+  "pe": 28.9476,
+  "pb": 1.8888,
+  "ps_ttm": 1.7839,
+  "dv_ttm": 2.5445,
+  "eps_annual_est": 0.2153,
+  "roe": 2.5955,
+  "gross_margin": null,
+  "financial_score": 27.0,
+  "financial_score_breakdown": {
+    "growth": 0,
+    "profitability": 32,
+    "valuation": 35,
+    "quality": 86
+  },
+  "calculated_at": "2026-03-24T12:36:44+08:00"
+}

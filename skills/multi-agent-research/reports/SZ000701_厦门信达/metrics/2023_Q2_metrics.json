@@ -1,0 +1,31 @@
+{
+  "stock_code": "000701",
+  "period": "2023_Q2",
+  "end_date": "20230630",
+  "yoy_revenue": null,
+  "yoy_net_profit": null,
+  "yoy_eps": null,
+  "qoq_revenue": -17.72,
+  "qoq_net_profit": 7.65,
+  "eps_qoq": -18.28,
+  "revenue_trend": "decelerating",
+  "net_profit_trend": "volatile",
+  "eps_trend": "volatile",
+  "pe_dynamic_est": null,
+  "pe_ttm": null,
+  "pe": null,
+  "pb": null,
+  "ps_ttm": 0.1151,
+  "dv_ttm": null,
+  "eps_annual_est": -0.1737,
+  "roe": 0.2972,
+  "gross_margin": null,
+  "financial_score": 35.4,
+  "financial_score_breakdown": {
+    "growth": 31,
+    "profitability": 32,
+    "valuation": 55,
+    "quality": 12
+  },
+  "calculated_at": "2026-03-24T15:51:27+08:00"
+}

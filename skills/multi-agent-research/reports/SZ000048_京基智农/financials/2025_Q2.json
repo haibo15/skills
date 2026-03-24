@@ -1,0 +1,14 @@
+{
+  "stock_code": "000048",
+  "period": "2025_Q2",
+  "end_date": "20250630",
+  "end_type": "2",
+  "ann_date": "",
+  "revenue_cumulative": 1278535667.3400002,
+  "revenue_single": 1278535667.3400002,
+  "n_income_cumulative": 115882265.17999999,
+  "n_income_single": 115882265.17999999,
+  "basic_eps": 0.21650000000000003,
+  "source": "tushare",
+  "fetched_at": "2026-03-24T12:49:44+08:00"
+}

@@ -1,0 +1,31 @@
+{
+  "stock_code": "000607",
+  "period": "2023_Q4",
+  "end_date": "20231231",
+  "yoy_revenue": -9.12,
+  "yoy_net_profit": 29.13,
+  "yoy_eps": 33.33,
+  "qoq_revenue": 22.67,
+  "qoq_net_profit": 582.12,
+  "eps_qoq": 500.0,
+  "revenue_trend": "stable",
+  "net_profit_trend": "volatile",
+  "eps_trend": "volatile",
+  "pe_dynamic_est": null,
+  "pe_ttm": null,
+  "pe": null,
+  "pb": 3.0922,
+  "ps_ttm": 4.0637,
+  "dv_ttm": null,
+  "eps_annual_est": -0.08,
+  "roe": -3.6784,
+  "gross_margin": null,
+  "financial_score": 49.7,
+  "financial_score_breakdown": {
+    "growth": 55,
+    "profitability": 32,
+    "valuation": 52,
+    "quality": 78
+  },
+  "calculated_at": "2026-03-24T15:17:31+08:00"
+}

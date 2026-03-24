@@ -1,0 +1,31 @@
+{
+  "stock_code": "000726",
+  "period": "2024_Q1",
+  "end_date": "20240331",
+  "yoy_revenue": 0.32,
+  "yoy_net_profit": -22.73,
+  "yoy_eps": -27.27,
+  "qoq_revenue": -14.55,
+  "qoq_net_profit": -6.51,
+  "eps_qoq": 0.0,
+  "revenue_trend": "volatile",
+  "net_profit_trend": "decelerating",
+  "eps_trend": "decelerating",
+  "pe_dynamic_est": 9.19,
+  "pe_ttm": 9.9362,
+  "pe": 15.1382,
+  "pb": 0.647,
+  "ps_ttm": 1.0371,
+  "dv_ttm": 2.6316,
+  "eps_annual_est": 0.8267,
+  "roe": 5.2384,
+  "gross_margin": null,
+  "financial_score": 42.4,
+  "financial_score_breakdown": {
+    "growth": 3,
+    "profitability": 42,
+    "valuation": 87,
+    "quality": 70
+  },
+  "calculated_at": "2026-03-24T16:05:58+08:00"
+}

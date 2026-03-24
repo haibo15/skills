@@ -1,0 +1,31 @@
+{
+  "stock_code": "000739",
+  "period": "2024_Q3",
+  "end_date": "20240930",
+  "yoy_revenue": 12.41,
+  "yoy_net_profit": -2.21,
+  "yoy_eps": -1.17,
+  "qoq_revenue": -11.43,
+  "qoq_net_profit": -35.75,
+  "eps_qoq": -35.21,
+  "revenue_trend": "volatile",
+  "net_profit_trend": "volatile",
+  "eps_trend": "volatile",
+  "pe_dynamic_est": 23.4,
+  "pe_ttm": 24.2918,
+  "pe": 20.3013,
+  "pb": 3.2272,
+  "ps_ttm": 1.9945,
+  "dv_ttm": 3.8812,
+  "eps_annual_est": 0.7723,
+  "roe": 13.6185,
+  "gross_margin": null,
+  "financial_score": 50.8,
+  "financial_score_breakdown": {
+    "growth": 31,
+    "profitability": 53,
+    "valuation": 65,
+    "quality": 78
+  },
+  "calculated_at": "2026-03-24T16:12:17+08:00"
+}

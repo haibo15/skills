@@ -1,0 +1,31 @@
+{
+  "stock_code": "000060",
+  "period": "2024_Q2",
+  "end_date": "20240630",
+  "yoy_revenue": -38.29,
+  "yoy_net_profit": 12.69,
+  "yoy_eps": 80.0,
+  "qoq_revenue": -30.03,
+  "qoq_net_profit": 15.49,
+  "eps_qoq": 50.0,
+  "revenue_trend": "decelerating",
+  "net_profit_trend": "decelerating",
+  "eps_trend": "volatile",
+  "pe_dynamic_est": 25.06,
+  "pe_ttm": 29.0609,
+  "pe": 30.1725,
+  "pb": 1.7207,
+  "ps_ttm": 0.5216,
+  "dv_ttm": 0.9962,
+  "eps_annual_est": 0.2933,
+  "roe": 5.485,
+  "gross_margin": null,
+  "financial_score": 44.9,
+  "financial_score_breakdown": {
+    "growth": 32,
+    "profitability": 42,
+    "valuation": 59,
+    "quality": 64
+  },
+  "calculated_at": "2026-03-24T12:55:41+08:00"
+}

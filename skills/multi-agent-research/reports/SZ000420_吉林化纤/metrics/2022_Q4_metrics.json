@@ -1,0 +1,31 @@
+{
+  "stock_code": "000420",
+  "period": "2022_Q4",
+  "end_date": "20221231",
+  "yoy_revenue": null,
+  "yoy_net_profit": null,
+  "yoy_eps": null,
+  "qoq_revenue": -45.44,
+  "qoq_net_profit": -127.04,
+  "eps_qoq": -107.32,
+  "revenue_trend": "volatile",
+  "net_profit_trend": "accelerating",
+  "eps_trend": "accelerating",
+  "pe_dynamic_est": 257.14,
+  "pe_ttm": null,
+  "pe": 404.5938,
+  "pb": 2.535,
+  "ps_ttm": 2.1967,
+  "dv_ttm": null,
+  "eps_annual_est": 0.0177,
+  "roe": 0.7408,
+  "gross_margin": null,
+  "financial_score": 39.6,
+  "financial_score_breakdown": {
+    "growth": 47,
+    "profitability": 32,
+    "valuation": 32,
+    "quality": 56
+  },
+  "calculated_at": "2026-03-24T14:19:04+08:00"
+}

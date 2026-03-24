@@ -1,0 +1,14 @@
+{
+  "stock_code": "000778",
+  "period": "2022_Q4",
+  "end_date": "20221231",
+  "end_type": "4",
+  "ann_date": "",
+  "revenue_cumulative": 9282370317.640007,
+  "revenue_single": 9282370317.640007,
+  "n_income_cumulative": 346695692.01,
+  "n_income_single": 346695692.01,
+  "basic_eps": 0.0746,
+  "source": "tushare",
+  "fetched_at": "2026-03-24T16:23:49+08:00"
+}

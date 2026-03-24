@@ -1,0 +1,14 @@
+{
+  "stock_code": "000688",
+  "period": "2025_Q2",
+  "end_date": "20250630",
+  "end_type": "2",
+  "ann_date": "",
+  "revenue_cumulative": 555470993.6600001,
+  "revenue_single": 555470993.6600001,
+  "n_income_cumulative": -90838800.20000005,
+  "n_income_single": -90838800.20000005,
+  "basic_eps": -0.08190000000000003,
+  "source": "tushare",
+  "fetched_at": "2026-03-24T15:46:08+08:00"
+}

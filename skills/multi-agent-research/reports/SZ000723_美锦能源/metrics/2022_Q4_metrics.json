@@ -1,0 +1,31 @@
+{
+  "stock_code": "000723",
+  "period": "2022_Q4",
+  "end_date": "20221231",
+  "yoy_revenue": null,
+  "yoy_net_profit": null,
+  "yoy_eps": null,
+  "qoq_revenue": 9.88,
+  "qoq_net_profit": 43.76,
+  "eps_qoq": 50.0,
+  "revenue_trend": "volatile",
+  "net_profit_trend": "volatile",
+  "eps_trend": "volatile",
+  "pe_dynamic_est": null,
+  "pe_ttm": null,
+  "pe": null,
+  "pb": 1.6567,
+  "ps_ttm": 1.246,
+  "dv_ttm": null,
+  "eps_annual_est": -0.2267,
+  "roe": -5.2437,
+  "gross_margin": null,
+  "financial_score": 44.0,
+  "financial_score_breakdown": {
+    "growth": 48,
+    "profitability": 32,
+    "valuation": 60,
+    "quality": 26
+  },
+  "calculated_at": "2026-03-24T16:04:35+08:00"
+}

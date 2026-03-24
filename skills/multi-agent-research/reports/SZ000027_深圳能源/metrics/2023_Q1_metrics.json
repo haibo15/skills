@@ -1,0 +1,31 @@
+{
+  "stock_code": "000027",
+  "period": "2023_Q1",
+  "end_date": "20230331",
+  "yoy_revenue": null,
+  "yoy_net_profit": null,
+  "yoy_eps": null,
+  "qoq_revenue": -78.43,
+  "qoq_net_profit": -69.06,
+  "eps_qoq": -63.83,
+  "revenue_trend": "insufficient_data",
+  "net_profit_trend": "insufficient_data",
+  "eps_trend": "insufficient_data",
+  "pe_dynamic_est": 14.22,
+  "pe_ttm": 17.3874,
+  "pe": 15.9912,
+  "pb": 0.9794,
+  "ps_ttm": 0.7416,
+  "dv_ttm": 2.2255,
+  "eps_annual_est": 0.474,
+  "roe": 3.9825,
+  "gross_margin": null,
+  "financial_score": 49.9,
+  "financial_score_breakdown": {
+    "growth": 43,
+    "profitability": 32,
+    "valuation": 73,
+    "quality": 70
+  },
+  "calculated_at": "2026-03-24T12:37:40+08:00"
+}

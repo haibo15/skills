@@ -1,0 +1,31 @@
+{
+  "stock_code": "000524",
+  "period": "2022_Q4",
+  "end_date": "20221231",
+  "yoy_revenue": null,
+  "yoy_net_profit": null,
+  "yoy_eps": null,
+  "qoq_revenue": null,
+  "qoq_net_profit": null,
+  "eps_qoq": null,
+  "revenue_trend": "insufficient_data",
+  "net_profit_trend": "insufficient_data",
+  "eps_trend": "insufficient_data",
+  "pe_dynamic_est": 90.9,
+  "pe_ttm": 100.9325,
+  "pe": 54.0998,
+  "pb": 3.5696,
+  "ps_ttm": 1.8242,
+  "dv_ttm": 0.6601,
+  "eps_annual_est": 0.1333,
+  "roe": 2.8861,
+  "gross_margin": null,
+  "financial_score": 39.6,
+  "financial_score_breakdown": {
+    "growth": 50,
+    "profitability": 32,
+    "valuation": 21,
+    "quality": 72
+  },
+  "calculated_at": "2026-03-24T14:37:02+08:00"
+}

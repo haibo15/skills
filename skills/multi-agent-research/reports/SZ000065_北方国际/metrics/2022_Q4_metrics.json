@@ -1,0 +1,31 @@
+{
+  "stock_code": "000065",
+  "period": "2022_Q4",
+  "end_date": "20221231",
+  "yoy_revenue": null,
+  "yoy_net_profit": null,
+  "yoy_eps": null,
+  "qoq_revenue": 11.61,
+  "qoq_net_profit": 1.44,
+  "eps_qoq": -9.09,
+  "revenue_trend": "volatile",
+  "net_profit_trend": "volatile",
+  "eps_trend": "decelerating",
+  "pe_dynamic_est": 19.78,
+  "pe_ttm": 18.1401,
+  "pe": 13.4237,
+  "pb": 1.2652,
+  "ps_ttm": 0.9472,
+  "dv_ttm": 1.1247,
+  "eps_annual_est": 0.6133,
+  "roe": 4.9358,
+  "gross_margin": null,
+  "financial_score": 46.9,
+  "financial_score_breakdown": {
+    "growth": 40,
+    "profitability": 32,
+    "valuation": 65,
+    "quality": 70
+  },
+  "calculated_at": "2026-03-24T12:58:48+08:00"
+}

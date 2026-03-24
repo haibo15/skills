@@ -1,0 +1,31 @@
+{
+  "stock_code": "000785",
+  "period": "2025_Q3",
+  "end_date": "20250930",
+  "yoy_revenue": -13.36,
+  "yoy_net_profit": -43.77,
+  "yoy_eps": -50.0,
+  "qoq_revenue": -13.39,
+  "qoq_net_profit": -34.39,
+  "eps_qoq": -50.0,
+  "revenue_trend": "volatile",
+  "net_profit_trend": "decelerating",
+  "eps_trend": "decelerating",
+  "pe_dynamic_est": 36.62,
+  "pe_ttm": 41.8623,
+  "pe": 23.7145,
+  "pb": 0.885,
+  "ps_ttm": 1.4428,
+  "dv_ttm": null,
+  "eps_annual_est": 0.08,
+  "roe": 1.9506,
+  "gross_margin": null,
+  "financial_score": 25.6,
+  "financial_score_breakdown": {
+    "growth": 0,
+    "profitability": 20,
+    "valuation": 57,
+    "quality": 54
+  },
+  "calculated_at": "2026-03-24T16:26:26+08:00"
+}

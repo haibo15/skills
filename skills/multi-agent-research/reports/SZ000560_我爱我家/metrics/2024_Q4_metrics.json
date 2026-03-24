@@ -1,0 +1,31 @@
+{
+  "stock_code": "000560",
+  "period": "2024_Q4",
+  "end_date": "20241231",
+  "yoy_revenue": 25.0,
+  "yoy_net_profit": 107.65,
+  "yoy_eps": 108.33,
+  "qoq_revenue": 28.05,
+  "qoq_net_profit": 419.59,
+  "eps_qoq": 410.11,
+  "revenue_trend": "stable",
+  "net_profit_trend": "volatile",
+  "eps_trend": "volatile",
+  "pe_dynamic_est": 137.08,
+  "pe_ttm": 72.2555,
+  "pe": 105.5627,
+  "pb": 0.823,
+  "ps_ttm": 0.6491,
+  "dv_ttm": 0.1307,
+  "eps_annual_est": 0.024,
+  "roe": 0.4502,
+  "gross_margin": null,
+  "financial_score": 57.8,
+  "financial_score_breakdown": {
+    "growth": 94,
+    "profitability": 32,
+    "valuation": 33,
+    "quality": 70
+  },
+  "calculated_at": "2026-03-24T14:57:11+08:00"
+}

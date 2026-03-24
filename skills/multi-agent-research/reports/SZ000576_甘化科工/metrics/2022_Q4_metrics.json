@@ -1,0 +1,31 @@
+{
+  "stock_code": "000576",
+  "period": "2022_Q4",
+  "end_date": "20221231",
+  "yoy_revenue": null,
+  "yoy_net_profit": null,
+  "yoy_eps": null,
+  "qoq_revenue": -48.87,
+  "qoq_net_profit": -38.63,
+  "eps_qoq": -32.03,
+  "revenue_trend": "insufficient_data",
+  "net_profit_trend": "insufficient_data",
+  "eps_trend": "insufficient_data",
+  "pe_dynamic_est": 46.67,
+  "pe_ttm": 62.6511,
+  "pe": 238.2637,
+  "pb": 2.9599,
+  "ps_ttm": 10.2032,
+  "dv_ttm": null,
+  "eps_annual_est": 0.24,
+  "roe": 4.7511,
+  "gross_margin": null,
+  "financial_score": 39.2,
+  "financial_score_breakdown": {
+    "growth": 43,
+    "profitability": 32,
+    "valuation": 35,
+    "quality": 58
+  },
+  "calculated_at": "2026-03-24T15:05:44+08:00"
+}

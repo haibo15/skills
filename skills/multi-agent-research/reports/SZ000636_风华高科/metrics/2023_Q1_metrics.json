@@ -1,0 +1,31 @@
+{
+  "stock_code": "000636",
+  "period": "2023_Q1",
+  "end_date": "20230331",
+  "yoy_revenue": -15.25,
+  "yoy_net_profit": -66.44,
+  "yoy_eps": -75.0,
+  "qoq_revenue": -2.21,
+  "qoq_net_profit": 170.64,
+  "eps_qoq": 400.0,
+  "revenue_trend": "stable",
+  "net_profit_trend": "accelerating",
+  "eps_trend": "volatile",
+  "pe_dynamic_est": 87.75,
+  "pe_ttm": 90.1433,
+  "pe": 80.2508,
+  "pb": 2.1666,
+  "ps_ttm": 4.9448,
+  "dv_ttm": 0.6357,
+  "eps_annual_est": 0.2667,
+  "roe": 1.8486,
+  "gross_margin": null,
+  "financial_score": 27.5,
+  "financial_score_breakdown": {
+    "growth": 12,
+    "profitability": 32,
+    "valuation": 27,
+    "quality": 70
+  },
+  "calculated_at": "2026-03-24T15:29:13+08:00"
+}

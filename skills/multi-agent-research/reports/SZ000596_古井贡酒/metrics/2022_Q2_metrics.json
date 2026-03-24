@@ -1,0 +1,31 @@
+{
+  "stock_code": "000596",
+  "period": "2022_Q2",
+  "end_date": "20220630",
+  "yoy_revenue": null,
+  "yoy_net_profit": null,
+  "yoy_eps": null,
+  "qoq_revenue": null,
+  "qoq_net_profit": null,
+  "eps_qoq": null,
+  "revenue_trend": "insufficient_data",
+  "net_profit_trend": "insufficient_data",
+  "eps_trend": "insufficient_data",
+  "pe_dynamic_est": 12.4,
+  "pe_ttm": 13.8324,
+  "pe": 11.8611,
+  "pb": 2.6247,
+  "ps_ttm": 3.1261,
+  "dv_ttm": 4.8465,
+  "eps_annual_est": 9.9867,
+  "roe": 15.8033,
+  "gross_margin": null,
+  "financial_score": 63.0,
+  "financial_score_breakdown": {
+    "growth": 50,
+    "profitability": 60,
+    "valuation": 82,
+    "quality": 70
+  },
+  "calculated_at": "2026-03-24T15:11:54+08:00"
+}

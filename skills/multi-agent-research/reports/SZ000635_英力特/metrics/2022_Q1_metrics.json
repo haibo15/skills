@@ -1,0 +1,31 @@
+{
+  "stock_code": "000635",
+  "period": "2022_Q1",
+  "end_date": "20220331",
+  "yoy_revenue": null,
+  "yoy_net_profit": null,
+  "yoy_eps": null,
+  "qoq_revenue": null,
+  "qoq_net_profit": null,
+  "eps_qoq": null,
+  "revenue_trend": "insufficient_data",
+  "net_profit_trend": "insufficient_data",
+  "eps_trend": "insufficient_data",
+  "pe_dynamic_est": null,
+  "pe_ttm": null,
+  "pe": null,
+  "pb": 2.73,
+  "ps_ttm": 2.4074,
+  "dv_ttm": null,
+  "eps_annual_est": -1.0467,
+  "roe": -18.72,
+  "gross_margin": null,
+  "financial_score": 48.6,
+  "financial_score_breakdown": {
+    "growth": 50,
+    "profitability": 32,
+    "valuation": 57,
+    "quality": 72
+  },
+  "calculated_at": "2026-03-24T15:28:35+08:00"
+}

@@ -1,0 +1,31 @@
+{
+  "stock_code": "000576",
+  "period": "2025_Q2",
+  "end_date": "20250630",
+  "yoy_revenue": 15.36,
+  "yoy_net_profit": 141.51,
+  "yoy_eps": 100.0,
+  "qoq_revenue": 45.17,
+  "qoq_net_profit": 178.31,
+  "eps_qoq": 200.0,
+  "revenue_trend": "volatile",
+  "net_profit_trend": "decelerating",
+  "eps_trend": "decelerating",
+  "pe_dynamic_est": 46.67,
+  "pe_ttm": 62.6511,
+  "pe": 238.2637,
+  "pb": 2.9599,
+  "ps_ttm": 10.2032,
+  "dv_ttm": null,
+  "eps_annual_est": 0.24,
+  "roe": 4.7511,
+  "gross_margin": null,
+  "financial_score": 51.1,
+  "financial_score_breakdown": {
+    "growth": 77,
+    "profitability": 32,
+    "valuation": 35,
+    "quality": 58
+  },
+  "calculated_at": "2026-03-24T15:05:44+08:00"
+}

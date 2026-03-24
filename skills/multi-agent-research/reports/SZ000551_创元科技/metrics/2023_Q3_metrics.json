@@ -1,0 +1,31 @@
+{
+  "stock_code": "000551",
+  "period": "2023_Q3",
+  "end_date": "20230930",
+  "yoy_revenue": null,
+  "yoy_net_profit": null,
+  "yoy_eps": null,
+  "qoq_revenue": -6.22,
+  "qoq_net_profit": -7.18,
+  "eps_qoq": -7.88,
+  "revenue_trend": "decelerating",
+  "net_profit_trend": "decelerating",
+  "eps_trend": "decelerating",
+  "pe_dynamic_est": 25.18,
+  "pe_ttm": 28.5945,
+  "pe": 29.3784,
+  "pb": 2.6168,
+  "ps_ttm": 1.86,
+  "dv_ttm": 0.5486,
+  "eps_annual_est": 0.6032,
+  "roe": 8.042,
+  "gross_margin": null,
+  "financial_score": 44.8,
+  "financial_score_breakdown": {
+    "growth": 27,
+    "profitability": 42,
+    "valuation": 60,
+    "quality": 78
+  },
+  "calculated_at": "2026-03-24T14:51:46+08:00"
+}

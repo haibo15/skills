@@ -1,0 +1,31 @@
+{
+  "stock_code": "000572",
+  "period": "2025_Q3",
+  "end_date": "20250930",
+  "yoy_revenue": 33.03,
+  "yoy_net_profit": -105.57,
+  "yoy_eps": -100.0,
+  "qoq_revenue": 54.66,
+  "qoq_net_profit": 88.87,
+  "eps_qoq": 100.0,
+  "revenue_trend": "volatile",
+  "net_profit_trend": "accelerating",
+  "eps_trend": "accelerating",
+  "pe_dynamic_est": null,
+  "pe_ttm": null,
+  "pe": null,
+  "pb": 6.8274,
+  "ps_ttm": 5.7893,
+  "dv_ttm": null,
+  "eps_annual_est": -0.0604,
+  "roe": -4.3303,
+  "gross_margin": null,
+  "financial_score": 36.0,
+  "financial_score_breakdown": {
+    "growth": 45,
+    "profitability": 20,
+    "valuation": 29,
+    "quality": 70
+  },
+  "calculated_at": "2026-03-24T15:04:17+08:00"
+}

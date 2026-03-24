@@ -1,0 +1,31 @@
+{
+  "stock_code": "000402",
+  "period": "2023_Q1",
+  "end_date": "20230331",
+  "yoy_revenue": null,
+  "yoy_net_profit": null,
+  "yoy_eps": null,
+  "qoq_revenue": -43.25,
+  "qoq_net_profit": 63.91,
+  "eps_qoq": 61.11,
+  "revenue_trend": "decelerating",
+  "net_profit_trend": "decelerating",
+  "eps_trend": "decelerating",
+  "pe_dynamic_est": null,
+  "pe_ttm": null,
+  "pe": null,
+  "pb": 0.358,
+  "ps_ttm": 0.6164,
+  "dv_ttm": null,
+  "eps_annual_est": -0.6,
+  "roe": -5.5738,
+  "gross_margin": null,
+  "financial_score": 39.8,
+  "financial_score_breakdown": {
+    "growth": 35,
+    "profitability": 32,
+    "valuation": 67,
+    "quality": 12
+  },
+  "calculated_at": "2026-03-24T13:16:52+08:00"
+}

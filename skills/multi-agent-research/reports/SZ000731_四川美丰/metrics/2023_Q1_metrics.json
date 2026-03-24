@@ -1,0 +1,31 @@
+{
+  "stock_code": "000731",
+  "period": "2023_Q1",
+  "end_date": "20230331",
+  "yoy_revenue": null,
+  "yoy_net_profit": null,
+  "yoy_eps": null,
+  "qoq_revenue": -1.06,
+  "qoq_net_profit": 41.71,
+  "eps_qoq": 63.65,
+  "revenue_trend": "volatile",
+  "net_profit_trend": "volatile",
+  "eps_trend": "volatile",
+  "pe_dynamic_est": null,
+  "pe_ttm": 51.6899,
+  "pe": 14.2792,
+  "pb": 0.9929,
+  "ps_ttm": 0.8813,
+  "dv_ttm": 3.8653,
+  "eps_annual_est": -0.0175,
+  "roe": -0.1774,
+  "gross_margin": null,
+  "financial_score": 44.7,
+  "financial_score_breakdown": {
+    "growth": 48,
+    "profitability": 32,
+    "valuation": 42,
+    "quality": 78
+  },
+  "calculated_at": "2026-03-24T16:08:33+08:00"
+}
