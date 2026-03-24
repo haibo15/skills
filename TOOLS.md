@@ -74,6 +74,35 @@ Skills 是共享的。你的配置是你的。保持分开意味着更新 skills
 2. qveris 搜索行业/公司信息
 3.生成分析报告
 
+### 多智能体投研（multi-agent-research）
+
+**标准流程（2026-03-24 优化后，默认高质量）：**
+
+```bash
+# Step 1：生成骨架（Phase0 LLM填充已默认跳过）
+python coordinator\coordinator.py --refresh-profile 002602
+
+# Step 2：主会话用 MiniMax MCP 联网搜索，把结果写入档案
+# （主会话 shell 调用 mcporter，100%成功）
+mcporter call minimax.web_search query="<公司名> 2025年 业绩 营收 净利润"
+
+# Step 3：把搜索结果手工写入档案文件
+# 路径：skills/multi-agent-research/reports/<代码>_<公司名>/business_profile/<代码>_<公司名>.md
+
+# Step 4：Phase1/2 读取高质量档案，生成完整研报
+python coordinator\coordinator.py 002602
+```
+
+**说明：**
+- coordinator.py 已默认跳过 Phase0 LLM 填充（`SKIP_PHASE0_LLM_FILL` 默认为 `"1"`）
+- 原因：`subprocess.run(["mcporter", "call", ...])` 继承不到 MCP daemon 环境，LLM 填充质量差
+- 解法：主会话 shell 直接调用 mcporter，搜索结果手工写入档案，再进 Phase1/2
+- Phase1/2 分析师读取高质量档案，研报整体质量大幅提升
+
+**环境变量说明：**
+- `BUSINESS_PROFILE_FORCE_REFRESH=1`：强制重写骨架档案
+- `SKIP_PHASE0_LLM_FILL=0`：恢复旧版（不推荐，质量差）
+
 ## 图片理解
 
 - 收到图片时，使用 MiniMax MCP 的 understand_image 服务进行解读

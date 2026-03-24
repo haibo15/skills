@@ -14,7 +14,7 @@
 - **Python 入口**：`agents.company_researcher.agent.research_company(stock_code, stock_name, ...)`  
   内部拉取 Tushare、生成档案骨架 Markdown，并**保存到**  
   `reports/<规范化代码>_<公司简称>/business_profile/<规范化代码>_<公司名>.md`（与该公司研报输出目录同级）。**默认**若已存在匹配档案则**只读复用、不覆盖**；`force_refresh=True` 时重新生成并覆盖。
-- **档案消费（Phase1/Phase2 已接入）**：协调器通过 `agents.shared.business_profile_loader.resolve_business_profile_md` 把档案注入新闻、情绪、多头、空头、风控、组合等步骤；研报 Phase3 用 `phase0.profile_md` 渲染「公司业务档案」章节（全文只出现一次）。
+- **档案消费（Phase1/Phase2 已接入）**：协调器通过 `agents.shared.business_profile_loader.resolve_business_profile_md` 把档案注入新闻、情绪、多头，空头、风控、组合等步骤；研报 Phase3 用 `phase0.profile_md` 渲染「公司业务档案」章节（全文只出现一次）。
 - **注意**：业务档案**仅**落在上述 `reports/.../business_profile/`，不再使用 `agents/shared/business_profiles/` 目录。
 
 ---
@@ -24,12 +24,18 @@
 ```
 research_company()            ← Python: 拉 Tushare 数据，生成骨架
         ↓
-coordinator 调用 MiniMax LLM  ← 自动搜索填充骨架内容（默认开启）
+骨架档案写回磁盘              ← 默认跳过 LLM 填充
         ↓
-填满的业务档案写回磁盘      ← 各分析师读取使用
+主会话 MiniMax MCP 联网搜索   ← 主会话 shell mcporter，100% 成功
+        ↓
+手工注入高质量数据到档案文件
+        ↓
+Phase1/2 读取高质量档案
 ```
 
-**LLM 填充默认开启**，可通过 `ENABLE_PHASE0_LLM_FILL=0` 关闭（跳过 LLM 填充，只生成骨架）。
+**【重要】LLM 填充默认跳过**：`SKIP_PHASE0_LLM_FILL` 默认为 `"1"`。高质量档案由主会话执行 `mcporter call minimax.web_search` 手动注入。
+
+原因：Python subprocess 无法继承 MCP daemon 环境，`mcporter` 调用会失败，因此 Phase0 LLM 填充改为**默认跳过**，主会话手动联网注入。
 
 ---
 
@@ -44,7 +50,7 @@ coordinator 调用 MiniMax LLM  ← 自动搜索填充骨架内容（默认开�
 
 ---
 
-## LLM 填充原则（ coordinator 调用 MiniMax API 自动完成）
+## LLM 填充原则（默认跳过；主会话手动注入）
 
 **【原则】**
 1. **主要收入来源优先**：骨架表格中占比最大的业务（TOP 3-5）必须全部覆盖，按占比从高到低填写，不能只追新产品而忽略主要收入来源
@@ -62,17 +68,18 @@ coordinator 调用 MiniMax LLM  ← 自动搜索填充骨架内容（默认开�
 
 ```markdown
 # 公司业务档案：世纪华通 (SZ002602)
-> 研究时间：2026-03-23 | 研究置信度：70/100
+> 研究时间：2026-03-24 | 研究置信度：90/100
+> 数据来源：Tushare（基础数据）+ MiniMax 联网搜索（2025-2026实时信息）
 
 ## 一、核心业务一句话描述
 [一行话说明公司是做什么的]
 
 ## 二、主营构成（最新年度）
-[来自 fina_mainbz 数据，表格形式]
+[来自 fina_mainbz 数据 + 联网搜索补充，表格形式]
 
 ## 三、主要产品与服务
 ### 核心产品
-- [产品名]：[一句话描述]
+- [产品名]：[一句话描述 + 市场表现]
 
 ## 四、盈利模式
 [公司怎么赚钱的，要具体]
@@ -91,26 +98,29 @@ coordinator 调用 MiniMax LLM  ← 自动搜索填充骨架内容（默认开�
 
 ## 九、潜在利空催化
 | 事件类型 | 触发条件 | 潜在损失 | 逻辑链 |
+
+## 十、财务关键数据
+[来自业绩预告/年报的实时数据]
 ```
 
 ---
 
 ## 调用方法
 
-### 1）协调器全链路（推荐）
+### 1）标准高质量流程（推荐）
 
 ```bash
-# 标准分析（Phase0 骨架存在则复用；无骨架或 --refresh 时自动 LLM 填充）
-python coordinator/coordinator.py 002602
-
-# 强制重写 Phase0 业务档案（强制刷新骨架 + 重新 LLM 填充）
+# Step 1：生成骨架（LLM 填充默认跳过）
 python coordinator/coordinator.py --refresh-profile 002602
 
-# 关闭 LLM 填充，只生成骨架
-ENABLE_PHASE0_LLM_FILL=0 python coordinator/coordinator.py --refresh-profile 002602
+# Step 2：主会话 MiniMax MCP 联网搜索
+mcporter call minimax.web_search query="世纪华通 2025年 业绩 营收 净利润"
 
-# 或环境变量
-BUSINESS_PROFILE_FORCE_REFRESH=1 python coordinator/coordinator.py 002602
+# Step 3：把搜索结果手工写入档案文件
+# 路径：reports/SZ002602_世纪华通/business_profile/SZ002602_世纪华通.md
+
+# Step 4：Phase1/2 读取高质量档案，生成完整研报
+python coordinator/coordinator.py 002602
 ```
 
 ### 2）独立调试（Python）

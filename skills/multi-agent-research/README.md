@@ -5,8 +5,9 @@
 | Token | 说明 | 获取方式 |
 |-------|------|---------|
 | `TUSHARE_TOKEN` | 财务/行情/估值（≥2000分支持 forecast） | [tushare.pro](https://tushare.pro) |
-| `TAVILY_API_KEY` | 新闻聚合 | [tavily.com](https://tavily.com) |
+| `TAVILY_API_KEY` | 新闻聚合（Phase1 新闻/情绪分析用） | [tavily.com](https://tavily.com) |
 | `XQ_A_TOKEN` | 雪球 Cookie（情绪/新闻） | 登录 xueqiu.com → F12 → Application → Cookies → 复制 `xq_a_token` |
+| MiniMax MCP | **Phase0 高质量档案搜索**（主会话调用，不依赖 subprocess） | `mcporter call minimax.web_search` |
 
 ### 可选环境变量
 
@@ -15,7 +16,8 @@
 | `FORCE_SERIAL` | — | `true` 时全串行 |
 | `TAVILY_POST_429_COOLDOWN_SEC` | 5 | Tavily 429 后冷却秒数 |
 | `AGENT_RETRY_BACKOFF_BASE_SEC` | 1.0 | 重试退避基数 |
-| `BUSINESS_PROFILE_FORCE_REFRESH` | — | `1`/`true` 时 Phase0 **强制重新生成**业务档案（覆盖磁盘）；不设则默认复用已有档案 |
+| `BUSINESS_PROFILE_FORCE_REFRESH` | — | `1`/`true` 时 Phase0 **强制重新生成**骨架档案（覆盖磁盘） |
+| `SKIP_PHASE0_LLM_FILL` | `"1"` | Phase0 LLM 填充是否跳过（默认跳过，主会话手动注入） |
 
 ---
 
@@ -23,19 +25,32 @@
 
 | 阶段 | 内容 |
 |------|------|
-| **Phase 0** | **公司研究员**：拉 Tushare 基础数据 → 生成/复用「公司业务档案」Markdown，写入 `reports/<代码>_<简称>/business_profile/` |
-| Phase 1 | 基本面 → 技术 / 情绪（可并行）→ 新闻（串行）；各分析师可读取 Phase0 档案做业务关联分析 |
+| **Phase 0** | Tushare 基础数据 → 生成骨架档案 → **主会话 MiniMax MCP 联网注入高质量数据** |
+| Phase 1 | 基本面 → 技术 / 情绪（可并行）→ 新闻（串行） |
 | Phase 2 | 多头 / 空头 → 风控 → 组合 |
 | Phase 3 | 生成研报 Markdown，模板中含「公司业务档案」章节 |
 
-**公司业务档案**：说明公司做什么、怎么赚钱、风险与催化（骨架由 Python 生成，深度分析可由子 Agent/人工补全）。默认**不覆盖**已有档案；隔久需按最新主营重拉骨架时使用：
+---
 
-```bash
-python coordinator/coordinator.py --refresh-profile 002602
-# 或简写 --refresh-bp；等价于设置 BUSINESS_PROFILE_FORCE_REFRESH=1
+## Phase0 高质量档案流程（推荐标准流程）
+
+由于 Python subprocess 无法继承 MCP daemon 环境，`phase0.py` 内调用 `mcporter` 会失败，Phase0 LLM 联网填充**默认跳过**。
+
+```
+Step 1: python coordinator.py --refresh-profile <code>
+        → 生成骨架档案（0.2s，不浪费 token）
+
+Step 2: 主会话 mcporter call minimax.web_search query="<公司名> 2025年 业绩 营收 净利润"
+        → 主会话 shell 100% 成功
+
+Step 3: 手工将搜索结果写入档案文件
+        → reports/<code>_<name>/business_profile/<code>_<name>.md
+
+Step 4: python coordinator.py <code>
+        → Phase1/2 读取高质量档案，生成完整研报
 ```
 
-详细角色说明、搜索与写作规范见 **`agents/company_researcher/SKILL.md`**。
+详细角色说明见 **`agents/company_researcher/SKILL.md`**。
 
 ---
 
@@ -45,7 +60,8 @@ python coordinator/coordinator.py --refresh-profile 002602
 |------|------|---------|
 | 财务/行情/估值 | Tushare Pro | `income` / `fina_indicator` / `daily_basic` |
 | 情绪/舆情 | 雪球 | `xueqiu_search.js`（Node.js，100帖/次）|
-| 新闻聚合 | Tavily | `/search` API |
+| 新闻聚合 | Tavily | `/search` API（Phase1 新闻/情绪分析用）|
+| Phase0 档案搜索 | MiniMax MCP | `mcporter call minimax.web_search`（主会话调用）|
 | 业绩预告 | Tushare Pro | `forecast`（需≥2000积分）|
 
 ---
@@ -57,27 +73,56 @@ python coordinator/coordinator.py --refresh-profile 002602
 | `FORCE_SERIAL=true` | 1 |
 | 其他 | 2 |
 
-**工作日北京时间 15:00–17:30**：任务在启动时**中止**，返回结果含 **`user_message`**（请当作用户可见回复；多智能体与 MiniMax 单路策略冲突）。调试/自动化可设 `SKIP_MINIMAX_PEAK_GATE=1`。
+**工作日北京时间 15:00–17:30**：任务在启动时**中止**，返回结果含 **`user_message`**（请当作用户可见回复）。调试/自动化可设 `SKIP_MINIMAX_PEAK_GATE=1`。
 
 ---
 
 ## 研报与业务档案落盘路径
 
 **研报（Phase3）：**
-
 ```
 reports/<SH/SZ代码>_<名称>/reports/<SH/SZ代码>_YYYYMMDD_HHMM.md
 ```
+示例：`reports/SZ002602_世纪华通/reports/SZ002602_20260324_1420.md`
 
-示例：`reports/SZ002602_世纪华通/reports/SZ002602_20260321_2315.md`
-
-**公司业务档案（Phase0，与该公司研报同目录层级）：**
-
+**公司业务档案（Phase0）：**
 ```
-reports/<SH/SZ代码>_<名称>/business_profile/<规范化代码>_<公司名>.md
+reports/<SH/SZ代码>_<名称>/business_profile/<代码>_<公司名>.md
 ```
-
 示例：`reports/SZ002602_世纪华通/business_profile/SZ002602_世纪华通.md`
+
+---
+
+## 目录结构（2026-03-24 重构）
+
+```
+multi-agent-research/
+├── agents/
+│   ├── company_researcher/   # Phase0
+│   ├── fundamental_analyst/  # Phase1
+│   ├── technical_analyst/     # Phase1
+│   ├── sentiment_analyst/     # Phase1
+│   ├── news_analyst/          # Phase1
+│   ├── bullish_researcher/    # Phase2
+│   ├── bearish_researcher/    # Phase2
+│   ├── risk_manager/          # Phase2
+│   ├── portfolio_manager/     # Phase2
+│   └── shared/               # 共享工具
+├── coordinator/              # 协调器
+│   ├── coordinator.py         # 主入口（~175行）
+│   ├── phase0.py             # Phase0（~303行）
+│   ├── phase1.py             # Phase1（~161行）
+│   ├── phase2.py             # Phase2（~170行）
+│   ├── file_ops.py
+│   ├── logging_utils.py
+│   ├── quote_fallback.py
+│   └── retry_policy.py
+├── report_generator/
+└── reports/
+    └── [股票代码_名称]/
+        ├── business_profile/  # 公司业务档案
+        └── reports/          # 研报
+```
 
 ---
 
@@ -92,6 +137,9 @@ reports/<SH/SZ代码>_<名称>/business_profile/<规范化代码>_<公司名>.md
 
 ## 常见问题
 
+**Q: Phase0 LLM 填充为什么不生效？**
+A: Python subprocess 无法继承 MCP daemon 环境，`mcporter call minimax.web_search` 会失败。解法：主会话手动联网注入高质量数据（见上方「Phase0 高质量档案流程」）。
+
 **Q: 基本面失败是什么原因？**
 A: Tushare Token 无效、积分不足、或股票代码错误。检查日志中的 `fundamental` 报错信息。
 
@@ -105,4 +153,15 @@ A: 清理缓存：`Get-ChildItem -Path "multi-agent-research" -Recurse -Include 
 A: `reports/index.md` 是研报索引，或直接浏览 `reports/` 目录下各股票文件夹。
 
 **Q: 公司业务档案存在哪？会一直覆盖吗？**
-A: 在 `reports/<代码>_<简称>/business_profile/` 下。默认**不覆盖**已有文件；需重拉骨架时用 `--refresh-profile` 或 `BUSINESS_PROFILE_FORCE_REFRESH=1`。详见 `agents/company_researcher/SKILL.md`。
+A: 在 `reports/<代码>_<简称>/business_profile/` 下。默认**不覆盖**已有文件；需重拉骨架时用 `--refresh-profile`。
+
+---
+
+## 变更记录
+
+| 日期 | 变更 |
+|------|------|
+| 2026-03-20 | 初始版本，支持 Phase0→Phase1→Phase2→Phase3 |
+| 2026-03-20 | 自适应调度 + Tavily 429 冷却 |
+| 2026-03-24 | coordinator 拆分为 phase0/phase1/phase2 三个模块 |
+| 2026-03-24 | Phase0 LLM 填充默认跳过；主会话 MiniMax MCP 搜索注入高质量档案 |

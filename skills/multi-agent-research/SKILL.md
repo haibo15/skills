@@ -7,7 +7,9 @@
 
 **核心思想**：术业有专攻，让专业的人做专业的事，再汇总决策。
 
-**Phase 0（公司业务档案）**：在财务与舆情分析之前，先明确公司**做什么、怎么赚钱、风险与催化**，供后续 Agent 做业务关联判断；档案落盘在该公司输出目录下的 `business_profile/`，详见下文「公司业务档案」。
+**Phase 0（公司业务档案）**：在财务与舆情分析之前，先明确公司**做什么、怎么赚钱、风险与催化**，供后续 Agent 做业务关联判断；档案落盘在该公司输出目录下的 `business_profile/`。
+
+**【重要】Phase0 高质量流程（2026-03-24）**：由于 Python subprocess 无法继承 MCP daemon 环境，Phase0 LLM 联网填充会失败，因此**默认跳过 LLM 填充**，高质量档案由主会话手动联网注入。详见下方「Phase0 高质量档案流程」。
 
 ---
 
@@ -23,8 +25,8 @@
                │
     ┌──────────┴──────────┐
     │      Phase 0        │
-    │  公司研究员          │  ← Tushare 基础数据 + 业务档案 Markdown
-    │  （业务档案落盘）     │     reports/.../business_profile/
+    │  公司研究员          │  ← Tushare 基础数据 + 骨架档案
+    │  （默认跳过 LLM 填充）│     高质量档案由主会话注入
     └──────────┬──────────┘
                │
     ┌──────────┴──────────┐
@@ -43,7 +45,7 @@
                │
     ┌──────────┴──────────┐
     │      Phase 3        │
-    │  研报生成 + 存档     │  ← 模板含「公司业务档案」章节
+    │  研报生成 + 存档     │
     └─────────────────────┘
 ```
 
@@ -53,11 +55,11 @@
 
 | Agent | 职责 |
 |-------|------|
-| `company_researcher` | **Phase0**：公司业务档案（主营构成、盈利模式、风险与催化骨架）；`research_company`；默认复用磁盘档案， `--refresh-profile` 强制重写 |
+| `company_researcher` | **Phase0**：Tushare 基础数据 + 骨架档案（LLM 填充默认跳过；高质量档案由主会话注入）|
 | `fundamental_analyst` | 财务数据、估值（动态PE/TTM-PE/静态PE）、成长性（YoY/QoQ/趋势）、业绩预告 |
 | `technical_analyst` | K线形态、均线、MACD/RSI/KDJ/BOLL、支撑/压力位 |
-| `sentiment_analyst` | Tavily 新闻情感、雪球讨论量（反向指标）|
-| `news_analyst` | 重大事件、政策影响、公告解读 |
+| `sentiment_analyst` | 雪球讨论量（反向指标）；新闻情感由 News Analyst 负责 |
+| `news_analyst` | 重大事件、政策影响、公告解读；Tavily 搜索 |
 | `bullish_researcher` | 催化剂、三档上行情景（scale_factor）、情绪/新闻启发式、多头评分 |
 | `bearish_researcher` | 下行风险、早期预警信号 |
 | `risk_manager` | 半凯利仓位、止损体系 |
@@ -65,13 +67,42 @@
 
 ---
 
+## Phase0 高质量档案流程（推荐标准流程）
+
+由于 Python subprocess 无法继承 MCP daemon 环境，`phase0.py` 内调用 `mcporter call minimax.web_search` 会失败，Phase0 LLM 联网填充**默认跳过**。
+
+**推荐工作流（生成最高质量档案）：**
+
+```bash
+# Step 1：生成骨架（LLM 填充默认跳过，不浪费 API token）
+python coordinator.py --refresh-profile 002602
+
+# Step 2：主会话用 MiniMax MCP 联网搜索（100% 成功）
+mcporter call minimax.web_search query="世纪华通 2025年 业绩 营收 净利润"
+
+# Step 3：把搜索结果手工写入档案文件
+# 路径：reports/<code>_<name>/business_profile/<code>_<name>.md
+
+# Step 4：Phase1/2 读取高质量档案，生成完整研报
+python coordinator.py 002602
+```
+
+**为什么这样做：**
+- 主会话 shell 调用 `mcporter` → 100% 成功（不依赖 subprocess）
+- Phase1/2 分析师读到联网填充的高质量档案 → 研报整体质量大幅提升
+- 不浪费 API token（骨架阶段跳过 LLM 填充）
+
+**档案路径：** `reports/<SZ/SH代码>_<名称>/business_profile/<代码>_<公司名>.md`
+
+---
+
 ## 公司业务档案（Phase0）
 
 | 项目 | 说明 |
 |------|------|
-| **是什么** | 结构化 Markdown：公司主业、怎么赚钱、行业与竞争、业务风险、潜在利好/利空催化等（Python 生成骨架，可人工或子 Agent 补全）。 |
+| **是什么** | 结构化 Markdown：公司主业、怎么赚钱、行业与竞争、业务风险、潜在利好/利空催化等（骨架由 Python 生成，高质量内容由主会话 MiniMax MCP 注入）。 |
 | **存哪** | `reports/<代码>_<简称>/business_profile/<代码>_<公司名>.md`（与该公司 `reports/` 研报子目录**同级**）。 |
-| **复用** | 默认**不覆盖**已有文件；隔久需按最新主营重拉骨架：`python coordinator/coordinator.py --refresh-profile <代码>` 或环境变量 `BUSINESS_PROFILE_FORCE_REFRESH=1`。 |
+| **复用** | 默认**不覆盖**已有文件；`--refresh-profile` 强制重写骨架（不覆盖人工/联网注入的内容）。 |
 | **下游** | 注入新闻、情绪、多空、风控、组合等分析；研报中单列展示，不重复粘贴全文。 |
 
 角色级提示词与写作规范见 **`agents/company_researcher/SKILL.md`**。
@@ -80,7 +111,7 @@
 
 ## MiniMax 高峰窗口（飞书 / 网页 / OpenClaw）
 
-工作日 **北京时间 15:00–17:30** 会中止跑数（`abort_reason=minimax_peak_window`）。返回结果含 **`user_message`**：**请把该字段原样作为对话回复**（无桌面弹窗；命令行 `main()` 也会打印到 stdout）。自动化可设 `SKIP_MINIMAX_PEAK_GATE=1`。
+工作日 **北京时间 15:00–17:30** 会中止跑数（`abort_reason=minimax_peak_window`）。返回结果含 **`user_message`**：**请把该字段原样作为对话回复**。自动化可设 `SKIP_MINIMAX_PEAK_GATE=1`。
 
 ---
 
@@ -110,7 +141,7 @@
 ```
 multi-agent-research/
 ├── agents/
-│   ├── company_researcher/   # Phase0 公司业务档案（SKILL.md）
+│   ├── company_researcher/   # Phase0 公司业务档案
 │   ├── fundamental_analyst/
 │   ├── technical_analyst/
 │   ├── sentiment_analyst/
@@ -119,19 +150,27 @@ multi-agent-research/
 │   ├── bearish_researcher/
 │   ├── risk_manager/
 │   └── portfolio_manager/
-├── coordinator/              # 主协调器
-├── report_generator/         # 研报生成
+├── coordinator/
+│   ├── coordinator.py          # 主入口（175行）
+│   ├── phase0.py              # Phase0 公司研究员 + 联网搜索
+│   ├── phase1.py              # Phase1 基本面+技术+情绪+新闻
+│   ├── phase2.py              # Phase2 多头+空头+风控+组合
+│   ├── file_ops.py
+│   ├── logging_utils.py
+│   ├── quote_fallback.py
+│   └── retry_policy.py
+├── report_generator/
 └── reports/
-    └── [股票代码_名称]/      # 单公司归档
-        ├── business_profile/ # 公司业务档案（Phase0）
-        └── reports/          # 研报 .md（Phase3）
+    └── [股票代码_名称]/
+        ├── business_profile/   # 公司业务档案（Phase0）
+        └── reports/           # 研报 .md（Phase3）
 ```
 
 ---
 
 ## 使用方法
 
-### 通过 sessions_spawn 调用（推荐）
+### 通过 sessions_spawn 调用
 
 ```python
 sessions_spawn(
@@ -149,10 +188,14 @@ sessions_spawn(
 
 ```bash
 cd D:\openclaw_workspace\skills\multi-agent-research
-python coordinator\coordinator.py 600519
-python coordinator\coordinator.py 世纪华通(002602)
-# 强制重写 Phase0 业务档案（覆盖磁盘已有档案）
+
+# 标准流程（Phase0 骨架生成后手动注入高质量数据）
 python coordinator\coordinator.py --refresh-profile 002602
+# → 主会话执行 mcporter 搜索并手工写入档案
+python coordinator\coordinator.py 002602
+
+# 快速流程（Phase0 骨架存在时直接复用，跳过骨架生成）
+python coordinator\coordinator.py 002602
 ```
 
 ---
@@ -165,3 +208,4 @@ python coordinator\coordinator.py --refresh-profile 002602
 4. **风险第一**：永远设定止损位，半凯利仓位管理
 5. **基本面优先**：基本面失败则整单终止，不出研报
 6. **逆向思维**：讨论量是反向指标
+7. **Phase0 高质量**：主会话 MiniMax MCP 联网搜索，主会话 shell 100% 成功
