@@ -114,7 +114,7 @@ Step 4: python coordinator.py <code>
 - 原因：避免连续无脑打 Tavily
 
 ### Phase0 MiniMax MCP 失败
-- Python subprocess 继承不到 MCP daemon，`_search_company_minimax_mcp` 调用通常失败
+- Python subprocess 继承不到 MCP daemon，`mcporter call` 直接调用通常失败
 - 解法：主会话手动注入高质量数据（见上方流程）
 
 ---
