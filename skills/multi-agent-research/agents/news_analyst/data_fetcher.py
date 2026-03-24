@@ -1,7 +1,11 @@
 """
 data_fetcher.py — 新闻数据获取
 ===============================
-职责：Tavily 搜索、雪球公告、雪球资讯的抓取逻辑
+职责：
+  - Xueqiu 公告 / 资讯抓取
+  - 新闻快照持久化
+
+联网搜索委托给 agents.shared.web_searchers（MiniMax MCP 主 + Tavily 备用）。
 """
 
 import os
@@ -13,25 +17,39 @@ import subprocess
 from datetime import datetime, timedelta
 from typing import Optional, List, Dict, Any, Tuple
 
-# UTF-8 stdout（仅在需要时启用）
+# UTF-8 stdout
 if os.environ.get('FORCE_UTF8_STDOUT'):
     sys.stdout = io.TextIOWrapper(sys.stdout.buffer, encoding='utf-8', errors='replace')
 
-TAVILY_API_KEY = os.environ.get("TAVILY_API_KEY", "")
 XQ_A_TOKEN = os.environ.get("XQ_A_TOKEN", "")
+_SNAPSHOT_MAX_ITEMS = 120
 
+# ─── 路径 & shared 模块导入 ────────────────────────────────────────────────
 _AGENT_DIR = os.path.dirname(os.path.abspath(__file__))
 _REPO_ROOT = os.path.abspath(os.path.join(_AGENT_DIR, '..', '..'))
 if _REPO_ROOT not in sys.path:
     sys.path.insert(0, _REPO_ROOT)
 
 from report_generator.time_utils import now_shanghai
+from agents.shared.web_searchers import (
+    search_minimax_mcp,
+    search_tavily,
+    MINIMAX_MCP_FAILURES,
+)
+
+# 重新导出，方便外部调用
+__all__ = [
+    'search_news_minimax_mcp',
+    'search_news_tavily',
+    'fetch_xueqiu_announcements',
+    'fetch_xueqiu_news',
+    '_persist_news_snapshot',
+]
 
 
 # ---------------------------------------------------------------------------
 # 工具函数
 # ---------------------------------------------------------------------------
-
 def _snippet(text: str, n: int = 200) -> str:
     """截断文本到 n 字符，加省略号"""
     if not text:
@@ -54,16 +72,6 @@ def _xq_symbol_for_news(code: str) -> str:
     if code.startswith('6') or code.startswith('9'):
         return 'SH' + code
     return 'SZ' + code
-
-
-def _normalize_dedupe_key(item: dict) -> str:
-    """去重 key：优先 URL，其次标题+内容前200字"""
-    u = (item.get('url') or '').strip()
-    if u:
-        return 'url:' + u
-    t = (item.get('title') or '') + '|' + (item.get('content', '') or '')[:200]
-    t = re.sub(r'\s+', ' ', t).strip().lower()
-    return 't:' + t
 
 
 def _ms_to_yyyymmdd_shanghai(ms: float) -> str:
@@ -113,16 +121,22 @@ def _filter_by_days(items: list, days: int, max_items: int = 50) -> list:
 
 
 # ---------------------------------------------------------------------------
-# Tavily 搜索
+# 联网搜索（委托给 shared）
 # ---------------------------------------------------------------------------
-
-def _exc_is_tavily_429(e: BaseException) -> bool:
-    import urllib.error
-
-    if isinstance(e, urllib.error.HTTPError) and e.code == 429:
-        return True
-    s = str(e).lower()
-    return "429" in s or "rate limit" in s
+def search_news_minimax_mcp(
+    stock_name: str,
+    stock_code: str,
+    max_results_per_query: int = 12,
+    merged_cap: int = 30,
+) -> Tuple[list, bool]:
+    """使用 MiniMax MCP 搜索个股新闻（委托给 shared.web_searchers）"""
+    return search_minimax_mcp(
+        stock_name=stock_name,
+        stock_code=stock_code,
+        extra_queries=[f"{stock_name} 研报 消息", f"{stock_name} 重大事项"],
+        max_results_per_query=max_results_per_query,
+        merged_cap=merged_cap,
+    )
 
 
 def search_news_tavily(
@@ -131,79 +145,26 @@ def search_news_tavily(
     max_results_per_query: int = 12,
     merged_cap: int = 30,
 ) -> Tuple[list, bool]:
-    """
-    多轮 Tavily 查询，合并后按 URL/标题去重，上限 merged_cap。
-
-    返回 ``(items, tavily_429_hit)``：任一轮请求发生 429 时第二项为 True（供协调器冷却）。
-    """
-    if not TAVILY_API_KEY:
-        return ([{"error": "TAVILY_API_KEY 未设置"}], False)
-
-    clean_code = stock_code.replace('.SH', '').replace('.SZ', '').replace('.HK', '')
-    queries = []
-    if stock_name:
-        y = datetime.now().year
-        queries.append(f"{stock_name} 股票 新闻 {y}")
-        queries.append(f"{stock_name} A股 公告 业绩")
-        queries.append(f"{stock_name} 研报 消息")
-    queries.append(f"{clean_code} 股票 新闻")
-    queries.append(f"{stock_name or clean_code} 重大事项")
-
-    import urllib.request
-
-    merged = []
-    tavily_429 = False
-    try:
-        for query in queries:
-            url = "https://api.tavily.com/search"
-            payload = json.dumps({
-                "api_key": TAVILY_API_KEY,
-                "query": query,
-                "max_results": max_results_per_query,
-                "search_depth": "fast",
-            }).encode('utf-8')
-            req = urllib.request.Request(
-                url, data=payload, headers={'Content-Type': 'application/json'}
-            )
-            try:
-                with urllib.request.urlopen(req, timeout=15) as response:
-                    data = json.loads(response.read().decode('utf-8'))
-                    merged.extend(data.get('results', []))
-            except Exception as e:
-                if _exc_is_tavily_429(e):
-                    tavily_429 = True
-    except Exception as e:
-        if _exc_is_tavily_429(e):
-            tavily_429 = True
-        if not merged:
-            return ([{"error": str(e)}], tavily_429)
-
-    seen = set()
-    out = []
-    for item in merged:
-        if not isinstance(item, dict):
-            continue
-        k = _normalize_dedupe_key(item)
-        if k in seen:
-            continue
-        seen.add(k)
-        out.append(item)
-        if len(out) >= merged_cap:
-            break
-    return (out, tavily_429)
+    """使用 Tavily 搜索个股新闻（委托给 shared.web_searchers）"""
+    return search_tavily(
+        stock_name=stock_name,
+        stock_code=stock_code,
+        extra_queries=[f"{stock_name} 研报 消息", f"{stock_name} 重大事项"],
+        max_results_per_query=max_results_per_query,
+        merged_cap=merged_cap,
+    )
 
 
 # ---------------------------------------------------------------------------
 # 雪球公告
 # ---------------------------------------------------------------------------
-
 def _fetch_xueqiu_announcement_items(stock_code: str) -> dict:
     """调用 scripts/xueqiu_announcements.js"""
     if not XQ_A_TOKEN:
         return {"_error": "XQ_A_TOKEN 未设置", "items": [], "mode": None}
 
     sym = _xq_symbol_for_news(stock_code)
-    script_path = os.path.join(os.path.dirname(__file__), 'scripts', 'xueqiu_announcements.js')
+    script_path = os.path.join(_AGENT_DIR, 'scripts', 'xueqiu_announcements.js')
     try:
         proc = subprocess.run(
             ['node', script_path, sym],
@@ -238,16 +199,12 @@ def _fetch_xueqiu_announcement_items(stock_code: str) -> dict:
 
 
 def fetch_xueqiu_announcements(stock_code: str, days: int = 90, max_items: int = 30) -> dict:
-    """
-    抓取雪球公告（带时间过滤）
-    返回：{"items": [...], "mode": ..., "total_hint": ..., "item_count": N, "fetch_error": ...}
-    """
+    """抓取雪球公告（带时间过滤）"""
     print("[INFO] 雪球公告...")
     raw = _fetch_xueqiu_announcement_items(stock_code)
     items = raw.get('items') or []
     filtered = _filter_by_days(items, days, max_items)
 
-    # 转为标准化结构
     records = []
     for it in filtered:
         if not isinstance(it, dict):
@@ -277,14 +234,13 @@ def fetch_xueqiu_announcements(stock_code: str, days: int = 90, max_items: int =
 # ---------------------------------------------------------------------------
 # 雪球资讯
 # ---------------------------------------------------------------------------
-
 def _fetch_xueqiu_news_items(stock_code: str) -> dict:
     """调用 scripts/xueqiu_news.js"""
     if not XQ_A_TOKEN:
         return {"_error": "XQ_A_TOKEN 未设置", "items": [], "mode": None}
 
     sym = _xq_symbol_for_news(stock_code)
-    script_path = os.path.join(os.path.dirname(__file__), 'scripts', 'xueqiu_news.js')
+    script_path = os.path.join(_AGENT_DIR, 'scripts', 'xueqiu_news.js')
     try:
         proc = subprocess.run(
             ['node', script_path, sym],
@@ -319,40 +275,46 @@ def _fetch_xueqiu_news_items(stock_code: str) -> dict:
 
 
 def fetch_xueqiu_news(stock_code: str, days: int = 30, max_items: int = 30) -> dict:
-    """
-    抓取雪球资讯（带时间过滤）
-    返回：{"items": [...], "mode": ..., "total_hint": ..., "item_count": N, "fetch_error": ...}
-    """
+    """抓取雪球资讯（带时间过滤）"""
     print("[INFO] 雪球资讯...")
     raw = _fetch_xueqiu_news_items(stock_code)
     items = raw.get('items') or []
     filtered = _filter_by_days(items, days, max_items)
 
+    records = []
+    for it in filtered:
+        if not isinstance(it, dict):
+            continue
+        text = (it.get('text') or '')[:500]
+        title = (it.get('title') or '')[:200] or text[:100]
+        records.append({
+            'title': title,
+            'text': text,
+            'url': (it.get('url') or '').strip(),
+            'created_at_ms': it.get('created_at_ms'),
+            'time': it.get('time'),
+            'source': 'xueqiu',
+        })
+
     result = {
-        "items": filtered,
+        "items": records,
         "mode": raw.get('mode'),
         "total_hint": raw.get('total_hint'),
-        "item_count": len(filtered),
+        "item_count": len(records),
         "fetch_error": raw.get('_error'),
     }
     if raw.get('_error'):
         print(f"[WARN]   雪球资讯: {raw['_error']}")
     else:
-        print(f"[INFO]   雪球资讯: {len(filtered)} 条（mode={raw.get('mode')}）")
+        print(f"[INFO]   雪球资讯: {len(records)} 条（mode={raw.get('mode')}）")
     return result
 
 
 # ---------------------------------------------------------------------------
-# 快照构建
+# 新闻快照
 # ---------------------------------------------------------------------------
-
-_SNAPSHOT_MAX_ITEMS = 120
-
-
 def _build_news_snapshot_payload(result: dict) -> dict:
-    """
-    轻量快照：每条含 date / channel / title / snippet / url
-    """
+    """轻量快照：每条含 date / channel / title / snippet / url"""
     items: List[Dict[str, Any]] = []
     d = result.get('data') or {}
 
@@ -373,7 +335,7 @@ def _build_news_snapshot_payload(result: dict) -> dict:
         date_str = pd[:10] if isinstance(pd, str) and len(pd) >= 10 else ''
         items.append({
             'date': date_str or None,
-            'channel': 'tavily',
+            'channel': d.get('news_source', 'unknown'),
             'title': (it.get('title') or '')[:500],
             'snippet': _snippet(it.get('content') or ''),
             'url': (it.get('url') or '').strip(),

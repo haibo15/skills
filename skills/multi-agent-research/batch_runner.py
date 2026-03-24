@@ -1,0 +1,524 @@
+"""
+batch_runner.py — A股全量批量分析调度器
+=========================================
+支持时间窗口控制、断点续跑、进度持久化。
+
+用法:
+    # 标准跑（全量，窗口 22:00-09:00）
+    python batch_runner.py --all
+
+    # 自定义窗口
+    python batch_runner.py --all --window-start 22:00 --window-end 09:00
+
+    # 只跑指定数量（测试用）
+    python batch_runner.py --all --limit 10
+
+    # 重试失败股票（不清除已有成功结果）
+    python batch_runner.py --retry-failed
+
+    # 清除所有状态，重新开始
+    python batch_runner.py --all --reset
+
+    # 查看当前进度
+    python batch_runner.py --status
+
+窗口逻辑:
+    - 启动时：窗口未到则 sleep 等窗口开始
+    - 每跑完一只：检查是否已过窗口结束时间
+        - 未过窗口 → 继续下一只
+        - 已过窗口 → 停止，不开新任务
+"""
+
+import os
+import sys
+import json
+import time
+import asyncio
+import signal
+import argparse
+from datetime import datetime, timedelta
+from pathlib import Path
+from typing import Optional
+
+# ─── 路径设置 ───────────────────────────────────────────────────────────────
+_BATCH_DIR = os.path.dirname(os.path.abspath(__file__))
+_COORD_DIR = os.path.join(_BATCH_DIR, "coordinator")
+_BASE_DIR = os.path.dirname(_BATCH_DIR)
+sys.path.insert(0, _BATCH_DIR)
+sys.path.insert(0, _COORD_DIR)
+
+# ─── 常量 ───────────────────────────────────────────────────────────────────
+MANIFEST_PATH = os.path.join(_BATCH_DIR, "reports", "batch_manifest.json")
+STOCK_LIST_CACHE = os.path.join(_BATCH_DIR, "reports", "stock_list_cache.json")
+MAX_CONSECUTIVE_ERRORS = 5  # 连续5只失败则暂停询问
+DEFAULT_WINDOW_START = "22:00"
+DEFAULT_WINDOW_END = "09:00"
+
+# ─── 全局状态 ────────────────────────────────────────────────────────────────
+_g_stop_requested = False
+_g_manifest = {}
+
+
+# ─── 时间窗口工具 ────────────────────────────────────────────────────────────
+def parse_window(start: str, end: str) -> tuple:
+    """解析窗口时间，返回 (start_hour, start_min, end_hour, end_min)"""
+    sh, sm = map(int, start.split(":"))
+    eh, em = map(int, end.split(":"))
+    return sh, sm, eh, em
+
+
+def is_in_window(now: datetime, start: str, end: str) -> bool:
+    """判断当前时间是否在窗口内"""
+    sh, sm, eh, em = parse_window(start, end)
+    now_mins = now.hour * 60 + now.minute
+    start_mins = sh * 60 + sm
+    end_mins = eh * 60 + em
+
+    if start_mins <= end_mins:
+        # 同日内：22:00-23:00
+        return start_mins <= now_mins < end_mins
+    else:
+        # 跨午夜：22:00-09:00
+        return now_mins >= start_mins or now_mins < end_mins
+
+
+def time_to_stop(now: datetime, window_end: str) -> bool:
+    """判断是否已过窗口结束时间（不检查是否在窗口内）"""
+    _, _, eh, em = parse_window(window_end, window_end)
+    end_mins = eh * 60 + em
+    now_mins = now.hour * 60 + now.minute
+
+    # 如果窗口跨午夜，当前时间又不跨午夜，则"已过"
+    sh, sm, _, _ = parse_window(window_end, window_end)  # reuse trick
+    # 更简单：只比较小时分钟
+    return now_mins >= end_mins
+
+
+def wait_until_window_start(window_start: str):
+    """sleep 到窗口开始时间"""
+    now = datetime.now()
+    sh, sm, _, _ = parse_window(window_start, window_start)
+    target = now.replace(hour=sh, minute=sm, second=0, microsecond=0)
+
+    if target <= now:
+        target += timedelta(days=1)
+
+    wait_secs = (target - now).total_seconds()
+    print(f"[BATCH] 窗口 {window_start} 才开始，当前时间 {now.strftime('%H:%M')}，等待 {wait_secs/3600:.1f}h ...")
+    time.sleep(wait_secs)
+
+
+def sleep_until_window_end(window_end: str):
+    """sleep 到窗口结束时间"""
+    now = datetime.now()
+    _, _, eh, em = parse_window(window_end, window_end)
+    target = now.replace(hour=eh, minute=em, second=0, microsecond=0)
+
+    if target <= now:
+        target += timedelta(days=1)
+
+    wait_secs = (target - now).total_seconds()
+    print(f"[BATCH] 窗口到 {window_end} 结束，sleep {wait_secs/3600:.1f}h ...")
+    time.sleep(wait_secs)
+
+
+# ─── Tushare 股票列表 ────────────────────────────────────────────────────────
+def get_tushare_list():
+    """从 Tushare 获取全量 A 股股票列表（过滤退市）"""
+    import tushare as ts
+
+    token = os.environ.get("TUSHARE_TOKEN", "")
+    if not token:
+        raise RuntimeError("TUSHARE_TOKEN 未设置")
+    ts.set_token(token)
+    pro = ts.pro_api()
+
+    print("[BATCH] 从 Tushare 获取全量股票列表 ...")
+    df = pro.stock_basic(
+        exchange='',
+        list_status='L',  # L=上市
+        fields='ts_code,symbol,name,area,industry,list_date,market'
+    )
+
+    # 过滤：只要 A 股（沪市 .SH / 深市 .SZ / 北交所 .BJ）
+    df = df[df['ts_code'].str.match(r'^[0369]\d{5}\.(SH|SZ|BJ)$')]
+
+    stocks = []
+    for _, row in df.iterrows():
+        code = row['symbol']
+        name = row['name']
+        ts_code = row['ts_code']
+        market = row.get('market', 'Unknown')
+        exchange = 'SH' if '.SH' in ts_code else ('SZ' if '.SZ' in ts_code else 'BJ')
+
+        # 过滤名字中带"退"或"*ST"的（风险警示股）；保留普通"ST"
+        if '退' in name or '*ST' in name:
+            continue
+
+        stocks.append({
+            'code': code,
+            'name': name,
+            'ts_code': ts_code,
+            'market': market,
+            'exchange': exchange,
+        })
+
+    print(f"[BATCH]  获取到 {len(stocks)} 只上市 A 股（已过滤退市）")
+    return stocks
+
+
+def load_cached_stock_list():
+    """优先从缓存加载股票列表"""
+    if os.path.exists(STOCK_LIST_CACHE):
+        mtime = os.path.getmtime(STOCK_LIST_CACHE)
+        age_hours = (time.time() - mtime) / 3600
+        if age_hours < 24:
+            with open(STOCK_LIST_CACHE, encoding='utf-8') as f:
+                return json.load(f)
+    return None
+
+
+def save_stock_list_cache(stocks):
+    os.makedirs(os.path.dirname(STOCK_LIST_CACHE), exist_ok=True)
+    with open(STOCK_LIST_CACHE, 'w', encoding='utf-8') as f:
+        json.dump(stocks, f, ensure_ascii=False, indent=2)
+
+
+def get_stock_list():
+    """获取股票列表（缓存优先，24h内不重复拉取）"""
+    cached = load_cached_stock_list()
+    if cached:
+        print(f"[BATCH]  使用缓存股票列表 {len(cached)} 只（<24h）")
+        return cached
+    stocks = get_tushare_list()
+    save_stock_list_cache(stocks)
+    return stocks
+
+
+# ─── Manifest 管理 ──────────────────────────────────────────────────────────
+def load_manifest() -> dict:
+    """加载进度清单，不存在则返回空结构"""
+    if os.path.exists(MANIFEST_PATH):
+        try:
+            with open(MANIFEST_PATH, encoding='utf-8') as f:
+                return json.load(f)
+        except (json.JSONDecodeError, IOError):
+            pass
+    return new_empty_manifest()
+
+
+def new_empty_manifest() -> dict:
+    return {
+        'version': 1,
+        'total': 0,
+        'completed': 0,
+        'failed': 0,
+        'pending': 0,
+        'last_updated': '',
+        'last_completed_code': '',
+        'stocks': {},  # {code: {status, name, market, attempts, last_attempt, error, report_path}}
+    }
+
+
+def save_manifest(manifest: dict):
+    """持久化清单"""
+    manifest['last_updated'] = datetime.now().strftime('%Y-%m-%d %H:%M:%S')
+    os.makedirs(os.path.dirname(MANIFEST_PATH), exist_ok=True)
+    with open(MANIFEST_PATH, 'w', encoding='utf-8') as f:
+        json.dump(manifest, f, ensure_ascii=False, indent=2)
+
+
+def print_manifest_summary(manifest: dict):
+    """打印进度摘要"""
+    total = manifest.get('total', 0)
+    done = manifest.get('completed', 0)
+    fail = manifest.get('failed', 0)
+    pend = manifest.get('pending', 0)
+    last = manifest.get('last_completed_code', '-')
+    updated = manifest.get('last_updated', '-')
+    print(f"\n{'='*50}")
+    print(f"  批量分析进度  ({updated})")
+    print(f"{'='*50}")
+    print(f"  总数:   {total}")
+    print(f"  已完成: {done} ({done/total*100:.1f}%)" if total else "  已完成: 0")
+    print(f"  失败:   {fail}")
+    print(f"  待跑:   {pend}")
+    print(f"  最新完成: {last}")
+    print(f"{'='*50}\n")
+
+
+# ─── 核心分析函数 ───────────────────────────────────────────────────────────
+def run_single_stock(code: str, name: str, force_refresh: bool = False) -> dict:
+    """
+    运行单只股票分析（调用 coordinator analyze_stock）。
+    返回 {"success": bool, "error": str, "report_path": str}
+    """
+    try:
+        # 动态导入，避免顶层报错导致整个 batch_runner 无法启动
+        from coordinator import analyze_stock
+
+        # 判断是否需要生成/刷新档案
+        # Phase0 骨架：每只股票只生成一次骨架（force_refresh 控制）
+        # 高质量数据注入：由主会话手动注入，这里只管跑 Phase1/2
+        result = asyncio.run(analyze_stock(
+            stock_input=f"{name}({code})",
+            refresh_business_profile=force_refresh,
+        ))
+
+        # analyze_stock 可能返回 error 结构
+        if result.get('aborted'):
+            return {
+                'success': False,
+                'error': f"aborted: {result.get('user_message', 'unknown')}",
+                'report_path': '',
+            }
+
+        report_path = result.get('report_path', '')
+        return {'success': True, 'error': '', 'report_path': report_path}
+
+    except Exception as e:
+        return {'success': False, 'error': str(e), 'report_path': ''}
+
+
+# ─── 主循环 ─────────────────────────────────────────────────────────────────
+def run_batch(
+    stocks: list,
+    manifest: dict,
+    window_start: str,
+    window_end: str,
+    limit: Optional[int] = None,
+    force_refresh_bp: bool = False,
+):
+    """
+    主批处理循环。
+
+    策略：
+    - 优先跑未完成的（pending）
+    - 失败股票最多重试3次
+    - 连续5只失败则暂停
+    - 窗口结束后不开新任务
+    """
+    # 把 manifest.stocks 转成 dict 方便查
+    m_stocks = manifest.get('stocks', {})
+
+    # 构建待跑列表：pending 优先，其次 failed（最多重试3次）
+    pending = []
+    retry = []
+
+    for s in stocks:
+        code = s['code']
+        info = m_stocks.get(code, {})
+        status = info.get('status', 'pending')
+        attempts = info.get('attempts', 0)
+
+        if status == 'completed':
+            continue
+        elif status == 'failed' and attempts < 3:
+            retry.append(s)
+        elif status == 'pending':
+            pending.append(s)
+        else:
+            continue
+
+    # pending 在前，retry 在后（pending 更重要）
+    todo = pending + retry
+    if limit:
+        todo = todo[:limit]
+
+    if not todo:
+        print("[BATCH] 没有需要分析的股票（全部已完成或重试次数超限）")
+        return
+
+    total = len(todo)
+    print(f"[BATCH] 本轮待跑: {total} 只（pending={len(pending)}，retry={len(retry)}）")
+
+    consecutive_errors = 0
+    stopped_early = False
+
+    for i, stock in enumerate(todo):
+        if _g_stop_requested:
+            print(f"\n[BATCH] 收到中断信号，正在停止...")
+            stopped_early = True
+            break
+
+        # 检查窗口
+        now = datetime.now()
+        if time_to_stop(now, window_end):
+            print(f"\n[BATCH] 窗口结束时间已到（{window_end}），停止开启新任务")
+            stopped_early = True
+            break
+
+        code = stock['code']
+        name = stock['name']
+        market = stock.get('market', '')
+
+        print(f"\n[BATCH] [{i+1}/{total}] {name}({code}) {market} ...", end='', flush=True)
+
+        # 更新 manifest 状态为 running
+        if code not in m_stocks:
+            m_stocks[code] = {'status': 'running', 'name': name, 'market': market,
+                               'attempts': 0, 'last_attempt': '', 'error': '', 'report_path': ''}
+        else:
+            m_stocks[code]['status'] = 'running'
+        manifest['stocks'] = m_stocks
+        save_manifest(manifest)
+
+        # 跑这只股票
+        # 骨架刷新策略：pending 状态需要骨架（force_refresh=True），retry 状态保持现有骨架
+        is_pending = code not in m_stocks or m_stocks[code].get('status') == 'pending'
+        result = run_single_stock(code, name, force_refresh=is_pending and force_refresh_bp)
+
+        # 更新 manifest
+        m = m_stocks[code]
+        m['attempts'] = m.get('attempts', 0) + 1
+        m['last_attempt'] = datetime.now().strftime('%Y-%m-%d %H:%M:%S')
+
+        if result['success']:
+            m['status'] = 'completed'
+            m['error'] = ''
+            m['report_path'] = result['report_path']
+            manifest['completed'] = manifest.get('completed', 0) + 1
+            manifest['pending'] = max(0, manifest.get('pending', 0) - 1)
+            manifest['last_completed_code'] = f"{name}({code})"
+            print(f" ✅ {result['report_path']}")
+            consecutive_errors = 0
+        else:
+            m['status'] = 'failed'
+            m['error'] = result['error'][:200]
+            manifest['failed'] = manifest.get('failed', 0) + 1
+            manifest['pending'] = max(0, manifest.get('pending', 0) - 1)
+            print(f" ❌ {result['error'][:80]}")
+            consecutive_errors += 1
+
+        manifest['stocks'] = m_stocks
+        manifest['pending'] = len([s for s in stocks if m_stocks.get(s['code'], {}).get('status') == 'pending'])
+        save_manifest(manifest)
+
+        # 连续错误检查
+        if consecutive_errors >= MAX_CONSECUTIVE_ERRORS:
+            print(f"\n[BATCH] 连续{consecutive_errors}只失败，暂停。修复后重试。")
+            break
+
+    # 最终统计
+    manifest['stocks'] = m_stocks
+    manifest['last_updated'] = datetime.now().strftime('%Y-%m-%d %H:%M:%S')
+    save_manifest(manifest)
+    print_manifest_summary(manifest)
+
+    if stopped_early:
+        print("[BATCH] 窗口时间到，批次结束。下次启动将从断点继续。")
+
+
+# ─── 命令行入口 ─────────────────────────────────────────────────────────────
+def parse_args():
+    parser = argparse.ArgumentParser(description='A股全量批量分析调度器')
+    group = parser.add_mutually_exclusive_group()
+    group.add_argument('--all', action='store_true', help='跑全量')
+    group.add_argument('--status', action='store_true', help='查看当前进度')
+    group.add_argument('--retry-failed', action='store_true', help='重试失败的股票')
+
+    parser.add_argument('--limit', type=int, default=None, help='最多跑 N 只（测试用）')
+    parser.add_argument('--reset', action='store_true', help='清除所有状态，重新开始')
+    parser.add_argument('--window-start', default=DEFAULT_WINDOW_START,
+                         help=f'窗口开始时间（默认 {DEFAULT_WINDOW_START}）')
+    parser.add_argument('--window-end', default=DEFAULT_WINDOW_END,
+                         help=f'窗口结束时间（默认 {DEFAULT_WINDOW_END}）')
+    parser.add_argument('--no-sleep', action='store_true', help='不等待窗口，立即开始')
+    parser.add_argument('--force-refresh-bp', action='store_true',
+                        help='强制刷新 Phase0 骨架档案（覆盖磁盘已有档案）')
+
+    return parser.parse_args()
+
+
+def main():
+    global _g_manifest, _g_stop_requested
+
+    args = parse_args()
+
+    # 中断信号处理
+    def on_interrupt(signum, frame):
+        global _g_stop_requested
+        _g_stop_requested = True
+        print("\n[BATCH] 收到 Ctrl+C，下一只完成后停止...")
+
+    signal.signal(signal.SIGINT, on_interrupt)
+    signal.signal(signal.SIGTERM, on_interrupt)
+
+    # 加载 manifest
+    manifest = load_manifest()
+
+    if args.status:
+        print_manifest_summary(manifest)
+        return
+
+    if args.reset:
+        manifest = new_empty_manifest()
+        save_manifest(manifest)
+        print("[BATCH] 进度已清除，重新开始")
+
+    # 获取股票列表
+    stocks = get_stock_list()
+
+    # 初始化/更新 manifest 中的 pending 数量
+    existing_codes = set(manifest.get('stocks', {}).keys())
+    current_codes = {s['code'] for s in stocks}
+
+    # 新增的股票（之前没在列表里）→ 标记为 pending
+    for s in stocks:
+        if s['code'] not in existing_codes:
+            manifest['stocks'][s['code']] = {
+                'status': 'pending',
+                'name': s['name'],
+                'market': s.get('market', ''),
+                'attempts': 0,
+                'last_attempt': '',
+                'error': '',
+                'report_path': '',
+            }
+
+    manifest['total'] = len(stocks)
+    manifest['pending'] = sum(
+        1 for info in manifest['stocks'].values() if info.get('status') == 'pending'
+    )
+    manifest['completed'] = sum(
+        1 for info in manifest['stocks'].values() if info.get('status') == 'completed'
+    )
+    manifest['failed'] = sum(
+        1 for info in manifest['stocks'].values() if info.get('status') == 'failed'
+    )
+    save_manifest(manifest)
+
+    print_manifest_summary(manifest)
+
+    # 窗口判断
+    if not args.no_sleep:
+        now = datetime.now()
+        if not is_in_window(now, args.window_start, args.window_end):
+            wait_until_window_start(args.window_start)
+        else:
+            print(f"[BATCH] 当前在窗口内（{args.window_start}-{args.window_end}），立即开始")
+    else:
+        print(f"[BATCH] --no-sleep，跳过窗口等待")
+
+    # 执行
+    if args.all or args.retry_failed:
+        run_batch(
+            stocks=stocks,
+            manifest=manifest,
+            window_start=args.window_start,
+            window_end=args.window_end,
+            limit=args.limit,
+            force_refresh_bp=args.force_refresh_bp,
+        )
+    else:
+        # 默认显示状态
+        print_manifest_summary(manifest)
+        print("用法示例：")
+        print("  python batch_runner.py --all                    # 跑全量")
+        print("  python batch_runner.py --all --limit 10        # 跑前10只")
+        print("  python batch_runner.py --status                # 看进度")
+        print("  python batch_runner.py --retry-failed          # 重试失败股票")
+
+
+if __name__ == '__main__':
+    main()

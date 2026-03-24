@@ -37,6 +37,7 @@ if _REPO_ROOT not in sys.path:
 from report_generator.time_utils import now_shanghai
 
 from .data_fetcher import (
+    search_news_minimax_mcp,
     search_news_tavily,
     fetch_xueqiu_announcements,
     fetch_xueqiu_news,
@@ -115,12 +116,27 @@ def get_news_data(
     result["data"]["announcements"] = announcements
     result["data"]["announcement_count"] = len(announcements)
 
-    # 2. Tavily 多查询合并去重
-    print("[INFO] Tavily 多轮搜索并去重...")
-    news, tavily_429_hit = search_news_tavily(stock_name or stock_code, stock_code)
+    # 2. MiniMax MCP 搜索（主），Tavily 备用
+    print("[INFO] MiniMax MCP 搜索...")
+    news, minimax_failed = search_news_minimax_mcp(stock_name or stock_code, stock_code)
+
+    if not news and not minimax_failed:
+        # MiniMax MCP 返回空（失败），降级到 Tavily
+        print("[INFO] MiniMax MCP 无数据，降级到 Tavily...")
+        news, tavily_429_hit = search_news_tavily(stock_name or stock_code, stock_code)
+        if tavily_429_hit:
+            result["_tavily_429"] = True
+        result["data"]["news_source"] = "tavily_fallback"
+    elif news:
+        result["data"]["news_source"] = "minimax_mcp"
+        # MiniMax MCP 成功，清除失败计数
+        import data_fetcher
+        data_fetcher.MINIMAX_MCP_FAILURES = 0
+    else:
+        # MiniMax MCP 失败且无 Tavily Key
+        result["data"]["news_source"] = "none"
+
     result["data"]["news"] = news
-    if tavily_429_hit:
-        result["_tavily_429"] = True
     news_valid = [n for n in news if isinstance(n, dict) and 'error' not in n]
     result["data"]["news_count"] = len(news_valid)
 

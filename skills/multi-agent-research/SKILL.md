@@ -59,7 +59,7 @@
 | `fundamental_analyst` | 财务数据、估值（动态PE/TTM-PE/静态PE）、成长性（YoY/QoQ/趋势）、业绩预告 |
 | `technical_analyst` | K线形态、均线、MACD/RSI/KDJ/BOLL、支撑/压力位 |
 | `sentiment_analyst` | 雪球讨论量（反向指标）；新闻情感由 News Analyst 负责 |
-| `news_analyst` | 重大事件、政策影响、公告解读；Tavily 搜索 |
+| `news_analyst` | 重大事件、政策影响、公告解读；**MiniMax MCP** 搜索（主），Tavily 备用 |
 | `bullish_researcher` | 催化剂、三档上行情景（scale_factor）、情绪/新闻启发式、多头评分 |
 | `bearish_researcher` | 下行风险、早期预警信号 |
 | `risk_manager` | 半凯利仓位、止损体系 |

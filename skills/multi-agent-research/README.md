@@ -60,7 +60,7 @@ Step 4: python coordinator.py <code>
 |------|------|---------|
 | 财务/行情/估值 | Tushare Pro | `income` / `fina_indicator` / `daily_basic` |
 | 情绪/舆情 | 雪球 | `xueqiu_search.js`（Node.js，100帖/次）|
-| 新闻聚合 | Tavily | `/search` API（Phase1 新闻/情绪分析用）|
+| 新闻聚合 | MiniMax MCP | Phase0 档案搜索 + Phase1 新闻/情绪分析（主）；Tavily 备用 |
 | Phase0 档案搜索 | MiniMax MCP | `mcporter call minimax.web_search`（主会话调用）|
 | 业绩预告 | Tushare Pro | `forecast`（需≥2000积分）|
 
@@ -144,7 +144,7 @@ A: Python subprocess 无法继承 MCP daemon 环境，`mcporter call minimax.web
 A: Tushare Token 无效、积分不足、或股票代码错误。检查日志中的 `fundamental` 报错信息。
 
 **Q: 情绪/新闻数据为空？**
-A: 检查 `XQ_A_TOKEN` 是否有效；Tavily 429 则自动冷却后重试。
+A: 检查 `XQ_A_TOKEN` 是否有效；MiniMax MCP 失败后降级到 Tavily；Tavily 429 则自动冷却后重试。
 
 **Q: 改完代码不生效？**
 A: 清理缓存：`Get-ChildItem -Path "multi-agent-research" -Recurse -Include "__pycache__" | Remove-Item -Recurse -Force`
