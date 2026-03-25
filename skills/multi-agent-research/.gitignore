@@ -1,3 +1,6 @@
+# reports/ 根目录下的单文件可提交；子目录（如按股票生成的目录）不上传
+reports/*/
+
 # 临时 CSV/杂项数据目录（正式数据为 reports/<代码>_<名称>/financials|metrics 下 JSON）
 data/
 

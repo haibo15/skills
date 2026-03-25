@@ -93,7 +93,9 @@ def is_in_window(now: datetime, start: str, end: str) -> bool:
 def time_to_stop(now: datetime, window_start: str, window_end: str) -> bool:
     """
     判断是否已过窗口结束时间。
-    跨午夜窗口（如22:00-09:00）：永远认为还没到结束时间（正在窗口内）
+    跨午夜窗口（如22:00-09:00）：
+        - 如果已过午夜（hour < start_hour）且到了结束时间（hour >= end_hour）→ 已过窗口
+        - 否则视为仍在窗口内
     同日窗口（如09:00-15:00）：直接比较小时分钟
     """
     sh, sm, eh, em = parse_window(window_start, window_end)
@@ -105,8 +107,12 @@ def time_to_stop(now: datetime, window_start: str, window_end: str) -> bool:
         # 同日内窗口：直接比较
         return now_mins >= end_mins
     else:
-        # 跨午夜窗口（如22:00-09:00）：当前时间还没到结束时间，视为窗口内
-        return False
+        # 跨午夜窗口（22:00-09:00）：
+        # now.hour < sh (e.g., 03:00 < 22): 午夜后到start前，上半夜还是昨晚的窗口，下半夜(start前)是第二天窗口开始前
+        # now.hour >= eh (e.g., 09:00): 已过end，窗口结束
+        if now.hour >= eh:
+            return True  # 已过窗口结束时间
+        return False  # 仍在窗口内（00:00~09:00 或 22:00~23:59）
 
 
 def wait_until_window_start(window_start: str, window_end: str = "09:00"):

@@ -8,7 +8,7 @@
 - file_ops.py: 文件操作
 - quote_fallback.py: 行情兜底
 - retry_policy.py: 重试策略
-- phase0.py: Phase 0 — 公司研究员
+- phase0.py: Phase 0 — 公司研究员（含 MiniMax 联网搜索填充）
 - phase1.py: Phase 1 — 基本面 + 技术 + 情绪 + 新闻
 - phase2.py: Phase 2 — 多头 + 空头 + 风控 + 组合
 - coordinator.py: 主流程（analyze_stock + main）
@@ -16,7 +16,9 @@
 使用方法：
     python coordinator.py 002602
     python coordinator.py 世纪华通(002602)
-    python coordinator.py --refresh-profile 002602   # 强制重写 Phase0 业务档案
+    python coordinator.py --refresh-profile 002602   # 强制重写 Phase0 业务档案（联网填充）
+
+【2026-03-25 更新】Phase0 LLM 联网填充已恢复，每次运行自动联网搜索并生成完整档案。
 """
 
 import os
@@ -134,6 +136,7 @@ async def analyze_stock(
             "stock_code": stock_code,
             "stock_name": stock_name,
             "phase0": phase0,
+            "profile_complete": phase0.get("profile_complete", False),
             "phase1": phase1,
             "bull": {},
             "bear": {},
@@ -163,6 +166,7 @@ async def analyze_stock(
         "stock_code": stock_code,
         "stock_name": stock_name,
         "phase0": phase0,
+        "profile_complete": phase0.get("profile_complete", False),
         "phase1": phase1,
         "bull": bull,
         "bear": bear,
@@ -213,15 +217,13 @@ if __name__ == "__main__":
 ║  Usage: python coordinator.py [options] <stock>          ║
 ║                                                          ║
 ║  Options:                                                ║
-║    --refresh-profile, --refresh-bp  强制重写 Phase0 业务  ║
-║    档案（覆盖磁盘）；否则默认复用已有档案。                ║
+║    --refresh-profile, --refresh-bp  强制重写 Phase0     ║
+║    业务档案（联网搜索填充；覆盖磁盘已有档案）              ║
 ║    亦可设环境变量 BUSINESS_PROFILE_FORCE_REFRESH=1       ║
 ║                                                          ║
-║  Phase0 档案高质量流程（2026-03-24 推荐）：             ║
-║    Step1: python coordinator.py --refresh-profile 002602 ║
-║    Step2: 主会话 mcporter call minimax.web_search ...    ║
-║    Step3: 手工写入档案                                    ║
-║    Step4: python coordinator.py 002602                   ║
+║  Phase0 档案流程（2026-03-25 已恢复联网填充）：         ║
+║    Phase0 自动联网搜索（3次 MiniMax MCP）→ 生成完整档案  ║
+║    Phase1/2 读取高质量档案 → 生成完整研报                ║
 ║                                                          ║
 ║  Examples:                                               ║
 ║    python coordinator.py 002602                          ║

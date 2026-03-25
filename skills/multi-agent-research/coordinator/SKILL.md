@@ -13,9 +13,10 @@
     ↓
 工作日北京时间 15:00–17:30？→ 是则中止并返回 `user_message`（`SKIP_MINIMAX_PEAK_GATE=1` 可跳过）
     ↓
-Phase0（公司研究员 — 生成骨架档案）
+Phase0（公司研究员 — 生成完整档案）
     ├── Tushare 拉取公司基础数据（基本信息 + 主营构成）
-    └── 生成骨架 Markdown（默认跳过 LLM 填充；高质量流程见下方）
+    ├── 生成骨架 Markdown
+    └── MiniMax MCP 联网搜索 → 3次搜索填充业务分析、财务、催化
     ↓
 Phase1（基本面优先，失败则整单终止）
     ├── 基本面（串行，带重试）
@@ -34,29 +35,22 @@ Phase3
 
 ---
 
-## Phase0 高质量档案流程（推荐）
+## Phase0 档案流程
 
-由于 Python subprocess 无法继承 MCP daemon 环境，Phase0 LLM 联网填充会失败。
-**推荐工作流**（生成最高质量档案）：
+**【2026-03-25 更新】Phase0 LLM 联网填充已恢复**，每次运行自动联网搜索并生成完整档案，无需手工干预：
 
 ```bash
-# Step 1：生成骨架（LLM 填充默认跳过）
-python coordinator.py --refresh-profile 002602
-
-# Step 2：主会话用 MiniMax MCP 联网搜索
-mcporter call minimax.web_search query="世纪华通 2025年 业绩 营收 净利润"
-
-# Step 3：把搜索结果手工写入档案文件
-# 路径：reports/<代码>_<公司名>/business_profile/<代码>_<公司名>.md
-
-# Step 4：Phase1/2 读取高质量档案，生成完整研报
+# 标准流程（Phase0 自动联网生成完整档案）
 python coordinator.py 002602
+
+# 强制重写 Phase0 档案（覆盖磁盘已有档案）
+python coordinator.py --refresh-profile 002602
 ```
 
-**说明：**
-- `SKIP_PHASE0_LLM_FILL` 默认为 `"1"`（跳过 LLM 填充）
-- 主会话 shell 调用 `mcporter call minimax.web_search` 100% 成功（不依赖 subprocess）
-- Phase1/2 分析师读取高质量档案，研报整体质量大幅提升
+**联网搜索内容：**
+- ① 公司业务构成 2025/2026
+- ② 2025年业绩 营收 净利润
+- ③ 重大事项 利好 利空
 
 ---
 

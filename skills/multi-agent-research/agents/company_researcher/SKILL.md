@@ -24,18 +24,17 @@
 ```
 research_company()            ← Python: 拉 Tushare 数据，生成骨架
         ↓
-骨架档案写回磁盘              ← 默认跳过 LLM 填充
+MiniMax MCP 联网搜索           ← phase0.py 内直接调用 mcporter，3次搜索
+  ① 公司业务构成 2025 2026
+  ② 2025年业绩 营收 净利润
+  ③ 重大事项 利好 利空
         ↓
-主会话 MiniMax MCP 联网搜索   ← 主会话 shell mcporter，100% 成功
-        ↓
-手工注入高质量数据到档案文件
+搜索结果注入骨架 → 完整档案
         ↓
 Phase1/2 读取高质量档案
 ```
 
-**【重要】LLM 填充默认跳过**：`SKIP_PHASE0_LLM_FILL` 默认为 `"1"`。高质量档案由主会话执行 `mcporter call minimax.web_search` 手动注入。
-
-原因：Python subprocess 无法继承 MCP daemon 环境，`mcporter` 调用会失败，因此 Phase0 LLM 填充改为**默认跳过**，主会话手动联网注入。
+**【2026-03-25 更新】Phase0 LLM 联网填充已恢复**，批量和手动模式均自动生成完整档案，无需手工注入。
 
 ---
 
