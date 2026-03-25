@@ -104,10 +104,14 @@ async def analyze_stock(
     stock_input: str,
     save: bool = True,
     refresh_business_profile: Optional[bool] = None,
+    skip_bp_search: bool = True,
 ) -> Dict:
     """
     完整分析流程：Phase 0 → Phase 1 → Phase 2 → Phase 3；
     基本面失败则跳过后续阶段。
+
+    skip_bp_search=True  (默认): 跳过联网搜索，只用 LLM 训练知识
+    skip_bp_search=False (用户要求): 联网搜索获取最新实时数据
     """
     stock_code, stock_name = parse_stock_input(stock_input)
 
@@ -121,7 +125,7 @@ async def analyze_stock(
     # ---- Phase 0：公司研究员 ----
     _logger.info(f"[Phase0] 开始 - 公司业务研究 → {stock_name}")
     t_phase0 = datetime.now()
-    phase0 = await run_phase0(stock_code, stock_name, force_refresh=refresh_business_profile)
+    phase0 = await run_phase0(stock_code, stock_name, force_refresh=refresh_business_profile, skip_search=skip_bp_search)
     _logger.info(f"[Phase0] 完成，耗时 {(datetime.now()-t_phase0).total_seconds():.1f}s")
 
     # ---- Phase 1 ----
@@ -177,11 +181,23 @@ async def analyze_stock(
     }
 
 
-def main(stock_input: str, refresh_business_profile: Optional[bool] = None):
-    """同步入口。refresh_business_profile 为 True 时等价于 ``--refresh-profile``。"""
+def main(
+    stock_input: str,
+    refresh_business_profile: Optional[bool] = None,
+    skip_bp_search: bool = True,
+):
+    """同步入口。
+
+    skip_bp_search=True (默认): 只用 LLM 训练知识写档案
+    skip_bp_search=False: 联网搜索后再写档案
+    """
     try:
         result = asyncio.run(
-            analyze_stock(stock_input, refresh_business_profile=refresh_business_profile)
+            analyze_stock(
+                stock_input,
+                refresh_business_profile=refresh_business_profile,
+                skip_bp_search=skip_bp_search,
+            )
         )
         if result and result.get("aborted"):
             _logger.error(
@@ -202,10 +218,13 @@ if __name__ == "__main__":
 
     argv = _sys.argv[1:]
     refresh_bp: Optional[bool] = None
+    with_search: bool = False
     filtered: list = []
     for a in argv:
         if a in ("--refresh-profile", "--refresh-bp"):
             refresh_bp = True
+        elif a == "--with-search":
+            with_search = True
         else:
             filtered.append(a)
 
@@ -218,15 +237,16 @@ if __name__ == "__main__":
 ║                                                          ║
 ║  Options:                                                ║
 ║    --refresh-profile, --refresh-bp  强制重写 Phase0     ║
-║    业务档案（联网搜索填充；覆盖磁盘已有档案）              ║
-║    亦可设环境变量 BUSINESS_PROFILE_FORCE_REFRESH=1       ║
+║    业务档案（覆盖磁盘已有档案）                           ║
+║    --with-search                  Phase0 联网搜索后再写档案 ║
 ║                                                          ║
-║  Phase0 档案流程（2026-03-25 已恢复联网填充）：         ║
-║    Phase0 自动联网搜索（3次 MiniMax MCP）→ 生成完整档案  ║
-║    Phase1/2 读取高质量档案 → 生成完整研报                ║
+║  默认行为（无 --with-search）：                          ║
+║    Phase0 只用 LLM 训练知识写档案（快，不耗搜索额度）   ║
+║    有 --with-search：联网搜索后再写（获取最新数据）       ║
 ║                                                          ║
 ║  Examples:                                               ║
 ║    python coordinator.py 002602                          ║
+║    python coordinator.py --with-search 002602            ║
 ║    python coordinator.py --refresh-profile 002602        ║
 ║    python coordinator.py 世纪华通(002602)                 ║
 ╚══════════════════════════════════════════════════════════╝
@@ -234,4 +254,4 @@ if __name__ == "__main__":
         _sys.exit(1)
 
     stock = " ".join(filtered)
-    main(stock, refresh_business_profile=refresh_bp)
+    main(stock, refresh_business_profile=refresh_bp, skip_bp_search=not with_search)

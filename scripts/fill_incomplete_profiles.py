@@ -5,29 +5,23 @@
 只跑 Phase0（联网填充业务档案），不跑 Phase1/2/3
 更新 manifest 中对应股票的 profile_complete 状态
 """
-import asyncio
-import json
-import os
-import sys
-import logging
-
-# UTF-8 输出（兼容 Windows GBK 控制台）
-if sys.platform == "win32":
-    import codecs
-    sys.stdout = codecs.getwriter("utf-8")(sys.stdout.buffer)
-    sys.stderr = codecs.getwriter("utf-8")(sys.stderr.buffer)
+import sys, os, logging, asyncio, json
 
 BATCH_DIR = r"D:\openclaw_workspace\skills\multi-agent-research"
 MANIFEST_PATH = os.path.join(BATCH_DIR, "reports", "batch_manifest.json")
-LIMIT = 200  # 每次最多补多少只
+LIMIT = 1300
 
 sys.path.insert(0, BATCH_DIR)
 
-# 初始化日志（只打印关键信息）
+# 初始化日志（写入文件，避免控制台编码问题）
+log_dir = os.path.join(os.environ.get("TEMP", r"C:\Users\bangsun\AppData\Local\Temp"), "phase0_fill.log")
+fh = logging.FileHandler(log_dir, encoding="utf-8", mode="a")
+fh.setLevel(logging.INFO)
 logging.basicConfig(
     level=logging.INFO,
     format="%(asctime)s | %(levelname)s | %(message)s",
     datefmt="%H:%M:%S",
+    handlers=[fh],
 )
 logger = logging.getLogger()
 
@@ -60,6 +54,10 @@ async def fill_single(code: str, name: str) -> bool:
 
 
 async def main():
+    # 加载 Phase0 所需模块（之前压制 httpx）
+    from coordinator.logging_utils import setup_logging
+    setup_logging()
+
     manifest = load_manifest()
     stocks = manifest.get("stocks", {})
 
@@ -81,10 +79,6 @@ async def main():
         print("No incomplete profiles found!")
         return
 
-    # 加载 Phase0 所需模块
-    from coordinator.logging_utils import setup_logging
-    setup_logging()
-
     updated = 0
     for code, info in to_fill:
         name = info.get("name", "") or code
@@ -92,7 +86,7 @@ async def main():
         stocks[code]["profile_complete"] = ok
         updated += 1
         # 每10只保存一次进度
-        if updated % 10 == 0:
+        if updated % 1 == 0:
             save_manifest(manifest)
             print(f"  [Progress saved {updated}/{len(to_fill)}]")
 

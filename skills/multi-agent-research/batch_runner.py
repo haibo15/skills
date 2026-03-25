@@ -308,6 +308,7 @@ def run_single_stock(code: str, name: str, force_refresh: bool = False) -> dict:
         result = asyncio.run(analyze_stock(
             stock_input=f"{name}({code})",
             refresh_business_profile=force_refresh,
+            skip_bp_search=True,  # 批量模式：跳过联网搜索，省额度
         ))
 
         # analyze_stock 可能返回 error 结构
@@ -318,6 +319,15 @@ def run_single_stock(code: str, name: str, force_refresh: bool = False) -> dict:
                 'report_path': '',
                 'profile_complete': False,
             }
+
+        report_path = result.get('report_path', '')
+        profile_complete = result.get('profile_complete', False)
+        return {
+            'success': True,
+            'error': '',
+            'report_path': report_path,
+            'profile_complete': profile_complete,
+        }
 
         report_path = result.get('report_path', '')
         return {
