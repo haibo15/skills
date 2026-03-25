@@ -268,11 +268,19 @@ def print_manifest_summary(manifest: dict):
     pend = manifest.get('pending', 0)
     last = manifest.get('last_completed_code', '-')
     updated = manifest.get('last_updated', '-')
+
+    # 统计档案完整数量
+    m_stocks = manifest.get('stocks', {})
+    complete_count = sum(1 for v in m_stocks.values() if v.get('profile_complete'))
+    incomplete_count = done - complete_count
+
     print(f"\n{'='*50}")
     print(f"  批量分析进度  ({updated})")
     print(f"{'='*50}")
     print(f"  总数:   {total}")
     print(f"  已完成: {done} ({done/total*100:.1f}%)" if total else "  已完成: 0")
+    if done > 0:
+        print(f"  档案完整: {complete_count} | 档案骨架: {incomplete_count}")
     print(f"  失败:   {fail}")
     print(f"  待跑:   {pend}")
     print(f"  最新完成: {last}")
@@ -308,10 +316,16 @@ def run_single_stock(code: str, name: str, force_refresh: bool = False) -> dict:
                 'success': False,
                 'error': f"aborted: {result.get('user_message', 'unknown')}",
                 'report_path': '',
+                'profile_complete': False,
             }
 
         report_path = result.get('report_path', '')
-        return {'success': True, 'error': '', 'report_path': report_path}
+        return {
+            'success': True,
+            'error': '',
+            'report_path': report_path,
+            'profile_complete': result.get('profile_complete', False),
+        }
 
     except Exception as e:
         return {'success': False, 'error': str(e), 'report_path': ''}
@@ -394,7 +408,8 @@ def run_batch(
         # 更新 manifest 状态为 running
         if code not in m_stocks:
             m_stocks[code] = {'status': 'running', 'name': name, 'market': market,
-                               'attempts': 0, 'last_attempt': '', 'error': '', 'report_path': ''}
+                               'attempts': 0, 'last_attempt': '', 'error': '',
+                               'report_path': '', 'profile_complete': False}
         else:
             m_stocks[code]['status'] = 'running'
         manifest['stocks'] = m_stocks
@@ -414,14 +429,17 @@ def run_batch(
             m['status'] = 'completed'
             m['error'] = ''
             m['report_path'] = result['report_path']
+            m['profile_complete'] = result.get('profile_complete', False)
             manifest['completed'] = manifest.get('completed', 0) + 1
             manifest['pending'] = max(0, manifest.get('pending', 0) - 1)
             manifest['last_completed_code'] = f"{name}({code})"
-            print(f" [OK] {result['report_path']}")
+            flag = "" if result.get('profile_complete') else " [骨架]"
+            print(f" [OK]{flag} {result['report_path']}")
             consecutive_errors = 0
         else:
             m['status'] = 'failed'
             m['error'] = result['error'][:200]
+            m['profile_complete'] = False
             manifest['failed'] = manifest.get('failed', 0) + 1
             manifest['pending'] = max(0, manifest.get('pending', 0) - 1)
             print(f" [FAIL] {result['error'][:80]}")
@@ -442,8 +460,70 @@ def run_batch(
     save_manifest(manifest)
     print_manifest_summary(manifest)
 
-    if stopped_early:
-        print("[BATCH] 窗口时间到，批次结束。下次启动将从断点继续。")
+    # 写入完成报告（供主会话检测并推送飞书）
+    if _g_stop_requested:
+        reason = "interrupted"
+    elif stopped_early:
+        reason = "window_end"
+    else:
+        reason = "all_done"
+    _write_completion_report(reason, manifest)
+
+
+# ─── 完成报告 ───────────────────────────────────────────────────────────────
+COMPLETION_REPORT_PATH = os.path.join(
+    os.environ.get("BATCH_COMPLETION_DIR", os.path.join(_BASE_DIR, "..", "output")),
+    "batch_completion_report.json"
+)
+
+
+def _write_completion_report(
+    reason: str,           # "window_end" | "all_done" | "interrupted" | "error"
+    manifest: dict = None,
+) -> None:
+    """批次结束时写入完成报告，供主会话检测并推送飞书通知"""
+    if manifest is None:
+        manifest = {}
+
+    m_stocks = manifest.get("stocks", {})
+    complete_count = sum(1 for v in m_stocks.values() if v.get("profile_complete"))
+    done = manifest.get("completed", 0)
+    fail = manifest.get("failed", 0)
+
+    report = {
+        "completion_time": _beijing_now().strftime("%Y-%m-%d %H:%M:%S"),
+        "reason": reason,
+        "total": manifest.get("total", 0),
+        "completed": done,
+        "failed": fail,
+        "profile_complete": complete_count,
+        "profile_incomplete": done - complete_count,
+        "pending": manifest.get("pending", 0),
+        "last_completed_code": manifest.get("last_completed_code", ""),
+    }
+
+    out_dir = os.path.dirname(COMPLETION_REPORT_PATH)
+    os.makedirs(out_dir, exist_ok=True)
+    with open(COMPLETION_REPORT_PATH, "w", encoding="utf-8") as f:
+        json.dump(report, f, ensure_ascii=False, indent=2)
+
+    # 打印通知内容（方便查看）
+    reason_cn = {
+        "window_end": "窗口时间到自然结束",
+        "all_done": "全部股票分析完成",
+        "interrupted": "被中断",
+        "error": "运行异常",
+    }.get(reason, reason)
+
+    print(f"\n{'='*50}")
+    print(f"  批处理 {reason_cn}！")
+    print(f"  完成: {done} 只 | 失败: {fail} 只")
+    if done > 0:
+        print(f"  档案完整: {complete_count} | 档案骨架: {done - complete_count}")
+    print(f"  最新完成: {report['last_completed_code']}")
+    print(f"{'='*50}")
+    print(f"  通知报告已写入: {COMPLETION_REPORT_PATH}")
+    print(f"{'='*50}\n")
 
 
 # ─── 命令行入口 ─────────────────────────────────────────────────────────────
@@ -511,6 +591,7 @@ def main():
                 'last_attempt': '',
                 'error': '',
                 'report_path': '',
+                'profile_complete': False,
             }
 
     manifest['total'] = len(stocks)
@@ -539,14 +620,20 @@ def main():
 
     # 执行
     if args.all or args.retry_failed:
-        run_batch(
-            stocks=stocks,
-            manifest=manifest,
-            window_start=args.window_start,
-            window_end=args.window_end,
-            limit=args.limit,
-            force_refresh_bp=args.force_refresh_bp,
-        )
+        try:
+            run_batch(
+                stocks=stocks,
+                manifest=manifest,
+                window_start=args.window_start,
+                window_end=args.window_end,
+                limit=args.limit,
+                force_refresh_bp=args.force_refresh_bp,
+            )
+        except Exception as e:
+            print(f"\n[BATCH] 运行异常: {e}")
+            import traceback
+            traceback.print_exc()
+            _write_completion_report("error", manifest)
     else:
         # 默认显示状态
         print_manifest_summary(manifest)

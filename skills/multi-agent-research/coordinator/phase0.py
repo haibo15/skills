@@ -52,6 +52,9 @@ def _resolve_business_profile_force_refresh(explicit: Optional[bool]) -> bool:
     return _env_truthy("BUSINESS_PROFILE_FORCE_REFRESH")
 
 
+_MCPORTER = r"C:\Users\bangsun\AppData\Roaming\npm\mcporter.cmd"
+
+
 def _run_mcporter_search(query: str, timeout: int = 25) -> Tuple[List[dict], bool]:
     """
     调用 MiniMax MCP 联网搜索。
@@ -60,7 +63,7 @@ def _run_mcporter_search(query: str, timeout: int = 25) -> Tuple[List[dict], boo
     try:
         env = os.environ.copy()
         proc = subprocess.run(
-            ["mcporter", "call", "minimax.web_search", "--query", query],
+            [_MCPORTER, "call", "minimax.web_search", "--query", query],
             capture_output=True, text=True, timeout=timeout,
             encoding="utf-8", errors="replace", env=env,
         )

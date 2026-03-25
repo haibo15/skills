@@ -50,7 +50,8 @@
       "attempts": 1,
       "last_attempt": "2026-03-24 10:50:54",
       "error": "",
-      "report_path": "D:\\openclaw_workspace\\skills\\multi-agent-research\\reports\\SZ000008_神州高铁\\reports\\SZ000008_20260324_1750.md"
+      "report_path": "D:\\openclaw_workspace\\skills\\multi-agent-research\\reports\\SZ000008_神州高铁\\reports\\SZ000008_20260324_1750.md",
+      "profile_complete": true
     },
     "000009": {
       "status": "failed",
@@ -68,7 +69,8 @@
       "attempts": 1,
       "last_attempt": "2026-03-24 10:54:25",
       "error": "",
-      "report_path": "D:\\openclaw_workspace\\skills\\multi-agent-research\\reports\\SZ000010_美丽生态\\reports\\SZ000010_20260324_1754.md"
+      "report_path": "D:\\openclaw_workspace\\skills\\multi-agent-research\\reports\\SZ000010_美丽生态\\reports\\SZ000010_20260324_1754.md",
+      "profile_complete": true
     },
     "000011": {
       "status": "completed",
@@ -77,7 +79,8 @@
       "attempts": 1,
       "last_attempt": "2026-03-24 10:56:58",
       "error": "",
-      "report_path": "D:\\openclaw_workspace\\skills\\multi-agent-research\\reports\\SZ000011_深物业A\\reports\\SZ000011_20260324_1756.md"
+      "report_path": "D:\\openclaw_workspace\\skills\\multi-agent-research\\reports\\SZ000011_深物业A\\reports\\SZ000011_20260324_1756.md",
+      "profile_complete": true
     },
     "000012": {
       "status": "completed",
@@ -86,7 +89,8 @@
       "attempts": 1,
       "last_attempt": "2026-03-24 10:57:41",
       "error": "",
-      "report_path": "D:\\openclaw_workspace\\skills\\multi-agent-research\\reports\\SZ000012_南玻Ａ\\reports\\SZ000012_20260324_1757.md"
+      "report_path": "D:\\openclaw_workspace\\skills\\multi-agent-research\\reports\\SZ000012_南玻Ａ\\reports\\SZ000012_20260324_1757.md",
+      "profile_complete": true
     },
     "000014": {
       "status": "completed",
@@ -95,7 +99,8 @@
       "attempts": 1,
       "last_attempt": "2026-03-24 10:58:25",
       "error": "",
-      "report_path": "D:\\openclaw_workspace\\skills\\multi-agent-research\\reports\\SZ000014_沙河股份\\reports\\SZ000014_20260324_1758.md"
+      "report_path": "D:\\openclaw_workspace\\skills\\multi-agent-research\\reports\\SZ000014_沙河股份\\reports\\SZ000014_20260324_1758.md",
+      "profile_complete": true
     },
     "000016": {
       "status": "completed",
@@ -104,7 +109,8 @@
       "attempts": 1,
       "last_attempt": "2026-03-24 10:59:17",
       "error": "",
-      "report_path": "D:\\openclaw_workspace\\skills\\multi-agent-research\\reports\\SZ000016_深康佳Ａ\\reports\\SZ000016_20260324_1759.md"
+      "report_path": "D:\\openclaw_workspace\\skills\\multi-agent-research\\reports\\SZ000016_深康佳Ａ\\reports\\SZ000016_20260324_1759.md",
+      "profile_complete": true
     },
     "000017": {
       "status": "completed",
@@ -113,7 +119,8 @@
       "attempts": 1,
       "last_attempt": "2026-03-24 11:00:01",
       "error": "",
-      "report_path": "D:\\openclaw_workspace\\skills\\multi-agent-research\\reports\\SZ000017_深中华A\\reports\\SZ000017_20260324_1800.md"
+      "report_path": "D:\\openclaw_workspace\\skills\\multi-agent-research\\reports\\SZ000017_深中华A\\reports\\SZ000017_20260324_1800.md",
+      "profile_complete": true
     },
     "000019": {
       "status": "completed",
@@ -122,7 +129,8 @@
       "attempts": 1,
       "last_attempt": "2026-03-24 11:00:47",
       "error": "",
-      "report_path": "D:\\openclaw_workspace\\skills\\multi-agent-research\\reports\\SZ000019_深粮控股\\reports\\SZ000019_20260324_1800.md"
+      "report_path": "D:\\openclaw_workspace\\skills\\multi-agent-research\\reports\\SZ000019_深粮控股\\reports\\SZ000019_20260324_1800.md",
+      "profile_complete": true
     },
     "000020": {
       "status": "completed",
@@ -131,7 +139,8 @@
       "attempts": 1,
       "last_attempt": "2026-03-24 11:01:40",
       "error": "",
-      "report_path": "D:\\openclaw_workspace\\skills\\multi-agent-research\\reports\\SZ000020_深华发Ａ\\reports\\SZ000020_20260324_1801.md"
+      "report_path": "D:\\openclaw_workspace\\skills\\multi-agent-research\\reports\\SZ000020_深华发Ａ\\reports\\SZ000020_20260324_1801.md",
+      "profile_complete": true
     },
     "000021": {
       "status": "completed",
@@ -140,7 +149,8 @@
       "attempts": 1,
       "last_attempt": "2026-03-24 11:02:41",
       "error": "",
-      "report_path": "D:\\openclaw_workspace\\skills\\multi-agent-research\\reports\\SZ000021_深科技\\reports\\SZ000021_20260324_1802.md"
+      "report_path": "D:\\openclaw_workspace\\skills\\multi-agent-research\\reports\\SZ000021_深科技\\reports\\SZ000021_20260324_1802.md",
+      "profile_complete": true
     },
     "001872": {
       "status": "completed",
@@ -149,7 +159,8 @@
       "attempts": 1,
       "last_attempt": "2026-03-24 11:03:28",
       "error": "",
-      "report_path": "D:\\openclaw_workspace\\skills\\multi-agent-research\\reports\\SZ001872_招商港口\\reports\\SZ001872_20260324_1803.md"
+      "report_path": "D:\\openclaw_workspace\\skills\\multi-agent-research\\reports\\SZ001872_招商港口\\reports\\SZ001872_20260324_1803.md",
+      "profile_complete": true
     },
     "000025": {
       "status": "completed",
@@ -158,7 +169,8 @@
       "attempts": 1,
       "last_attempt": "2026-03-24 11:04:24",
       "error": "",
-      "report_path": "D:\\openclaw_workspace\\skills\\multi-agent-research\\reports\\SZ000025_特力Ａ\\reports\\SZ000025_20260324_1804.md"
+      "report_path": "D:\\openclaw_workspace\\skills\\multi-agent-research\\reports\\SZ000025_特力Ａ\\reports\\SZ000025_20260324_1804.md",
+      "profile_complete": true
     },
     "000026": {
       "status": "completed",
@@ -167,7 +179,8 @@
       "attempts": 1,
       "last_attempt": "2026-03-24 12:36:44",
       "error": "",
-      "report_path": "D:\\openclaw_workspace\\skills\\multi-agent-research\\reports\\SZ000026_飞亚达\\reports\\SZ000026_20260324_1936.md"
+      "report_path": "D:\\openclaw_workspace\\skills\\multi-agent-research\\reports\\SZ000026_飞亚达\\reports\\SZ000026_20260324_1936.md",
+      "profile_complete": true
     },
     "000027": {
       "status": "completed",
@@ -176,7 +189,8 @@
       "attempts": 1,
       "last_attempt": "2026-03-24 12:37:40",
       "error": "",
-      "report_path": "D:\\openclaw_workspace\\skills\\multi-agent-research\\reports\\SZ000027_深圳能源\\reports\\SZ000027_20260324_1937.md"
+      "report_path": "D:\\openclaw_workspace\\skills\\multi-agent-research\\reports\\SZ000027_深圳能源\\reports\\SZ000027_20260324_1937.md",
+      "profile_complete": true
     },
     "000028": {
       "status": "completed",
@@ -185,7 +199,8 @@
       "attempts": 1,
       "last_attempt": "2026-03-24 12:38:31",
       "error": "",
-      "report_path": "D:\\openclaw_workspace\\skills\\multi-agent-research\\reports\\SZ000028_国药一致\\reports\\SZ000028_20260324_1938.md"
+      "report_path": "D:\\openclaw_workspace\\skills\\multi-agent-research\\reports\\SZ000028_国药一致\\reports\\SZ000028_20260324_1938.md",
+      "profile_complete": true
     },
     "000029": {
       "status": "completed",
@@ -194,7 +209,8 @@
       "attempts": 1,
       "last_attempt": "2026-03-24 12:39:22",
       "error": "",
-      "report_path": "D:\\openclaw_workspace\\skills\\multi-agent-research\\reports\\SZ000029_深深房Ａ\\reports\\SZ000029_20260324_1939.md"
+      "report_path": "D:\\openclaw_workspace\\skills\\multi-agent-research\\reports\\SZ000029_深深房Ａ\\reports\\SZ000029_20260324_1939.md",
+      "profile_complete": true
     },
     "000030": {
       "status": "completed",
@@ -203,7 +219,8 @@
       "attempts": 1,
       "last_attempt": "2026-03-24 12:40:19",
       "error": "",
-      "report_path": "D:\\openclaw_workspace\\skills\\multi-agent-research\\reports\\SZ000030_富奥股份\\reports\\SZ000030_20260324_1940.md"
+      "report_path": "D:\\openclaw_workspace\\skills\\multi-agent-research\\reports\\SZ000030_富奥股份\\reports\\SZ000030_20260324_1940.md",
+      "profile_complete": true
     },
     "000031": {
       "status": "completed",
@@ -212,7 +229,8 @@
       "attempts": 1,
       "last_attempt": "2026-03-24 12:41:26",
       "error": "",
-      "report_path": "D:\\openclaw_workspace\\skills\\multi-agent-research\\reports\\SZ000031_大悦城\\reports\\SZ000031_20260324_1941.md"
+      "report_path": "D:\\openclaw_workspace\\skills\\multi-agent-research\\reports\\SZ000031_大悦城\\reports\\SZ000031_20260324_1941.md",
+      "profile_complete": true
     },
     "000032": {
       "status": "completed",
@@ -221,7 +239,8 @@
       "attempts": 1,
       "last_attempt": "2026-03-24 12:42:24",
       "error": "",
-      "report_path": "D:\\openclaw_workspace\\skills\\multi-agent-research\\reports\\SZ000032_深桑达Ａ\\reports\\SZ000032_20260324_1942.md"
+      "report_path": "D:\\openclaw_workspace\\skills\\multi-agent-research\\reports\\SZ000032_深桑达Ａ\\reports\\SZ000032_20260324_1942.md",
+      "profile_complete": true
     },
     "000034": {
       "status": "completed",
@@ -230,7 +249,8 @@
       "attempts": 1,
       "last_attempt": "2026-03-24 12:43:15",
       "error": "",
-      "report_path": "D:\\openclaw_workspace\\skills\\multi-agent-research\\reports\\SZ000034_神州数码\\reports\\SZ000034_20260324_1943.md"
+      "report_path": "D:\\openclaw_workspace\\skills\\multi-agent-research\\reports\\SZ000034_神州数码\\reports\\SZ000034_20260324_1943.md",
+      "profile_complete": true
     },
     "000035": {
       "status": "completed",
@@ -239,7 +259,8 @@
       "attempts": 1,
       "last_attempt": "2026-03-24 12:44:06",
       "error": "",
-      "report_path": "D:\\openclaw_workspace\\skills\\multi-agent-research\\reports\\SZ000035_中国天楹\\reports\\SZ000035_20260324_1944.md"
+      "report_path": "D:\\openclaw_workspace\\skills\\multi-agent-research\\reports\\SZ000035_中国天楹\\reports\\SZ000035_20260324_1944.md",
+      "profile_complete": true
     },
     "000036": {
       "status": "completed",
@@ -248,7 +269,8 @@
       "attempts": 1,
       "last_attempt": "2026-03-24 12:44:53",
       "error": "",
-      "report_path": "D:\\openclaw_workspace\\skills\\multi-agent-research\\reports\\SZ000036_华联控股\\reports\\SZ000036_20260324_1944.md"
+      "report_path": "D:\\openclaw_workspace\\skills\\multi-agent-research\\reports\\SZ000036_华联控股\\reports\\SZ000036_20260324_1944.md",
+      "profile_complete": true
     },
     "000037": {
       "status": "completed",
@@ -257,7 +279,8 @@
       "attempts": 1,
       "last_attempt": "2026-03-24 12:45:38",
       "error": "",
-      "report_path": "D:\\openclaw_workspace\\skills\\multi-agent-research\\reports\\SZ000037_深南电A\\reports\\SZ000037_20260324_1945.md"
+      "report_path": "D:\\openclaw_workspace\\skills\\multi-agent-research\\reports\\SZ000037_深南电A\\reports\\SZ000037_20260324_1945.md",
+      "profile_complete": true
     },
     "000039": {
       "status": "completed",
@@ -266,7 +289,8 @@
       "attempts": 1,
       "last_attempt": "2026-03-24 12:46:22",
       "error": "",
-      "report_path": "D:\\openclaw_workspace\\skills\\multi-agent-research\\reports\\SZ000039_中集集团\\reports\\SZ000039_20260324_1946.md"
+      "report_path": "D:\\openclaw_workspace\\skills\\multi-agent-research\\reports\\SZ000039_中集集团\\reports\\SZ000039_20260324_1946.md",
+      "profile_complete": true
     },
     "000042": {
       "status": "completed",
@@ -275,7 +299,8 @@
       "attempts": 1,
       "last_attempt": "2026-03-24 12:47:11",
       "error": "",
-      "report_path": "D:\\openclaw_workspace\\skills\\multi-agent-research\\reports\\SZ000042_中洲控股\\reports\\SZ000042_20260324_1947.md"
+      "report_path": "D:\\openclaw_workspace\\skills\\multi-agent-research\\reports\\SZ000042_中洲控股\\reports\\SZ000042_20260324_1947.md",
+      "profile_complete": true
     },
     "001914": {
       "status": "completed",
@@ -284,7 +309,8 @@
       "attempts": 1,
       "last_attempt": "2026-03-24 12:48:04",
       "error": "",
-      "report_path": "D:\\openclaw_workspace\\skills\\multi-agent-research\\reports\\SZ001914_招商积余\\reports\\SZ001914_20260324_1948.md"
+      "report_path": "D:\\openclaw_workspace\\skills\\multi-agent-research\\reports\\SZ001914_招商积余\\reports\\SZ001914_20260324_1948.md",
+      "profile_complete": false
     },
     "000045": {
       "status": "completed",
@@ -293,7 +319,8 @@
       "attempts": 1,
       "last_attempt": "2026-03-24 12:48:52",
       "error": "",
-      "report_path": "D:\\openclaw_workspace\\skills\\multi-agent-research\\reports\\SZ000045_深纺织Ａ\\reports\\SZ000045_20260324_1948.md"
+      "report_path": "D:\\openclaw_workspace\\skills\\multi-agent-research\\reports\\SZ000045_深纺织Ａ\\reports\\SZ000045_20260324_1948.md",
+      "profile_complete": false
     },
     "000048": {
       "status": "completed",
@@ -302,7 +329,8 @@
       "attempts": 1,
       "last_attempt": "2026-03-24 12:49:44",
       "error": "",
-      "report_path": "D:\\openclaw_workspace\\skills\\multi-agent-research\\reports\\SZ000048_京基智农\\reports\\SZ000048_20260324_1949.md"
+      "report_path": "D:\\openclaw_workspace\\skills\\multi-agent-research\\reports\\SZ000048_京基智农\\reports\\SZ000048_20260324_1949.md",
+      "profile_complete": false
     },
     "000049": {
       "status": "completed",
@@ -311,7 +339,8 @@
       "attempts": 1,
       "last_attempt": "2026-03-24 12:50:29",
       "error": "",
-      "report_path": "D:\\openclaw_workspace\\skills\\multi-agent-research\\reports\\SZ000049_德赛电池\\reports\\SZ000049_20260324_1950.md"
+      "report_path": "D:\\openclaw_workspace\\skills\\multi-agent-research\\reports\\SZ000049_德赛电池\\reports\\SZ000049_20260324_1950.md",
+      "profile_complete": false
     },
     "000050": {
       "status": "completed",
@@ -320,7 +349,8 @@
       "attempts": 1,
       "last_attempt": "2026-03-24 12:51:27",
       "error": "",
-      "report_path": "D:\\openclaw_workspace\\skills\\multi-agent-research\\reports\\SZ000050_深天马Ａ\\reports\\SZ000050_20260324_1951.md"
+      "report_path": "D:\\openclaw_workspace\\skills\\multi-agent-research\\reports\\SZ000050_深天马Ａ\\reports\\SZ000050_20260324_1951.md",
+      "profile_complete": false
     },
     "000055": {
       "status": "completed",
@@ -329,7 +359,8 @@
       "attempts": 1,
       "last_attempt": "2026-03-24 12:52:11",
       "error": "",
-      "report_path": "D:\\openclaw_workspace\\skills\\multi-agent-research\\reports\\SZ000055_方大集团\\reports\\SZ000055_20260324_1952.md"
+      "report_path": "D:\\openclaw_workspace\\skills\\multi-agent-research\\reports\\SZ000055_方大集团\\reports\\SZ000055_20260324_1952.md",
+      "profile_complete": false
     },
     "000056": {
       "status": "completed",
@@ -338,7 +369,8 @@
       "attempts": 1,
       "last_attempt": "2026-03-24 12:53:11",
       "error": "",
-      "report_path": "D:\\openclaw_workspace\\skills\\multi-agent-research\\reports\\SZ000056_皇庭国际\\reports\\SZ000056_20260324_1953.md"
+      "report_path": "D:\\openclaw_workspace\\skills\\multi-agent-research\\reports\\SZ000056_皇庭国际\\reports\\SZ000056_20260324_1953.md",
+      "profile_complete": false
     },
     "000058": {
       "status": "completed",
@@ -347,7 +379,8 @@
       "attempts": 1,
       "last_attempt": "2026-03-24 12:54:00",
       "error": "",
-      "report_path": "D:\\openclaw_workspace\\skills\\multi-agent-research\\reports\\SZ000058_深赛格\\reports\\SZ000058_20260324_1954.md"
+      "report_path": "D:\\openclaw_workspace\\skills\\multi-agent-research\\reports\\SZ000058_深赛格\\reports\\SZ000058_20260324_1954.md",
+      "profile_complete": false
     },
     "000059": {
       "status": "completed",
@@ -356,7 +389,8 @@
       "attempts": 1,
       "last_attempt": "2026-03-24 12:54:53",
       "error": "",
-      "report_path": "D:\\openclaw_workspace\\skills\\multi-agent-research\\reports\\SZ000059_华锦股份\\reports\\SZ000059_20260324_1954.md"
+      "report_path": "D:\\openclaw_workspace\\skills\\multi-agent-research\\reports\\SZ000059_华锦股份\\reports\\SZ000059_20260324_1954.md",
+      "profile_complete": false
     },
     "000060": {
       "status": "completed",
@@ -365,7 +399,8 @@
       "attempts": 1,
       "last_attempt": "2026-03-24 12:55:41",
       "error": "",
-      "report_path": "D:\\openclaw_workspace\\skills\\multi-agent-research\\reports\\SZ000060_中金岭南\\reports\\SZ000060_20260324_1955.md"
+      "report_path": "D:\\openclaw_workspace\\skills\\multi-agent-research\\reports\\SZ000060_中金岭南\\reports\\SZ000060_20260324_1955.md",
+      "profile_complete": false
     },
     "000061": {
       "status": "completed",
@@ -374,7 +409,8 @@
       "attempts": 1,
       "last_attempt": "2026-03-24 12:56:30",
       "error": "",
-      "report_path": "D:\\openclaw_workspace\\skills\\multi-agent-research\\reports\\SZ000061_农产品\\reports\\SZ000061_20260324_1956.md"
+      "report_path": "D:\\openclaw_workspace\\skills\\multi-agent-research\\reports\\SZ000061_农产品\\reports\\SZ000061_20260324_1956.md",
+      "profile_complete": false
     },
     "000062": {
       "status": "completed",
@@ -383,7 +419,8 @@
       "attempts": 1,
       "last_attempt": "2026-03-24 12:57:15",
       "error": "",
-      "report_path": "D:\\openclaw_workspace\\skills\\multi-agent-research\\reports\\SZ000062_深圳华强\\reports\\SZ000062_20260324_1957.md"
+      "report_path": "D:\\openclaw_workspace\\skills\\multi-agent-research\\reports\\SZ000062_深圳华强\\reports\\SZ000062_20260324_1957.md",
+      "profile_complete": false
     },
     "000063": {
       "status": "completed",
@@ -392,7 +429,8 @@
       "attempts": 1,
       "last_attempt": "2026-03-24 12:58:01",
       "error": "",
-      "report_path": "D:\\openclaw_workspace\\skills\\multi-agent-research\\reports\\SZ000063_中兴通讯\\reports\\SZ000063_20260324_1958.md"
+      "report_path": "D:\\openclaw_workspace\\skills\\multi-agent-research\\reports\\SZ000063_中兴通讯\\reports\\SZ000063_20260324_1958.md",
+      "profile_complete": false
     },
     "000065": {
       "status": "completed",
@@ -401,7 +439,8 @@
       "attempts": 1,
       "last_attempt": "2026-03-24 12:58:48",
       "error": "",
-      "report_path": "D:\\openclaw_workspace\\skills\\multi-agent-research\\reports\\SZ000065_北方国际\\reports\\SZ000065_20260324_1958.md"
+      "report_path": "D:\\openclaw_workspace\\skills\\multi-agent-research\\reports\\SZ000065_北方国际\\reports\\SZ000065_20260324_1958.md",
+      "profile_complete": false
     },
     "000066": {
       "status": "completed",
@@ -410,7 +449,8 @@
       "attempts": 1,
       "last_attempt": "2026-03-24 12:59:36",
       "error": "",
-      "report_path": "D:\\openclaw_workspace\\skills\\multi-agent-research\\reports\\SZ000066_中国长城\\reports\\SZ000066_20260324_1959.md"
+      "report_path": "D:\\openclaw_workspace\\skills\\multi-agent-research\\reports\\SZ000066_中国长城\\reports\\SZ000066_20260324_1959.md",
+      "profile_complete": false
     },
     "000068": {
       "status": "completed",
@@ -419,7 +459,8 @@
       "attempts": 1,
       "last_attempt": "2026-03-24 13:00:26",
       "error": "",
-      "report_path": "D:\\openclaw_workspace\\skills\\multi-agent-research\\reports\\SZ000068_华控赛格\\reports\\SZ000068_20260324_2000.md"
+      "report_path": "D:\\openclaw_workspace\\skills\\multi-agent-research\\reports\\SZ000068_华控赛格\\reports\\SZ000068_20260324_2000.md",
+      "profile_complete": false
     },
     "000069": {
       "status": "completed",
@@ -428,7 +469,8 @@
       "attempts": 1,
       "last_attempt": "2026-03-24 13:01:19",
       "error": "",
-      "report_path": "D:\\openclaw_workspace\\skills\\multi-agent-research\\reports\\SZ000069_华侨城Ａ\\reports\\SZ000069_20260324_2001.md"
+      "report_path": "D:\\openclaw_workspace\\skills\\multi-agent-research\\reports\\SZ000069_华侨城Ａ\\reports\\SZ000069_20260324_2001.md",
+      "profile_complete": false
     },
     "000070": {
       "status": "completed",
@@ -437,7 +479,8 @@
       "attempts": 1,
       "last_attempt": "2026-03-24 13:02:02",
       "error": "",
-      "report_path": "D:\\openclaw_workspace\\skills\\multi-agent-research\\reports\\SZ000070_特发信息\\reports\\SZ000070_20260324_2002.md"
+      "report_path": "D:\\openclaw_workspace\\skills\\multi-agent-research\\reports\\SZ000070_特发信息\\reports\\SZ000070_20260324_2002.md",
+      "profile_complete": false
     },
     "000078": {
       "status": "completed",
@@ -446,7 +489,8 @@
       "attempts": 1,
       "last_attempt": "2026-03-24 13:02:55",
       "error": "",
-      "report_path": "D:\\openclaw_workspace\\skills\\multi-agent-research\\reports\\SZ000078_海王生物\\reports\\SZ000078_20260324_2002.md"
+      "report_path": "D:\\openclaw_workspace\\skills\\multi-agent-research\\reports\\SZ000078_海王生物\\reports\\SZ000078_20260324_2002.md",
+      "profile_complete": false
     },
     "000088": {
       "status": "completed",
@@ -455,7 +499,8 @@
       "attempts": 1,
       "last_attempt": "2026-03-24 13:03:50",
       "error": "",
-      "report_path": "D:\\openclaw_workspace\\skills\\multi-agent-research\\reports\\SZ000088_盐田港\\reports\\SZ000088_20260324_2003.md"
+      "report_path": "D:\\openclaw_workspace\\skills\\multi-agent-research\\reports\\SZ000088_盐田港\\reports\\SZ000088_20260324_2003.md",
+      "profile_complete": false
     },
     "000089": {
       "status": "completed",
@@ -464,7 +509,8 @@
       "attempts": 1,
       "last_attempt": "2026-03-24 13:04:42",
       "error": "",
-      "report_path": "D:\\openclaw_workspace\\skills\\multi-agent-research\\reports\\SZ000089_深圳机场\\reports\\SZ000089_20260324_2004.md"
+      "report_path": "D:\\openclaw_workspace\\skills\\multi-agent-research\\reports\\SZ000089_深圳机场\\reports\\SZ000089_20260324_2004.md",
+      "profile_complete": false
     },
     "000090": {
       "status": "completed",
@@ -473,7 +519,8 @@
       "attempts": 1,
       "last_attempt": "2026-03-24 13:05:38",
       "error": "",
-      "report_path": "D:\\openclaw_workspace\\skills\\multi-agent-research\\reports\\SZ000090_天健集团\\reports\\SZ000090_20260324_2005.md"
+      "report_path": "D:\\openclaw_workspace\\skills\\multi-agent-research\\reports\\SZ000090_天健集团\\reports\\SZ000090_20260324_2005.md",
+      "profile_complete": false
     },
     "000096": {
       "status": "completed",
@@ -482,7 +529,8 @@
       "attempts": 1,
       "last_attempt": "2026-03-24 13:06:26",
       "error": "",
-      "report_path": "D:\\openclaw_workspace\\skills\\multi-agent-research\\reports\\SZ000096_广聚能源\\reports\\SZ000096_20260324_2006.md"
+      "report_path": "D:\\openclaw_workspace\\skills\\multi-agent-research\\reports\\SZ000096_广聚能源\\reports\\SZ000096_20260324_2006.md",
+      "profile_complete": false
     },
     "000099": {
       "status": "completed",
@@ -491,7 +539,8 @@
       "attempts": 1,
       "last_attempt": "2026-03-24 13:07:11",
       "error": "",
-      "report_path": "D:\\openclaw_workspace\\skills\\multi-agent-research\\reports\\SZ000099_中信海直\\reports\\SZ000099_20260324_2007.md"
+      "report_path": "D:\\openclaw_workspace\\skills\\multi-agent-research\\reports\\SZ000099_中信海直\\reports\\SZ000099_20260324_2007.md",
+      "profile_complete": false
     },
     "000100": {
       "status": "completed",
@@ -500,7 +549,8 @@
       "attempts": 1,
       "last_attempt": "2026-03-24 13:07:56",
       "error": "",
-      "report_path": "D:\\openclaw_workspace\\skills\\multi-agent-research\\reports\\SZ000100_TCL科技\\reports\\SZ000100_20260324_2007.md"
+      "report_path": "D:\\openclaw_workspace\\skills\\multi-agent-research\\reports\\SZ000100_TCL科技\\reports\\SZ000100_20260324_2007.md",
+      "profile_complete": false
     },
     "000151": {
       "status": "completed",
