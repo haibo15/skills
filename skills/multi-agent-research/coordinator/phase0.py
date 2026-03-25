@@ -120,7 +120,7 @@ def _run_tavily_search(query: str, timeout: int = 15) -> Tuple[List[dict], bool]
 
 def _call_minimax_chat(
     messages: list,
-    model: str = "MiniMax-Text-01",
+    model: str = "MiniMax-M2.5",
     temperature: float = 0.3,
     timeout: int = 90,
 ) -> Tuple[str, bool]:
@@ -131,6 +131,7 @@ def _call_minimax_chat(
 
     api_key = os.environ.get("MINIMAX_API_KEY", "")
     if not api_key:
+        _logger.warning(f"[Phase0] LLM 失败: MINIMAX_API_KEY 未设置 (len={len(api_key)})")
         return "", True
 
     url = "https://api.minimaxi.com/v1/text/chatcompletion_v2"
@@ -152,7 +153,12 @@ def _call_minimax_chat(
             if choices:
                 return choices[0].get("message", {}).get("content", ""), False
             return "", True
-    except Exception:
+    except urllib.error.HTTPError as e:
+        body = e.read().decode("utf-8", errors="replace")[:200]
+        _logger.warning(f"[Phase0] LLM HTTP错误 {e.code}: {body}")
+        return "", True
+    except Exception as e:
+        _logger.warning(f"[Phase0] LLM 调用异常: {type(e).__name__}: {e}")
         return "", True
 
 

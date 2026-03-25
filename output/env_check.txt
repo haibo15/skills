@@ -1,0 +1,4 @@
+API key length: 125
+API key prefix: sk-c...
+Python: C:\Users\bangsun\AppData\Local\Microsoft\WindowsApps\python.EXE
+Python exe: C:\Users\bangsun\AppData\Local\Programs\Python\Python312\python.exe
