@@ -319,108 +319,190 @@ async def run_phase0(
         )
 
         if not profile_res.get("success"):
-            _logger.warning(f"[Phase0]   FAIL - {profile_res.get('error', '未知错误')}")
-            return results
-
-        ts = profile_res.get("research_time", "")
-        stock_name = profile_res.get("stock_name", "") or stock_name or ""
-        skeleton_md = profile_res.get("profile_md", "")
-        profile_path = profile_res.get("profile_path", "")
-        reused = profile_res.get("profile_reused_from_disk", False)
-
-        results["stock_name"] = stock_name
-        results["profile_path"] = profile_path
-        results["company_profile"] = profile_res.get("profile", profile_res.get("basic_info", {}))
-
-        # 如果档案已存在且非强制刷新,跳过 LLM 填充
-        if reused and not fr:
-            _logger.info(f"[Phase0]   OK | 档案已复用: {profile_path}")
-            results["success"] = True
-            results["profile_md"] = skeleton_md
-            return results
-
-        basic_info = profile_res.get("basic_info", {})
-        main_index = profile_res.get("main_index", {})
-        industry = basic_info.get("industry", "未知")
-        market = basic_info.get("market", "未知")
-
-        # 主营构成表格
-        main_table_md = ""
-        if main_index.get("has_data"):
-            rows = main_index.get("rows", [])
-            if rows:
-                lines = ["| 主营构成 | 收入占比 | 毛利率 |", "|---------|---------|--------|"]
-                for r in rows[:8]:
-                    lines.append(f"| {r.get('bz_item','-')} | {r.get('pcite','-')} | {r.get('gprate','-')} |")
-                main_table_md = "\n".join(lines)
-
-        # Step 2: 联网搜索（批量模式跳过，节省额度和时间）
-        if skip_search:
-            _logger.info(f"[Phase0] Step2a → 跳过联网搜索（批量模式，仅用 LLM 训练知识）")
-            search_results = []
-            failed_count = 3  # 视为全部失败，走降级路径
-        else:
-            _logger.info(f"[Phase0] Step2a → 联网搜索: {stock_name}")
-            search_results = []
-            failed_count = 0
-
-            queries = [
-                f"{stock_name} {industry} 核心业务 主要产品 2025 2026",
-                f"{stock_name} 2025年 业绩 营收 净利润 同比增长",
-                f"{stock_name} 重大事项 利好 利空 2025 2026",
-            ]
-
-            for query in queries:
-                r, failed = await asyncio.get_event_loop().run_in_executor(
-                    None,
-                    lambda q=query: _run_mcporter_search(q),
-                )
-                if failed:
-                    failed_count += 1
-            else:
-                search_results.extend(r)
-
-        search_ok = failed_count < 3
-        _logger.info(f"[Phase0]   搜索完成: {len(search_results)} 条, 失败 {failed_count}/3")
-
-        # Step 3: MiniMax LLM 写作档案
-        _logger.info(f"[Phase0] Step2b → MiniMax LLM 推理写作: {stock_name}")
-
-        messages = _build_llm_prompt(
-            stock_name=stock_name,
-            stock_code=stock_code,
-            industry=industry,
-            market=market,
-            skeleton_md=skeleton_md,
-            main_table_md=main_table_md,
-            search_results=search_results,
-        )
-
-        confidence = 80 if search_ok else 50
-        llm_content, llm_failed = await asyncio.get_event_loop().run_in_executor(
-            None,
-            lambda: _call_minimax_chat(messages, temperature=0.3, timeout=90),
-        )
-
-        if llm_failed:
-            _logger.warning(f"[Phase0]   LLM 调用失败,保留骨架")
-            results["profile_md"] = skeleton_md
-            results["profile_complete"] = False
-            # 保存骨架
-            with open(profile_path, "w", encoding="utf-8") as f:
-                f.write(skeleton_md)
-        else:
-            _logger.info(f"[Phase0]   LLM 生成内容 ({len(llm_content)} chars)")
-            filled_md = _inject_llm_content_into_skeleton(
-                skeleton_md, llm_content, ts, confidence
+            _logger.warning(f"[Phase0]   FAIL - {profile_res.get('error', '未知错误')}, 使用空骨架+联网搜索继续")
+            # ===== Tushare 失败时的后备流程：空骨架 + 联网搜索 + LLM =====
+            from coordinator.file_ops import parse_stock_input
+            disp = stock_name or stock_code
+            folder_code = parse_stock_input(stock_code)[0]
+            import os as _os
+            from report_generator.helpers import canonical_reports_folder_code
+            _base = _os.path.abspath(_os.path.join(_COORD_DIR, "..", "reports"))
+            bp_dir = _os.path.join(_base, f"{folder_code}_{disp}", "business_profile")
+            _os.makedirs(bp_dir, exist_ok=True)
+            ts_now = ""
+            _skeleton_body = (
+                "## 一、核心业务一句话描述\n_（待联网搜索补填）_\n\n"
+                "## 二、主营构成\n_（无 Tushare 数据）_\n\n"
+                "## 三、主要产品与服务\n_（待研究填写）_\n\n"
+                "## 四、盈利模式\n_（待研究填写）_\n\n"
+                "## 五、行业定位\n_（待研究填写）_\n\n"
+                "## 六、关键客户/渠道\n_（待研究填写）_\n\n"
+                "## 七、风险清单\n_（待研究填写）_\n\n"
+                "## 八、利好催化\n_（待研究填写）_\n\n"
+                "## 九、利空催化\n_（待研究填写）_\n\n"
+                "## 十、最新财务数据\n_（无数据）_\n"
             )
-            with open(profile_path, "w", encoding="utf-8") as f:
-                f.write(filled_md)
-            results["profile_md"] = filled_md
-            results["profile_complete"] = not llm_failed
-            _logger.info(f"[Phase0]   OK | complete={results['profile_complete']}")
+            skeleton_md = f"# 公司业务档案：{disp} ({stock_code})\n> 研究时间：（联网搜索补填） | 研究置信度：50/100\n\n{_skeleton_body}"
+            profile_path = _os.path.join(bp_dir, f"{folder_code}_{disp}.md")
+            _logger.info(f"[Phase0]   后备骨架已创建: {profile_path} ({len(skeleton_md)} chars)")
 
-        results["success"] = True
+            # 强制联网搜索（Tushare 失败时必须联网才能填充内容）
+            _logger.info(f"[Phase0]   后备联网搜索: {disp}")
+            search_queries = [
+                f"{disp} {stock_code} 核心业务 主要产品 2025 2026",
+                f"{disp} {stock_code} 2025年 业绩 营收 净利润",
+                f"{disp} {stock_code} 重大事项 利好 利空",
+            ]
+            _search_results = []
+            _fc = 0
+            for _q in search_queries:
+                def _do_search(_qq=_q):
+                    return _run_mcporter_search(_qq)
+                _r, _f = await asyncio.get_event_loop().run_in_executor(None, _do_search)
+                if _f:
+                    _fc += 1
+                else:
+                    _search_results.extend(_r)
+            _search_ok = _fc < 3
+            _logger.info(f"[Phase0]   后备搜索完成: {len(_search_results)} 条, 失败 {_fc}/3")
+
+            # LLM 写作
+            _logger.info(f"[Phase0]   后备 LLM 推理写作: {disp}")
+            _msgs = _build_llm_prompt(
+                stock_name=disp,
+                stock_code=stock_code,
+                industry="未知",
+                market="未知",
+                skeleton_md=skeleton_md,
+                main_table_md="（无 Tushare 数据）",
+                search_results=_search_results,
+            )
+            _conf = 80 if _search_ok else 50
+            _llm_text, _llm_fail = await asyncio.get_event_loop().run_in_executor(
+                None,
+                lambda: _call_minimax_chat(_msgs, temperature=0.3, timeout=90),
+            )
+            if _llm_fail:
+                _logger.warning(f"[Phase0]   后备 LLM 失败,保留骨架")
+                with open(profile_path, "w", encoding="utf-8") as _f:
+                    _f.write(skeleton_md)
+                results["success"] = True
+                results["profile_md"] = skeleton_md
+                results["profile_path"] = profile_path
+                results["profile_complete"] = False
+                return results
+            else:
+                _logger.info(f"[Phase0]   后备 LLM 生成内容 ({len(_llm_text)} chars)")
+                _filled = _inject_llm_content_into_skeleton(skeleton_md, _llm_text, ts_now, _conf)
+                with open(profile_path, "w", encoding="utf-8") as _f:
+                    _f.write(_filled)
+                results["success"] = True
+                results["profile_md"] = _filled
+                results["profile_path"] = profile_path
+                results["profile_complete"] = not _llm_fail
+                _logger.info(f"[Phase0]   OK | complete={results['profile_complete']}")
+                return results
+        else:
+            # ===== 正常流程（Tushare 数据可用） =====
+            ts = profile_res.get("research_time", "")
+            stock_name = profile_res.get("stock_name", "") or stock_name or ""
+            skeleton_md = profile_res.get("profile_md", "")
+            profile_path = profile_res.get("profile_path", "")
+            reused = profile_res.get("profile_reused_from_disk", False)
+
+            results["stock_name"] = stock_name
+            results["profile_path"] = profile_path
+            results["company_profile"] = profile_res.get("profile", profile_res.get("basic_info", {}))
+
+            # 如果档案已存在且非强制刷新,跳过 LLM 填充
+            if reused and not fr:
+                _logger.info(f"[Phase0]   OK | 档案已复用: {profile_path}")
+                results["success"] = True
+                results["profile_md"] = skeleton_md
+                return results
+
+            basic_info = profile_res.get("basic_info", {})
+            main_index = profile_res.get("main_index", {})
+            industry = basic_info.get("industry", "未知")
+            market = basic_info.get("market", "未知")
+
+            # 主营构成表格
+            main_table_md = ""
+            if main_index.get("has_data"):
+                rows = main_index.get("rows", [])
+                if rows:
+                    lines = ["| 主营构成 | 收入占比 | 毛利率 |", "|---------|---------|--------|"]
+                    for r in rows[:8]:
+                        lines.append(f"| {r.get('bz_item','-')} | {r.get('pcite','-')} | {r.get('gprate','-')} |")
+                    main_table_md = "\n".join(lines)
+
+            # Step 2: 联网搜索（批量模式跳过，节省额度和时间）
+            if skip_search:
+                _logger.info(f"[Phase0] Step2a → 跳过联网搜索（批量模式，仅用 LLM 训练知识）")
+                search_results = []
+                failed_count = 3  # 视为全部失败，走降级路径
+            else:
+                _logger.info(f"[Phase0] Step2a → 联网搜索: {stock_name}")
+                search_results = []
+                failed_count = 0
+
+                queries = [
+                    f"{stock_name} {industry} 核心业务 主要产品 2025 2026",
+                    f"{stock_name} 2025年 业绩 营收 净利润 同比增长",
+                    f"{stock_name} 重大事项 利好 利空 2025 2026",
+                ]
+
+                for query in queries:
+                    r, failed = await asyncio.get_event_loop().run_in_executor(
+                        None,
+                        lambda q=query: _run_mcporter_search(q),
+                    )
+                    if failed:
+                        failed_count += 1
+                    else:
+                        search_results.extend(r)
+
+            search_ok = failed_count < 3
+            _logger.info(f"[Phase0]   搜索完成: {len(search_results)} 条, 失败 {failed_count}/3")
+
+            # Step 3: MiniMax LLM 写作档案
+            _logger.info(f"[Phase0] Step2b → MiniMax LLM 推理写作: {stock_name}")
+
+            messages = _build_llm_prompt(
+                stock_name=stock_name,
+                stock_code=stock_code,
+                industry=industry,
+                market=market,
+                skeleton_md=skeleton_md,
+                main_table_md=main_table_md,
+                search_results=search_results,
+            )
+
+            confidence = 80 if search_ok else 50
+            llm_content, llm_failed = await asyncio.get_event_loop().run_in_executor(
+                None,
+                lambda: _call_minimax_chat(messages, temperature=0.3, timeout=90),
+            )
+
+            if llm_failed:
+                _logger.warning(f"[Phase0]   LLM 调用失败,保留骨架")
+                results["profile_md"] = skeleton_md
+                results["profile_complete"] = False
+                # 保存骨架
+                with open(profile_path, "w", encoding="utf-8") as f:
+                    f.write(skeleton_md)
+            else:
+                _logger.info(f"[Phase0]   LLM 生成内容 ({len(llm_content)} chars)")
+                filled_md = _inject_llm_content_into_skeleton(
+                    skeleton_md, llm_content, ts, confidence
+                )
+                with open(profile_path, "w", encoding="utf-8") as f:
+                    f.write(filled_md)
+                results["profile_md"] = filled_md
+                results["profile_complete"] = not llm_failed
+                _logger.info(f"[Phase0]   OK | complete={results['profile_complete']}")
+
+            results["success"] = True
 
     except Exception as e:
         _logger.warning(f"[Phase0] WARN - 异常: {e}")
