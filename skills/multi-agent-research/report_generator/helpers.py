@@ -41,7 +41,7 @@ def canonical_reports_folder_code(stock_code: str) -> str:
 
 
 def plain_code_for_stock_info_lookup(stock_code: str) -> str:
-    """与 _STOCK_INFO / STOCK_INFO 等映射表对齐的查找键（A 股为 6 位纯数字）。"""
+    """用于 stock_list 查找的 A 股 6 位纯数字键。"""
     k = canonical_reports_folder_code(stock_code)
     m = re.match(r"^(SH|SZ)(\d{6})$", k)
     if m:

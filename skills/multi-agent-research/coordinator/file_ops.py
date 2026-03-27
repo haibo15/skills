@@ -40,20 +40,97 @@ _logger = logging.getLogger(__name__)
 # ============================================================================
 # 股票信息映射
 # ============================================================================
-STOCK_INFO = {
-    "600519": {"name": "贵州茅台", "market": "A股", "industry": "白酒"},
-    "000858": {"name": "五粮液", "market": "A股", "industry": "白酒"},
-    "002602": {"name": "世纪华通", "market": "A股", "industry": "游戏"},
-    "300596": {"name": "利安隆", "market": "A股", "industry": "化工"},
-    "301108": {"name": "洁雅股份", "market": "A股", "industry": "轻工"},
-    "0700.HK":  {"name": "腾讯控股", "market": "港股", "industry": "互联网"},
-    "9988.HK":  {"name": "阿里巴巴", "market": "港股", "industry": "互联网"},
-    "3690.HK":  {"name": "美团", "market": "港股", "industry": "本地生活"},
-    "9868.HK":  {"name": "小鹏汽车", "market": "港股", "industry": "新能源"},
-    "9868":     {"name": "小鹏汽车", "market": "A股/港股", "industry": "新能源"},
-    "TSLA":     {"name": "特斯拉", "market": "美股", "industry": "新能源车"},
-}
 
+# ============================================================================
+# 股票信息映射（硬编码优先股票，备选从 stock_list_*.json 动态加载）
+# ============================================================================
+
+# 基础目录
+_REPORTS_BASE = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), 'reports')
+
+def _load_stock_list_cache():
+    cache = {}
+    if not os.path.exists(_REPORTS_BASE):
+        return cache
+    try:
+        for fn in os.listdir(_REPORTS_BASE):
+            if fn.startswith('stock_list_') and fn.endswith('.json'):
+                path = os.path.join(_REPORTS_BASE, fn)
+                with open(path, 'r', encoding='utf-8') as f:
+                    data = json.load(f)
+                for item in data:
+                    code = item.get('code', '')
+                    name = item.get('name', '')
+                    if code and name:
+                        cache[code] = name
+    except Exception:
+        pass
+    return cache
+
+_stock_list_cache = None
+
+def _get_stock_name_from_list(code):
+    global _stock_list_cache
+    if _stock_list_cache is None:
+        _stock_list_cache = _load_stock_list_cache()
+    name = _stock_list_cache.get(code, '')
+    if name:
+        return name
+    for prefix in ('SH', 'SZ'):
+        if code.startswith(prefix):
+            name = _stock_list_cache.get(code[len(prefix):], '')
+            if name:
+                return name
+
+# ============================================================================
+# 股票信息映射（从 stock_list_*.json 动态加载）
+# ============================================================================
+
+_REPORTS_BASE = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "reports")
+
+def _load_stock_list_cache():
+    cache = {}
+    if not os.path.exists(_REPORTS_BASE):
+        return cache
+    try:
+        for fn in os.listdir(_REPORTS_BASE):
+            if fn.startswith("stock_list_") and fn.endswith(".json"):
+                path = os.path.join(_REPORTS_BASE, fn)
+                with open(path, "r", encoding="utf-8") as f:
+                    data = json.load(f)
+                for item in data:
+                    code = item.get("code", "")
+                    name = item.get("name", "")
+                    ts_code = item.get("ts_code", "")
+                    if code and name:
+                        cache[code] = {"name": name, "ts_code": ts_code}
+    except Exception:
+        pass
+    return cache
+
+_stock_list_cache = None
+
+def _get_stock_info_from_list(code):
+    global _stock_list_cache
+    if _stock_list_cache is None:
+        _stock_list_cache = _load_stock_list_cache()
+    # Try direct match
+    info = _stock_list_cache.get(code, {})
+    if info:
+        return info
+    # Try without SH/SZ prefix
+    for prefix in ("SH", "SZ"):
+        if code.startswith(prefix):
+            info = _stock_list_cache.get(code[len(prefix):], {})
+            if info:
+                return info
+    return {}
+
+def _get_stock_name_from_list(code):
+    info = _get_stock_info_from_list(code)
+    return info.get("name", "")
+
+STOCK_INFO = {}  # 保留空字典，兼容现有代码
 
 def parse_stock_input(user_input: str) -> Tuple[str, str]:
     """解析用户输入，提取股票代码和名称"""
@@ -71,12 +148,13 @@ def parse_stock_input(user_input: str) -> Tuple[str, str]:
     if len(parts) >= 2:
         return parts[-1].strip(), ' '.join(parts[:-1]).strip()
 
-    # 格式: "002602" 或 "0700.HK" — 从 STOCK_INFO 匹配
-    for code, info in STOCK_INFO.items():
-        if info["name"] in user_input:
-            return code, info["name"]
-
-    return user_input, user_input
+    # 从 stock_list 动态查找
+    code = user_input.strip()
+    name = _get_stock_name_from_list(code)
+    if name:
+        return code, name
+    # 尝试纯数字 code
+    return code, code
 
 
 def _resolve_display_name(stock_code: str, stock_name: str, phase1: Dict) -> str:
@@ -88,8 +166,8 @@ def _resolve_display_name(stock_code: str, stock_name: str, phase1: Dict) -> str
     )
     if bi.get("name"):
         return str(bi["name"]).strip()
-    plain = plain_code_for_stock_info_lookup(stock_code)
-    mapped = (STOCK_INFO.get(stock_code) or STOCK_INFO.get(plain) or {}).get("name")
+    # 从 stock_list 动态查找
+    mapped = _get_stock_name_from_list(stock_code)
     if mapped:
         return mapped
     if stock_name and str(stock_name).strip() != str(stock_code).strip():

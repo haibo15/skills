@@ -56,8 +56,14 @@ _BASE_DIR = os.path.dirname(_BATCH_DIR)
 sys.path.insert(0, _BATCH_DIR)
 
 # ─── 常量 ───────────────────────────────────────────────────────────────────
-MANIFEST_PATH = os.path.join(_BATCH_DIR, "reports", "batch_manifest.json")
-STOCK_LIST_CACHE = os.path.join(_BATCH_DIR, "reports", "stock_list_cache.json")
+REPORTS_DIR = os.path.join(_BATCH_DIR, "reports")
+SPLIT_MANIFESTS = {
+    "沪市主板": os.path.join(REPORTS_DIR, "batch_manifest_沪市主板.json"),
+    "深市主板": os.path.join(REPORTS_DIR, "batch_manifest_深市主板.json"),
+    "科创板": os.path.join(REPORTS_DIR, "batch_manifest_科创板.json"),
+    "创业板": os.path.join(REPORTS_DIR, "batch_manifest_创业板.json"),
+    "北交所": os.path.join(REPORTS_DIR, "batch_manifest_北交所.json"),
+}
 MAX_CONSECUTIVE_ERRORS = 5  # 连续5只失败则暂停询问
 DEFAULT_WINDOW_START = "22:00"
 DEFAULT_WINDOW_END = "09:00"
@@ -229,14 +235,30 @@ def get_stock_list():
 
 # ─── Manifest 管理 ──────────────────────────────────────────────────────────
 def load_manifest() -> dict:
-    """加载进度清单，不存在则返回空结构"""
-    if os.path.exists(MANIFEST_PATH):
-        try:
-            with open(MANIFEST_PATH, encoding='utf-8') as f:
-                return json.load(f)
-        except (json.JSONDecodeError, IOError):
-            pass
-    return new_empty_manifest()
+    """从拆分 manifest 文件加载并合并"""
+    manifests = _load_manifests()
+    combined = new_empty_manifest()
+    for market, m in manifests.items():
+        for code, info in m.get('stocks', {}).items():
+            combined['stocks'][code] = info
+    combined['total'] = len(combined['stocks'])
+    combined['completed'] = sum(1 for v in combined['stocks'].values() if v.get('status') == 'completed')
+    combined['failed'] = sum(1 for v in combined['stocks'].values() if v.get('status') == 'failed')
+    combined['pending'] = combined['total'] - combined['completed'] - combined['failed']
+    last_code = None
+    for code, info in combined['stocks'].items():
+        if info.get('status') == 'completed':
+            last_code = code
+    if last_code:
+        info = combined['stocks'][last_code]
+        combined['last_completed_code'] = f"{info.get('stock_name','')}({last_code})"
+    updated = None
+    for m in manifests.values():
+        u = m.get('last_updated', '')
+        if u:
+            updated = max(updated or '', u)
+    combined['last_updated'] = updated or ''
+    return combined
 
 
 def new_empty_manifest() -> dict:
@@ -252,12 +274,111 @@ def new_empty_manifest() -> dict:
     }
 
 
+def _get_market(code):
+    r = code.lstrip("SH").lstrip("SZ").lstrip("BJ")
+    if code.startswith("SH"): return "科创板" if r.startswith("688") else "沪市主板"
+    if code.startswith("SZ"): return "创业板" if r.startswith("300") else "深市主板"
+    if code.startswith("BJ"): return "北交所"
+    return "沪市主板"
+
+def _load_manifests():
+    return {k: (json.load(open(v, 'r', encoding='utf-8')) if os.path.exists(v) else {"total":0,"completed":0,"stocks":{}}) for k, v in SPLIT_MANIFESTS.items()}
+
+def _save_manifest(market, m):
+    m['last_updated'] = _beijing_now().strftime('%Y-%m-%d %H:%M:%S')
+    with open(SPLIT_MANIFESTS[market], 'w', encoding='utf-8') as f:
+        json.dump(m, f, ensure_ascii=False, indent=2)
+
+def _mark_done(code, name, result):
+    market = _get_market(code)
+    manifests = _load_manifests()
+    m = manifests[market]
+    if code not in m['stocks']: m['stocks'][code] = {}
+    m['stocks'][code].update({'status': 'completed', 'stock_name': name, 'market': market,
+        'last_attempt': _beijing_now().strftime('%Y-%m-%d %H:%M:%S'),
+        'attempts': m['stocks'][code].get('attempts',0)+1, 'error': '', 'report_path': result.get('report_path','')})
+    m['completed'] = sum(1 for v in m['stocks'].values() if v.get('status')=='completed')
+    m['total'] = len(m['stocks'])
+    _save_manifest(market, m)
+    _rebuild_index()
+
+def _mark_failed(code, name, err):
+    market = _get_market(code)
+    manifests = _load_manifests()
+    m = manifests[market]
+    if code not in m['stocks']: m['stocks'][code] = {}
+    m['stocks'][code].update({'status': 'failed', 'stock_name': name, 'market': market,
+        'last_attempt': _beijing_now().strftime('%Y-%m-%d %H:%M:%S'),
+        'attempts': m['stocks'][code].get('attempts',0)+1, 'error': err[:200]})
+    _save_manifest(market, m)
+
+def _rebuild_index():
+    import re as _re
+    skip = {'index.md','batch_manifest_沪市主板.json','batch_manifest_深市主板.json',
+            'batch_manifest_科创板.json','batch_manifest_创业板.json','batch_manifest_北交所.json',
+            'stock_list_沪市主板.json','stock_list_深市主板.json','stock_list_科创板.json',
+            'stock_list_创业板.json','stock_list_北交所.json'}
+    def fc(t):
+        for i,ch in enumerate(t):
+            if '\u4e00' <= ch <= '\u9fff':
+                j=i
+                while j<len(t) and '\u4e00' <= t[j] <= '\u9fff': j+=1
+                return t[i:j]
+        return t.strip()
+    def gs(p):
+        try:
+            with open(p,'r',encoding='utf-8') as f: c=f.read()
+            s={'score':'N/A','decision':'N/A','bull':'N/A','bear':'N/A','risk':'N/A'}
+            m=_re.search(r'\*\*([\d.]+)/100\*\*',c); s['score']=f'**{m.group(1)}**' if m else s['score']
+            m=_re.search(r'\*\*\u51b3\u7b56\uff1a\*\*\s*([^\n]+)',c); s['decision']=fc(m.group(1)) if m else s['decision']
+            m=_re.search(r'\|\s*\u591a\u5934\s*\|\s*([\d.]+)',c); s['bull']=m.group(1) if m else s['bull']
+            m=_re.search(r'\|\s*\u7a7a\u5934\s*\|\s*([\d.]+)',c); s['bear']=m.group(1) if m else s['bear']
+            m=_re.search(r'\|\s*\u98ce\u63a7\s*\|\s*\d+\s*\|\s*[^|\s]+\s*([^\s|])',c); s['risk']=m.group(1).strip() if m else s['risk']
+            return s
+        except: return s
+    stocks = {}
+    for folder in os.listdir(REPORTS_DIR):
+        if folder in skip: continue
+        fp=os.path.join(REPORTS_DIR,folder)
+        if not os.path.isdir(fp): continue
+        rd=os.path.join(fp,'reports')
+        if not os.path.exists(rd): continue
+        nm=folder.split('_',1)[1] if '_' in folder else folder[:8]
+        cd=folder.split('_')[0]
+        mds=[(f,_re.match(r'([A-Z]{2}\d{6})_(\d{8})_(\d{4})\.md',f)) for f in os.listdir(rd) if f.endswith('.md')]
+        vl=[(f,m.group(2),m.group(3)) for f,m in mds if m]
+        if not vl: continue
+        vl.sort(key=lambda x:x[1]+x[2],reverse=True)
+        f,dt,tm=vl[0]; s=gs(os.path.join(rd,f))
+        # Format date and time for display: 20260327 2143 -> 2026-03-27 21:43
+        dt_fmt = f"{dt[:4]}-{dt[4:6]}-{dt[6:8]}"
+        tm_fmt = f"{tm[:2]}:{tm[2:]}"
+        stocks[folder]={'name':nm,'code':cd,'date':dt,'time':tm,'date_fmt':dt_fmt,'time_fmt':tm_fmt,'file':f,'scores':s}
+    lines=['# \u7814\u62a5\u5386\u53f2\u7d22\u5f15\n','\n(\u6309\u80a1\u7968\u5206\u7ec4\uff0c\u6bcf\u7ec4\u5185\u6309\u65f6\u95f4\u5012\u5e8f\u6392\u5217\uff1b\u8868\u4e2d\u65f6\u95f4\u4e3a\u5317\u4eac\u65f6\u95f4\u3002\u80a1\u7968\u4ee3\u7801\u4e0e `reports/<\u4ee3\u7801>_<\u540d\u79f0>/` \u4e00\u81f4\uff1aA \u80a1\u4e3a `SH######` / `SZ######`\u3002)\n','---\n']
+    for folder in sorted(stocks.keys(),key=lambda f:stocks[f]['date']+stocks[f]['time'],reverse=True):
+        d=stocks[folder]; s=d['scores']; lp=f'{folder}/reports/{d["file"]}'
+        lines.append(f'## {d["name"]}\uff08{d["code"]}\uff09\n\n')
+        lines.append('| \u65f6\u95f4\uff08\u5317\u4eac\u65f6\u95f4\uff09 | \u80a1\u7968\u540d\u79f0 | \u80a1\u7968\u4ee3\u7801 | \u7efc\u5408\u8bc4\u5206 | \u51b3\u7b56 | \u591a\u5934\u8bc4\u5206 | \u7a7a\u5934\u8bc4\u5206 | \u98ce\u9669\u7b49\u7ea7 |\n')
+        lines.append('| ------ | ------ | ------ | ------ | ------ | ------ | ------ | ------ |\n')
+        lines.append(f'| {d["date_fmt"]} {d["time_fmt"]} | [{d["name"]}]({lp}) | {d["code"]} | {s["score"]} | {s["decision"]} | {s["bull"]} | {s["bear"]} | {s["risk"]} |\n\n')
+    with open(os.path.join(REPORTS_DIR,'index.md'),'w',encoding='utf-8') as f: f.writelines(lines)
+
 def save_manifest(manifest: dict):
-    """持久化清单"""
-    manifest['last_updated'] = _beijing_now().strftime('%Y-%m-%d %H:%M:%S')
-    os.makedirs(os.path.dirname(MANIFEST_PATH), exist_ok=True)
-    with open(MANIFEST_PATH, 'w', encoding='utf-8') as f:
-        json.dump(manifest, f, ensure_ascii=False, indent=2)
+    pass  # No longer used, split manifests are updated individually
+
+def print_manifest_summary(manifest: dict):
+    manifests = _load_manifests()
+    total=sum(len(m.get('stocks',{})) for m in manifests.values())
+    done=sum(sum(1 for v in m.get('stocks',{}).values() if v.get('status')=='completed') for m in manifests.values())
+    fail=sum(sum(1 for v in m.get('stocks',{}).values() if v.get('status')=='failed') for m in manifests.values())
+    pend=total-done-fail
+    last='-'; updated='-'; complete_count=0
+    for m in manifests.values():
+        updated=max(updated,m.get('last_updated','-'))
+        for v in m.get('stocks',{}).values():
+            if v.get('status')=='completed':
+                last=f"{v.get('stock_name','')}({v.get('market','')})"
+    incomplete_count = done - complete_count
 
 
 def print_manifest_summary(manifest: dict):
@@ -440,22 +561,19 @@ def run_batch(
             m['error'] = ''
             m['report_path'] = result['report_path']
             m['profile_complete'] = result.get('profile_complete', False)
-            manifest['completed'] = manifest.get('completed', 0) + 1
-            manifest['pending'] = max(0, manifest.get('pending', 0) - 1)
-            manifest['last_completed_code'] = f"{name}({code})"
             flag = "" if result.get('profile_complete') else " [骨架]"
-            print(f" [OK]{flag} {result['report_path']}")
+            market = _mark_done(code, name, result)
+            print(f" [OK]{flag} {result['report_path']} [{market}]")
             consecutive_errors = 0
         else:
             m['status'] = 'failed'
             m['error'] = result['error'][:200]
             m['profile_complete'] = False
-            manifest['failed'] = manifest.get('failed', 0) + 1
-            manifest['pending'] = max(0, manifest.get('pending', 0) - 1)
-            print(f" [FAIL] {result['error'][:80]}")
+            market = _mark_failed(code, name, result['error'])
+            print(f" [FAIL] {result['error'][:80]} [{market}]")
             consecutive_errors += 1
 
-        manifest['stocks'] = m_stocks
+        m_stocks[code] = m
         manifest['pending'] = len([s for s in stocks if m_stocks.get(s['code'], {}).get('status') == 'pending'])
         save_manifest(manifest)
 

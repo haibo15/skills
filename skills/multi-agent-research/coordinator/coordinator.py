@@ -185,6 +185,7 @@ def main(
     stock_input: str,
     refresh_business_profile: Optional[bool] = None,
     skip_bp_search: bool = True,
+    save: bool = True,
 ):
     """同步入口。
 
@@ -219,12 +220,15 @@ if __name__ == "__main__":
     argv = _sys.argv[1:]
     refresh_bp: Optional[bool] = None
     with_search: bool = False
+    profile_only: bool = False
     filtered: list = []
     for a in argv:
         if a in ("--refresh-profile", "--refresh-bp"):
+            profile_only = True
             refresh_bp = True
         elif a == "--with-search":
             with_search = True
+            refresh_bp = True  # --with-search 也强制刷新骨架
         else:
             filtered.append(a)
 
@@ -236,13 +240,12 @@ if __name__ == "__main__":
 ║  Usage: python coordinator.py [options] <stock>          ║
 ║                                                          ║
 ║  Options:                                                ║
-║    --refresh-profile, --refresh-bp  强制重写 Phase0     ║
-║    业务档案（覆盖磁盘已有档案）                           ║
-║    --with-search                  Phase0 联网搜索后再写档案 ║
+║    --refresh-profile, --refresh-bp  只刷新档案（不生成研报）║
+║    --with-search                  Phase0联网搜索+LLM降级   ║
+║                                        生成完整研报       ║
 ║                                                          ║
-║  默认行为（无 --with-search）：                          ║
-║    Phase0 只用 LLM 训练知识写档案（快，不耗搜索额度）   ║
-║    有 --with-search：联网搜索后再写（获取最新数据）       ║
+║  默认行为（无选项）：                                     ║
+║    Phase0 复用缓存骨架档案 → 直接生成研报（节省token） ║
 ║                                                          ║
 ║  Examples:                                               ║
 ║    python coordinator.py 002602                          ║
@@ -254,4 +257,4 @@ if __name__ == "__main__":
         _sys.exit(1)
 
     stock = " ".join(filtered)
-    main(stock, refresh_business_profile=refresh_bp, skip_bp_search=not with_search)
+    main(stock, refresh_business_profile=refresh_bp, skip_bp_search=not with_search, save=not profile_only)

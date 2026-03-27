@@ -322,8 +322,8 @@ async def run_phase0(
             _logger.warning(f"[Phase0]   FAIL - {profile_res.get('error', '未知错误')}, 使用空骨架+联网搜索继续")
             # ===== Tushare 失败时的后备流程：空骨架 + 联网搜索 + LLM =====
             from coordinator.file_ops import parse_stock_input
-            disp = stock_name or stock_code
-            folder_code = parse_stock_input(stock_code)[0]
+            folder_code, resolved_name = parse_stock_input(stock_code)
+            disp = stock_name or resolved_name
             import os as _os
             from report_generator.helpers import canonical_reports_folder_code
             _base = _os.path.abspath(_os.path.join(_COORD_DIR, "..", "reports"))

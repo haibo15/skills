@@ -9,7 +9,7 @@
 
 **Phase 0（公司业务档案）**：在财务与舆情分析之前，先明确公司**做什么、怎么赚钱、风险与催化**，供后续 Agent 做业务关联判断；档案落盘在该公司输出目录下的 `business_profile/`。
 
-**【重要】Phase0 高质量流程（2026-03-24）**：由于 Python subprocess 无法继承 MCP daemon 环境，Phase0 LLM 联网填充会失败，因此**默认跳过 LLM 填充**，高质量档案由主会话手动联网注入。详见下方「Phase0 高质量档案流程」。
+**【重要】Phase0 高质量流程（2026-03-24 起）**：由于 Python subprocess 无法继承 MCP daemon 环境，Phase0 LLM 联网填充会失败，因此**默认跳过 LLM 填充**，高质量档案由主会话手动联网注入。详见下方「Phase0 高质量档案流程」。
 
 ---
 
@@ -96,11 +96,41 @@ python coordinator.py 002602
 
 ---
 
+## 命令行用法
+
+```bash
+cd D:\openclaw_workspace\skills\multi-agent-research
+
+# 方式一：高质量流程（推荐）
+#   Step 1: 刷新档案骨架（不生成研报）
+python coordinator.py --refresh-profile 002602
+#   Step 2: 主会话联网搜索，手工写入档案
+#   Step 3: 生成研报
+python coordinator.py 002602
+
+# 方式二：带联网搜索的完整流程（单次调用，一次研报）
+#   Phase0 尝试联网搜索，失败则 LLM 降级填充档案
+#   然后 Phase1/2/3 生成研报
+#   全程只生成 1 份研报
+python coordinator.py --with-search 002602
+
+# 方式三：快速流程（Phase0 直接复用磁盘缓存，节省 token）
+#   Phase0 读取已有档案（不刷新、不生成）
+#   然后 Phase1/2/3 生成研报
+python coordinator.py 002602
+
+# 重要：无论哪种方式，每次调用只生成 1 份研报
+#       --refresh-profile 只刷新档案，不生成研报
+#       --with-search 和默认模式都会生成完整研报
+```
+
+---
+
 ## 公司业务档案（Phase0）
 
 | 项目 | 说明 |
 |------|------|
-| **是什么** | 结构化 Markdown：公司主业、怎么赚钱、行业与竞争、业务风险、潜在利好/利空催化等（骨架由 Python 生成，高质量内容由主会话 MiniMax MCP 注入）。 |
+| **是什么** | 结构化 Markdown：公司主业、怎么赚钱，行业与竞争、业务风险、潜在利好/利空催化等（骨架由 Python 生成，高质量内容由主会话 MiniMax MCP 注入）。 |
 | **存哪** | `reports/<代码>_<简称>/business_profile/<代码>_<公司名>.md`（与该公司 `reports/` 研报子目录**同级**）。 |
 | **复用** | 默认**不覆盖**已有文件；`--refresh-profile` 强制重写骨架（不覆盖人工/联网注入的内容）。 |
 | **下游** | 注入新闻、情绪、多空、风控、组合等分析；研报中单列展示，不重复粘贴全文。 |
@@ -151,7 +181,7 @@ multi-agent-research/
 │   ├── risk_manager/
 │   └── portfolio_manager/
 ├── coordinator/
-│   ├── coordinator.py          # 主入口（175行）
+│   ├── coordinator.py          # 主入口
 │   ├── phase0.py              # Phase0 公司研究员 + 联网搜索
 │   ├── phase1.py              # Phase1 基本面+技术+情绪+新闻
 │   ├── phase2.py              # Phase2 多头+空头+风控+组合
@@ -182,20 +212,6 @@ sessions_spawn(
         "XQ_A_TOKEN": "..."
     }
 )
-```
-
-### 直接运行 Python
-
-```bash
-cd D:\openclaw_workspace\skills\multi-agent-research
-
-# 标准流程（Phase0 骨架生成后手动注入高质量数据）
-python coordinator\coordinator.py --refresh-profile 002602
-# → 主会话执行 mcporter 搜索并手工写入档案
-python coordinator\coordinator.py 002602
-
-# 快速流程（Phase0 骨架存在时直接复用，跳过骨架生成）
-python coordinator\coordinator.py 002602
 ```
 
 ---
