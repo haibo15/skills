@@ -1,6 +1,6 @@
 {
   "total": 1900,
-  "completed": 497,
+  "completed": 487,
   "stocks": {
     "000001": {
       "status": "running",
@@ -16082,20 +16082,24 @@
       "ts_code": "000429.SZ"
     },
     "000430": {
-      "status": "completed",
+      "status": "pending",
       "profile_complete": false,
       "last_updated": "2026-03-26 18:21:01",
       "stock_name": "ST张家界",
       "market": "深市主板",
-      "ts_code": "000430.SZ"
+      "ts_code": "000430.SZ",
+      "report_path": "",
+      "error": ""
     },
     "000488": {
-      "status": "completed",
+      "status": "pending",
       "profile_complete": false,
       "last_updated": "2026-03-26 18:21:52",
       "stock_name": "ST晨鸣",
       "market": "深市主板",
-      "ts_code": "000488.SZ"
+      "ts_code": "000488.SZ",
+      "report_path": "",
+      "error": ""
     },
     "000498": {
       "status": "completed",
@@ -16306,12 +16310,14 @@
       "ts_code": "000534.SZ"
     },
     "000536": {
-      "status": "completed",
+      "status": "pending",
       "profile_complete": false,
       "last_updated": "2026-03-26 18:54:37",
       "stock_name": "华映科技",
       "market": "深市主板",
-      "ts_code": "000536.SZ"
+      "ts_code": "000536.SZ",
+      "report_path": "",
+      "error": ""
     },
     "000537": {
       "status": "completed",
@@ -16706,12 +16712,14 @@
       "ts_code": "000607.SZ"
     },
     "000609": {
-      "status": "completed",
+      "status": "pending",
       "profile_complete": false,
       "last_updated": "2026-03-26 20:05:27",
       "stock_name": "ST中迪",
       "market": "深市主板",
-      "ts_code": "000609.SZ"
+      "ts_code": "000609.SZ",
+      "report_path": "",
+      "error": ""
     },
     "000610": {
       "status": "completed",
@@ -16746,12 +16754,14 @@
       "ts_code": "000619.SZ"
     },
     "000620": {
-      "status": "completed",
+      "status": "pending",
       "profile_complete": false,
       "last_updated": "2026-03-26 20:12:21",
       "stock_name": "盈新发展",
       "market": "深市主板",
-      "ts_code": "000620.SZ"
+      "ts_code": "000620.SZ",
+      "report_path": "",
+      "error": ""
     },
     "000623": {
       "status": "completed",
@@ -16930,12 +16940,14 @@
       "ts_code": "000665.SZ"
     },
     "000669": {
-      "status": "completed",
+      "status": "pending",
       "profile_complete": true,
       "last_updated": "2026-03-26 20:43:32",
       "stock_name": "ST金鸿",
       "market": "深市主板",
-      "ts_code": "000669.SZ"
+      "ts_code": "000669.SZ",
+      "report_path": "",
+      "error": ""
     },
     "000670": {
       "status": "completed",
@@ -16970,12 +16982,14 @@
       "ts_code": "000677.SZ"
     },
     "000678": {
-      "status": "completed",
+      "status": "pending",
       "profile_complete": false,
       "last_updated": "2026-03-26 20:49:54",
       "stock_name": "襄阳轴承",
       "market": "深市主板",
-      "ts_code": "000678.SZ"
+      "ts_code": "000678.SZ",
+      "report_path": "",
+      "error": ""
     },
     "000679": {
       "status": "completed",
@@ -17050,12 +17064,14 @@
       "ts_code": "000690.SZ"
     },
     "000692": {
-      "status": "completed",
+      "status": "pending",
       "profile_complete": false,
       "last_updated": "2026-03-26 21:04:21",
       "stock_name": "惠天热电",
       "market": "深市主板",
-      "ts_code": "000692.SZ"
+      "ts_code": "000692.SZ",
+      "report_path": "",
+      "error": ""
     },
     "000695": {
       "status": "completed",
@@ -17746,12 +17762,14 @@
       "ts_code": "000825.SZ"
     },
     "000826": {
-      "status": "completed",
+      "status": "pending",
       "profile_complete": false,
       "last_updated": "2026-03-26 23:06:38",
       "stock_name": "启迪环境",
       "market": "深市主板",
-      "ts_code": "000826.SZ"
+      "ts_code": "000826.SZ",
+      "report_path": "",
+      "error": ""
     },
     "000828": {
       "status": "completed",
@@ -19354,12 +19372,14 @@
       "ts_code": "002104.SZ"
     },
     "002105": {
-      "status": "completed",
+      "status": "pending",
       "profile_complete": false,
       "last_updated": "2026-03-27 03:25:54",
       "stock_name": "信隆健康",
       "market": "深市主板",
-      "ts_code": "002105.SZ"
+      "ts_code": "002105.SZ",
+      "report_path": "",
+      "error": ""
     },
     "002106": {
       "status": "completed",

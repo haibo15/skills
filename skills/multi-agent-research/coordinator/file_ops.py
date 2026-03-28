@@ -375,6 +375,8 @@ def save_report(stock_code: str, stock_name: str,
     _persist_fundamental_archive(phase1, stock_code, display_name)
 
     # 优先用专业的 generator
+    # 注意：gen_report 成功写入后必须与 update_index 解耦 —— 若索引更新抛错而落入外层 except，
+    # 会再执行 fallback，同一次运行生成两份研报（历史 BUG）。
     if _GEN_AVAILABLE:
         try:
             md, path = gen_report(
@@ -390,14 +392,18 @@ def save_report(stock_code: str, stock_name: str,
                 port=port,
                 phase0=phase0,
             )
-            if path:
-                _logger.info(f"[Phase3] OK - 研报已保存: {path}")
-                update_index(stock_code, display_name, path, bull, bear, risk, port)
-                return md, path
         except Exception as e:
             _logger.warning(f"[Phase3] WARN - 研报生成器异常，降级处理: {e}")
+        else:
+            if path:
+                _logger.info(f"[Phase3] OK - 研报已保存: {path}")
+                try:
+                    update_index(stock_code, display_name, path, bull, bear, risk, port)
+                except Exception as e:
+                    _logger.warning(f"[Phase3] WARN - 索引更新失败（研报已落盘，不降级重复生成）: {e}")
+                return md, path
 
-    # Fallback: 简单文本报告
+    # Fallback: 简单文本报告（仅当 gen_report 抛错或未写出 path 时）
     return _save_report_fallback(
         stock_code, stock_name, phase1, bull, bear, risk, port, reports_dir, ts, phase0
     )

@@ -1,6 +1,6 @@
 {
   "total": 1675,
-  "completed": 716,
+  "completed": 696,
   "stocks": {
     "600482": {
       "status": "completed",
@@ -11253,12 +11253,14 @@
       "ts_code": "600118.SH"
     },
     "600119": {
-      "status": "completed",
+      "status": "pending",
       "profile_complete": false,
       "last_updated": "2026-03-27 05:08:14",
       "stock_name": "长江投资",
       "market": "沪市主板",
-      "ts_code": "600119.SH"
+      "ts_code": "600119.SH",
+      "report_path": "",
+      "error": ""
     },
     "600120": {
       "status": "completed",
@@ -11357,12 +11359,14 @@
       "ts_code": "600135.SH"
     },
     "600136": {
-      "status": "completed",
+      "status": "pending",
       "profile_complete": false,
       "last_updated": "2026-03-27 05:21:32",
       "stock_name": "ST明诚",
       "market": "沪市主板",
-      "ts_code": "600136.SH"
+      "ts_code": "600136.SH",
+      "report_path": "",
+      "error": ""
     },
     "600137": {
       "status": "completed",
@@ -11421,12 +11425,14 @@
       "ts_code": "600150.SH"
     },
     "600151": {
-      "status": "completed",
+      "status": "pending",
       "profile_complete": false,
       "last_updated": "2026-03-27 05:29:17",
       "stock_name": "航天机电",
       "market": "沪市主板",
-      "ts_code": "600151.SH"
+      "ts_code": "600151.SH",
+      "report_path": "",
+      "error": ""
     },
     "600152": {
       "status": "completed",
@@ -11517,12 +11523,14 @@
       "ts_code": "600163.SH"
     },
     "600165": {
-      "status": "completed",
+      "status": "pending",
       "profile_complete": false,
       "last_updated": "2026-03-27 05:41:43",
       "stock_name": "ST宁科",
       "market": "沪市主板",
-      "ts_code": "600165.SH"
+      "ts_code": "600165.SH",
+      "report_path": "",
+      "error": ""
     },
     "600166": {
       "status": "completed",
@@ -12093,12 +12101,14 @@
       "ts_code": "600262.SH"
     },
     "600265": {
-      "status": "completed",
+      "status": "pending",
       "profile_complete": true,
       "last_updated": "2026-03-27 06:53:15",
       "stock_name": "ST景谷",
       "market": "沪市主板",
-      "ts_code": "600265.SH"
+      "ts_code": "600265.SH",
+      "report_path": "",
+      "error": ""
     },
     "600266": {
       "status": "completed",
@@ -12245,12 +12255,14 @@
       "ts_code": "600288.SH"
     },
     "600289": {
-      "status": "completed",
+      "status": "pending",
       "profile_complete": false,
       "last_updated": "2026-03-27 07:13:37",
       "stock_name": "ST信通",
       "market": "沪市主板",
-      "ts_code": "600289.SH"
+      "ts_code": "600289.SH",
+      "report_path": "",
+      "error": ""
     },
     "600292": {
       "status": "completed",
@@ -12637,12 +12649,14 @@
       "ts_code": "600356.SH"
     },
     "600358": {
-      "status": "completed",
+      "status": "pending",
       "profile_complete": false,
       "last_updated": "2026-03-27 08:02:10",
       "stock_name": "ST联合",
       "market": "沪市主板",
-      "ts_code": "600358.SH"
+      "ts_code": "600358.SH",
+      "report_path": "",
+      "error": ""
     },
     "600359": {
       "status": "completed",
@@ -12677,12 +12691,14 @@
       "ts_code": "600363.SH"
     },
     "600365": {
-      "status": "completed",
+      "status": "pending",
       "profile_complete": false,
       "last_updated": "2026-03-27 08:07:23",
       "stock_name": "ST通葡",
       "market": "沪市主板",
-      "ts_code": "600365.SH"
+      "ts_code": "600365.SH",
+      "report_path": "",
+      "error": ""
     },
     "600366": {
       "status": "completed",
@@ -12757,12 +12773,14 @@
       "ts_code": "600375.SH"
     },
     "600376": {
-      "status": "completed",
+      "status": "pending",
       "profile_complete": false,
       "last_updated": "2026-03-27 08:17:40",
       "stock_name": "首开股份",
       "market": "沪市主板",
-      "ts_code": "600376.SH"
+      "ts_code": "600376.SH",
+      "report_path": "",
+      "error": ""
     },
     "600377": {
       "status": "completed",
@@ -12877,12 +12895,14 @@
       "ts_code": "600396.SH"
     },
     "600397": {
-      "status": "completed",
+      "status": "pending",
       "profile_complete": false,
       "last_updated": "2026-03-27 08:34:38",
       "stock_name": "江钨装备",
       "market": "沪市主板",
-      "ts_code": "600397.SH"
+      "ts_code": "600397.SH",
+      "report_path": "",
+      "error": ""
     },
     "600398": {
       "status": "completed",
@@ -12933,12 +12953,14 @@
       "ts_code": "600406.SH"
     },
     "600408": {
-      "status": "completed",
+      "status": "pending",
       "profile_complete": false,
       "last_updated": "2026-03-27 08:43:49",
       "stock_name": "安泰集团",
       "market": "沪市主板",
-      "ts_code": "600408.SH"
+      "ts_code": "600408.SH",
+      "report_path": "",
+      "error": ""
     },
     "600409": {
       "status": "completed",
@@ -13261,12 +13283,14 @@
       "ts_code": "600480.SH"
     },
     "600481": {
-      "status": "completed",
+      "status": "pending",
       "profile_complete": false,
       "last_updated": "2026-03-27 09:36:24",
       "stock_name": "双良节能",
       "market": "沪市主板",
-      "ts_code": "600481.SH"
+      "ts_code": "600481.SH",
+      "report_path": "",
+      "error": ""
     },
     "600483": {
       "status": "completed",
@@ -13813,12 +13837,14 @@
       "ts_code": "600567.SH"
     },
     "600568": {
-      "status": "completed",
+      "status": "pending",
       "profile_complete": false,
       "last_updated": "2026-03-27 11:20:46",
       "stock_name": "ST中珠",
       "market": "沪市主板",
-      "ts_code": "600568.SH"
+      "ts_code": "600568.SH",
+      "report_path": "",
+      "error": ""
     },
     "600569": {
       "status": "completed",
@@ -13909,12 +13935,14 @@
       "ts_code": "600580.SH"
     },
     "600581": {
-      "status": "completed",
+      "status": "pending",
       "profile_complete": false,
       "last_updated": "2026-03-27 11:38:16",
       "stock_name": "八一钢铁",
       "market": "沪市主板",
-      "ts_code": "600581.SH"
+      "ts_code": "600581.SH",
+      "report_path": "",
+      "error": ""
     },
     "600582": {
       "status": "completed",
@@ -14709,12 +14737,14 @@
       "ts_code": "600707.SH"
     },
     "600708": {
-      "status": "completed",
+      "status": "pending",
       "profile_complete": false,
       "last_updated": "2026-03-27 14:02:00",
       "stock_name": "光明地产",
       "market": "沪市主板",
-      "ts_code": "600708.SH"
+      "ts_code": "600708.SH",
+      "report_path": "",
+      "error": ""
     },
     "600710": {
       "status": "completed",
@@ -15141,10 +15171,12 @@
       "market": "沪市主板"
     },
     "600775": {
-      "status": "completed",
+      "status": "pending",
       "stock_name": "南京熊猫",
       "ts_code": "600775.SH",
-      "market": "沪市主板"
+      "market": "沪市主板",
+      "report_path": "",
+      "error": ""
     },
     "600776": {
       "status": "completed",
@@ -15483,10 +15515,12 @@
       "market": "沪市主板"
     },
     "600847": {
-      "status": "completed",
+      "status": "pending",
       "stock_name": "万里股份",
       "ts_code": "600847.SH",
-      "market": "沪市主板"
+      "market": "沪市主板",
+      "report_path": "",
+      "error": ""
     },
     "600848": {
       "status": "completed",
@@ -15657,16 +15691,20 @@
       "market": "沪市主板"
     },
     "600880": {
-      "status": "completed",
+      "status": "pending",
       "stock_name": "博瑞传播",
       "ts_code": "600880.SH",
-      "market": "沪市主板"
+      "market": "沪市主板",
+      "report_path": "",
+      "error": ""
     },
     "600881": {
-      "status": "completed",
+      "status": "pending",
       "stock_name": "亚泰集团",
       "ts_code": "600881.SH",
-      "market": "沪市主板"
+      "market": "沪市主板",
+      "report_path": "",
+      "error": ""
     },
     "600882": {
       "status": "completed",
@@ -15945,10 +15983,12 @@
       "market": "沪市主板"
     },
     "601588": {
-      "status": "completed",
+      "status": "pending",
       "stock_name": "北辰实业",
       "ts_code": "601588.SH",
-      "market": "沪市主板"
+      "market": "沪市主板",
+      "report_path": "",
+      "error": ""
     },
     "601398": {
       "status": "completed",
