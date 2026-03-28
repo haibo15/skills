@@ -445,57 +445,57 @@
       "ts_code": "601888.SH"
     },
     "601139": {
-      "status": "pending",
+      "status": "completed",
       "name": "深圳燃气",
       "market": "沪市主板",
-      "attempts": 0,
-      "last_attempt": "",
+      "attempts": 1,
+      "last_attempt": "2026-03-28 22:29:49",
       "error": "",
-      "report_path": "",
+      "report_path": "D:\\openclaw_workspace\\skills\\multi-agent-research\\reports\\SH601139_深圳燃气\\reports\\SH601139_20260328_2229.md",
       "stock_name": "深圳燃气",
       "ts_code": "601139.SH"
     },
     "601618": {
-      "status": "pending",
+      "status": "completed",
       "name": "中国中冶",
       "market": "沪市主板",
-      "attempts": 0,
-      "last_attempt": "",
+      "attempts": 1,
+      "last_attempt": "2026-03-28 22:38:51",
       "error": "",
-      "report_path": "",
+      "report_path": "D:\\openclaw_workspace\\skills\\multi-agent-research\\reports\\SH601618_中国中冶\\reports\\SH601618_20260328_2238.md",
       "stock_name": "中国中冶",
       "ts_code": "601618.SH"
     },
     "601117": {
-      "status": "pending",
+      "status": "completed",
       "name": "中国化学",
       "market": "沪市主板",
-      "attempts": 0,
-      "last_attempt": "",
+      "attempts": 1,
+      "last_attempt": "2026-03-28 22:46:41",
       "error": "",
-      "report_path": "",
+      "report_path": "D:\\openclaw_workspace\\skills\\multi-agent-research\\reports\\SH601117_中国化学\\reports\\SH601117_20260328_2246.md",
       "stock_name": "中国化学",
       "ts_code": "601117.SH"
     },
     "601801": {
-      "status": "pending",
+      "status": "completed",
       "name": "皖新传媒",
       "market": "沪市主板",
-      "attempts": 0,
-      "last_attempt": "",
+      "attempts": 1,
+      "last_attempt": "2026-03-28 23:09:33",
       "error": "",
-      "report_path": "",
+      "report_path": "D:\\openclaw_workspace\\skills\\multi-agent-research\\reports\\SH601801_皖新传媒\\reports\\SH601801_20260328_2309.md",
       "stock_name": "皖新传媒",
       "ts_code": "601801.SH"
     },
     "601877": {
-      "status": "pending",
+      "status": "completed",
       "name": "正泰电器",
       "market": "沪市主板",
-      "attempts": 0,
-      "last_attempt": "",
+      "attempts": 1,
+      "last_attempt": "2026-03-28 23:25:14",
       "error": "",
-      "report_path": "",
+      "report_path": "D:\\openclaw_workspace\\skills\\multi-agent-research\\reports\\SH601877_正泰电器\\reports\\SH601877_20260328_2325.md",
       "stock_name": "正泰电器",
       "ts_code": "601877.SH"
     },
@@ -17274,11 +17274,1545 @@
       "error": "",
       "report_path": "D:\\openclaw_workspace\\skills\\multi-agent-research\\reports\\SZ300327_中颖电子\\reports\\SZ300327_20260328_2221.md",
       "profile_complete": false
+    },
+    "300311": {
+      "status": "completed",
+      "stock_name": "ST任子行",
+      "market": "沪市主板",
+      "last_attempt": "2026-03-28 22:23:32",
+      "attempts": 4,
+      "error": "",
+      "report_path": "D:\\openclaw_workspace\\skills\\multi-agent-research\\reports\\SZ300311_ST任子行\\reports\\SZ300311_20260328_2223.md",
+      "profile_complete": true
+    },
+    "002303": {
+      "status": "completed",
+      "stock_name": "美盈森",
+      "market": "沪市主板",
+      "last_attempt": "2026-03-28 22:23:25",
+      "attempts": 1,
+      "error": "",
+      "report_path": "D:\\openclaw_workspace\\skills\\multi-agent-research\\reports\\SZ002303_美盈森\\reports\\SZ002303_20260328_2223.md"
+    },
+    "300302": {
+      "status": "completed",
+      "stock_name": "同有科技",
+      "market": "沪市主板",
+      "last_attempt": "2026-03-28 22:25:05",
+      "attempts": 4,
+      "error": "",
+      "report_path": "D:\\openclaw_workspace\\skills\\multi-agent-research\\reports\\SZ300302_同有科技\\reports\\SZ300302_20260328_2225.md",
+      "profile_complete": true
+    },
+    "300308": {
+      "status": "completed",
+      "stock_name": "中际旭创",
+      "market": "沪市主板",
+      "last_attempt": "2026-03-28 22:26:08",
+      "attempts": 4,
+      "error": "",
+      "report_path": "D:\\openclaw_workspace\\skills\\multi-agent-research\\reports\\SZ300308_中际旭创\\reports\\SZ300308_20260328_2226.md",
+      "profile_complete": false
+    },
+    "002756": {
+      "status": "completed",
+      "stock_name": "永兴材料",
+      "market": "沪市主板",
+      "last_attempt": "2026-03-28 22:25:53",
+      "attempts": 1,
+      "error": "",
+      "report_path": "D:\\openclaw_workspace\\skills\\multi-agent-research\\reports\\SZ002756_永兴材料\\reports\\SZ002756_20260328_2225.md"
+    },
+    "300317": {
+      "status": "completed",
+      "stock_name": "珈伟新能",
+      "market": "沪市主板",
+      "last_attempt": "2026-03-28 22:27:14",
+      "attempts": 4,
+      "error": "",
+      "report_path": "D:\\openclaw_workspace\\skills\\multi-agent-research\\reports\\SZ300317_珈伟新能\\reports\\SZ300317_20260328_2227.md",
+      "profile_complete": true
+    },
+    "002310": {
+      "status": "completed",
+      "stock_name": "东方新能",
+      "market": "沪市主板",
+      "last_attempt": "2026-03-28 22:27:36",
+      "attempts": 1,
+      "error": "",
+      "report_path": "D:\\openclaw_workspace\\skills\\multi-agent-research\\reports\\SZ002310_东方新能\\reports\\SZ002310_20260328_2227.md"
+    },
+    "300315": {
+      "status": "completed",
+      "stock_name": "掌趣科技",
+      "market": "沪市主板",
+      "last_attempt": "2026-03-28 22:28:10",
+      "attempts": 4,
+      "error": "",
+      "report_path": "D:\\openclaw_workspace\\skills\\multi-agent-research\\reports\\SZ300315_掌趣科技\\reports\\SZ300315_20260328_2228.md",
+      "profile_complete": false
+    },
+    "300299": {
+      "status": "completed",
+      "stock_name": "富春股份",
+      "market": "沪市主板",
+      "last_attempt": "2026-03-28 22:29:42",
+      "attempts": 4,
+      "error": "",
+      "report_path": "D:\\openclaw_workspace\\skills\\multi-agent-research\\reports\\SZ300299_富春股份\\reports\\SZ300299_20260328_2229.md",
+      "profile_complete": true
+    },
+    "300316": {
+      "status": "completed",
+      "stock_name": "晶盛机电",
+      "market": "沪市主板",
+      "last_attempt": "2026-03-28 22:30:49",
+      "attempts": 4,
+      "error": "",
+      "report_path": "D:\\openclaw_workspace\\skills\\multi-agent-research\\reports\\SZ300316_晶盛机电\\reports\\SZ300316_20260328_2230.md",
+      "profile_complete": false
+    },
+    "002309": {
+      "status": "completed",
+      "stock_name": "中利集团",
+      "market": "沪市主板",
+      "last_attempt": "2026-03-28 22:31:38",
+      "attempts": 1,
+      "error": "",
+      "report_path": "D:\\openclaw_workspace\\skills\\multi-agent-research\\reports\\SZ002309_中利集团\\reports\\SZ002309_20260328_2231.md"
+    },
+    "300319": {
+      "status": "completed",
+      "stock_name": "麦捷科技",
+      "market": "沪市主板",
+      "last_attempt": "2026-03-28 22:32:04",
+      "attempts": 4,
+      "error": "",
+      "report_path": "D:\\openclaw_workspace\\skills\\multi-agent-research\\reports\\SZ300319_麦捷科技\\reports\\SZ300319_20260328_2232.md",
+      "profile_complete": false
+    },
+    "300746": {
+      "status": "completed",
+      "stock_name": "汉嘉数智",
+      "market": "沪市主板",
+      "last_attempt": "2026-03-28 22:33:37",
+      "attempts": 4,
+      "error": "",
+      "report_path": "D:\\openclaw_workspace\\skills\\multi-agent-research\\reports\\SZ300746_汉嘉数智\\reports\\SZ300746_20260328_2233.md",
+      "profile_complete": true
+    },
+    "002311": {
+      "status": "completed",
+      "stock_name": "海大集团",
+      "market": "沪市主板",
+      "last_attempt": "2026-03-28 22:33:38",
+      "attempts": 1,
+      "error": "",
+      "report_path": "D:\\openclaw_workspace\\skills\\multi-agent-research\\reports\\SZ002311_海大集团\\reports\\SZ002311_20260328_2233.md"
+    },
+    "300342": {
+      "status": "completed",
+      "stock_name": "天银机电",
+      "market": "沪市主板",
+      "last_attempt": "2026-03-28 22:34:32",
+      "attempts": 4,
+      "error": "",
+      "report_path": "D:\\openclaw_workspace\\skills\\multi-agent-research\\reports\\SZ300342_天银机电\\reports\\SZ300342_20260328_2234.md",
+      "profile_complete": false
+    },
+    "300322": {
+      "status": "completed",
+      "stock_name": "硕贝德",
+      "market": "沪市主板",
+      "last_attempt": "2026-03-28 22:35:50",
+      "attempts": 4,
+      "error": "",
+      "report_path": "D:\\openclaw_workspace\\skills\\multi-agent-research\\reports\\SZ300322_硕贝德\\reports\\SZ300322_20260328_2235.md",
+      "profile_complete": true
+    },
+    "002312": {
+      "status": "completed",
+      "stock_name": "川发龙蟒",
+      "market": "沪市主板",
+      "last_attempt": "2026-03-28 22:35:22",
+      "attempts": 1,
+      "error": "",
+      "report_path": "D:\\openclaw_workspace\\skills\\multi-agent-research\\reports\\SZ002312_川发龙蟒\\reports\\SZ002312_20260328_2235.md"
+    },
+    "300339": {
+      "status": "completed",
+      "stock_name": "润和软件",
+      "market": "沪市主板",
+      "last_attempt": "2026-03-28 22:37:06",
+      "attempts": 4,
+      "error": "",
+      "report_path": "D:\\openclaw_workspace\\skills\\multi-agent-research\\reports\\SZ300339_润和软件\\reports\\SZ300339_20260328_2237.md",
+      "profile_complete": true
+    },
+    "002523": {
+      "status": "completed",
+      "stock_name": "天桥起重",
+      "market": "沪市主板",
+      "last_attempt": "2026-03-28 22:37:01",
+      "attempts": 1,
+      "error": "",
+      "report_path": "D:\\openclaw_workspace\\skills\\multi-agent-research\\reports\\SZ002523_天桥起重\\reports\\SZ002523_20260328_2237.md"
+    },
+    "300400": {
+      "status": "completed",
+      "stock_name": "劲拓股份",
+      "market": "沪市主板",
+      "last_attempt": "2026-03-28 22:38:00",
+      "attempts": 4,
+      "error": "",
+      "report_path": "D:\\openclaw_workspace\\skills\\multi-agent-research\\reports\\SZ300400_劲拓股份\\reports\\SZ300400_20260328_2237.md",
+      "profile_complete": false
+    },
+    "300333": {
+      "status": "completed",
+      "stock_name": "兆日科技",
+      "market": "沪市主板",
+      "last_attempt": "2026-03-28 22:38:57",
+      "attempts": 4,
+      "error": "",
+      "report_path": "D:\\openclaw_workspace\\skills\\multi-agent-research\\reports\\SZ300333_兆日科技\\reports\\SZ300333_20260328_2238.md",
+      "profile_complete": false
+    },
+    "300334": {
+      "status": "completed",
+      "stock_name": "津膜科技",
+      "market": "沪市主板",
+      "last_attempt": "2026-03-28 22:39:45",
+      "attempts": 4,
+      "error": "",
+      "report_path": "D:\\openclaw_workspace\\skills\\multi-agent-research\\reports\\SZ300334_津膜科技\\reports\\SZ300334_20260328_2239.md",
+      "profile_complete": false
+    },
+    "002313": {
+      "status": "completed",
+      "stock_name": "日海智能",
+      "market": "沪市主板",
+      "last_attempt": "2026-03-28 22:40:20",
+      "attempts": 1,
+      "error": "",
+      "report_path": "D:\\openclaw_workspace\\skills\\multi-agent-research\\reports\\SZ002313_日海智能\\reports\\SZ002313_20260328_2240.md"
+    },
+    "300397": {
+      "status": "completed",
+      "stock_name": "天和防务",
+      "market": "沪市主板",
+      "last_attempt": "2026-03-28 22:41:23",
+      "attempts": 4,
+      "error": "",
+      "report_path": "D:\\openclaw_workspace\\skills\\multi-agent-research\\reports\\SZ300397_天和防务\\reports\\SZ300397_20260328_2241.md",
+      "profile_complete": true
+    },
+    "300348": {
+      "status": "completed",
+      "stock_name": "长亮科技",
+      "market": "沪市主板",
+      "last_attempt": "2026-03-28 22:42:17",
+      "attempts": 4,
+      "error": "",
+      "report_path": "D:\\openclaw_workspace\\skills\\multi-agent-research\\reports\\SZ300348_长亮科技\\reports\\SZ300348_20260328_2242.md",
+      "profile_complete": false
+    },
+    "002314": {
+      "status": "completed",
+      "stock_name": "南山控股",
+      "market": "沪市主板",
+      "last_attempt": "2026-03-28 22:41:51",
+      "attempts": 1,
+      "error": "",
+      "report_path": "D:\\openclaw_workspace\\skills\\multi-agent-research\\reports\\SZ002314_南山控股\\reports\\SZ002314_20260328_2241.md"
+    },
+    "300887": {
+      "status": "completed",
+      "stock_name": "谱尼测试",
+      "market": "沪市主板",
+      "last_attempt": "2026-03-28 22:43:10",
+      "attempts": 4,
+      "error": "",
+      "report_path": "D:\\openclaw_workspace\\skills\\multi-agent-research\\reports\\SZ300887_谱尼测试\\reports\\SZ300887_20260328_2243.md",
+      "profile_complete": false
+    },
+    "002316": {
+      "status": "completed",
+      "stock_name": "亚联发展",
+      "market": "沪市主板",
+      "last_attempt": "2026-03-28 22:43:37",
+      "attempts": 1,
+      "error": "",
+      "report_path": "D:\\openclaw_workspace\\skills\\multi-agent-research\\reports\\SZ002316_亚联发展\\reports\\SZ002316_20260328_2243.md"
+    },
+    "300338": {
+      "status": "completed",
+      "stock_name": "ST开元",
+      "market": "沪市主板",
+      "last_attempt": "2026-03-28 22:44:03",
+      "attempts": 4,
+      "error": "",
+      "report_path": "D:\\openclaw_workspace\\skills\\multi-agent-research\\reports\\SZ300338_ST开元\\reports\\SZ300338_20260328_2244.md",
+      "profile_complete": false
+    },
+    "300337": {
+      "status": "completed",
+      "stock_name": "银邦股份",
+      "market": "沪市主板",
+      "last_attempt": "2026-03-28 22:44:53",
+      "attempts": 4,
+      "error": "",
+      "report_path": "D:\\openclaw_workspace\\skills\\multi-agent-research\\reports\\SZ300337_银邦股份\\reports\\SZ300337_20260328_2244.md",
+      "profile_complete": false
+    },
+    "002356": {
+      "status": "completed",
+      "stock_name": "赫美集团",
+      "market": "沪市主板",
+      "last_attempt": "2026-03-28 22:45:06",
+      "attempts": 1,
+      "error": "",
+      "report_path": "D:\\openclaw_workspace\\skills\\multi-agent-research\\reports\\SZ002356_赫美集团\\reports\\SZ002356_20260328_2245.md"
+    },
+    "300332": {
+      "status": "completed",
+      "stock_name": "天壕能源",
+      "market": "沪市主板",
+      "last_attempt": "2026-03-28 22:45:54",
+      "attempts": 4,
+      "error": "",
+      "report_path": "D:\\openclaw_workspace\\skills\\multi-agent-research\\reports\\SZ300332_天壕能源\\reports\\SZ300332_20260328_2245.md",
+      "profile_complete": true
+    },
+    "300328": {
+      "status": "completed",
+      "stock_name": "宜安科技",
+      "market": "沪市主板",
+      "last_attempt": "2026-03-28 22:47:09",
+      "attempts": 4,
+      "error": "",
+      "report_path": "D:\\openclaw_workspace\\skills\\multi-agent-research\\reports\\SZ300328_宜安科技\\reports\\SZ300328_20260328_2247.md",
+      "profile_complete": false
+    },
+    "300349": {
+      "status": "completed",
+      "stock_name": "金卡智能",
+      "market": "沪市主板",
+      "last_attempt": "2026-03-28 22:48:29",
+      "attempts": 4,
+      "error": "",
+      "report_path": "D:\\openclaw_workspace\\skills\\multi-agent-research\\reports\\SZ300349_金卡智能\\reports\\SZ300349_20260328_2248.md",
+      "profile_complete": true
+    },
+    "002318": {
+      "status": "completed",
+      "stock_name": "久立特材",
+      "market": "沪市主板",
+      "last_attempt": "2026-03-28 22:48:12",
+      "attempts": 1,
+      "error": "",
+      "report_path": "D:\\openclaw_workspace\\skills\\multi-agent-research\\reports\\SZ002318_久立特材\\reports\\SZ002318_20260328_2248.md"
+    },
+    "300323": {
+      "status": "completed",
+      "stock_name": "华灿光电",
+      "market": "沪市主板",
+      "last_attempt": "2026-03-28 22:49:16",
+      "attempts": 4,
+      "error": "",
+      "report_path": "D:\\openclaw_workspace\\skills\\multi-agent-research\\reports\\SZ300323_华灿光电\\reports\\SZ300323_20260328_2249.md",
+      "profile_complete": false
+    },
+    "300335": {
+      "status": "completed",
+      "stock_name": "迪森股份",
+      "market": "沪市主板",
+      "last_attempt": "2026-03-28 22:50:11",
+      "attempts": 4,
+      "error": "",
+      "report_path": "D:\\openclaw_workspace\\skills\\multi-agent-research\\reports\\SZ300335_迪森股份\\reports\\SZ300335_20260328_2250.md",
+      "profile_complete": true
+    },
+    "002327": {
+      "status": "completed",
+      "stock_name": "富安娜",
+      "market": "沪市主板",
+      "last_attempt": "2026-03-28 22:49:47",
+      "attempts": 1,
+      "error": "",
+      "report_path": "D:\\openclaw_workspace\\skills\\multi-agent-research\\reports\\SZ002327_富安娜\\reports\\SZ002327_20260328_2249.md"
+    },
+    "300347": {
+      "status": "completed",
+      "stock_name": "泰格医药",
+      "market": "沪市主板",
+      "last_attempt": "2026-03-28 22:51:13",
+      "attempts": 4,
+      "error": "",
+      "report_path": "D:\\openclaw_workspace\\skills\\multi-agent-research\\reports\\SZ300347_泰格医药\\reports\\SZ300347_20260328_2251.md",
+      "profile_complete": false
+    },
+    "002317": {
+      "status": "completed",
+      "stock_name": "众生药业",
+      "market": "沪市主板",
+      "last_attempt": "2026-03-28 22:51:37",
+      "attempts": 1,
+      "error": "",
+      "report_path": "D:\\openclaw_workspace\\skills\\multi-agent-research\\reports\\SZ002317_众生药业\\reports\\SZ002317_20260328_2251.md"
+    },
+    "300341": {
+      "status": "completed",
+      "stock_name": "麦克奥迪",
+      "market": "沪市主板",
+      "last_attempt": "2026-03-28 22:52:20",
+      "attempts": 4,
+      "error": "",
+      "report_path": "D:\\openclaw_workspace\\skills\\multi-agent-research\\reports\\SZ300341_麦克奥迪\\reports\\SZ300341_20260328_2252.md",
+      "profile_complete": true
+    },
+    "300346": {
+      "status": "completed",
+      "stock_name": "南大光电",
+      "market": "沪市主板",
+      "last_attempt": "2026-03-28 22:53:16",
+      "attempts": 4,
+      "error": "",
+      "report_path": "D:\\openclaw_workspace\\skills\\multi-agent-research\\reports\\SZ300346_南大光电\\reports\\SZ300346_20260328_2253.md",
+      "profile_complete": false
+    },
+    "002319": {
+      "status": "completed",
+      "stock_name": "乐通股份",
+      "market": "沪市主板",
+      "last_attempt": "2026-03-28 22:53:13",
+      "attempts": 1,
+      "error": "",
+      "report_path": "D:\\openclaw_workspace\\skills\\multi-agent-research\\reports\\SZ002319_乐通股份\\reports\\SZ002319_20260328_2253.md"
+    },
+    "300343": {
+      "status": "completed",
+      "stock_name": "ST联创",
+      "market": "沪市主板",
+      "last_attempt": "2026-03-28 22:54:09",
+      "attempts": 4,
+      "error": "",
+      "report_path": "D:\\openclaw_workspace\\skills\\multi-agent-research\\reports\\SZ300343_ST联创\\reports\\SZ300343_20260328_2254.md",
+      "profile_complete": true
+    },
+    "002474": {
+      "status": "completed",
+      "stock_name": "榕基软件",
+      "market": "沪市主板",
+      "last_attempt": "2026-03-28 22:54:41",
+      "attempts": 1,
+      "error": "",
+      "report_path": "D:\\openclaw_workspace\\skills\\multi-agent-research\\reports\\SZ002474_榕基软件\\reports\\SZ002474_20260328_2254.md"
+    },
+    "300383": {
+      "status": "completed",
+      "stock_name": "光环新网",
+      "market": "沪市主板",
+      "last_attempt": "2026-03-28 22:55:22",
+      "attempts": 4,
+      "error": "",
+      "report_path": "D:\\openclaw_workspace\\skills\\multi-agent-research\\reports\\SZ300383_光环新网\\reports\\SZ300383_20260328_2255.md",
+      "profile_complete": true
+    },
+    "300371": {
+      "status": "completed",
+      "stock_name": "汇中股份",
+      "market": "沪市主板",
+      "last_attempt": "2026-03-28 22:56:41",
+      "attempts": 4,
+      "error": "",
+      "report_path": "D:\\openclaw_workspace\\skills\\multi-agent-research\\reports\\SZ300371_汇中股份\\reports\\SZ300371_20260328_2256.md",
+      "profile_complete": false
+    },
+    "002321": {
+      "status": "completed",
+      "stock_name": "华英农业",
+      "market": "沪市主板",
+      "last_attempt": "2026-03-28 22:56:02",
+      "attempts": 1,
+      "error": "",
+      "report_path": "D:\\openclaw_workspace\\skills\\multi-agent-research\\reports\\SZ002321_华英农业\\reports\\SZ002321_20260328_2256.md"
+    },
+    "300389": {
+      "status": "completed",
+      "stock_name": "艾比森",
+      "market": "沪市主板",
+      "last_attempt": "2026-03-28 22:57:43",
+      "attempts": 4,
+      "error": "",
+      "report_path": "D:\\openclaw_workspace\\skills\\multi-agent-research\\reports\\SZ300389_艾比森\\reports\\SZ300389_20260328_2257.md",
+      "profile_complete": true
+    },
+    "300010": {
+      "status": "completed",
+      "stock_name": "豆神教育",
+      "market": "沪市主板",
+      "last_attempt": "2026-03-28 22:56:52",
+      "attempts": 1,
+      "error": "",
+      "report_path": "D:\\openclaw_workspace\\skills\\multi-agent-research\\reports\\SZ300010_豆神教育\\reports\\SZ300010_20260328_2256.md"
+    },
+    "300001": {
+      "status": "completed",
+      "stock_name": "特锐德",
+      "market": "沪市主板",
+      "last_attempt": "2026-03-28 22:57:47",
+      "attempts": 1,
+      "error": "",
+      "report_path": "D:\\openclaw_workspace\\skills\\multi-agent-research\\reports\\SZ300001_特锐德\\reports\\SZ300001_20260328_2257.md"
+    },
+    "300352": {
+      "status": "completed",
+      "stock_name": "北信源",
+      "market": "沪市主板",
+      "last_attempt": "2026-03-28 22:58:31",
+      "attempts": 4,
+      "error": "",
+      "report_path": "D:\\openclaw_workspace\\skills\\multi-agent-research\\reports\\SZ300352_北信源\\reports\\SZ300352_20260328_2258.md",
+      "profile_complete": false
+    },
+    "300382": {
+      "status": "completed",
+      "stock_name": "斯莱克",
+      "market": "沪市主板",
+      "last_attempt": "2026-03-28 22:59:24",
+      "attempts": 4,
+      "error": "",
+      "report_path": "D:\\openclaw_workspace\\skills\\multi-agent-research\\reports\\SZ300382_斯莱克\\reports\\SZ300382_20260328_2259.md",
+      "profile_complete": false
+    },
+    "002331": {
+      "status": "completed",
+      "stock_name": "皖通科技",
+      "market": "沪市主板",
+      "last_attempt": "2026-03-28 22:59:18",
+      "attempts": 1,
+      "error": "",
+      "report_path": "D:\\openclaw_workspace\\skills\\multi-agent-research\\reports\\SZ002331_皖通科技\\reports\\SZ002331_20260328_2259.md"
+    },
+    "300507": {
+      "status": "completed",
+      "stock_name": "苏奥传感",
+      "market": "沪市主板",
+      "last_attempt": "2026-03-28 23:00:28",
+      "attempts": 4,
+      "error": "",
+      "report_path": "D:\\openclaw_workspace\\skills\\multi-agent-research\\reports\\SZ300507_苏奥传感\\reports\\SZ300507_20260328_2300.md",
+      "profile_complete": true
+    },
+    "300004": {
+      "status": "completed",
+      "stock_name": "南风股份",
+      "market": "沪市主板",
+      "last_attempt": "2026-03-28 23:00:12",
+      "attempts": 1,
+      "error": "",
+      "report_path": "D:\\openclaw_workspace\\skills\\multi-agent-research\\reports\\SZ300004_南风股份\\reports\\SZ300004_20260328_2300.md"
+    },
+    "300008": {
+      "status": "completed",
+      "stock_name": "天海防务",
+      "market": "沪市主板",
+      "last_attempt": "2026-03-28 23:01:06",
+      "attempts": 1,
+      "error": "",
+      "report_path": "D:\\openclaw_workspace\\skills\\multi-agent-research\\reports\\SZ300008_天海防务\\reports\\SZ300008_20260328_2301.md"
+    },
+    "300369": {
+      "status": "completed",
+      "stock_name": "绿盟科技",
+      "market": "沪市主板",
+      "last_attempt": "2026-03-28 23:01:24",
+      "attempts": 4,
+      "error": "",
+      "report_path": "D:\\openclaw_workspace\\skills\\multi-agent-research\\reports\\SZ300369_绿盟科技\\reports\\SZ300369_20260328_2301.md",
+      "profile_complete": false
+    },
+    "300354": {
+      "status": "completed",
+      "stock_name": "东华测试",
+      "market": "沪市主板",
+      "last_attempt": "2026-03-28 23:02:21",
+      "attempts": 4,
+      "error": "",
+      "report_path": "D:\\openclaw_workspace\\skills\\multi-agent-research\\reports\\SZ300354_东华测试\\reports\\SZ300354_20260328_2302.md",
+      "profile_complete": false
+    },
+    "300003": {
+      "status": "completed",
+      "stock_name": "乐普医疗",
+      "market": "沪市主板",
+      "last_attempt": "2026-03-28 23:02:02",
+      "attempts": 1,
+      "error": "",
+      "report_path": "D:\\openclaw_workspace\\skills\\multi-agent-research\\reports\\SZ300003_乐普医疗\\reports\\SZ300003_20260328_2302.md"
+    },
+    "300006": {
+      "status": "completed",
+      "stock_name": "莱美药业",
+      "market": "沪市主板",
+      "last_attempt": "2026-03-28 23:02:52",
+      "attempts": 1,
+      "error": "",
+      "report_path": "D:\\openclaw_workspace\\skills\\multi-agent-research\\reports\\SZ300006_莱美药业\\reports\\SZ300006_20260328_2302.md"
+    },
+    "300388": {
+      "status": "completed",
+      "stock_name": "节能国祯",
+      "market": "沪市主板",
+      "last_attempt": "2026-03-28 23:03:25",
+      "attempts": 4,
+      "error": "",
+      "report_path": "D:\\openclaw_workspace\\skills\\multi-agent-research\\reports\\SZ300388_节能国祯\\reports\\SZ300388_20260328_2303.md",
+      "profile_complete": true
+    },
+    "300007": {
+      "status": "completed",
+      "stock_name": "汉威科技",
+      "market": "沪市主板",
+      "last_attempt": "2026-03-28 23:03:42",
+      "attempts": 1,
+      "error": "",
+      "report_path": "D:\\openclaw_workspace\\skills\\multi-agent-research\\reports\\SZ300007_汉威科技\\reports\\SZ300007_20260328_2303.md"
+    },
+    "300351": {
+      "status": "completed",
+      "stock_name": "永贵电器",
+      "market": "沪市主板",
+      "last_attempt": "2026-03-28 23:04:42",
+      "attempts": 4,
+      "error": "",
+      "report_path": "D:\\openclaw_workspace\\skills\\multi-agent-research\\reports\\SZ300351_永贵电器\\reports\\SZ300351_20260328_2304.md",
+      "profile_complete": true
+    },
+    "300014": {
+      "status": "completed",
+      "stock_name": "亿纬锂能",
+      "market": "沪市主板",
+      "last_attempt": "2026-03-28 23:04:36",
+      "attempts": 1,
+      "error": "",
+      "report_path": "D:\\openclaw_workspace\\skills\\multi-agent-research\\reports\\SZ300014_亿纬锂能\\reports\\SZ300014_20260328_2304.md"
+    },
+    "300355": {
+      "status": "completed",
+      "stock_name": "蒙草生态",
+      "market": "沪市主板",
+      "last_attempt": "2026-03-28 23:05:39",
+      "attempts": 4,
+      "error": "",
+      "report_path": "D:\\openclaw_workspace\\skills\\multi-agent-research\\reports\\SZ300355_蒙草生态\\reports\\SZ300355_20260328_2305.md",
+      "profile_complete": false
+    },
+    "300009": {
+      "status": "completed",
+      "stock_name": "安科生物",
+      "market": "沪市主板",
+      "last_attempt": "2026-03-28 23:05:29",
+      "attempts": 1,
+      "error": "",
+      "report_path": "D:\\openclaw_workspace\\skills\\multi-agent-research\\reports\\SZ300009_安科生物\\reports\\SZ300009_20260328_2305.md"
+    },
+    "300368": {
+      "status": "completed",
+      "stock_name": "汇金股份",
+      "market": "沪市主板",
+      "last_attempt": "2026-03-28 23:06:33",
+      "attempts": 4,
+      "error": "",
+      "report_path": "D:\\openclaw_workspace\\skills\\multi-agent-research\\reports\\SZ300368_汇金股份\\reports\\SZ300368_20260328_2306.md",
+      "profile_complete": true
+    },
+    "300011": {
+      "status": "completed",
+      "stock_name": "鼎汉技术",
+      "market": "沪市主板",
+      "last_attempt": "2026-03-28 23:06:21",
+      "attempts": 1,
+      "error": "",
+      "report_path": "D:\\openclaw_workspace\\skills\\multi-agent-research\\reports\\SZ300011_鼎汉技术\\reports\\SZ300011_20260328_2306.md"
+    },
+    "300005": {
+      "status": "completed",
+      "stock_name": "探路者",
+      "market": "沪市主板",
+      "last_attempt": "2026-03-28 23:07:12",
+      "attempts": 1,
+      "error": "",
+      "report_path": "D:\\openclaw_workspace\\skills\\multi-agent-research\\reports\\SZ300005_探路者\\reports\\SZ300005_20260328_2307.md"
+    },
+    "300396": {
+      "status": "completed",
+      "stock_name": "迪瑞医疗",
+      "market": "沪市主板",
+      "last_attempt": "2026-03-28 23:07:29",
+      "attempts": 4,
+      "error": "",
+      "report_path": "D:\\openclaw_workspace\\skills\\multi-agent-research\\reports\\SZ300396_迪瑞医疗\\reports\\SZ300396_20260328_2307.md",
+      "profile_complete": true
+    },
+    "300013": {
+      "status": "completed",
+      "stock_name": "新宁物流",
+      "market": "沪市主板",
+      "last_attempt": "2026-03-28 23:08:01",
+      "attempts": 1,
+      "error": "",
+      "report_path": "D:\\openclaw_workspace\\skills\\multi-agent-research\\reports\\SZ300013_新宁物流\\reports\\SZ300013_20260328_2308.md"
+    },
+    "300403": {
+      "status": "completed",
+      "stock_name": "汉宇集团",
+      "market": "沪市主板",
+      "last_attempt": "2026-03-28 23:08:22",
+      "attempts": 4,
+      "error": "",
+      "report_path": "D:\\openclaw_workspace\\skills\\multi-agent-research\\reports\\SZ300403_汉宇集团\\reports\\SZ300403_20260328_2308.md",
+      "profile_complete": false
+    },
+    "300360": {
+      "status": "completed",
+      "stock_name": "炬华科技",
+      "market": "沪市主板",
+      "last_attempt": "2026-03-28 23:09:54",
+      "attempts": 4,
+      "error": "",
+      "report_path": "D:\\openclaw_workspace\\skills\\multi-agent-research\\reports\\SZ300360_炬华科技\\reports\\SZ300360_20260328_2309.md",
+      "profile_complete": true
+    },
+    "300357": {
+      "status": "completed",
+      "stock_name": "我武生物",
+      "market": "沪市主板",
+      "last_attempt": "2026-03-28 23:10:46",
+      "attempts": 4,
+      "error": "",
+      "report_path": "D:\\openclaw_workspace\\skills\\multi-agent-research\\reports\\SZ300357_我武生物\\reports\\SZ300357_20260328_2310.md",
+      "profile_complete": false
+    },
+    "300363": {
+      "status": "completed",
+      "stock_name": "博腾股份",
+      "market": "沪市主板",
+      "last_attempt": "2026-03-28 23:11:40",
+      "attempts": 4,
+      "error": "",
+      "report_path": "D:\\openclaw_workspace\\skills\\multi-agent-research\\reports\\SZ300363_博腾股份\\reports\\SZ300363_20260328_2311.md",
+      "profile_complete": false
+    },
+    "002328": {
+      "status": "completed",
+      "stock_name": "新朋股份",
+      "market": "沪市主板",
+      "last_attempt": "2026-03-28 23:11:17",
+      "attempts": 1,
+      "error": "",
+      "report_path": "D:\\openclaw_workspace\\skills\\multi-agent-research\\reports\\SZ002328_新朋股份\\reports\\SZ002328_20260328_2311.md"
+    },
+    "300012": {
+      "status": "completed",
+      "stock_name": "华测检测",
+      "market": "沪市主板",
+      "last_attempt": "2026-03-28 23:12:06",
+      "attempts": 1,
+      "error": "",
+      "report_path": "D:\\openclaw_workspace\\skills\\multi-agent-research\\reports\\SZ300012_华测检测\\reports\\SZ300012_20260328_2312.md"
+    },
+    "300373": {
+      "status": "completed",
+      "stock_name": "扬杰科技",
+      "market": "沪市主板",
+      "last_attempt": "2026-03-28 23:12:39",
+      "attempts": 4,
+      "error": "",
+      "report_path": "D:\\openclaw_workspace\\skills\\multi-agent-research\\reports\\SZ300373_扬杰科技\\reports\\SZ300373_20260328_2312.md",
+      "profile_complete": false
+    },
+    "300018": {
+      "status": "completed",
+      "stock_name": "中元股份",
+      "market": "沪市主板",
+      "last_attempt": "2026-03-28 23:13:02",
+      "attempts": 1,
+      "error": "",
+      "report_path": "D:\\openclaw_workspace\\skills\\multi-agent-research\\reports\\SZ300018_中元股份\\reports\\SZ300018_20260328_2313.md"
+    },
+    "300546": {
+      "status": "completed",
+      "stock_name": "雄帝科技",
+      "market": "沪市主板",
+      "last_attempt": "2026-03-28 23:13:35",
+      "attempts": 4,
+      "error": "",
+      "report_path": "D:\\openclaw_workspace\\skills\\multi-agent-research\\reports\\SZ300546_雄帝科技\\reports\\SZ300546_20260328_2313.md",
+      "profile_complete": false
+    },
+    "300071": {
+      "status": "completed",
+      "stock_name": "福石控股",
+      "market": "沪市主板",
+      "last_attempt": "2026-03-28 23:14:02",
+      "attempts": 1,
+      "error": "",
+      "report_path": "D:\\openclaw_workspace\\skills\\multi-agent-research\\reports\\SZ300071_福石控股\\reports\\SZ300071_20260328_2314.md"
+    },
+    "300377": {
+      "status": "completed",
+      "stock_name": "赢时胜",
+      "market": "沪市主板",
+      "last_attempt": "2026-03-28 23:14:51",
+      "attempts": 4,
+      "error": "",
+      "report_path": "D:\\openclaw_workspace\\skills\\multi-agent-research\\reports\\SZ300377_赢时胜\\reports\\SZ300377_20260328_2314.md",
+      "profile_complete": true
+    },
+    "300017": {
+      "status": "completed",
+      "stock_name": "网宿科技",
+      "market": "沪市主板",
+      "last_attempt": "2026-03-28 23:14:53",
+      "attempts": 1,
+      "error": "",
+      "report_path": "D:\\openclaw_workspace\\skills\\multi-agent-research\\reports\\SZ300017_网宿科技\\reports\\SZ300017_20260328_2314.md"
+    },
+    "300385": {
+      "status": "completed",
+      "stock_name": "雪浪环境",
+      "market": "沪市主板",
+      "last_attempt": "2026-03-28 23:16:00",
+      "attempts": 4,
+      "error": "",
+      "report_path": "D:\\openclaw_workspace\\skills\\multi-agent-research\\reports\\SZ300385_雪浪环境\\reports\\SZ300385_20260328_2315.md",
+      "profile_complete": true
+    },
+    "300015": {
+      "status": "completed",
+      "stock_name": "爱尔眼科",
+      "market": "沪市主板",
+      "last_attempt": "2026-03-28 23:15:47",
+      "attempts": 1,
+      "error": "",
+      "report_path": "D:\\openclaw_workspace\\skills\\multi-agent-research\\reports\\SZ300015_爱尔眼科\\reports\\SZ300015_20260328_2315.md"
+    },
+    "300820": {
+      "status": "completed",
+      "stock_name": "英杰电气",
+      "market": "沪市主板",
+      "last_attempt": "2026-03-28 23:16:51",
+      "attempts": 4,
+      "error": "",
+      "report_path": "D:\\openclaw_workspace\\skills\\multi-agent-research\\reports\\SZ300820_英杰电气\\reports\\SZ300820_20260328_2316.md",
+      "profile_complete": false
+    },
+    "300019": {
+      "status": "completed",
+      "stock_name": "硅宝科技",
+      "market": "沪市主板",
+      "last_attempt": "2026-03-28 23:16:41",
+      "attempts": 1,
+      "error": "",
+      "report_path": "D:\\openclaw_workspace\\skills\\multi-agent-research\\reports\\SZ300019_硅宝科技\\reports\\SZ300019_20260328_2316.md"
+    },
+    "300020": {
+      "status": "completed",
+      "stock_name": "ST银江",
+      "market": "沪市主板",
+      "last_attempt": "2026-03-28 23:17:35",
+      "attempts": 1,
+      "error": "",
+      "report_path": "D:\\openclaw_workspace\\skills\\multi-agent-research\\reports\\SZ300020_ST银江\\reports\\SZ300020_20260328_2317.md"
+    },
+    "300376": {
+      "status": "completed",
+      "stock_name": "易事特",
+      "market": "沪市主板",
+      "last_attempt": "2026-03-28 23:17:58",
+      "attempts": 4,
+      "error": "",
+      "report_path": "D:\\openclaw_workspace\\skills\\multi-agent-research\\reports\\SZ300376_易事特\\reports\\SZ300376_20260328_2317.md",
+      "profile_complete": false
+    },
+    "300419": {
+      "status": "completed",
+      "stock_name": "ST浩丰",
+      "market": "沪市主板",
+      "last_attempt": "2026-03-28 23:18:52",
+      "attempts": 4,
+      "error": "",
+      "report_path": "D:\\openclaw_workspace\\skills\\multi-agent-research\\reports\\SZ300419_ST浩丰\\reports\\SZ300419_20260328_2318.md",
+      "profile_complete": false
+    },
+    "300022": {
+      "status": "completed",
+      "stock_name": "吉峰科技",
+      "market": "沪市主板",
+      "last_attempt": "2026-03-28 23:18:46",
+      "attempts": 1,
+      "error": "",
+      "report_path": "D:\\openclaw_workspace\\skills\\multi-agent-research\\reports\\SZ300022_吉峰科技\\reports\\SZ300022_20260328_2318.md"
+    },
+    "300380": {
+      "status": "completed",
+      "stock_name": "安硕信息",
+      "market": "沪市主板",
+      "last_attempt": "2026-03-28 23:19:53",
+      "attempts": 4,
+      "error": "",
+      "report_path": "D:\\openclaw_workspace\\skills\\multi-agent-research\\reports\\SZ300380_安硕信息\\reports\\SZ300380_20260328_2319.md",
+      "profile_complete": true
+    },
+    "300024": {
+      "status": "completed",
+      "stock_name": "机器人",
+      "market": "沪市主板",
+      "last_attempt": "2026-03-28 23:19:41",
+      "attempts": 1,
+      "error": "",
+      "report_path": "D:\\openclaw_workspace\\skills\\multi-agent-research\\reports\\SZ300024_机器人\\reports\\SZ300024_20260328_2319.md"
+    },
+    "300365": {
+      "status": "completed",
+      "stock_name": "恒华科技",
+      "market": "沪市主板",
+      "last_attempt": "2026-03-28 23:20:48",
+      "attempts": 4,
+      "error": "",
+      "report_path": "D:\\openclaw_workspace\\skills\\multi-agent-research\\reports\\SZ300365_恒华科技\\reports\\SZ300365_20260328_2320.md",
+      "profile_complete": true
+    },
+    "300021": {
+      "status": "completed",
+      "stock_name": "大禹节水",
+      "market": "沪市主板",
+      "last_attempt": "2026-03-28 23:20:36",
+      "attempts": 1,
+      "error": "",
+      "report_path": "D:\\openclaw_workspace\\skills\\multi-agent-research\\reports\\SZ300021_大禹节水\\reports\\SZ300021_20260328_2320.md"
+    },
+    "300033": {
+      "status": "completed",
+      "stock_name": "同花顺",
+      "market": "沪市主板",
+      "last_attempt": "2026-03-28 23:21:24",
+      "attempts": 1,
+      "error": "",
+      "report_path": "D:\\openclaw_workspace\\skills\\multi-agent-research\\reports\\SZ300033_同花顺\\reports\\SZ300033_20260328_2321.md"
+    },
+    "300359": {
+      "status": "completed",
+      "stock_name": "全通教育",
+      "market": "沪市主板",
+      "last_attempt": "2026-03-28 23:22:03",
+      "attempts": 4,
+      "error": "",
+      "report_path": "D:\\openclaw_workspace\\skills\\multi-agent-research\\reports\\SZ300359_全通教育\\reports\\SZ300359_20260328_2322.md",
+      "profile_complete": true
+    },
+    "300399": {
+      "status": "completed",
+      "stock_name": "天利科技",
+      "market": "沪市主板",
+      "last_attempt": "2026-03-28 23:22:58",
+      "attempts": 4,
+      "error": "",
+      "report_path": "D:\\openclaw_workspace\\skills\\multi-agent-research\\reports\\SZ300399_天利科技\\reports\\SZ300399_20260328_2322.md",
+      "profile_complete": false
+    },
+    "002320": {
+      "status": "completed",
+      "stock_name": "海峡股份",
+      "market": "沪市主板",
+      "last_attempt": "2026-03-28 23:23:09",
+      "attempts": 1,
+      "error": "",
+      "report_path": "D:\\openclaw_workspace\\skills\\multi-agent-research\\reports\\SZ002320_海峡股份\\reports\\SZ002320_20260328_2323.md"
+    },
+    "300386": {
+      "status": "completed",
+      "stock_name": "飞天诚信",
+      "market": "沪市主板",
+      "last_attempt": "2026-03-28 23:24:02",
+      "attempts": 4,
+      "error": "",
+      "report_path": "D:\\openclaw_workspace\\skills\\multi-agent-research\\reports\\SZ300386_飞天诚信\\reports\\SZ300386_20260328_2324.md",
+      "profile_complete": false
+    },
+    "300405": {
+      "status": "completed",
+      "stock_name": "科隆股份",
+      "market": "沪市主板",
+      "last_attempt": "2026-03-28 23:25:10",
+      "attempts": 4,
+      "error": "",
+      "report_path": "D:\\openclaw_workspace\\skills\\multi-agent-research\\reports\\SZ300405_科隆股份\\reports\\SZ300405_20260328_2325.md",
+      "profile_complete": true
+    },
+    "300387": {
+      "status": "completed",
+      "stock_name": "富邦科技",
+      "market": "沪市主板",
+      "last_attempt": "2026-03-28 23:26:02",
+      "attempts": 4,
+      "error": "",
+      "report_path": "D:\\openclaw_workspace\\skills\\multi-agent-research\\reports\\SZ300387_富邦科技\\reports\\SZ300387_20260328_2326.md",
+      "profile_complete": false
+    },
+    "300027": {
+      "status": "completed",
+      "stock_name": "华谊兄弟",
+      "market": "沪市主板",
+      "last_attempt": "2026-03-28 23:26:03",
+      "attempts": 1,
+      "error": "",
+      "report_path": "D:\\openclaw_workspace\\skills\\multi-agent-research\\reports\\SZ300027_华谊兄弟\\reports\\SZ300027_20260328_2326.md"
+    },
+    "300378": {
+      "status": "completed",
+      "stock_name": "鼎捷数智",
+      "market": "沪市主板",
+      "last_attempt": "2026-03-28 23:26:59",
+      "attempts": 4,
+      "error": "",
+      "report_path": "D:\\openclaw_workspace\\skills\\multi-agent-research\\reports\\SZ300378_鼎捷数智\\reports\\SZ300378_20260328_2326.md",
+      "profile_complete": false
+    },
+    "300026": {
+      "status": "completed",
+      "stock_name": "红日药业",
+      "market": "沪市主板",
+      "last_attempt": "2026-03-28 23:26:54",
+      "attempts": 1,
+      "error": "",
+      "report_path": "D:\\openclaw_workspace\\skills\\multi-agent-research\\reports\\SZ300026_红日药业\\reports\\SZ300026_20260328_2326.md"
+    },
+    "300390": {
+      "status": "completed",
+      "stock_name": "天华新能",
+      "market": "沪市主板",
+      "last_attempt": "2026-03-28 23:27:59",
+      "attempts": 4,
+      "error": "",
+      "report_path": "D:\\openclaw_workspace\\skills\\multi-agent-research\\reports\\SZ300390_天华新能\\reports\\SZ300390_20260328_2327.md",
+      "profile_complete": true
+    },
+    "300025": {
+      "status": "completed",
+      "stock_name": "华星创业",
+      "market": "沪市主板",
+      "last_attempt": "2026-03-28 23:27:47",
+      "attempts": 1,
+      "error": "",
+      "report_path": "D:\\openclaw_workspace\\skills\\multi-agent-research\\reports\\SZ300025_华星创业\\reports\\SZ300025_20260328_2327.md"
+    },
+    "300476": {
+      "status": "completed",
+      "stock_name": "胜宏科技",
+      "market": "沪市主板",
+      "last_attempt": "2026-03-28 23:29:06",
+      "attempts": 4,
+      "error": "",
+      "report_path": "D:\\openclaw_workspace\\skills\\multi-agent-research\\reports\\SZ300476_胜宏科技\\reports\\SZ300476_20260328_2329.md",
+      "profile_complete": false
+    },
+    "002324": {
+      "status": "completed",
+      "stock_name": "普利特",
+      "market": "沪市主板",
+      "last_attempt": "2026-03-28 23:29:25",
+      "attempts": 1,
+      "error": "",
+      "report_path": "D:\\openclaw_workspace\\skills\\multi-agent-research\\reports\\SZ002324_普利特\\reports\\SZ002324_20260328_2329.md"
+    },
+    "300527": {
+      "status": "completed",
+      "stock_name": "ST应急",
+      "market": "沪市主板",
+      "last_attempt": "2026-03-28 23:29:53",
+      "attempts": 4,
+      "error": "",
+      "report_path": "D:\\openclaw_workspace\\skills\\multi-agent-research\\reports\\SZ300527_ST应急\\reports\\SZ300527_20260328_2329.md",
+      "profile_complete": true
+    },
+    "300435": {
+      "status": "completed",
+      "stock_name": "中泰股份",
+      "market": "沪市主板",
+      "last_attempt": "2026-03-28 23:30:46",
+      "attempts": 4,
+      "error": "",
+      "report_path": "D:\\openclaw_workspace\\skills\\multi-agent-research\\reports\\SZ300435_中泰股份\\reports\\SZ300435_20260328_2330.md",
+      "profile_complete": false
+    },
+    "002322": {
+      "status": "completed",
+      "stock_name": "理工能科",
+      "market": "沪市主板",
+      "last_attempt": "2026-03-28 23:31:05",
+      "attempts": 1,
+      "error": "",
+      "report_path": "D:\\openclaw_workspace\\skills\\multi-agent-research\\reports\\SZ002322_理工能科\\reports\\SZ002322_20260328_2331.md"
+    },
+    "300491": {
+      "status": "completed",
+      "stock_name": "通合科技",
+      "market": "沪市主板",
+      "last_attempt": "2026-03-28 23:31:47",
+      "attempts": 4,
+      "error": "",
+      "report_path": "D:\\openclaw_workspace\\skills\\multi-agent-research\\reports\\SZ300491_通合科技\\reports\\SZ300491_20260328_2331.md",
+      "profile_complete": true
+    },
+    "300521": {
+      "status": "completed",
+      "stock_name": "爱司凯",
+      "market": "沪市主板",
+      "last_attempt": "2026-03-28 23:32:41",
+      "attempts": 4,
+      "error": "",
+      "report_path": "D:\\openclaw_workspace\\skills\\multi-agent-research\\reports\\SZ300521_爱司凯\\reports\\SZ300521_20260328_2332.md",
+      "profile_complete": true
+    },
+    "002323": {
+      "status": "completed",
+      "stock_name": "雅博股份",
+      "market": "沪市主板",
+      "last_attempt": "2026-03-28 23:32:43",
+      "attempts": 1,
+      "error": "",
+      "report_path": "D:\\openclaw_workspace\\skills\\multi-agent-research\\reports\\SZ002323_雅博股份\\reports\\SZ002323_20260328_2332.md"
+    },
+    "300579": {
+      "status": "completed",
+      "stock_name": "数字认证",
+      "market": "沪市主板",
+      "last_attempt": "2026-03-28 23:33:54",
+      "attempts": 4,
+      "error": "",
+      "report_path": "D:\\openclaw_workspace\\skills\\multi-agent-research\\reports\\SZ300579_数字认证\\reports\\SZ300579_20260328_2333.md",
+      "profile_complete": false
+    },
+    "300393": {
+      "status": "completed",
+      "stock_name": "中来股份",
+      "market": "沪市主板",
+      "last_attempt": "2026-03-28 23:34:52",
+      "attempts": 4,
+      "error": "",
+      "report_path": "D:\\openclaw_workspace\\skills\\multi-agent-research\\reports\\SZ300393_中来股份\\reports\\SZ300393_20260328_2334.md",
+      "profile_complete": true
+    },
+    "002326": {
+      "status": "completed",
+      "stock_name": "永太科技",
+      "market": "沪市主板",
+      "last_attempt": "2026-03-28 23:34:33",
+      "attempts": 1,
+      "error": "",
+      "report_path": "D:\\openclaw_workspace\\skills\\multi-agent-research\\reports\\SZ002326_永太科技\\reports\\SZ002326_20260328_2334.md"
+    },
+    "300421": {
+      "status": "completed",
+      "stock_name": "力星股份",
+      "market": "沪市主板",
+      "last_attempt": "2026-03-28 23:35:43",
+      "attempts": 4,
+      "error": "",
+      "report_path": "D:\\openclaw_workspace\\skills\\multi-agent-research\\reports\\SZ300421_力星股份\\reports\\SZ300421_20260328_2335.md",
+      "profile_complete": false
+    },
+    "002330": {
+      "status": "completed",
+      "stock_name": "得利斯",
+      "market": "沪市主板",
+      "last_attempt": "2026-03-28 23:36:04",
+      "attempts": 1,
+      "error": "",
+      "report_path": "D:\\openclaw_workspace\\skills\\multi-agent-research\\reports\\SZ002330_得利斯\\reports\\SZ002330_20260328_2336.md"
+    },
+    "300438": {
+      "status": "completed",
+      "stock_name": "鹏辉能源",
+      "market": "沪市主板",
+      "last_attempt": "2026-03-28 23:36:31",
+      "attempts": 4,
+      "error": "",
+      "report_path": "D:\\openclaw_workspace\\skills\\multi-agent-research\\reports\\SZ300438_鹏辉能源\\reports\\SZ300438_20260328_2336.md",
+      "profile_complete": false
+    },
+    "300430": {
+      "status": "completed",
+      "stock_name": "诚益通",
+      "market": "沪市主板",
+      "last_attempt": "2026-03-28 23:37:43",
+      "attempts": 4,
+      "error": "",
+      "report_path": "D:\\openclaw_workspace\\skills\\multi-agent-research\\reports\\SZ300430_诚益通\\reports\\SZ300430_20260328_2337.md",
+      "profile_complete": true
+    },
+    "002329": {
+      "status": "completed",
+      "stock_name": "皇氏集团",
+      "market": "沪市主板",
+      "last_attempt": "2026-03-28 23:37:35",
+      "attempts": 1,
+      "error": "",
+      "report_path": "D:\\openclaw_workspace\\skills\\multi-agent-research\\reports\\SZ002329_皇氏集团\\reports\\SZ002329_20260328_2337.md"
+    },
+    "300475": {
+      "status": "completed",
+      "stock_name": "香农芯创",
+      "market": "沪市主板",
+      "last_attempt": "2026-03-28 23:38:35",
+      "attempts": 4,
+      "error": "",
+      "report_path": "D:\\openclaw_workspace\\skills\\multi-agent-research\\reports\\SZ300475_香农芯创\\reports\\SZ300475_20260328_2338.md",
+      "profile_complete": false
+    },
+    "300411": {
+      "status": "completed",
+      "stock_name": "金盾股份",
+      "market": "沪市主板",
+      "last_attempt": "2026-03-28 23:39:34",
+      "attempts": 4,
+      "error": "",
+      "report_path": "D:\\openclaw_workspace\\skills\\multi-agent-research\\reports\\SZ300411_金盾股份\\reports\\SZ300411_20260328_2339.md",
+      "profile_complete": true
+    },
+    "002333": {
+      "status": "completed",
+      "stock_name": "罗普斯金",
+      "market": "沪市主板",
+      "last_attempt": "2026-03-28 23:39:12",
+      "attempts": 1,
+      "error": "",
+      "report_path": "D:\\openclaw_workspace\\skills\\multi-agent-research\\reports\\SZ002333_罗普斯金\\reports\\SZ002333_20260328_2339.md"
+    },
+    "300536": {
+      "status": "completed",
+      "stock_name": "农尚环境",
+      "market": "沪市主板",
+      "last_attempt": "2026-03-28 23:40:28",
+      "attempts": 4,
+      "error": "",
+      "report_path": "D:\\openclaw_workspace\\skills\\multi-agent-research\\reports\\SZ300536_农尚环境\\reports\\SZ300536_20260328_2340.md",
+      "profile_complete": true
+    },
+    "002332": {
+      "status": "completed",
+      "stock_name": "仙琚制药",
+      "market": "沪市主板",
+      "last_attempt": "2026-03-28 23:40:42",
+      "attempts": 1,
+      "error": "",
+      "report_path": "D:\\openclaw_workspace\\skills\\multi-agent-research\\reports\\SZ002332_仙琚制药\\reports\\SZ002332_20260328_2340.md"
+    },
+    "300505": {
+      "status": "completed",
+      "stock_name": "川金诺",
+      "market": "沪市主板",
+      "last_attempt": "2026-03-28 23:41:21",
+      "attempts": 4,
+      "error": "",
+      "report_path": "D:\\openclaw_workspace\\skills\\multi-agent-research\\reports\\SZ300505_川金诺\\reports\\SZ300505_20260328_2341.md",
+      "profile_complete": false
+    },
+    "300436": {
+      "status": "completed",
+      "stock_name": "广生堂",
+      "market": "沪市主板",
+      "last_attempt": "2026-03-28 23:42:47",
+      "attempts": 4,
+      "error": "",
+      "report_path": "D:\\openclaw_workspace\\skills\\multi-agent-research\\reports\\SZ300436_广生堂\\reports\\SZ300436_20260328_2342.md",
+      "profile_complete": true
+    },
+    "002334": {
+      "status": "completed",
+      "stock_name": "英威腾",
+      "market": "沪市主板",
+      "last_attempt": "2026-03-28 23:42:29",
+      "attempts": 1,
+      "error": "",
+      "report_path": "D:\\openclaw_workspace\\skills\\multi-agent-research\\reports\\SZ002334_英威腾\\reports\\SZ002334_20260328_2342.md"
+    },
+    "300501": {
+      "status": "completed",
+      "stock_name": "海顺新材",
+      "market": "沪市主板",
+      "last_attempt": "2026-03-28 23:43:35",
+      "attempts": 4,
+      "error": "",
+      "report_path": "D:\\openclaw_workspace\\skills\\multi-agent-research\\reports\\SZ300501_海顺新材\\reports\\SZ300501_20260328_2343.md",
+      "profile_complete": false
+    },
+    "300437": {
+      "status": "completed",
+      "stock_name": "清水源",
+      "market": "沪市主板",
+      "last_attempt": "2026-03-28 23:44:28",
+      "attempts": 4,
+      "error": "",
+      "report_path": "D:\\openclaw_workspace\\skills\\multi-agent-research\\reports\\SZ300437_清水源\\reports\\SZ300437_20260328_2344.md",
+      "profile_complete": false
+    },
+    "002337": {
+      "status": "completed",
+      "stock_name": "赛象科技",
+      "market": "沪市主板",
+      "last_attempt": "2026-03-28 23:44:01",
+      "attempts": 1,
+      "error": "",
+      "report_path": "D:\\openclaw_workspace\\skills\\multi-agent-research\\reports\\SZ002337_赛象科技\\reports\\SZ002337_20260328_2344.md"
+    },
+    "300409": {
+      "status": "completed",
+      "stock_name": "道氏技术",
+      "market": "沪市主板",
+      "last_attempt": "2026-03-28 23:45:14",
+      "attempts": 4,
+      "error": "",
+      "report_path": "D:\\openclaw_workspace\\skills\\multi-agent-research\\reports\\SZ300409_道氏技术\\reports\\SZ300409_20260328_2345.md",
+      "profile_complete": false
+    },
+    "002335": {
+      "status": "completed",
+      "stock_name": "科华数据",
+      "market": "沪市主板",
+      "last_attempt": "2026-03-28 23:45:45",
+      "attempts": 1,
+      "error": "",
+      "report_path": "D:\\openclaw_workspace\\skills\\multi-agent-research\\reports\\SZ002335_科华数据\\reports\\SZ002335_20260328_2345.md"
+    },
+    "300467": {
+      "status": "completed",
+      "stock_name": "迅游科技",
+      "market": "沪市主板",
+      "last_attempt": "2026-03-28 23:46:07",
+      "attempts": 4,
+      "error": "",
+      "report_path": "D:\\openclaw_workspace\\skills\\multi-agent-research\\reports\\SZ300467_迅游科技\\reports\\SZ300467_20260328_2346.md",
+      "profile_complete": true
+    },
+    "300415": {
+      "status": "completed",
+      "stock_name": "伊之密",
+      "market": "沪市主板",
+      "last_attempt": "2026-03-28 23:47:47",
+      "attempts": 4,
+      "error": "",
+      "report_path": "D:\\openclaw_workspace\\skills\\multi-agent-research\\reports\\SZ300415_伊之密\\reports\\SZ300415_20260328_2347.md",
+      "profile_complete": true
+    },
+    "002338": {
+      "status": "completed",
+      "stock_name": "奥普光电",
+      "market": "沪市主板",
+      "last_attempt": "2026-03-28 23:47:12",
+      "attempts": 1,
+      "error": "",
+      "report_path": "D:\\openclaw_workspace\\skills\\multi-agent-research\\reports\\SZ002338_奥普光电\\reports\\SZ002338_20260328_2347.md"
+    },
+    "300530": {
+      "status": "completed",
+      "stock_name": "领湃科技",
+      "market": "沪市主板",
+      "last_attempt": "2026-03-28 23:48:40",
+      "attempts": 4,
+      "error": "",
+      "report_path": "D:\\openclaw_workspace\\skills\\multi-agent-research\\reports\\SZ300530_领湃科技\\reports\\SZ300530_20260328_2348.md",
+      "profile_complete": false
+    },
+    "300417": {
+      "status": "completed",
+      "stock_name": "南华仪器",
+      "market": "沪市主板",
+      "last_attempt": "2026-03-28 23:49:30",
+      "attempts": 4,
+      "error": "",
+      "report_path": "D:\\openclaw_workspace\\skills\\multi-agent-research\\reports\\SZ300417_南华仪器\\reports\\SZ300417_20260328_2349.md",
+      "profile_complete": false
+    },
+    "002340": {
+      "status": "completed",
+      "stock_name": "格林美",
+      "market": "沪市主板",
+      "last_attempt": "2026-03-28 23:49:02",
+      "attempts": 1,
+      "error": "",
+      "report_path": "D:\\openclaw_workspace\\skills\\multi-agent-research\\reports\\SZ002340_格林美\\reports\\SZ002340_20260328_2349.md"
+    },
+    "300452": {
+      "status": "completed",
+      "stock_name": "山河药辅",
+      "market": "沪市主板",
+      "last_attempt": "2026-03-28 23:50:19",
+      "attempts": 4,
+      "error": "",
+      "report_path": "D:\\openclaw_workspace\\skills\\multi-agent-research\\reports\\SZ300452_山河药辅\\reports\\SZ300452_20260328_2350.md",
+      "profile_complete": false
+    },
+    "002561": {
+      "status": "completed",
+      "stock_name": "徐家汇",
+      "market": "沪市主板",
+      "last_attempt": "2026-03-28 23:50:33",
+      "attempts": 1,
+      "error": "",
+      "report_path": "D:\\openclaw_workspace\\skills\\multi-agent-research\\reports\\SZ002561_徐家汇\\reports\\SZ002561_20260328_2350.md"
+    },
+    "300463": {
+      "status": "completed",
+      "stock_name": "迈克生物",
+      "market": "沪市主板",
+      "last_attempt": "2026-03-28 23:51:12",
+      "attempts": 4,
+      "error": "",
+      "report_path": "D:\\openclaw_workspace\\skills\\multi-agent-research\\reports\\SZ300463_迈克生物\\reports\\SZ300463_20260328_2351.md",
+      "profile_complete": false
+    },
+    "300523": {
+      "status": "completed",
+      "stock_name": "辰安科技",
+      "market": "沪市主板",
+      "last_attempt": "2026-03-28 23:52:18",
+      "attempts": 4,
+      "error": "",
+      "report_path": "D:\\openclaw_workspace\\skills\\multi-agent-research\\reports\\SZ300523_辰安科技\\reports\\SZ300523_20260328_2352.md",
+      "profile_complete": true
+    },
+    "002339": {
+      "status": "completed",
+      "stock_name": "积成电子",
+      "market": "沪市主板",
+      "last_attempt": "2026-03-28 23:52:14",
+      "attempts": 1,
+      "error": "",
+      "report_path": "D:\\openclaw_workspace\\skills\\multi-agent-research\\reports\\SZ002339_积成电子\\reports\\SZ002339_20260328_2352.md"
+    },
+    "300455": {
+      "status": "completed",
+      "stock_name": "航天智装",
+      "market": "沪市主板",
+      "last_attempt": "2026-03-28 23:53:19",
+      "attempts": 4,
+      "error": "",
+      "report_path": "D:\\openclaw_workspace\\skills\\multi-agent-research\\reports\\SZ300455_航天智装\\reports\\SZ300455_20260328_2353.md",
+      "profile_complete": true
+    },
+    "002344": {
+      "status": "completed",
+      "stock_name": "海宁皮城",
+      "market": "沪市主板",
+      "last_attempt": "2026-03-28 23:53:47",
+      "attempts": 1,
+      "error": "",
+      "report_path": "D:\\openclaw_workspace\\skills\\multi-agent-research\\reports\\SZ002344_海宁皮城\\reports\\SZ002344_20260328_2353.md"
+    },
+    "300449": {
+      "status": "completed",
+      "stock_name": "汉邦高科",
+      "market": "沪市主板",
+      "last_attempt": "2026-03-28 23:54:11",
+      "attempts": 4,
+      "error": "",
+      "report_path": "D:\\openclaw_workspace\\skills\\multi-agent-research\\reports\\SZ300449_汉邦高科\\reports\\SZ300449_20260328_2354.md",
+      "profile_complete": false
+    },
+    "300031": {
+      "status": "completed",
+      "stock_name": "宝通科技",
+      "market": "沪市主板",
+      "last_attempt": "2026-03-28 23:54:41",
+      "attempts": 1,
+      "error": "",
+      "report_path": "D:\\openclaw_workspace\\skills\\multi-agent-research\\reports\\SZ300031_宝通科技\\reports\\SZ300031_20260328_2354.md"
+    },
+    "300443": {
+      "status": "completed",
+      "stock_name": "金雷股份",
+      "market": "沪市主板",
+      "last_attempt": "2026-03-28 23:55:07",
+      "attempts": 4,
+      "error": "",
+      "report_path": "D:\\openclaw_workspace\\skills\\multi-agent-research\\reports\\SZ300443_金雷股份\\reports\\SZ300443_20260328_2355.md",
+      "profile_complete": false
+    },
+    "300139": {
+      "status": "completed",
+      "stock_name": "晓程科技",
+      "market": "沪市主板",
+      "last_attempt": "2026-03-28 23:55:28",
+      "attempts": 1,
+      "error": "",
+      "report_path": "D:\\openclaw_workspace\\skills\\multi-agent-research\\reports\\SZ300139_晓程科技\\reports\\SZ300139_20260328_2355.md"
+    },
+    "300398": {
+      "status": "completed",
+      "stock_name": "飞凯材料",
+      "market": "沪市主板",
+      "last_attempt": "2026-03-28 23:56:20",
+      "attempts": 4,
+      "error": "",
+      "report_path": "D:\\openclaw_workspace\\skills\\multi-agent-research\\reports\\SZ300398_飞凯材料\\reports\\SZ300398_20260328_2356.md",
+      "profile_complete": true
+    },
+    "300384": {
+      "status": "completed",
+      "stock_name": "三联虹普",
+      "market": "沪市主板",
+      "last_attempt": "2026-03-28 23:57:11",
+      "attempts": 4,
+      "error": "",
+      "report_path": "D:\\openclaw_workspace\\skills\\multi-agent-research\\reports\\SZ300384_三联虹普\\reports\\SZ300384_20260328_2357.md",
+      "profile_complete": true
+    },
+    "002342": {
+      "status": "completed",
+      "stock_name": "巨力索具",
+      "market": "沪市主板",
+      "last_attempt": "2026-03-28 23:56:55",
+      "attempts": 1,
+      "error": "",
+      "report_path": "D:\\openclaw_workspace\\skills\\multi-agent-research\\reports\\SZ002342_巨力索具\\reports\\SZ002342_20260328_2356.md"
+    },
+    "300406": {
+      "status": "completed",
+      "stock_name": "九强生物",
+      "market": "沪市主板",
+      "last_attempt": "2026-03-28 23:58:12",
+      "attempts": 4,
+      "error": "",
+      "report_path": "D:\\openclaw_workspace\\skills\\multi-agent-research\\reports\\SZ300406_九强生物\\reports\\SZ300406_20260328_2358.md",
+      "profile_complete": true
+    },
+    "002538": {
+      "status": "completed",
+      "stock_name": "司尔特",
+      "market": "沪市主板",
+      "last_attempt": "2026-03-28 23:58:15",
+      "attempts": 1,
+      "error": "",
+      "report_path": "D:\\openclaw_workspace\\skills\\multi-agent-research\\reports\\SZ002538_司尔特\\reports\\SZ002538_20260328_2358.md"
+    },
+    "300441": {
+      "status": "completed",
+      "stock_name": "鲍斯股份",
+      "market": "沪市主板",
+      "last_attempt": "2026-03-28 23:58:57",
+      "attempts": 3,
+      "error": "",
+      "report_path": "D:\\openclaw_workspace\\skills\\multi-agent-research\\reports\\SZ300441_鲍斯股份\\reports\\SZ300441_20260328_2358.md",
+      "profile_complete": false
     }
   },
-  "completed": 879,
+  "completed": 1044,
   "pending": 926,
   "failed": 0,
-  "total": 1801,
-  "last_updated": "2026-03-28 22:21:56"
+  "total": 1961,
+  "last_updated": "2026-03-28 23:58:57"
 }
