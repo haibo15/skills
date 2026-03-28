@@ -58,15 +58,16 @@ sys.path.insert(0, _BATCH_DIR)
 # ─── 常量 ───────────────────────────────────────────────────────────────────
 REPORTS_DIR = os.path.join(_BATCH_DIR, "reports")
 SPLIT_MANIFESTS = {
-    "沪市主板": os.path.join(REPORTS_DIR, "batch_manifest_沪市主板.json"),
-    "深市主板": os.path.join(REPORTS_DIR, "batch_manifest_深市主板.json"),
-    "科创板": os.path.join(REPORTS_DIR, "batch_manifest_科创板.json"),
-    "创业板": os.path.join(REPORTS_DIR, "batch_manifest_创业板.json"),
-    "北交所": os.path.join(REPORTS_DIR, "batch_manifest_北交所.json"),
+    "沪市主板": os.path.join(REPORTS_DIR, "batch_manifest_" + "沪市主板" + ".json"),
+    "深市主板": os.path.join(REPORTS_DIR, "batch_manifest_" + "深市主板" + ".json"),
+    "科创板": os.path.join(REPORTS_DIR, "batch_manifest_" + "科创板" + ".json"),
+    "创业板": os.path.join(REPORTS_DIR, "batch_manifest_" + "创业板" + ".json"),
+    "北交所": os.path.join(REPORTS_DIR, "batch_manifest_" + "北交所" + ".json"),
 }
 MAX_CONSECUTIVE_ERRORS = 5  # 连续5只失败则暂停询问
 DEFAULT_WINDOW_START = "22:00"
 DEFAULT_WINDOW_END = "09:00"
+STOCK_LIST_CACHE = os.path.join(_BATCH_DIR, "stock_list_cache.json")
 
 # ─── 全局状态 ────────────────────────────────────────────────────────────────
 _g_stop_requested = False
@@ -286,23 +287,52 @@ def _load_manifests():
 
 def _save_manifest(market, m):
     m['last_updated'] = _beijing_now().strftime('%Y-%m-%d %H:%M:%S')
-    with open(SPLIT_MANIFESTS[market], 'w', encoding='utf-8') as f:
+    path = SPLIT_MANIFESTS[market]
+    import os
+    print(f"[DEBUG2] path={os.path.abspath(path)} size_before={os.path.getsize(path)}", flush=True)
+    with open(path, 'w', encoding='utf-8') as f:
         json.dump(m, f, ensure_ascii=False, indent=2)
+    print(f"[DEBUG2] write done, size_after={os.path.getsize(path)}", flush=True)
 
-def _mark_done(code, name, result):
+def _mark_done(code, name, result, combined_manifest=None):
     market = _get_market(code)
     manifests = _load_manifests()
     m = manifests[market]
     if code not in m['stocks']: m['stocks'][code] = {}
+    profile_complete = result.get('profile_complete', False)
     m['stocks'][code].update({'status': 'completed', 'stock_name': name, 'market': market,
         'last_attempt': _beijing_now().strftime('%Y-%m-%d %H:%M:%S'),
-        'attempts': m['stocks'][code].get('attempts',0)+1, 'error': '', 'report_path': result.get('report_path','')})
+        'attempts': m['stocks'][code].get('attempts',0)+1, 'error': '', 'report_path': result.get('report_path',''),
+        'profile_complete': profile_complete})
     m['completed'] = sum(1 for v in m['stocks'].values() if v.get('status')=='completed')
     m['total'] = len(m['stocks'])
-    _save_manifest(market, m)
+
+    # 直接用绝对路径写文件，不依赖SPLIT_MANIFESTS dict（避免编码问题）
+    manifest_dir = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'reports')
+    # 用bytes literal避免任何编码问题
+    _FN = {
+        '创业板': b'batch_manifest_\xe5\x88\x9b\xe4\xb8\x9a\xe6\x9d\xbf.json',
+        '沪市主板': b'batch_manifest_\xe6\xb7\xb1\xe5\xb8\x82\xe4\xb8\xbb\xe6\x9d\xbf.json',
+        '深市主板': b'batch_manifest_\xe6\xb7\xb1\xe5\xb8\x82\xe4\xb8\xbb\xe6\x9d\xbf.json',
+        '科创板': b'batch_manifest_\xe7\xa7\x91\xe5\x88\x9b\xe6\x9d\xbf.json',
+        '北交所': b'batch_manifest_\xe5\x8c\x97\xe4\xba\xa4\xe6\x89\x80.json',
+    }[market]
+    manifest_path = os.path.join(manifest_dir, _FN.decode('utf-8'))
+    m['last_updated'] = _beijing_now().strftime('%Y-%m-%d %H:%M:%S')
+    with open(manifest_path, 'w', encoding='utf-8') as f:
+        json.dump(m, f, ensure_ascii=False, indent=2)
+    print(f"[FIX] _mark_done wrote {code} to {manifest_path}, completed={m['completed']}", flush=True)
+
+    if combined_manifest is not None:
+        if code not in combined_manifest['stocks']:
+            combined_manifest['stocks'][code] = {}
+        combined_manifest['stocks'][code].update(m['stocks'][code])
+        combined_manifest['completed'] = sum(1 for v in combined_manifest['stocks'].values() if v.get('status')=='completed')
+        combined_manifest['pending'] = sum(1 for v in combined_manifest['stocks'].values() if v.get('status')=='pending')
+
     _rebuild_index()
 
-def _mark_failed(code, name, err):
+def _mark_failed(code, name, err, combined_manifest=None):
     market = _get_market(code)
     manifests = _load_manifests()
     m = manifests[market]
@@ -310,7 +340,25 @@ def _mark_failed(code, name, err):
     m['stocks'][code].update({'status': 'failed', 'stock_name': name, 'market': market,
         'last_attempt': _beijing_now().strftime('%Y-%m-%d %H:%M:%S'),
         'attempts': m['stocks'][code].get('attempts',0)+1, 'error': err[:200]})
-    _save_manifest(market, m)
+
+    # 直接用绝对路径写文件
+    manifest_dir = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'reports')
+    _FN = {
+        '创业板': b'batch_manifest_\xe5\x88\x9b\xe4\xb8\x9a\xe6\x9d\xbf.json',
+        '沪市主板': b'batch_manifest_\xe6\xb7\xb1\xe5\xb8\x82\xe4\xb8\xbb\xe6\x9d\xbf.json',
+        '深市主板': b'batch_manifest_\xe6\xb7\xb1\xe5\xb8\x82\xe4\xb8\xbb\xe6\x9d\xbf.json',
+        '科创板': b'batch_manifest_\xe7\xa7\x91\xe5\x88\x9b\xe6\x9d\xbf.json',
+        '北交所': b'batch_manifest_\xe5\x8c\x97\xe4\xba\xa4\xe6\x89\x80.json',
+    }[market]
+    manifest_path = os.path.join(manifest_dir, _FN.decode('utf-8'))
+    m['last_updated'] = _beijing_now().strftime('%Y-%m-%d %H:%M:%S')
+    with open(manifest_path, 'w', encoding='utf-8') as f:
+        json.dump(m, f, ensure_ascii=False, indent=2)
+
+    if combined_manifest is not None:
+        if code not in combined_manifest['stocks']:
+            combined_manifest['stocks'][code] = {}
+        combined_manifest['stocks'][code].update(m['stocks'][code])
 
 def _rebuild_index():
     import re as _re
@@ -562,20 +610,18 @@ def run_batch(
             m['report_path'] = result['report_path']
             m['profile_complete'] = result.get('profile_complete', False)
             flag = "" if result.get('profile_complete') else " [骨架]"
-            market = _mark_done(code, name, result)
+            market = _mark_done(code, name, result, manifest)
             print(f" [OK]{flag} {result['report_path']} [{market}]")
             consecutive_errors = 0
         else:
             m['status'] = 'failed'
             m['error'] = result['error'][:200]
             m['profile_complete'] = False
-            market = _mark_failed(code, name, result['error'])
+            market = _mark_failed(code, name, result['error'], manifest)
             print(f" [FAIL] {result['error'][:80]} [{market}]")
             consecutive_errors += 1
 
         m_stocks[code] = m
-        manifest['pending'] = len([s for s in stocks if m_stocks.get(s['code'], {}).get('status') == 'pending'])
-        save_manifest(manifest)
 
         # 连续错误检查
         if consecutive_errors >= MAX_CONSECUTIVE_ERRORS:
@@ -671,6 +717,10 @@ def parse_args():
     parser.add_argument('--no-sleep', action='store_true', help='不等待窗口，立即开始')
     parser.add_argument('--force-refresh-bp', action='store_true',
                         help='强制刷新 Phase0 骨架档案（覆盖磁盘已有档案）')
+    parser.add_argument('--market', default=None,
+                        help='只跑指定市场（沪市主板/深市主板/科创板/创业板/北交所）')
+    parser.add_argument('--from-manifest-only', action='store_true',
+                        help='只使用manifest已有股票，不从Tushare追加新股（配合--market使用）')
 
     return parser.parse_args()
 
@@ -703,6 +753,29 @@ def main():
 
     # 获取股票列表
     stocks = get_stock_list()
+
+    # 只跑指定市场
+    if args.market:
+        market_filter = args.market
+        stocks = [s for s in stocks if s.get('market') == market_filter]
+        print(f"[BATCH] 只跑市场: {market_filter}，共 {len(stocks)} 只")
+
+    # 从manifest直接加载股票列表（不追加新股）
+    if args.from_manifest_only and args.market:
+        # 直接从对应市场的split manifest文件读取，不从Tushare追加
+        split_manifest_path = SPLIT_MANIFESTS.get(args.market)
+        if split_manifest_path and os.path.exists(split_manifest_path):
+            with open(split_manifest_path, 'r', encoding='utf-8') as f:
+                split_data = json.load(f)
+            # 只取pending状态的股票
+            stocks = [
+                {'code': code, 'name': info.get('name', ''), 'market': args.market}
+                for code, info in split_data.get('stocks', {}).items()
+                if info.get('status') == 'pending'
+            ]
+            print(f"[BATCH] 从manifest加载待跑股票: {len(stocks)} 只（不追加新股）")
+        else:
+            print(f"[BATCH] 警告: 找不到 {args.market} 的manifest文件")
 
     # 初始化/更新 manifest 中的 pending 数量
     existing_codes = set(manifest.get('stocks', {}).keys())
