@@ -206,12 +206,13 @@ def _build_llm_prompt(
 {search_context}
 
 ## 写作要求
-1. 基于上述【骨架格式】和【搜索结果】,撰写完整的公司业务档案
-2. 覆盖所有章节:一、核心业务描述;二、主营构成;三、主要产品与服务;四、盈利模式;五、行业定位;六、关键客户/渠道;七、风险清单;八、利好催化;九、利空催化;十、最新财务数据
-3. 利好/利空要有"事件→业务→财务/估值→股价"完整逻辑链
-4. 置信度诚实,不确定处写"待核实"
-5. **直接输出完整 Markdown 档案**,不加任何解释,不要写"以下是..."这类前缀
-6. 档案以 ## 一、核心业务一句话描述 开头
+1. 基于上述【骨架格式】和【搜索结果】,撰写公司业务档案
+2. 覆盖章节一至九（一、核心业务描述;二、主营构成;三、主要产品与服务;四、盈利模式;五、行业定位;六、关键客户/渠道;七、风险清单;八、利好催化;九、利空催化）
+3. **不要输出"十、最新财务数据"**，该章节来自骨架中的Tushare结构化数据，程序会自动追加
+4. 利好/利空要有"事件→业务→财务/估值→股价"完整逻辑链
+5. 置信度诚实,不确定处写"待核实"
+6. **直接输出 Markdown 正文**,不加任何解释,不要写"以下是..."这类前缀
+7. 输出内容从 ## 一、核心业务一句话描述 开始，到 ## 九、利空催化 结束
 """
 
     return [
@@ -228,26 +229,41 @@ def _inject_llm_content_into_skeleton(
 ) -> str:
     """
     将 LLM 生成的档案内容注入骨架。
-    策略：LLM 生成完整档案 → 直接用它，拼接骨架的元数据 + 财务表格。
+    策略：
+    - 骨架的元数据（标题+时间+置信度）保留
+    - 骨架的章节1-9占位符 → 丢弃（被LLM内容替换）
+    - 骨架的## 十财务数据 → 保留（来自Tushare，非LLM生成）
+    - LLM内容 → 插入（仅章节1-9，不含## 十）
     """
     if not llm_content:
         return skeleton_md
 
     llm_content = llm_content.strip()
 
-    # 从骨架中提取：元数据行 + 财务数据表格
+    # 从骨架中提取：
+    # - 标题元数据（到 ## 一、之前）
+    # - 财务数据表格（## 十 及以后）
     skeleton_lines = skeleton_md.split("\n")
-    meta_lines = []
-    finance_lines = []
-    in_finance = False
+    meta_lines = []  # 标题 + 研究时间 + 置信度（到 ## 一、 之前）
+    body_lines = []  # 骨架章节1-9（带占位符，会被LLM替换）
+    finance_lines = []  # ## 十 财务数据
+    phase = "meta"  # meta -> body -> finance
 
     for line in skeleton_lines:
         if line.startswith("## 十"):
-            in_finance = True
-            continue
-        if not in_finance:
-            meta_lines.append(line)
-        else:
+            phase = "finance"
+        if phase == "meta":
+            if line.startswith("## 一"):
+                phase = "body"
+            else:
+                meta_lines.append(line)
+        elif phase == "body":
+            if line.startswith("## 十"):
+                phase = "finance"
+                finance_lines.append(line)
+            else:
+                body_lines.append(line)
+        else:  # finance
             finance_lines.append(line)
 
     # 构建最终档案
@@ -267,11 +283,12 @@ def _inject_llm_content_into_skeleton(
         else:
             result_parts.append(line)
 
-    # 2. LLM 生成的完整档案内容
+    # 2. LLM 生成的章节1-9内容（不含## 十，因为来自骨架Tushare数据）
+    # 注意：LLM prompt已限制输出到## 九、利空催化，不含## 十
     result_parts.append("")
     result_parts.append(llm_content)
 
-    # 3. 财务数据表格（来自骨架）
+    # 3. 财务数据表格（来自骨架的Tushare数据）
     if finance_lines:
         result_parts.append("")
         result_parts.append("\n".join(finance_lines).strip())
