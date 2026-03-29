@@ -199,8 +199,11 @@ def mark_done(code, name, result, combined_manifest=None):
     m["stocks"][pure] = entry
     manifest_path = split_manifest_filepath(market)
     payload = split_manifest_write_payload(m)
-    with open(manifest_path, "w", encoding="utf-8") as f:
+    # Atomic write: temp file + rename
+    tmp_path = manifest_path + ".tmp"
+    with open(tmp_path, "w", encoding="utf-8") as f:
         json.dump(payload, f, ensure_ascii=False, indent=2)
+    os.replace(tmp_path, manifest_path)
     print(
         f"[FIX] _mark_done wrote {pure} to {manifest_path}, completed={payload['completed']}",
         flush=True,
@@ -245,8 +248,11 @@ def mark_failed(code, name, err, combined_manifest=None):
     m["stocks"][pure] = entry
     manifest_path = split_manifest_filepath(market)
     payload = split_manifest_write_payload(m)
-    with open(manifest_path, "w", encoding="utf-8") as f:
+    # Atomic write: temp file + rename
+    tmp_path = manifest_path + ".tmp"
+    with open(tmp_path, "w", encoding="utf-8") as f:
         json.dump(payload, f, ensure_ascii=False, indent=2)
+    os.replace(tmp_path, manifest_path)
 
     if combined_manifest is not None:
         combined_manifest["stocks"][pure] = dict(entry)
