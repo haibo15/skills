@@ -126,6 +126,47 @@ python coordinator.py 002602
 
 ---
 
+## ⚠️ 重要限制说明
+
+### 限制一：必须传单个股票代码
+
+**`coordinator.py` 只能传单个股票代码**，`batch_runner.py` 才支持批量。
+
+- ✅ `python coordinator.py 002602`
+- ✅ `python coordinator.py 贵州茅台(600519)`
+- ❌ `python coordinator.py 002602 600519` — **会出错！**
+
+当传入两个代码时（如 `python coordinator.py --with-search 600293 600312`），系统只处理第一个代码，但档案会错误地写到第二个代码的目录，造成数据混乱。
+
+**`batch_runner.py` 三种批量输入模式（详见 README.md）：**
+
+```bash
+# 模式A：直接指定代码列表
+python batch_runner.py --codes 600519,000858,300750
+
+# 模式B：从某板块 manifest 挑选 N 只未完成的股票
+python batch_runner.py --pick 50 --manifest 创业板
+
+# 模式C：把某板块 manifest 中所有未完成的全部跑完
+python batch_runner.py --manifest 科创板 --all-incomplete
+```
+
+### 限制二：`--with-search` 联网搜索现状
+
+`--with-search` 参数会依次尝试三种数据源：
+
+| 数据源 | 状态 | 说明 |
+|--------|------|------|
+| MiniMax MCP | ❌ 失败 | subprocess 环境无法调用 MCP daemon |
+| Tavily 搜索 | ❌ 失败 | API Key 或网络问题 |
+| 雪球搜索 | ❌ 失败 | 页面结构变更导致解析失败 |
+
+**实际表现**：目前三种联网方式全部失败，最终降级为 LLM 训练知识填充档案骨架。
+
+**推荐做法**：用"方式一"（高质量流程），Phase0 骨架由 Python 生成，后续由**主会话**调用 `mcporter call minimax.web_search` 手动联网注入档案内容。
+
+---
+
 ## 公司业务档案（Phase0）
 
 | 项目 | 说明 |
@@ -134,6 +175,7 @@ python coordinator.py 002602
 | **存哪** | `reports/<代码>_<简称>/business_profile/<代码>_<公司名>.md`（与该公司 `reports/` 研报子目录**同级**）。 |
 | **复用** | 默认**不覆盖**已有文件；`--refresh-profile` 强制重写骨架（不覆盖人工/联网注入的内容）。 |
 | **下游** | 注入新闻、情绪、多空、风控、组合等分析；研报中单列展示，不重复粘贴全文。 |
+| **Manifest 同步** | Phase3 研报生成后自动同步更新对应板块的 `batch_manifest_*.json`，标记 `status=completed`、`profile_complete`、`last_attempt`、`report_path` 等字段。 |
 
 角色级提示词与写作规范见 **`agents/company_researcher/SKILL.md`**。
 

@@ -165,3 +165,36 @@ A: 在 `reports/<代码>_<简称>/business_profile/` 下。默认**不覆盖**�
 | 2026-03-20 | 自适应调度 + Tavily 429 冷却 |
 | 2026-03-24 | coordinator 拆分为 phase0/phase1/phase2 三个模块 |
 | 2026-03-24 | Phase0 LLM 填充默认跳过；主会话 MiniMax MCP 搜索注入高质量档案 |
+| 2026-03-29 | batch_runner 新增三种批量输入模式（直接指定/挑选N只/全量pending）；coordinator Phase3 自动同步 manifest |
+
+---
+
+## 批量调度（batch_runner.py）
+
+```bash
+cd D:\openclaw_workspace\skills\multi-agent-research
+
+# 模式A：直接指定代码列表（逗号分隔）
+python batch_runner.py --codes 600519,000858,300750
+
+# 模式B：从某板块 manifest 挑选 N 只未完成的股票
+python batch_runner.py --pick 50 --manifest 创业板
+
+# 模式C：把某板块 manifest 中所有未完成的全部跑完
+python batch_runner.py --manifest 科创板 --all-incomplete
+
+# 标准全量跑（窗口 22:00-09:00）
+python batch_runner.py --all
+
+# 查看进度
+python batch_runner.py --status
+
+# 重试失败的股票
+python batch_runner.py --retry-failed
+```
+
+**支持的板块（`--manifest`）：** 沪市主板 / 深市主板 / 科创板 / 创业板 / 北交所
+
+**说明：**
+- `coordinator.py` 只能传**单个股票代码**（传多个会出错）
+- Phase3 研报生成后自动同步更新对应板块的 `batch_manifest_*.json`
