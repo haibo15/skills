@@ -123,9 +123,30 @@ def _load_template() -> str:
     return None
 
 
+_IF_BLOCK = re.compile(
+    r"\{\{#if\s+(\w+)\}\}(.*?)\{\{/if\}\}",
+    re.DOTALL,
+)
+
+
 def _fill_template(tpl: str, vars_dict: dict) -> str:
-    """简单占位符替换：{{key}} → value"""
-    result = tpl
+    """
+    模板填充：
+    1. Handlebars 风格单层块 ``{{#if key}}...{{/if}}``（key 在 vars_dict 中，按 Python 真值判断）
+    2. 简单占位符 ``{{key}}`` → str(value)
+    """
+
+    def _if_repl(m: re.Match) -> str:
+        key = m.group(1)
+        inner = m.group(2)
+        val = vars_dict.get(key)
+        if isinstance(val, str):
+            keep = bool(val.strip())
+        else:
+            keep = bool(val)
+        return inner if keep else ""
+
+    result = _IF_BLOCK.sub(_if_repl, tpl)
     for k, v in vars_dict.items():
         result = result.replace(f"{{{{{k}}}}}", str(v))
     return result
