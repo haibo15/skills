@@ -9,6 +9,12 @@ temp/
 temp-scan/
 download/
 
+# Workspace / generated (do not sync)
+logs/
+output/
+skills/multi-agent-research/logs/
+skills/**/*.log
+
 # Credentials
 *.credential
 *.key

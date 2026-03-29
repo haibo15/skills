@@ -17,7 +17,7 @@ from .manifest import (
 )
 from .paths import COMPLETION_REPORT_PATH, MAX_CONSECUTIVE_ERRORS, SKILL_ROOT_STR
 from .state import is_stop_requested
-from .window import beijing_now, time_to_stop
+from .window import beijing_now
 
 
 def run_single_stock(code: str, name: str, force_refresh: bool = False) -> dict:
@@ -63,8 +63,6 @@ def run_single_stock(code: str, name: str, force_refresh: bool = False) -> dict:
 def run_batch(
     stocks: list,
     manifest: dict,
-    window_start: str,
-    window_end: str,
     limit: Optional[int] = None,
     force_refresh_bp: bool = False,
 ):
@@ -75,7 +73,6 @@ def run_batch(
     - 优先跑未完成的（pending）
     - 失败股票最多重试3次
     - 连续5只失败则暂停
-    - 窗口结束后不开新任务
     """
     m_stocks = manifest.get("stocks", {})
 
@@ -109,18 +106,10 @@ def run_batch(
     print(f"[BATCH] 本轮待跑: {total} 只（pending={len(pending)}，retry={len(retry)}）")
 
     consecutive_errors = 0
-    stopped_early = False
 
     for i, stock in enumerate(todo):
         if is_stop_requested():
             print(f"\n[BATCH] 收到中断信号，正在停止...")
-            stopped_early = True
-            break
-
-        now = beijing_now()
-        if time_to_stop(now, window_start, window_end):
-            print(f"\n[BATCH] 窗口结束时间已到（{window_end}），停止开启新任务")
-            stopped_early = True
             break
 
         code = manifest_pure_code(stock["code"])
@@ -160,8 +149,6 @@ def run_batch(
 
     if is_stop_requested():
         reason = "interrupted"
-    elif stopped_early:
-        reason = "window_end"
     else:
         reason = "all_done"
     write_completion_report(reason, manifest)
@@ -198,7 +185,6 @@ def write_completion_report(
         json.dump(report, f, ensure_ascii=False, indent=2)
 
     reason_cn = {
-        "window_end": "窗口时间到自然结束",
         "all_done": "全部股票分析完成",
         "interrupted": "被中断",
         "error": "运行异常",

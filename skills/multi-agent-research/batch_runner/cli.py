@@ -14,15 +14,10 @@ from .manifest import (
     print_manifest_summary,
     save_manifest,
 )
-from .paths import (
-    DEFAULT_WINDOW_END,
-    DEFAULT_WINDOW_START,
-    SPLIT_MANIFESTS,
-)
+from .paths import SPLIT_MANIFESTS
 from .runner import run_batch, write_completion_report
 from .state import request_stop
 from .stock_list import get_stock_list
-from .window import beijing_now, is_in_window, wait_until_window_start
 
 
 def parse_args():
@@ -34,17 +29,6 @@ def parse_args():
 
     parser.add_argument("--limit", type=int, default=None, help="最多跑 N 只（测试用）")
     parser.add_argument("--reset", action="store_true", help="清除所有状态，重新开始")
-    parser.add_argument(
-        "--window-start",
-        default=DEFAULT_WINDOW_START,
-        help=f"窗口开始时间（默认 {DEFAULT_WINDOW_START}）",
-    )
-    parser.add_argument(
-        "--window-end",
-        default=DEFAULT_WINDOW_END,
-        help=f"窗口结束时间（默认 {DEFAULT_WINDOW_END}）",
-    )
-    parser.add_argument("--no-sleep", action="store_true", help="不等待窗口，立即开始")
     parser.add_argument(
         "--force-refresh-bp",
         action="store_true",
@@ -91,7 +75,7 @@ def parse_args():
 def _run_manifest_from_stocks(stocks: list, manifest: dict, args):
     """
     模式A/B/C 的公共逻辑：
-    初始化 manifest 条目 → 窗口判断 → 执行 batch
+    初始化 manifest 条目 → 执行 batch
     """
 
     if not stocks:
@@ -138,21 +122,10 @@ def _run_manifest_from_stocks(stocks: list, manifest: dict, args):
 
     print_manifest_summary(manifest)
 
-    if not args.no_sleep:
-        now = beijing_now()
-        if not is_in_window(now, args.window_start, args.window_end):
-            wait_until_window_start(args.window_start, args.window_end)
-        else:
-            print(f"[BATCH] 当前在窗口内（{args.window_start}-{args.window_end}），立即开始")
-    else:
-        print(f"[BATCH] --no-sleep，跳过窗口等待")
-
     try:
         run_batch(
             stocks=stocks,
             manifest=manifest,
-            window_start=args.window_start,
-            window_end=args.window_end,
             limit=args.limit,
             force_refresh_bp=args.force_refresh_bp,
         )
@@ -302,22 +275,11 @@ def main():
 
         print_manifest_summary(manifest)
 
-        if not args.no_sleep:
-            now = beijing_now()
-            if not is_in_window(now, args.window_start, args.window_end):
-                wait_until_window_start(args.window_start, args.window_end)
-            else:
-                print(f"[BATCH] 当前在窗口内（{args.window_start}-{args.window_end}），立即开始")
-        else:
-            print(f"[BATCH] --no-sleep，跳过窗口等待")
-
         if args.all or args.retry_failed:
             try:
                 run_batch(
                     stocks=stocks,
                     manifest=manifest,
-                    window_start=args.window_start,
-                    window_end=args.window_end,
                     limit=args.limit,
                     force_refresh_bp=args.force_refresh_bp,
                 )
