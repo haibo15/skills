@@ -28,3 +28,8 @@ Thumbs.db
 .vscode/
 *.swp
 *.swo
+
+# Python bytecode / cache
+__pycache__/
+*.py[cod]
+*$py.class

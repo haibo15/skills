@@ -1,6 +1,6 @@
 ---
 name: multi-agent-research-manifest-scripts
-description: batch_manifest 磁盘同步（sync）与 JSON 结构统一（normalize）。
+description: batch_manifest 磁盘同步（sync）、JSON 结构统一（normalize）、清理 BP/研报骨架（clean_bp_and_reports）。
 ---
 
 # Manifest 脚本说明
@@ -19,6 +19,26 @@ description: batch_manifest 磁盘同步（sync）与 JSON 结构统一（normal
 
 ```powershell
 py -3 scripts/normalize_batch_manifests.py
+```
+
+---
+
+## 清理 BP 与研报骨架（`clean_bp_and_reports.py`）
+
+批量处理 `reports/<代码>_<名称>/business_profile/*.md` 与 `…/reports/*.md`：
+
+- **BP**：若存在两个「# 公司业务档案：」标题（双文档拼接），保留从**第二段**起的内容；并去掉常见占位符行。
+- **研报**：若嵌入的「公司业务档案」区块含占位/低置信度等标记，则删除该嵌入段（至下一 `---` 后的章节前）。
+
+### 两种运行模式
+
+1. **清单模式**：若工作区存在 `temp/missing_bp_stocks.json`（相对仓库根 `openclaw_workspace/temp/…`），只处理其中 `missing_stocks` 里每条 `dir`、`code` 对应的目录。
+2. **全量模式**：无上述文件时，扫描 `reports/` 下所有单股子目录。
+
+在技能根目录执行：
+
+```powershell
+py -3 scripts/clean_bp_and_reports.py
 ```
 
 ---
@@ -88,3 +108,7 @@ python3 scripts/sync_manifests_from_disk.py
 ## Coordinator 写回（`coordinator/file_ops.py`）
 
 单股研报成功路径会调用 **`update_manifest_for_stock()`**：按纯数字代码解析市场、写入与上表一致的十条字段，并对该文件 **全表重算** `completed` / `pending` / `failed` / `total`。与 `normalize_batch_manifests.py` 产出的 JSON 结构一致；不再写入根级 `last_completed_code`（与当前五个 manifest 统一 schema 对齐）。
+
+## 批量跑批（`batch_runner.py`）
+
+**`_mark_done` / `_mark_failed`** 与上表同一套字段与市场推断（`_manifest_pure_code`、`_manifest_market_for_pure_code` 等），写回拆分 JSON 时使用 **`_split_manifest_write_payload`**，根级键顺序与 `normalize_batch_manifests.py` 一致。内存合并 manifest 仍带 `version` / `last_completed_code`（仅进程内摘要用）。
