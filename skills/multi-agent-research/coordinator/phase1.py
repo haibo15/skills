@@ -167,24 +167,29 @@ async def run_phase1(
         await asyncio.sleep(cooldown)
 
     # ---- 新闻：串行 + 重试 ----
-    try:
-        _logger.info(f"[Phase1] 新闻分析师 → {stock_name}")
-        news_display_name = _resolve_display_name(stock_code, stock_name, results)
-        news_res = await run_thread_with_retries(
-            "news",
-            get_news_data,
-            (stock_code, news_display_name, 90, 30, 30, True, bp_md),
-            mode="dict_success",
-            ctx=ctx,
-        )
-        results["news"] = news_res if news_res else {"success": False}
-        nc = results["news"].get("data", {}).get("news_count", results["news"].get("news_count", 0))
-        if results["news"].get("success"):
-            _logger.info(f"[Phase1]   OK | 新闻 {nc} 条")
-        else:
-            _logger.warning(f"[Phase1]   FAIL - 新闻数据获取失败")
-    except Exception as e:
-        _logger.warning(f"[Phase1] WARN - 新闻分析师异常: {e}")
+    # 环境变量 SKIP_NEWS_SEARCH=1 跳过联网搜索（搜索通道故障时提速）
+    if os.environ.get("SKIP_NEWS_SEARCH", "0") == "1":
+        _logger.info(f"[Phase1] 新闻 → 跳过（SKIP_NEWS_SEARCH=1）")
+        results["news"] = {"success": True, "data": {"news_count": 0, "headlines": []}}
+    else:
+        try:
+            _logger.info(f"[Phase1] 新闻分析师 → {stock_name}")
+            news_display_name = _resolve_display_name(stock_code, stock_name, results)
+            news_res = await run_thread_with_retries(
+                "news",
+                get_news_data,
+                (stock_code, news_display_name, 90, 30, 30, True, bp_md),
+                mode="dict_success",
+                ctx=ctx,
+            )
+            results["news"] = news_res if news_res else {"success": False}
+            nc = results["news"].get("data", {}).get("news_count", results["news"].get("news_count", 0))
+            if results["news"].get("success"):
+                _logger.info(f"[Phase1]   OK | 新闻 {nc} 条")
+            else:
+                _logger.warning(f"[Phase1]   FAIL - 新闻数据获取失败")
+        except Exception as e:
+            _logger.warning(f"[Phase1] WARN - 新闻分析师异常: {e}")
 
     _strip_phase1_internal_flags(results)
     return results
