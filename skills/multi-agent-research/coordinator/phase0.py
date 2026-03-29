@@ -351,14 +351,15 @@ async def run_phase0(
             _search_ok = _fc < 3
             _logger.info(f"[Phase0]   后备搜索完成: {len(_search_results)} 条, 失败 {_fc}/3")
 
-            # LLM 写作
-            _logger.info(f"[Phase0]   后备 LLM 推理写作: {disp}")
+            # LLM 写作（skeleton_md 含标题元数据，注入时再拼接；
+            # 传给 LLM 时去掉标题+时间行，避免 LLM 在正文中重复输出标题）
+            _body_for_llm = "\n".join(skeleton_md.split("\n")[2:]).lstrip()
             _msgs = _build_llm_prompt(
                 stock_name=disp,
                 stock_code=stock_code,
                 industry="未知",
                 market="未知",
-                skeleton_md=skeleton_md,
+                skeleton_md=_body_for_llm,
                 main_table_md="（无 Tushare 数据）",
                 search_results=_search_results,
             )
@@ -454,7 +455,7 @@ async def run_phase0(
                 stock_code=stock_code,
                 industry=industry,
                 market=market,
-                skeleton_md=skeleton_md,
+                skeleton_md="\n".join(skeleton_md.split("\n")[2:]).lstrip(),
                 main_table_md=main_table_md,
                 search_results=search_results,
             )

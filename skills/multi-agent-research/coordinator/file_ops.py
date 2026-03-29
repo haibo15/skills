@@ -362,50 +362,103 @@ def _persist_fundamental_archive(phase1: Dict, stock_code: str, display_name: st
 
 
 # ============================================================================
-# Manifest 同步
+# Manifest 同步（与 reports/batch_manifest_*.json 统一结构一致）
 # ============================================================================
-def _get_market_for_code(code: str) -> str:
-    """根据股票代码判断所属板块"""
-    c = code.lstrip("SH").lstrip("SZ").lstrip("BJ")
-    if code.startswith("SH") or code.startswith("6"):
-        return "科创板" if c.startswith("688") else "沪市主板"
-    if code.startswith("SZ") or code.startswith(("0", "3")):
-        return "创业板" if c.startswith("300") else "深市主板"
-    if code.startswith("BJ"):
-        return "北交所"
-    # 默认
-    if c.startswith("688"):
+# 每条 stocks[code] 固定字段顺序：status, name, stock_name, market, ts_code,
+# attempts, last_attempt, error, report_path, profile_complete
+# 根对象：stocks, completed, pending, failed, total, last_updated
+
+
+def _manifest_pure_code(stock_code: str) -> str:
+    """去掉 SH/SZ/BJ 前缀，得到六位数字代码（勿用 lstrip('SH')，会按字符集误剥）。"""
+    s = str(stock_code).strip().upper()
+    for p in ("SH", "SZ", "BJ"):
+        if s.startswith(p):
+            return s[len(p) :]
+    return s
+
+
+def _manifest_market_for_pure_code(pure_code: str) -> str:
+    """根据纯数字代码判断所属板块（与 batch_runner 拆分 manifest 一致）。"""
+    if not pure_code:
+        return "沪市主板"
+    if pure_code.startswith("688"):
         return "科创板"
-    if c.startswith("300"):
+    if pure_code.startswith("300"):
         return "创业板"
-    if c.startswith("4") or c.startswith("8"):
+    if pure_code.startswith("92"):
         return "北交所"
-    return "沪市主板"
+    if pure_code.startswith(("600", "601", "603", "605", "689")):
+        return "沪市主板"
+    if pure_code.startswith(("000", "001", "002", "003", "301", "302")):
+        return "深市主板"
+    if pure_code.startswith("0"):
+        return "深市主板"
+    if pure_code.startswith("3"):
+        return "深市主板"
+    if pure_code.startswith("6"):
+        return "沪市主板"
+    return "深市主板"
 
 
-def update_manifest_for_stock(stock_code: str, profile_complete: bool = True,
-                               report_path: str = None, error: str = "",
-                               completed: bool = True) -> None:
+def _manifest_ts_code(pure_code: str, market: str) -> str:
+    if market in ("沪市主板", "科创板"):
+        return f"{pure_code}.SH"
+    if market == "北交所":
+        return f"{pure_code}.BJ"
+    return f"{pure_code}.SZ"
+
+
+def _manifest_win_report_path(path: str) -> str:
+    """与磁盘上 batch_manifest 中 report_path 风格一致（绝对路径 + 反斜杠）。"""
+    if not path:
+        return ""
+    try:
+        return os.path.abspath(path).replace("/", "\\")
+    except Exception:
+        return path or ""
+
+
+def _recount_manifest_root(data: dict) -> None:
+    st = data.get("stocks") or {}
+    data["completed"] = sum(1 for v in st.values() if v.get("status") == "completed")
+    data["pending"] = sum(1 for v in st.values() if v.get("status") == "pending")
+    data["failed"] = sum(1 for v in st.values() if v.get("status") == "failed")
+    data["total"] = len(st)
+    data["last_updated"] = now_shanghai().strftime("%Y-%m-%d %H:%M:%S")
+
+
+def update_manifest_for_stock(
+    stock_code: str,
+    profile_complete: bool = True,
+    report_path: str = None,
+    error: str = "",
+    completed: bool = True,
+    stock_name: str = None,
+) -> None:
     """
-    研报生成后，同步更新对应板块的 manifest.json。
+    研报生成后，更新对应市场的 batch_manifest_*.json 中该股票的台账行。
+
+    写入结构与本技能 `normalize_batch_manifests.py` 统一后的 schema 一致；
+    顶层 completed/pending/failed/total 由全表重算，避免增量加减漂移。
 
     参数:
-        stock_code:       股票代码（如 "600519" 或 "SZ300750"）
-        profile_complete: 档案是否完整（联网搜索成功填充=True，仅骨架=False）
-        report_path:      研报文件路径
-        error:            如果失败，记录错误信息
-        completed:        是否成功完成（True=completed，False=failed）
+        stock_code:       股票代码（如 "600519"、"SZ300750"、"BJ920964"）
+        profile_complete: 业务档案是否完整
+        report_path:      研报 .md 绝对或相对路径（成功时建议传入）
+        error:            失败时的错误摘要（会截断到 500 字符）
+        completed:        True → status=completed；False → status=failed
+        stock_name:       可选；传入时用其同时填充 name / stock_name（便于与 index 简称一致）
     """
-    # 归一化为纯数字 code
-    pure_code = stock_code.lstrip("SH").lstrip("SZ").lstrip("BJ")
-    market = _get_market_for_code(pure_code)
+    pure_code = _manifest_pure_code(stock_code)
+    market = _manifest_market_for_pure_code(pure_code)
 
     manifest_map = {
         "沪市主板": os.path.join(_COORD_DIR, "reports", "batch_manifest_沪市主板.json"),
         "深市主板": os.path.join(_COORD_DIR, "reports", "batch_manifest_深市主板.json"),
-        "科创板":   os.path.join(_COORD_DIR, "reports", "batch_manifest_科创板.json"),
-        "创业板":   os.path.join(_COORD_DIR, "reports", "batch_manifest_创业板.json"),
-        "北交所":   os.path.join(_COORD_DIR, "reports", "batch_manifest_北交所.json"),
+        "科创板": os.path.join(_COORD_DIR, "reports", "batch_manifest_科创板.json"),
+        "创业板": os.path.join(_COORD_DIR, "reports", "batch_manifest_创业板.json"),
+        "北交所": os.path.join(_COORD_DIR, "reports", "batch_manifest_北交所.json"),
     }
 
     manifest_path = manifest_map.get(market)
@@ -414,46 +467,66 @@ def update_manifest_for_stock(stock_code: str, profile_complete: bool = True,
         return
 
     try:
-        with open(manifest_path, 'r', encoding='utf-8') as f:
+        with open(manifest_path, "r", encoding="utf-8") as f:
             data = json.load(f)
     except Exception as e:
         _logger.warning(f"[Manifest] 加载失败 {manifest_path}: {e}")
         return
 
-    stocks = data.get("stocks", {})
-    ts = now_shanghai().strftime("%Y-%m-%d %H:%M:%S")
-
-    if pure_code in stocks:
-        entry = stocks[pure_code]
-        old_status = entry.get("status", "")
-        entry["status"] = "completed" if completed else "failed"
-        entry["profile_complete"] = profile_complete
-        entry["last_attempt"] = ts
-        entry["attempts"] = entry.get("attempts", 0) + 1
-        if error:
-            entry["error"] = error
-        if report_path:
-            entry["report_path"] = report_path
-
-        # 更新统计
-        if old_status != "completed" and completed:
-            data["completed"] = data.get("completed", 0) + 1
-            if old_status != "failed":
-                data["pending"] = max(0, data.get("pending", 1) - 1)
-        elif old_status == "completed" and not completed:
-            data["completed"] = max(0, data.get("completed", 1) - 1)
-            data["failed"] = data.get("failed", 0) + 1
-
-        data["last_updated"] = ts
-        if completed:
-            name = entry.get("stock_name", pure_code)
-            data["last_completed_code"] = f"{name}({pure_code})"
-
-        with open(manifest_path, 'w', encoding='utf-8') as f:
-            json.dump(data, f, ensure_ascii=False, indent=2)
-        _logger.info(f"[Manifest] 已同步: {pure_code} → {market} (status={entry['status']})")
-    else:
+    stocks = data.get("stocks") or {}
+    if pure_code not in stocks:
         _logger.debug(f"[Manifest] 股票 {pure_code} 不在 manifest 中，跳过")
+        return
+
+    old = stocks[pure_code]
+    display = (
+        (stock_name or "").strip()
+        or old.get("stock_name")
+        or old.get("name")
+        or _get_stock_name_from_list(pure_code)
+        or pure_code
+    )
+    ts_code = old.get("ts_code") or _manifest_ts_code(pure_code, market)
+    attempts = int(old.get("attempts") or 0) + 1
+    last_attempt = now_shanghai().strftime("%Y-%m-%d %H:%M:%S")
+
+    if completed:
+        status = "completed"
+        err = ""
+        prof = bool(profile_complete)
+        rp = (
+            _manifest_win_report_path(report_path)
+            if report_path
+            else (old.get("report_path") or "")
+        )
+    else:
+        status = "failed"
+        prof = bool(old.get("profile_complete", False))
+        rp = _manifest_win_report_path(report_path) if report_path else (old.get("report_path") or "")
+        err = (error or old.get("error") or "")[:500]
+
+    new_entry = {
+        "status": status,
+        "name": display,
+        "stock_name": display,
+        "market": market,
+        "ts_code": ts_code,
+        "attempts": attempts,
+        "last_attempt": last_attempt,
+        "error": err,
+        "report_path": rp,
+        "profile_complete": prof,
+    }
+    stocks[pure_code] = new_entry
+    data["stocks"] = stocks
+    _recount_manifest_root(data)
+
+    try:
+        with open(manifest_path, "w", encoding="utf-8") as f:
+            json.dump(data, f, ensure_ascii=False, indent=2)
+        _logger.info(f"[Manifest] 已同步: {pure_code} → {market} (status={status})")
+    except Exception as e:
+        _logger.warning(f"[Manifest] 写入失败 {manifest_path}: {e}")
 
 
 def save_report(stock_code: str, stock_name: str,
@@ -495,7 +568,12 @@ def save_report(stock_code: str, stock_name: str,
                 try:
                     update_index(stock_code, display_name, path, bull, bear, risk, port)
                     # 同步更新 manifest
-                    update_manifest_for_stock(stock_code=stock_code, profile_complete=True, report_path=path)
+                    update_manifest_for_stock(
+                        stock_code=stock_code,
+                        profile_complete=True,
+                        report_path=path,
+                        stock_name=display_name,
+                    )
                 except Exception as e:
                     _logger.warning(f"[Phase3] WARN - 索引/Manifest 更新失败（研报已落盘，不降级重复生成）: {e}")
                 return md, path
@@ -588,7 +666,12 @@ Framework: Multi-Agent Research v1.0 (Phase 1+2+3)
     if fpath:
         try:
             update_index(stock_code, resolved_name, fpath, bull, bear, risk, port)
-            update_manifest_for_stock(stock_code=stock_code, profile_complete=True, report_path=fpath)
+            update_manifest_for_stock(
+                stock_code=stock_code,
+                profile_complete=True,
+                report_path=fpath,
+                stock_name=resolved_name,
+            )
         except Exception as e:
             _logger.warning(f"[Phase3] WARN - Fallback 后索引/Manifest 更新失败: {e}")
 
