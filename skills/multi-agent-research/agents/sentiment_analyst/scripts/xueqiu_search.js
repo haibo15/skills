@@ -7,7 +7,7 @@ chromium.use(stealth);
 
 const XQ_A_TOKEN = process.env.XQ_A_TOKEN;
 const symbol = process.argv[2] || 'SZ300596';
-const PAGES = 5;  // 分5次请求，每次20条 = 100条
+const PAGES = 3;  // 分3次请求，每次20条；时间倒序下前几页覆盖近期讨论即可
 const PAGE_SIZE = 20;
 
 async function main() {
@@ -31,7 +31,7 @@ async function main() {
   await page.goto('https://xueqiu.com/', { waitUntil: 'domcontentloaded', timeout: 20000 });
   await page.waitForTimeout(4000);
 
-  // 分页抓取（每次请求不同page=1,2,3,4,5）
+  // 分页抓取（page=1..PAGES）
   const allPosts = [];
   const totalList = [];
 

@@ -332,24 +332,24 @@ async def run_phase0(
             _logger.info(f"[Phase0]   后备骨架已创建: {profile_path} ({len(skeleton_md)} chars)")
 
             # 强制联网搜索（Tushare 失败时必须联网才能填充内容）
-            _logger.info(f"[Phase0]   后备联网搜索: {disp}")
-            search_queries = [
-                f"{disp} {stock_code} 核心业务 主要产品 2025 2026",
-                f"{disp} {stock_code} 2025年 业绩 营收 净利润",
-                f"{disp} {stock_code} 重大事项 利好 利空",
-            ]
+            _logger.info(f"[Phase0]   后备联网搜索(1次): {disp}")
+            _q_fallback = (
+                f"{disp} {stock_code} 核心业务 主要产品 业绩 营收 净利润 "
+                f"重大事项 利好 利空 催化 2025 2026"
+            )
             _search_results = []
             _fc = 0
-            for _q in search_queries:
-                def _do_search(_qq=_q):
-                    return _run_mcporter_search(_qq)
-                _r, _f = await asyncio.get_event_loop().run_in_executor(None, _do_search)
-                if _f:
-                    _fc += 1
-                else:
-                    _search_results.extend(_r)
-            _search_ok = _fc < 3
-            _logger.info(f"[Phase0]   后备搜索完成: {len(_search_results)} 条, 失败 {_fc}/3")
+
+            def _do_search():
+                return _run_mcporter_search(_q_fallback)
+
+            _r, _f = await asyncio.get_event_loop().run_in_executor(None, _do_search)
+            if _f:
+                _fc = 1
+            else:
+                _search_results.extend(_r)
+            _search_ok = _fc < 1
+            _logger.info(f"[Phase0]   后备搜索完成: {len(_search_results)} 条, 失败 {_fc}/1")
 
             # LLM 写作（skeleton_md 含标题元数据，注入时再拼接；
             # 传给 LLM 时去掉标题+时间行，避免 LLM 在正文中重复输出标题）
@@ -422,30 +422,28 @@ async def run_phase0(
             if skip_search:
                 _logger.info(f"[Phase0] Step2a → 跳过联网搜索（批量模式，仅用 LLM 训练知识）")
                 search_results = []
-                failed_count = 3  # 视为全部失败，走降级路径
+                failed_count = 1  # 视为搜索失败，走降级路径（与单次联网同一阈值）
             else:
-                _logger.info(f"[Phase0] Step2a → 联网搜索: {stock_name}")
+                _logger.info(f"[Phase0] Step2a → 联网搜索(1次): {stock_name}")
                 search_results = []
                 failed_count = 0
 
-                queries = [
-                    f"{stock_name} {industry} 核心业务 主要产品 2025 2026",
-                    f"{stock_name} 2025年 业绩 营收 净利润 同比增长",
-                    f"{stock_name} 重大事项 利好 利空 2025 2026",
-                ]
+                # 单次综合 query，覆盖原 3 条意图（业务/业绩/事件），节省调用额度
+                query = (
+                    f"{stock_name} {industry} 核心业务 主要产品 业绩 营收 净利润 同比 "
+                    f"重大事项 利好 利空 催化 2025 2026"
+                )
+                r, failed = await asyncio.get_event_loop().run_in_executor(
+                    None,
+                    lambda q=query: _run_mcporter_search(q),
+                )
+                if failed:
+                    failed_count = 1
+                else:
+                    search_results.extend(r)
 
-                for query in queries:
-                    r, failed = await asyncio.get_event_loop().run_in_executor(
-                        None,
-                        lambda q=query: _run_mcporter_search(q),
-                    )
-                    if failed:
-                        failed_count += 1
-                    else:
-                        search_results.extend(r)
-
-            search_ok = failed_count < 3
-            _logger.info(f"[Phase0]   搜索完成: {len(search_results)} 条, 失败 {failed_count}/3")
+            search_ok = failed_count < 1
+            _logger.info(f"[Phase0]   搜索完成: {len(search_results)} 条, 失败 {failed_count}/1")
 
             # Step 3: MiniMax LLM 写作档案
             _logger.info(f"[Phase0] Step2b → MiniMax LLM 推理写作: {stock_name}")

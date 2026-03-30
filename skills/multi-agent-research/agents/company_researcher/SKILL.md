@@ -24,10 +24,8 @@
 ```
 research_company()            ← Python: 拉 Tushare 数据，生成骨架
         ↓
-MiniMax MCP 联网搜索           ← phase0.py 内直接调用 mcporter，3次搜索
-  ① 公司业务构成 2025 2026
-  ② 2025年业绩 营收 净利润
-  ③ 重大事项 利好 利空
+MiniMax MCP 联网搜索           ← phase0.py 内直接调用 mcporter，1次综合 query
+  （业务/产品 + 业绩同比 + 重大事项/催化/年份 合并为一句）
         ↓
 搜索结果注入骨架 → 完整档案
         ↓

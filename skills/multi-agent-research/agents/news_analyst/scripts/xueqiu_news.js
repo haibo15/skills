@@ -7,7 +7,7 @@ chromium.use(stealth);
 
 const XQ_A_TOKEN = process.env.XQ_A_TOKEN;
 const symbol = process.argv[2] || 'SZ002602';
-const MAX_PAGES = 5;
+const MAX_PAGES = 3; // 与下游 max_items=30、时间序一致，3 页通常足够
 const PAGE_SIZE = 20;
 
 function cleanText(html) {

@@ -7,7 +7,8 @@ chromium.use(stealth);
 
 const XQ_A_TOKEN = process.env.XQ_A_TOKEN;
 const symbol = process.argv[2] || 'SZ002602';
-const MAX_PAGES = 5;
+// 每个 source 内最多翻几页；脚本会依次试 notice → announcement → bulletin，命中即返回
+const MAX_PAGES = 3;
 const PAGE_SIZE = 20;
 
 function cleanText(html) {

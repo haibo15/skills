@@ -59,7 +59,7 @@ Step 4: python coordinator.py <code>
 | 数据 | 来源 | 接口/方式 |
 |------|------|---------|
 | 财务/行情/估值 | Tushare Pro | `income` / `fina_indicator` / `daily_basic` |
-| 情绪/舆情 | 雪球 | `xueqiu_search.js`（Node.js，100帖/次）|
+| 情绪/舆情 | 雪球 | `xueqiu_search.js`（Node.js，最多 3 页×20 帖/次）|
 | 新闻聚合 | MiniMax MCP | Phase0 档案搜索 + Phase1 新闻/情绪分析（主）；Tavily 备用 |
 | Phase0 档案搜索 | MiniMax MCP | `mcporter call minimax.web_search`（主会话调用）|
 | 业绩预告 | Tushare Pro | `forecast`（需≥2000积分）|
