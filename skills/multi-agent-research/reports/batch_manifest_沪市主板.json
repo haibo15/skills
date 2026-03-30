@@ -2413,52 +2413,52 @@
       "profile_complete": true
     },
     "603013": {
-      "status": "pending",
+      "status": "completed",
       "name": "亚普股份",
       "stock_name": "亚普股份",
       "market": "沪市主板",
       "ts_code": "603013.SH",
-      "attempts": 0,
-      "last_attempt": "",
+      "attempts": 2,
+      "last_attempt": "2026-03-30 10:32:42",
       "error": "",
-      "report_path": "",
-      "profile_complete": false
+      "report_path": "D:\\openclaw_workspace\\skills\\multi-agent-research\\reports\\SH603013_亚普股份\\reports\\SH603013_20260330_1032.md",
+      "profile_complete": true
     },
     "603015": {
-      "status": "pending",
+      "status": "completed",
       "name": "弘讯科技",
       "stock_name": "弘讯科技",
       "market": "沪市主板",
       "ts_code": "603015.SH",
-      "attempts": 0,
-      "last_attempt": "",
+      "attempts": 2,
+      "last_attempt": "2026-03-30 10:34:31",
       "error": "",
-      "report_path": "",
-      "profile_complete": false
+      "report_path": "D:\\openclaw_workspace\\skills\\multi-agent-research\\reports\\SH603015_弘讯科技\\reports\\SH603015_20260330_1034.md",
+      "profile_complete": true
     },
     "603606": {
-      "status": "pending",
+      "status": "completed",
       "name": "东方电缆",
       "stock_name": "东方电缆",
       "market": "沪市主板",
       "ts_code": "603606.SH",
-      "attempts": 0,
-      "last_attempt": "",
+      "attempts": 2,
+      "last_attempt": "2026-03-30 10:36:43",
       "error": "",
-      "report_path": "",
-      "profile_complete": false
+      "report_path": "D:\\openclaw_workspace\\skills\\multi-agent-research\\reports\\SH603606_东方电缆\\reports\\SH603606_20260330_1036.md",
+      "profile_complete": true
     },
     "603959": {
-      "status": "pending",
+      "status": "completed",
       "name": "百利科技",
       "stock_name": "百利科技",
       "market": "沪市主板",
       "ts_code": "603959.SH",
-      "attempts": 0,
-      "last_attempt": "",
+      "attempts": 2,
+      "last_attempt": "2026-03-30 10:38:27",
       "error": "",
-      "report_path": "",
-      "profile_complete": false
+      "report_path": "D:\\openclaw_workspace\\skills\\multi-agent-research\\reports\\SH603959_百利科技\\reports\\SH603959_20260330_1038.md",
+      "profile_complete": true
     },
     "603696": {
       "status": "pending",
@@ -20101,9 +20101,9 @@
       "profile_complete": true
     }
   },
-  "completed": 914,
-  "pending": 761,
+  "completed": 918,
+  "pending": 757,
   "failed": 0,
   "total": 1675,
-  "last_updated": "2026-03-30 10:30:59"
+  "last_updated": "2026-03-30 10:38:27"
 }
