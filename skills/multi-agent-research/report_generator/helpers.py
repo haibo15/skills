@@ -17,6 +17,7 @@ def canonical_reports_folder_code(stock_code: str) -> str:
     """
     reports/<代码>_<名称>/ 目录名中的代码段。
     A 股统一为雪球风格：SH600519、SZ002602（与资讯/公告脚本一致）。
+    北交所 92xxxx：BJ920964（与 batch_manifest_北交所、sync_manifests_from_disk 一致）。
     港股/美股：保留 xxx.HK、xxx.US；无法识别的代码原样返回（如 TSLA）。
     """
     if stock_code is None:
@@ -25,25 +26,35 @@ def canonical_reports_folder_code(stock_code: str) -> str:
     if not raw:
         return ""
     c = raw.upper()
-    if re.match(r"^(SH|SZ)\d{6}$", c):
-        return c
+    if re.match(r"^(SH|SZ|BJ)\d{6}$", c):
+        return _normalize_bj_folder_code(c)
     if re.search(r"\.(HK|US)$", c):
         return c
-    c = re.sub(r"\.(SH|SZ)$", "", c, flags=re.I)
-    if re.match(r"^(SH|SZ)\d{6}$", c):
-        return c
+    c = re.sub(r"\.(SH|SZ|BJ)$", "", c, flags=re.I)
+    if re.match(r"^(SH|SZ|BJ)\d{6}$", c):
+        return _normalize_bj_folder_code(c)
     digits = re.sub(r"\D", "", c)
     if len(digits) == 6 and digits.isdigit():
+        if digits.startswith("92"):
+            return "BJ" + digits
         if digits.startswith("6") or digits.startswith("9"):
             return "SH" + digits
         return "SZ" + digits
     return c
 
 
+def _normalize_bj_folder_code(c: str) -> str:
+    """SH920964（旧误用）→ BJ920964；其余 SH/SZ/BJ 六位原样返回。"""
+    m = re.match(r"^SH(92\d{4})$", c)
+    if m:
+        return "BJ" + m.group(1)
+    return c
+
+
 def plain_code_for_stock_info_lookup(stock_code: str) -> str:
     """用于 stock_list 查找的 A 股 6 位纯数字键。"""
     k = canonical_reports_folder_code(stock_code)
-    m = re.match(r"^(SH|SZ)(\d{6})$", k)
+    m = re.match(r"^(SH|SZ|BJ)(\d{6})$", k)
     if m:
         return m.group(2)
     return k
