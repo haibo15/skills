@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>研报历史索引</title>
+  <style>
+    :root {
+      --bg: #0f1419;
+      --panel: #1a2332;
+      --text: #e7ecf3;
+      --muted: #8b9cb3;
+      --accent: #3d8fd1;
+      --border: #2a3a4d;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.45;
+    }
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 10;
+      background: var(--panel);
+      border-bottom: 1px solid var(--border);
+      padding: 0.75rem 1rem;
+    }
+    h1 {
+      margin: 0 0 0.5rem;
+      font-size: 1.15rem;
+      font-weight: 600;
+    }
+    .toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      align-items: center;
+    }
+    .toolbar label { font-size: 0.85rem; color: var(--muted); }
+    input[type="search"] {
+      min-width: 200px;
+      flex: 1;
+      max-width: 420px;
+      padding: 0.45rem 0.6rem;
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      background: var(--bg);
+      color: var(--text);
+    }
+    select {
+      padding: 0.45rem 0.6rem;
+      border-radius: 6px;
+      border: 1px solid var(--border);
+      background: var(--bg);
+      color: var(--text);
+    }
+    .hint {
+      font-size: 0.8rem;
+      color: var(--muted);
+      margin-top: 0.35rem;
+    }
+    .meta { font-size: 0.85rem; color: var(--muted); margin-bottom: 0.5rem; }
+    main { padding: 1rem; overflow-x: auto; }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.88rem;
+    }
+    th, td {
+      padding: 0.45rem 0.5rem;
+      border-bottom: 1px solid var(--border);
+      text-align: left;
+      vertical-align: top;
+    }
+    th {
+      color: var(--muted);
+      font-weight: 600;
+      white-space: nowrap;
+    }
+    tr:hover td { background: rgba(61, 143, 209, 0.08); }
+    a {
+      color: var(--accent);
+      text-decoration: none;
+    }
+    a:hover { text-decoration: underline; }
+    .err {
+      color: #e07070;
+      padding: 1rem;
+    }
+    .count { color: var(--muted); font-size: 0.9rem; margin-bottom: 0.75rem; }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>研报历史索引</h1>
+    <div class="toolbar">
+      <label for="q">搜索</label>
+      <input type="search" id="q" placeholder="名称 / 代码 / 路径片段…" autocomplete="off" />
+      <label for="mkt">板块</label>
+      <select id="mkt">
+        <option value="">全部</option>
+        <option value="沪市主板">沪市主板</option>
+        <option value="深市主板">深市主板</option>
+        <option value="科创板">科创板</option>
+        <option value="创业板">创业板</option>
+        <option value="北交所">北交所</option>
+      </select>
+    </div>
+    <p class="hint">
+      数据来自同目录 <code>reports_index.json</code>。请在本目录启动静态服务后打开本页（例如：
+      <code>python -m http.server 8765</code>），否则浏览器可能无法加载 JSON。
+    </p>
+  </header>
+  <main>
+    <div id="status" class="meta"></div>
+    <div id="err" class="err" hidden></div>
+    <div class="count" id="count"></div>
+    <table id="tbl" hidden>
+      <thead>
+        <tr>
+          <th>板块</th>
+          <th>名称</th>
+          <th>代码</th>
+          <th>时间</th>
+          <th>研报链接</th>
+          <th>评分</th>
+          <th>决策</th>
+          <th>多头</th>
+          <th>空头</th>
+          <th>风险</th>
+        </tr>
+      </thead>
+      <tbody id="tbody"></tbody>
+    </table>
+  </main>
+  <script>
+    function flatten(data) {
+      const out = [];
+      for (const e of data.entries || []) {
+        const market = e.market || "";
+        for (const r of e.rows || []) {
+          out.push({
+            market,
+            display_name: e.display_name,
+            display_code: e.display_code,
+            time_shanghai: r.time_shanghai,
+            relative_link: r.relative_link,
+            overall_score: r.overall_score,
+            decision: r.decision,
+            bull: r.bull,
+            bear: r.bear,
+            risk_level: r.risk_level,
+          });
+        }
+      }
+      return out;
+    }
+
+    function norm(s) {
+      return (s == null ? "" : String(s)).toLowerCase();
+    }
+
+    function matches(row, q) {
+      if (!q) return true;
+      const hay = [
+        row.display_name,
+        row.display_code,
+        row.market,
+        row.relative_link,
+        row.time_shanghai,
+        row.decision,
+      ].map(norm).join(" ");
+      return hay.includes(q);
+    }
+
+    let allRows = [];
+
+    function render() {
+      const q = norm(document.getElementById("q").value.trim());
+      const mkt = document.getElementById("mkt").value;
+      const tbody = document.getElementById("tbody");
+      tbody.innerHTML = "";
+      let n = 0;
+      for (const row of allRows) {
+        if (mkt && row.market !== mkt) continue;
+        if (!matches(row, q)) continue;
+        const tr = document.createElement("tr");
+        const link = row.relative_link
+          ? '<a href="' + encodeURI(row.relative_link) + '">打开</a>'
+          : "—";
+        const score =
+          row.overall_score != null ? String(row.overall_score) : "—";
+        tr.innerHTML =
+          "<td>" +
+          escapeHtml(row.market) +
+          "</td><td>" +
+          escapeHtml(row.display_name) +
+          "</td><td>" +
+          escapeHtml(row.display_code) +
+          "</td><td>" +
+          escapeHtml(row.time_shanghai) +
+          "</td><td>" +
+          link +
+          "</td><td>" +
+          escapeHtml(score) +
+          "</td><td>" +
+          escapeHtml(row.decision) +
+          "</td><td>" +
+          escapeHtml(row.bull) +
+          "</td><td>" +
+          escapeHtml(row.bear) +
+          "</td><td>" +
+          escapeHtml(row.risk_level) +
+          "</td>";
+        tbody.appendChild(tr);
+        n++;
+      }
+      document.getElementById("count").textContent = "当前显示 " + n + " 条";
+      document.getElementById("tbl").hidden = false;
+    }
+
+    function escapeHtml(s) {
+      const d = document.createElement("div");
+      d.textContent = s;
+      return d.innerHTML;
+    }
+
+    document.getElementById("q").addEventListener("input", render);
+    document.getElementById("mkt").addEventListener("change", render);
+
+    fetch("reports_index.json")
+      .then(function (r) {
+        if (!r.ok) throw new Error("HTTP " + r.status);
+        return r.json();
+      })
+      .then(function (data) {
+        document.getElementById("status").textContent =
+          "schema v" +
+          (data.schema_version || "?") +
+          " · 条目 " +
+          (data.entry_count ?? (data.entries || []).length) +
+          " · 生成 " +
+          (data.generated_at || "—");
+        allRows = flatten(data);
+        render();
+      })
+      .catch(function (e) {
+        document.getElementById("err").hidden = false;
+        document.getElementById("err").textContent =
+          "无法加载 reports_index.json：" +
+          e.message +
+          "。请在本目录运行静态 HTTP 服务后再打开本页面。";
+      });
+  </script>
+</body>
+</html>
