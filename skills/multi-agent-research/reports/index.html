@@ -1,17 +1,34 @@
 <!DOCTYPE html>
-<html lang="zh-CN">
+<html lang="zh-CN" data-theme="dark">
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>研报历史索引</title>
   <style>
-    :root {
+    :root,
+    html[data-theme="dark"] {
       --bg: #0f1419;
       --panel: #1a2332;
       --text: #e7ecf3;
       --muted: #8b9cb3;
-      --accent: #3d8fd1;
+      --accent: #58a6ff;
       --border: #2a3a4d;
+      --row-hover: rgba(61, 143, 209, 0.12);
+      --code-bg: rgba(255, 255, 255, 0.08);
+      --btn-bg: #212a38;
+      --btn-border: #3d4f66;
+    }
+    html[data-theme="light"] {
+      --bg: #f6f8fa;
+      --panel: #ffffff;
+      --text: #1f2328;
+      --muted: #59636e;
+      --accent: #0969da;
+      --border: #d0d7de;
+      --row-hover: rgba(9, 105, 218, 0.08);
+      --code-bg: #eff2f5;
+      --btn-bg: #f6f8fa;
+      --btn-border: #d0d7de;
     }
     * { box-sizing: border-box; }
     body {
@@ -39,6 +56,7 @@
       flex-wrap: wrap;
       gap: 0.5rem;
       align-items: center;
+      width: 100%;
     }
     .toolbar label { font-size: 0.85rem; color: var(--muted); }
     input[type="search"] {
@@ -58,10 +76,31 @@
       background: var(--bg);
       color: var(--text);
     }
+    .theme-toggle {
+      margin-left: auto;
+      padding: 0.45rem 0.75rem;
+      border-radius: 6px;
+      border: 1px solid var(--btn-border);
+      background: var(--btn-bg);
+      color: var(--text);
+      font-size: 0.85rem;
+      cursor: pointer;
+      font-family: inherit;
+    }
+    .theme-toggle:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+    }
     .hint {
       font-size: 0.8rem;
       color: var(--muted);
       margin-top: 0.35rem;
+    }
+    .hint code {
+      background: var(--code-bg);
+      padding: 0.12em 0.35em;
+      border-radius: 4px;
+      font-size: 0.9em;
     }
     .meta { font-size: 0.85rem; color: var(--muted); margin-bottom: 0.5rem; }
     main { padding: 1rem; overflow-x: auto; }
@@ -81,7 +120,7 @@
       font-weight: 600;
       white-space: nowrap;
     }
-    tr:hover td { background: rgba(61, 143, 209, 0.08); }
+    tr:hover td { background: var(--row-hover); }
     a {
       color: var(--accent);
       text-decoration: none;
@@ -109,6 +148,7 @@
         <option value="创业板">创业板</option>
         <option value="北交所">北交所</option>
       </select>
+      <button type="button" class="theme-toggle" id="themeToggle" title="切换浅色/深色">浅色模式</button>
     </div>
     <p class="hint">
       数据来自同目录 <code>reports_index.json</code>。请在本目录启动静态服务后打开本页（例如：
@@ -138,6 +178,43 @@
     </table>
   </main>
   <script>
+    var THEME_KEY = "reports-index-theme";
+
+    function getTheme() {
+      return document.documentElement.getAttribute("data-theme") || "dark";
+    }
+
+    function setTheme(theme) {
+      if (theme !== "light" && theme !== "dark") theme = "dark";
+      document.documentElement.setAttribute("data-theme", theme);
+      try {
+        localStorage.setItem(THEME_KEY, theme);
+      } catch (e) {}
+      var btn = document.getElementById("themeToggle");
+      if (btn) {
+        btn.textContent = theme === "dark" ? "浅色模式" : "深色模式";
+        btn.title = theme === "dark" ? "切换为浅色" : "切换为深色";
+      }
+    }
+
+    function toggleTheme() {
+      setTheme(getTheme() === "dark" ? "light" : "dark");
+    }
+
+    (function initTheme() {
+      var saved = null;
+      try {
+        saved = localStorage.getItem(THEME_KEY);
+      } catch (e) {}
+      if (saved === "light" || saved === "dark") {
+        setTheme(saved);
+      } else {
+        setTheme("dark");
+      }
+    })();
+
+    document.getElementById("themeToggle").addEventListener("click", toggleTheme);
+
     function flatten(data) {
       const out = [];
       for (const e of data.entries || []) {
