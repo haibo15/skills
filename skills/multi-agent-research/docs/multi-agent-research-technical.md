@@ -133,7 +133,8 @@ for i, row in enumerate(quarterly_data):
 
 ```
 reports/
-├── index.md                          # 研报索引（每次分析自动更新）
+├── reports_index.json                # 研报索引数据（每次分析 / 全量 rebuild 更新）
+├── index.html                        # 索引浏览页（配合 serve_reports.py）
 └── {代码}_{名称}/
     ├── meta.json                     # 股票基本信息（name/code/industry）
     ├── financials/                   # 原始财务数据（季度）

@@ -1,7 +1,7 @@
 # 研报索引：`reports_index.json` + 静态 HTML（替代 `index.md`）
 
-> **状态**：**阶段性已落地** — `reports_index.json` 可由脚本从当前 `index.md` 生成；`reports/index.html` 已提供（板块筛选 + 搜索）。**尚未**修改 `coordinator/index_ops.py` / `rebuild_index()`：跑任务期间仍会照常写 `index.md`；待任务结束后可把新增内容合并进 JSON，再改为「只写 JSON」并停用 md。  
-> **目标**：用 `reports_index.json` 承载「给人看的历史研报索引」，由现有写 `index.md` 的同一逻辑同步维护；再用固定 **HTML 壳** 通过 `fetch` 读 JSON 展示（按市场分板块 + 搜索）。**不再生成 `index.md`**（或仅过渡期保留）。
+> **状态（2026-04）**：**已切换为只写 `reports/reports_index.json`**（`coordinator/reports_index_json.py` + `batch_runner.manifest.rebuild_index`）。`scripts/build_reports_index_from_index_md.py` 仍可用于从遗留 `index.md` **一次性全量导入**。`reports/index.html` + `scripts/serve_reports.py` 为浏览方式。  
+> **目标**：索引数据与展示分离；HTML 壳通过 `fetch` 读 JSON（按市场筛选 + 搜索）。
 
 ### 已提供的文件与命令
 

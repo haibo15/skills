@@ -26,6 +26,7 @@
 - **Workspace**: D:\openclaw_workspace
 - **Skills**: D:\openclaw_workspace\skills\
 - **语音管道**: voice-pipeline（用户发语音→语音回复）
+- **飞书 CLI**: 见 TOOLS.md（lark-cli 已移至该文件）
 
 ## 🚫 MiniMax 高峰期拦截
 

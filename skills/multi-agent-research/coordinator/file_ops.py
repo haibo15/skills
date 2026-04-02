@@ -5,7 +5,7 @@ Coordinator - 文件操作（兼容层）
 
 - paths: 技能根目录与 reports 路径
 - stock_input: 股票解析、stock_list 缓存、显示名解析
-- index_ops: reports/index.md
+- index_ops: reports/reports_index.json（由 update_index / 全量 rebuild 维护）
 - manifest_ops: batch_manifest_*.json
 - report_persistence: 研报生成、存档、索引/manifest 联动
 - json_utils: 安全读 JSON

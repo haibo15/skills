@@ -3599,11 +3599,35 @@
       "error": "",
       "report_path": "D:\\openclaw_workspace\\skills\\multi-agent-research\\reports\\BJ920069_普昂医疗\\reports\\BJ920069_20260330_1413.md",
       "profile_complete": true
+    },
+    "920188": {
+      "status": "completed",
+      "name": "悦龙科技",
+      "stock_name": "悦龙科技",
+      "market": "北交所",
+      "ts_code": "920188.BJ",
+      "attempts": 1,
+      "last_attempt": "2026-04-02 06:40:56",
+      "error": "",
+      "report_path": "D:\\openclaw_workspace\\skills\\multi-agent-research\\reports\\BJ920188_悦龙科技\\reports\\BJ920188_20260402_0640.md",
+      "profile_complete": true
+    },
+    "920055": {
+      "status": "completed",
+      "name": "N隆源",
+      "stock_name": "N隆源",
+      "market": "北交所",
+      "ts_code": "920055.BJ",
+      "attempts": 1,
+      "last_attempt": "2026-04-02 06:41:59",
+      "error": "",
+      "report_path": "D:\\openclaw_workspace\\skills\\multi-agent-research\\reports\\BJ920055_N隆源\\reports\\BJ920055_20260402_0641.md",
+      "profile_complete": true
     }
   },
-  "completed": 300,
+  "completed": 302,
   "pending": 0,
   "failed": 0,
-  "total": 300,
-  "last_updated": "2026-03-30 14:13:37"
+  "total": 302,
+  "last_updated": "2026-04-02 06:41:59"
 }

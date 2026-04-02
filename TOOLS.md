@@ -231,6 +231,57 @@ bash skills/minimax-multimodal/scripts/music/generate_music.sh --instrumental --
 - **服务**: MiniMax MCP understand_image
 - **命令**: `mcporter call minimax.understand_image image_source="图片路径" prompt="提示"`
 
+### 飞书 CLI (lark-cli)
+
+海波已安装 `@larksuite/cli@1.0.1`，扫码授权了"余海波"身份，权限 token 有效期见 `lark-cli doctor`。
+
+**命令入口**: `lark-cli.cmd`（位于 `C:\Users\bangsun\AppData\Roaming\npm\`）
+
+**11大领域能力**：
+- `calendar` — 日历 agenda/创建会议/忙闲查询/智能推荐会议时间
+- `docs` — 创建/读取/更新文档、搜索、插入图片/文件
+- `base` — 多维表格（字段/记录/视图/仪表盘/工作流/表单/角色权限）
+- `sheets` — 电子表格读写/追加/导出
+- `im` — 发消息、群聊管理、消息搜索、下载资源
+- `task` — 创建任务/分配负责人/子任务/清单
+- `wiki` — 知识库空间和节点管理
+- `drive` — 云盘上传/下载、评论、权限
+- `contact` — 搜索用户、获取用户信息
+- `mail` — 邮件收发/草稿/回复/转发/搜索（OpenClaw 插件未覆盖此能力！）
+- `vc` — 视频会议记录查询
+
+**常用命令示例**：
+```bash
+# 查看日历议程
+lark-cli calendar +agenda
+
+# 搜索文档/Wiki
+lark-cli docs +search --query "关键词"
+
+# 读取文档内容
+lark-cli docs +fetch <文档token或URL>
+
+# 发送消息
+lark-cli im +messages-send --user-id <open_id> --content "消息内容"
+
+# 搜索消息
+lark-cli im +messages-search --query "关键词"
+
+# 健康检查
+lark-cli doctor
+
+# 通用 API 调用
+lark-cli api GET /open-apis/calendar/v4/calendars
+```
+
+**优势 vs OpenClaw 现有插件**：
+- `mail` 邮件能力是 OpenClaw 飞书插件没有覆盖的！
+- `vc` 视频会议记录是新增的
+- `docs +search` 可以跨知识库搜索，比 OpenClaw 插件更全面
+- `im +messages-search` 跨会话消息搜索更强大
+
+**升级版本**: `npm update -g @larksuite/cli`（当前 1.0.1，最新 1.0.2）
+
 ### 知识星球 (zsxq)
 
 - **Skill**: `D:\openclaw_workspace\skills\zsxq`

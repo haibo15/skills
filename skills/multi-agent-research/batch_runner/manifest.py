@@ -1,4 +1,4 @@
-"""拆分 manifest 加载、更新与 index.md 重建。"""
+"""拆分 manifest 加载、更新与 reports_index.json 重建。"""
 
 import json
 import os
@@ -218,6 +218,13 @@ def mark_done(code, name, result, combined_manifest=None):
     return market
 
 
+def rebuild_index():
+    """从磁盘扫描 reports 下各股最新研报，重写 reports/reports_index.json。"""
+    from coordinator.reports_index_json import rebuild_reports_index_from_disk
+
+    rebuild_reports_index_from_disk()
+
+
 def mark_failed(code, name, err, combined_manifest=None):
     pure = manifest_pure_code(code)
     market = manifest_market_for_pure_code(pure)
@@ -259,107 +266,6 @@ def mark_failed(code, name, err, combined_manifest=None):
         recount_combined_manifest(combined_manifest)
 
     return market
-
-
-def rebuild_index():
-    import re as _re
-
-    skip = {
-        "index.md",
-        "batch_manifest_沪市主板.json",
-        "batch_manifest_深市主板.json",
-        "batch_manifest_科创板.json",
-        "batch_manifest_创业板.json",
-        "batch_manifest_北交所.json",
-        "stock_list_沪市主板.json",
-        "stock_list_深市主板.json",
-        "stock_list_科创板.json",
-        "stock_list_创业板.json",
-        "stock_list_北交所.json",
-    }
-
-    def fc(t):
-        for i, ch in enumerate(t):
-            if "\u4e00" <= ch <= "\u9fff":
-                j = i
-                while j < len(t) and "\u4e00" <= t[j] <= "\u9fff":
-                    j += 1
-                return t[i:j]
-        return t.strip()
-
-    def gs(p):
-        try:
-            with open(p, "r", encoding="utf-8") as f:
-                c = f.read()
-            s = {"score": "N/A", "decision": "N/A", "bull": "N/A", "bear": "N/A", "risk": "N/A"}
-            m = _re.search(r"\*\*([\d.]+)/100\*\*", c)
-            s["score"] = f"**{m.group(1)}**" if m else s["score"]
-            m = _re.search(r"\*\*\u51b3\u7b56\uff1a\*\*\s*([^\n]+)", c)
-            s["decision"] = fc(m.group(1)) if m else s["decision"]
-            m = _re.search(r"\|\s*\u591a\u5934\s*\|\s*([\d.]+)", c)
-            s["bull"] = m.group(1) if m else s["bull"]
-            m = _re.search(r"\|\s*\u7a7a\u5934\s*\|\s*([\d.]+)", c)
-            s["bear"] = m.group(1) if m else s["bear"]
-            m = _re.search(r"\|\s*\u98ce\u63a7\s*\|\s*\d+\s*\|\s*[^|\s]+\s*([^\s|])", c)
-            s["risk"] = m.group(1).strip() if m else s["risk"]
-            return s
-        except Exception:
-            return s
-
-    stocks = {}
-    for folder in os.listdir(REPORTS_DIR):
-        if folder in skip:
-            continue
-        fp = os.path.join(REPORTS_DIR, folder)
-        if not os.path.isdir(fp):
-            continue
-        rd = os.path.join(fp, "reports")
-        if not os.path.exists(rd):
-            continue
-        nm = folder.split("_", 1)[1] if "_" in folder else folder[:8]
-        cd = folder.split("_")[0]
-        mds = [
-            (f, _re.match(r"([A-Z]{2}\d{6})_(\d{8})_(\d{4})\.md", f))
-            for f in os.listdir(rd)
-            if f.endswith(".md")
-        ]
-        vl = [(f, m.group(2), m.group(3)) for f, m in mds if m]
-        if not vl:
-            continue
-        vl.sort(key=lambda x: x[1] + x[2], reverse=True)
-        f, dt, tm = vl[0]
-        s = gs(os.path.join(rd, f))
-        dt_fmt = f"{dt[:4]}-{dt[4:6]}-{dt[6:8]}"
-        tm_fmt = f"{tm[:2]}:{tm[2:]}"
-        stocks[folder] = {
-            "name": nm,
-            "code": cd,
-            "date": dt,
-            "time": tm,
-            "date_fmt": dt_fmt,
-            "time_fmt": tm_fmt,
-            "file": f,
-            "scores": s,
-        }
-    lines = [
-        "# \u7814\u62a5\u5386\u53f2\u7d22\u5f15\n",
-        "\n(\u6309\u80a1\u7968\u5206\u7ec4\uff0c\u6bcf\u7ec4\u5185\u6309\u65f6\u95f4\u5012\u5e8f\u6392\u5217\uff1b\u8868\u4e2d\u65f6\u95f4\u4e3a\u5317\u4eac\u65f6\u95f4\u3002\u80a1\u7968\u4ee3\u7801\u4e0e `reports/<\u4ee3\u7801>_<\u540d\u79f0>/` \u4e00\u81f4\uff1aA \u80a1\u4e3a `SH######` / `SZ######`\u3002)\n",
-        "---\n",
-    ]
-    for folder in sorted(stocks.keys(), key=lambda f: stocks[f]["date"] + stocks[f]["time"], reverse=True):
-        d = stocks[folder]
-        s = d["scores"]
-        lp = f'{folder}/reports/{d["file"]}'
-        lines.append(f'## {d["name"]}\uff08{d["code"]}\uff09\n\n')
-        lines.append(
-            "| \u65f6\u95f4\uff08\u5317\u4eac\u65f6\u95f4\uff09 | \u80a1\u7968\u540d\u79f0 | \u80a1\u7968\u4ee3\u7801 | \u7efc\u5408\u8bc4\u5206 | \u51b3\u7b56 | \u591a\u5934\u8bc4\u5206 | \u7a7a\u5934\u8bc4\u5206 | \u98ce\u9669\u7b49\u7ea7 |\n"
-        )
-        lines.append("| ------ | ------ | ------ | ------ | ------ | ------ | ------ | ------ |\n")
-        lines.append(
-            f'| {d["date_fmt"]} {d["time_fmt"]} | [{d["name"]}]({lp}) | {d["code"]} | {s["score"]} | {s["decision"]} | {s["bull"]} | {s["bear"]} | {s["risk"]} |\n\n'
-        )
-    with open(os.path.join(REPORTS_DIR, "index.md"), "w", encoding="utf-8") as f:
-        f.writelines(lines)
 
 
 def save_manifest(manifest: dict):

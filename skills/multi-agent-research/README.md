@@ -150,7 +150,7 @@ A: 检查 `XQ_A_TOKEN` 是否有效；MiniMax MCP 失败后降级到 Tavily；Ta
 A: 清理缓存：`Get-ChildItem -Path "multi-agent-research" -Recurse -Include "__pycache__" | Remove-Item -Recurse -Force`
 
 **Q: 如何查看历史研报？**
-A: `reports/index.md` 是研报索引，或直接浏览 `reports/` 目录下各股票文件夹。
+A: `reports/reports_index.json` 供索引页 `reports/index.html` 使用（本地起 `scripts/serve_reports.py` 后打开）；亦可直接浏览 `reports/` 下各股票文件夹。历史迁移可用 `scripts/build_reports_index_from_index_md.py` 从 `index.md` 导入。
 
 **Q: 公司业务档案存在哪？会一直覆盖吗？**
 A: 在 `reports/<代码>_<简称>/business_profile/` 下。默认**不覆盖**已有文件；需重拉骨架时用 `--refresh-profile`。

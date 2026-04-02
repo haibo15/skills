@@ -7223,11 +7223,23 @@
       "error": "",
       "report_path": "D:\\openclaw_workspace\\skills\\multi-agent-research\\reports\\SH688781_C视涯-UW\\reports\\SH688781_20260330_0525.md",
       "profile_complete": true
+    },
+    "688813": {
+      "status": "completed",
+      "name": "N泰金",
+      "stock_name": "N泰金",
+      "market": "科创板",
+      "ts_code": "688813.SH",
+      "attempts": 1,
+      "last_attempt": "2026-04-02 06:42:54",
+      "error": "",
+      "report_path": "D:\\openclaw_workspace\\skills\\multi-agent-research\\reports\\SH688813_N泰金\\reports\\SH688813_20260402_0642.md",
+      "profile_complete": true
     }
   },
-  "completed": 602,
+  "completed": 603,
   "pending": 0,
   "failed": 0,
-  "total": 602,
-  "last_updated": "2026-03-30 05:25:11"
+  "total": 603,
+  "last_updated": "2026-04-02 06:42:54"
 }

@@ -1,5 +1,9 @@
 """
-一次性 / 维护用：从 reports/index.md 解析并生成 reports/reports_index.json。
+从 reports/index.md 解析并生成 reports/reports_index.json（全量覆盖）。
+
+用途：
+- 迁移 / 补历史：在改用「只写 reports_index.json」之前，把当前 index.md 全量导入 JSON。
+- 日常索引已由 coordinator.reports_index_json 维护，一般无需再跑本脚本。
 
 板块划分与 batch_runner.manifest.manifest_market_for_pure_code 一致。
 """
@@ -128,7 +132,7 @@ def main() -> None:
     tz8 = timezone(timedelta(hours=8))
     payload = {
         "schema_version": 1,
-        "source": "index.md",
+        "source": "import_from_index_md",
         "generated_at": datetime.now(tz8).isoformat(timespec="seconds"),
         "note": "板块 market 由纯数字代码按 batch_runner.manifest.manifest_market_for_pure_code 推断",
         "entry_count": len(entries),

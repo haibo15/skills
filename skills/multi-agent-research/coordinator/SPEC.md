@@ -122,7 +122,7 @@ Step 4: python coordinator.py <code>
 ## 6. 研报落盘
 
 - 路径：`reports/<SZ/SH代码>_<名称>/reports/<代码>_<时间>.md`
-- 同时更新 `reports/index.md` 索引
+- 同时更新 `reports/reports_index.json` 索引
 - 基本面失败时不生成研报（`report_path` 为空）
 
 ---

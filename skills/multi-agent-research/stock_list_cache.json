@@ -2380,13 +2380,6 @@
     "exchange": "SZ"
   },
   {
-    "code": "000909",
-    "name": "ST数源",
-    "ts_code": "000909.SZ",
-    "market": "主板",
-    "exchange": "SZ"
-  },
-  {
     "code": "000910",
     "name": "大亚圣象",
     "ts_code": "000910.SZ",
@@ -3662,7 +3655,7 @@
   },
   {
     "code": "600177",
-    "name": "XD雅戈尔",
+    "name": "雅戈尔",
     "ts_code": "600177.SH",
     "market": "主板",
     "exchange": "SH"
@@ -5680,13 +5673,6 @@
     "code": "600580",
     "name": "卧龙电驱",
     "ts_code": "600580.SH",
-    "market": "主板",
-    "exchange": "SH"
-  },
-  {
-    "code": "600581",
-    "name": "八一钢铁",
-    "ts_code": "600581.SH",
     "market": "主板",
     "exchange": "SH"
   },
@@ -10697,7 +10683,7 @@
   },
   {
     "code": "002538",
-    "name": "司尔特",
+    "name": "ST司特",
     "ts_code": "002538.SZ",
     "market": "主板",
     "exchange": "SZ"
@@ -12048,7 +12034,7 @@
   },
   {
     "code": "300097",
-    "name": "ST智云",
+    "name": "智云股份",
     "ts_code": "300097.SZ",
     "market": "创业板",
     "exchange": "SZ"
@@ -13063,7 +13049,7 @@
   },
   {
     "code": "300165",
-    "name": "ST天瑞",
+    "name": "天瑞仪器",
     "ts_code": "300165.SZ",
     "market": "创业板",
     "exchange": "SZ"
@@ -17018,7 +17004,7 @@
   },
   {
     "code": "603101",
-    "name": "XD汇嘉时",
+    "name": "汇嘉时代",
     "ts_code": "603101.SH",
     "market": "主板",
     "exchange": "SH"
@@ -20781,13 +20767,6 @@
     "ts_code": "300610.SZ",
     "market": "创业板",
     "exchange": "SZ"
-  },
-  {
-    "code": "603056",
-    "name": "德邦股份",
-    "ts_code": "603056.SH",
-    "market": "主板",
-    "exchange": "SH"
   },
   {
     "code": "300675",
@@ -33559,7 +33538,7 @@
   },
   {
     "code": "688428",
-    "name": "诺诚健华-U",
+    "name": "诺诚健华",
     "ts_code": "688428.SH",
     "market": "科创板",
     "exchange": "SH"
@@ -37787,7 +37766,7 @@
   },
   {
     "code": "301682",
-    "name": "C宏明",
+    "name": "宏明电子",
     "ts_code": "301682.SZ",
     "market": "创业板",
     "exchange": "SZ"
@@ -37805,5 +37784,40 @@
     "ts_code": "920069.BJ",
     "market": "北交所",
     "exchange": "BJ"
+  },
+  {
+    "code": "920188",
+    "name": "悦龙科技",
+    "ts_code": "920188.BJ",
+    "market": "北交所",
+    "exchange": "BJ"
+  },
+  {
+    "code": "920055",
+    "name": "N隆源",
+    "ts_code": "920055.BJ",
+    "market": "北交所",
+    "exchange": "BJ"
+  },
+  {
+    "code": "688813",
+    "name": "N泰金",
+    "ts_code": "688813.SH",
+    "market": "科创板",
+    "exchange": "SH"
+  },
+  {
+    "code": "001257",
+    "name": "C盛龙",
+    "ts_code": "001257.SZ",
+    "market": "主板",
+    "exchange": "SZ"
+  },
+  {
+    "code": "301683",
+    "name": "N慧谷",
+    "ts_code": "301683.SZ",
+    "market": "创业板",
+    "exchange": "SZ"
   }
 ]

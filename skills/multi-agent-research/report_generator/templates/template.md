@@ -1,7 +1,7 @@
 # 🐷 多智能体投研报告：{{stock_name}} ({{stock_code}})
 
 > **生成时间：** {{report_date}}
-> **股票代码：** 与 `reports/<代码>_<名称>/` 及索引 `index.md` 一致（A 股为 `SH######` / `SZ######`。）
+> **股票代码：** 与 `reports/<代码>_<名称>/` 及索引 `reports_index.json` / `index.html` 一致（A 股为 `SH######` / `SZ######`，北交所为 `BJ92xxxx`。）
 > **分析框架：** Multi-Agent Research System v1.0
 > **免责声明：** 本报告由 AI 自动生成，仅供参考，不构成投资建议。
 
