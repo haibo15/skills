@@ -45,6 +45,11 @@ Copy-Item .env.163 .env.current
 
 ---
 
+## 📌 ClawHub 镜像
+
+- **镜像站**: https://cn.clawhub-mirror.com/ （网络有问题时可用）
+- **用途**: 搜索和安装 agent skills
+
 ## 投资分析工具
 
 ### 搜索配置
