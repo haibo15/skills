@@ -7,6 +7,28 @@
 - **用途**：存放 EPUB 书籍，用于学习
 - **当前书籍**：5本塔勒布著作已学习
 
+### 🧠 LLM Wiki 知识库
+- **路径**：`D:\openclaw_workspace\wiki\`
+- **核心理念**：参考 Karpathy LLM Wiki 模式（sources/只读原始文档 + pages/LLM维护的知识网络）
+- **结构**：
+  - `sources/` — 原始文档（Immutable，只读）
+  - `pages/` — LLM 增量维护的知识网络（实体页、概念页等）
+  - `index.md` — 知识库总索引
+  - `schema.md` — 维护规范
+  - `log.md` — 操作日志
+- **源文件分类**：
+  - `sources/investment/` — 投资资料（冰冰小美、塔勒布、索普等）
+  - `sources/investment/stocks/` — 持仓股票资料
+  - `sources/investment/macro/` — 宏观资料
+  - `sources/work/` — 工作文件
+  - `sources/study/` — 学习资料
+  - `sources/inbox/` — 待处理文档（Ingest 前先放这里）
+- **外部数据源索引**：wolai 标准工作看板（avjxQ3G48QFQvTSNJVnBb），由海波维护，我只读不复制
+- **规则**：
+  - 持仓数据不复制，统一用 `portfolio.md`
+  - 海波发来的材料，区分「Wiki材料」和「一次性任务」，我会主动确认
+  - 每次 Ingest 后更新 index.md 和 log.md
+
 ## 首次运行
 
 如果 `BOOTSTRAP.md` 存在，那是你的出生证明。跟随它，弄清楚你是谁，然后删除它。你不需要再用到它。
@@ -28,6 +50,26 @@
 
 - **每日笔记：** `memory/YYYY-MM-DD.md` (如果需要则创建 `memory/`) — 发生的事情的原始记录
 - **长期记忆：** `MEMORY.md` — 你精心整理的记忆，就像人类的长期记忆
+
+---
+
+## 📥 收到材料的处理规则
+
+海波发来的材料，我需要判断类型：
+
+| 类型 | 处理方式 | 示例 |
+|------|---------|------|
+| **Wiki材料** | Ingest 到 wiki/sources/ + 更新 index.md | 文章、笔记、帖子、学习资料 |
+| **一次性任务** | 执行后告知结果，不存 Wiki | 「帮我查一下这个」「把这个发到群里」 |
+| **Skill/程序** | 安装到 skills/ 或执行配置 | 安装包、配置文件、脚本 |
+| **不确定** | 先问海波 | 边界模糊的情况 |
+
+**判断技巧**：
+- 问「这个要存起来吗」→ Wiki 材料
+- 问「要我安装吗」→ Skill/程序
+- 说「帮我做/查/发」→ 一次性任务
+
+**通用原则**：有疑问就问，不要假设！
 
 ### 🔄 自我改进 Agent (自动记录错误)
 

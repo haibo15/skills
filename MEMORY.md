@@ -27,6 +27,13 @@
 - **Skills**: D:\openclaw_workspace\skills\
 - **语音管道**: voice-pipeline（用户发语音→语音回复）
 - **飞书 CLI**: 见 TOOLS.md（lark-cli 已移至该文件）
+- **Wiki 知识库**: `D:\openclaw_workspace\wiki\`（参考 Karpathy LLM Wiki 模式）
+  - sources/ = 只读原始文档
+  - pages/ = LLM 维护的知识网络（实体、概念、研究）
+  - index.md = 总索引
+  - schema.md = 维护规范
+  - 持仓数据不复制，统一用 portfolio.md
+- **wolai 外部数据**: 标准工作看板（avjxQ3G48QFQvTSNJVnBb），海波维护，我只读
 
 ## 🚫 MiniMax 高峰期拦截
 

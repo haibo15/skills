@@ -223,11 +223,9 @@ bash skills/minimax-multimodal/scripts/music/generate_music.sh --instrumental --
 
 ### wolai 日志同步
 
-- **工作日志页面**: wQYRXYTeMGAUmSrVeMZiz7
-- **其他内容页面**: kRT2Sb4gJmBKXxxEmBFDiM
-- **同步命令**: `node D:\openclaw_workspace\skills\wolai\scripts\create-blocks.js <page_id> "内容"`
-
-**API格式注意:**
+- **空间**: wolai - openclaw（海波自建，海波自己维护）
+- **子页面**: 每日工作 等
+- **API格式注意:**
 - ✅ 正确: `{type: 'text', content: '内容'}`
 - ❌ 错误: `{type: 'text', text: {content: '内容'}}`
 
