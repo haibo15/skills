@@ -2,7 +2,40 @@
 
 > 本文件指导小猪（AI助手）如何维护海波的个性化知识库。
 > 基于 Karpathy 的 LLM Wiki 模式：https://gist.github.com/karpathy/442a6bf555914893e9891c11519de94f
-> 版本：1.0 | 创建日期：2026-04-06
+> 版本：1.1 | 创建日期：2026-04-06 | 更新日期：2026-04-06
+
+---
+
+## Wiki 定位
+
+**本 Wiki 基于 LLM Wiki 模式（Karpathy），不是 Zettelkasten 卡片笔记法。**
+
+两者的核心区别：
+
+| | LLM Wiki（本 Wiki） | Zettelkasten 卡片笔记法 |
+|--|---------------------|------------------------|
+| **谁来写** | AI（LLM）增量维护 | 人类书写 |
+| **谁来读** | 人类 + AI | 人类 |
+| **增量方式** | 新资料 → AI 更新多个相关页 | 新卡片 → 与旧卡片建立链接 |
+| **核心优势** | AI 不厌倦、不遗漏、能批量处理跨页更新 | 人类真正理解和判断 |
+| **适用场景** | 知识积累、分析综合、快速检索 | 深度思考、灵感捕捉 |
+
+**Wiki 借鉴了 Zettelkasten 的思想**：
+- 强调知识的**网络化积累**（而非碎片化存储）
+- 反对「只存不用」（RAG 式的只索引不维护）
+- 追求知识的**复合增长**
+
+**但分工不同**：
+- 人类（海波）负责：**筛选来源、提好问题、做关键判断**
+- AI（小猪）负责：**执行繁琐的归档、总结、跨页更新**
+
+---
+
+## 参考资料
+
+- **LLM Wiki 原始文档**：`sources/meta/llm-wiki-origin.md`（中文翻译版）
+- **Zettelkasten 方法论**：`sources/study/zettelkasten-shonan.md`
+- **投资体系笔记**：见 `pages/concepts/investment/`（冰冰小美、塔勒布、索普）
 
 ---
 
@@ -203,12 +236,13 @@ related_entities: []
 
 | 已有内容 | 迁移位置 | 状态 |
 |----------|----------|------|
-| `portfolio.md` 持仓数据 | `pages/entities/individuals/` | 待迁移 |
+| `portfolio.md` 持仓数据 | 保持原位，Wiki 内引用 | ✅ 完成 |
 | `MEMORY.md` 长期记忆 | 保持原位（系统文件）| 维持 |
 | `skills/tushare-data` 股票数据 | sources/investment/stocks/ | 自动接入 |
 | `skills/xueqiu-summary` 雪球摘要 | sources/investment/reports/ | 自动接入 |
 | `skills/stock-monitor` 监控规则 | pages/concepts/investment/ | 待迁移 |
 | output/ 下的研报 | sources/investment/reports/ | 待整理 |
+| 冰冰小美/塔勒布/索普笔记 | sources/investment/ + pages/concepts/ | ✅ 完成 |
 
 ---
 
