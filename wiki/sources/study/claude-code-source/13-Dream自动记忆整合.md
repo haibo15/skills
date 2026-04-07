@@ -44,26 +44,6 @@ const DEFAULTS: AutoDreamConfig = {
 }
 ```
 
-#### 执行流程
-
-```
-触发检查
-    ↓
-获取会话列表（排除当前会话）
-    ↓
-获取锁（失败则退出）
-    ↓
-注册 DreamTask（UI 显示）
-    ↓
-构建整合提示词
-    ↓
-runForkedAgent 执行
-    ↓
-完成/失败 → 更新任务状态
-    ↓
-写入记忆文件
-```
-
 ---
 
 ### 2. consolidationLock.ts - 分布式锁
@@ -72,7 +52,11 @@ runForkedAgent 执行
 
 **功能：** 用文件锁实现多进程协调
 
-#### 锁机制
+#### 锁机制设计亮点
+
+1. **mtime = lastConsolidatedAt** - 巧妙复用文件 mtime 作为时间戳
+2. **PID 验证** - 防止进程崩溃后锁无法释放
+3. **乐观锁** - 先写入再验证，竞争失败则退出
 
 ```typescript
 // 锁文件位置
@@ -80,50 +64,11 @@ const LOCK_FILE = '.consolidate-lock'  // 在 autoMemPath 内
 
 // 锁过期时间（防止 PID 重用）
 const HOLDER_STALE_MS = 60 * 60 * 1000  // 1 小时
-
-// 获取锁
-async function tryAcquireConsolidationLock(): Promise<number | null> {
-  // 1. 读取现有锁
-  const [s, raw] = await Promise.all([stat(path), readFile(path, 'utf8')])
-  
-  // 2. 检查是否过期或进程已死
-  if (isProcessRunning(holderPid) && Date.now() - mtimeMs < HOLDER_STALE_MS) {
-    return null  // 锁被占用
-  }
-  
-  // 3. 尝试获取锁
-  await writeFile(path, String(process.pid))
-  
-  // 4. 验证获取成功
-  if (parseInt(await readFile(path), 10) !== process.pid) {
-    return null  // 竞争失败
-  }
-  
-  return mtimeMs ?? 0  // 返回旧 mtime 用于回滚
-}
-
-// 回滚锁
-async function rollbackConsolidationLock(priorMtime: number): Promise<void> {
-  if (priorMtime === 0) {
-    await unlink(path)  // 删除锁文件
-  } else {
-    await writeFile(path, '')  // 清空内容
-    await utimes(path, priorMtime / 1000, priorMtime / 1000)  // 恢复 mtime
-  }
-}
 ```
-
-#### 设计亮点
-
-1. **mtime = lastConsolidatedAt** - 巧妙复用文件 mtime 作为时间戳
-2. **PID 验证** - 防止进程崩溃后锁无法释放
-3. **乐观锁** - 先写入再验证，竞争失败则退出
 
 ---
 
 ### 3. consolidationPrompt.ts - 整合提示词
-
-**文件：** `src/services/autoDream/consolidationPrompt.ts`
 
 **功能：** 构建记忆整合的系统提示词
 
@@ -139,8 +84,6 @@ async function rollbackConsolidationLock(priorMtime: number): Promise<void> {
 ---
 
 ### 4. DreamTask.ts - UI 展示
-
-**文件：** `src/tasks/DreamTask/DreamTask.ts`
 
 **功能：** 让后台任务在 UI 中可见
 
@@ -170,25 +113,25 @@ completeDreamTask() / failDreamTask() → 结束
 
 ---
 
-## 与其他系统的交互
+## 执行流程
 
-| 系统 | 交互 |
-|------|------|
-| extractMemories | 共享 createAutoMemCanUseTool |
-| forkedAgent | 使用 runForkedAgent 执行 |
-| Task System | 注册 DreamTask 状态 |
-| consolidationLock | 文件锁协调 |
-| 记忆文件 | 读写 ~/.claude/projects/<path>/memory/ |
-
----
-
-## Feature Flags
-
-| Flag | 说明 |
-|------|------|
-| `TEAMMEM` | 团队记忆支持 |
-| `tengu_onyx_plover` | Dream 阈值配置 |
-| `isAutoDreamEnabled()` | Dream 总开关 |
+```
+触发检查
+    ↓
+获取会话列表（排除当前会话）
+    ↓
+获取锁（失败则退出）
+    ↓
+注册 DreamTask（UI 显示）
+    ↓
+构建整合提示词
+    ↓
+runForkedAgent 执行
+    ↓
+完成/失败 → 更新任务状态
+    ↓
+写入记忆文件
+```
 
 ---
 

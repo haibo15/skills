@@ -13,7 +13,7 @@ Forked Agent 是 Claude Code 的**核心架构模式**，用于在后台运行�
 
 ## 核心概念
 
-### 1. 为什么需要 Forked Agent？
+### 为什么需要 Forked Agent？
 
 ```
 主会话 ←→ 用户交互（不能阻塞）
@@ -28,7 +28,7 @@ Forked Agent 是 Claude Code 的**核心架构模式**，用于在后台运行�
 - 代码审查（review）
 - 压缩（compact）
 
-### 2. 核心问题：如何共享 Prompt Cache？
+### 核心问题：如何共享 Prompt Cache？
 
 ```
 Anthropic API 的 Cache Key = 
@@ -42,18 +42,6 @@ Anthropic API 的 Cache Key =
 ---
 
 ## 核心 API
-
-### CacheSafeParams
-
-```typescript
-export type CacheSafeParams = {
-  systemPrompt: SystemPrompt        // 系统提示词（必须一致）
-  userContext: { [k: string]: string }  // 用户上下文（必须一致）
-  systemContext: { [k: string]: string } // 系统上下文（必须一致）
-  toolUseContext: ToolUseContext    // 工具上下文（包含 tools、model）
-  forkContextMessages: Message[]    // 父上下文消息（共享）
-}
-```
 
 ### createSubagentContext
 
@@ -74,11 +62,7 @@ export function createSubagentContext(
 | setAppState | 空操作 | 可选择共享 |
 | messages | 新数组 | 从 forkContextMessages 开始 |
 
-**可选共享（通过 overrides）：**
-```typescript
-shareSetAppState: true     // 交互式子 agent
-shareAbortController: true // 与父进程同生共死
-```
+---
 
 ### runForkedAgent
 
@@ -121,7 +105,6 @@ const result = await runForkedAgent({
 ```typescript
 // 用于：DreamTask 进度展示
 await runForkedAgent({
-  // ...
   onMessage: makeDreamProgressWatcher(taskId, setAppState),
 })
 ```
@@ -153,18 +136,7 @@ const ctx = createSubagentContext(parentContext, {
 readFileState: cloneFileStateCache(parentContext.readFileState)
 ```
 
-### 2. 为什么 clone contentReplacementState？
-
-```typescript
-// 原因：Parent 的 tool_use_ids 存在于 Fork 的 messages 中
-// 如果 Fork 做不同的 replacement 决策 → wire prefix 不同
-
-contentReplacementState: parentContext.contentReplacementState
-  ? cloneContentReplacementState(parentContext.contentReplacementState)
-  : undefined
-```
-
-### 3. 为什么 default setAppState = no-op？
+### 2. 为什么 default setAppState = no-op？
 
 ```typescript
 // 原因：防止 Fork 意外修改 Parent 状态
@@ -174,40 +146,6 @@ setAppState: overrides?.shareSetAppState
   ? parentContext.setAppState
   : () => {}  // 空操作
 ```
-
-### 4. maxOutputTokens 的坑
-
-```typescript
-// 注意：设置 maxOutputTokens 会改变 budget_tokens
-// 如果与 cacheSafeParams 不一致 → Cache Miss
-// 只有在不关心 cache 共享时才设置
-
-maxOutputTokens: undefined  // 使用 Parent 的配置
-// 或
-maxOutputTokens: customValue  // 放弃 cache 共享
-```
-
----
-
-## 与其他系统的交互
-
-| 系统 | 交互 |
-|------|------|
-| QueryEngine | 底层查询引擎 |
-| ToolSystem | 工具权限通过 canUseTool 控制 |
-| TaskSystem | 注册后台任务状态 |
-| Transcript | 可选记录到 sidechain |
-| Analytics | 记录 tengu_fork_agent_query 事件 |
-
----
-
-## Feature Flags
-
-| Flag | 说明 |
-|------|------|
-| `CONTEXT_COLLAPSE` | 上下文折叠模式 |
-| `REACTIVE_COMPACT` | 响应式压缩 |
-| `PROMPT_CACHE_BREAK_DETECTION` | Cache 断裂检测 |
 
 ---
 
@@ -244,7 +182,6 @@ maxOutputTokens: customValue  // 放弃 cache 共享
 | `src/query.ts` | 查询引擎 |
 | `src/utils/abortController.ts` | Abort 控制 |
 | `src/utils/fileStateCache.ts` | 文件状态缓存 |
-| `src/utils/permissions/denialTracking.ts` | 拒绝追踪 |
 
 ---
 
