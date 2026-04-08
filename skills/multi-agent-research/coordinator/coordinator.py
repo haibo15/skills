@@ -105,6 +105,9 @@ async def analyze_stock(
     save: bool = True,
     refresh_business_profile: Optional[bool] = None,
     skip_bp_search: bool = True,
+    *,
+    phase1_no_mcp: bool = False,
+    profile_only: bool = False,
 ) -> Dict:
     """
     完整分析流程：Phase 0 → Phase 1 → Phase 2 → Phase 3；
@@ -112,6 +115,9 @@ async def analyze_stock(
 
     skip_bp_search=True  (默认): 跳过联网搜索，只用 LLM 训练知识
     skip_bp_search=False (用户要求): 联网搜索获取最新实时数据
+
+    phase1_no_mcp: 港股专用；为 True 时 Phase1 不调用 mcporter 联网（对应旧 ``--no-search``）。
+    profile_only: 为 True 时仅跑 Phase0（刷新业务档案）后返回，不跑 Phase1/2/3。
     """
     stock_code, stock_name = parse_stock_input(stock_input)
 
@@ -128,10 +134,37 @@ async def analyze_stock(
     phase0 = await run_phase0(stock_code, stock_name, force_refresh=refresh_business_profile, skip_search=skip_bp_search)
     _logger.info(f"[Phase0] 完成，耗时 {(datetime.now()-t_phase0).total_seconds():.1f}s")
 
+    if phase0.get("stock_name"):
+        stock_name = str(phase0["stock_name"]).strip() or stock_name
+
+    if profile_only:
+        disp = phase0.get("stock_name") or stock_name
+        return {
+            "stock_code": stock_code,
+            "stock_name": disp,
+            "phase0": phase0,
+            "profile_complete": phase0.get("profile_complete", False),
+            "phase1": {},
+            "bull": {},
+            "bear": {},
+            "risk": {},
+            "port": {},
+            "report_path": "",
+            "aborted": False,
+            "profile_only": True,
+            "total_time_s": (datetime.now() - t_phase0).total_seconds(),
+        }
+
     # ---- Phase 1 ----
     _logger.info(f"[Phase1] 开始 - 基本面 + 技术分析 → {stock_name}")
     t0 = datetime.now()
-    phase1 = await run_phase1(stock_code, stock_name, max_concurrency, phase0)
+    phase1 = await run_phase1(
+        stock_code,
+        stock_name,
+        max_concurrency,
+        phase0,
+        phase1_no_mcp=phase1_no_mcp,
+    )
     _logger.info(f"[Phase1] 完成，耗时 {(datetime.now()-t0).total_seconds():.1f}s")
 
     if not phase1.get("fundamental", {}).get("success"):
@@ -186,6 +219,9 @@ def main(
     refresh_business_profile: Optional[bool] = None,
     skip_bp_search: bool = True,
     save: bool = True,
+    *,
+    phase1_no_mcp: bool = False,
+    profile_only: bool = False,
 ):
     """同步入口。
 
@@ -198,6 +234,9 @@ def main(
                 stock_input,
                 refresh_business_profile=refresh_business_profile,
                 skip_bp_search=skip_bp_search,
+                save=save,
+                phase1_no_mcp=phase1_no_mcp,
+                profile_only=profile_only,
             )
         )
         if result and result.get("aborted"):
@@ -257,4 +296,10 @@ if __name__ == "__main__":
         _sys.exit(1)
 
     stock = " ".join(filtered)
-    main(stock, refresh_business_profile=refresh_bp, skip_bp_search=not with_search, save=not profile_only)
+    main(
+        stock,
+        refresh_business_profile=refresh_bp,
+        skip_bp_search=not with_search,
+        save=not profile_only,
+        profile_only=profile_only,
+    )

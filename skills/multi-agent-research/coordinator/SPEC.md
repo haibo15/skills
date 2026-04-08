@@ -5,11 +5,13 @@
 ```
 coordinator/
 ├── coordinator.py      # 主流程：analyze_stock + main（精简版，175行）
+├── hk_research.py      # 港股入口（薄封装，实现见 hk/）
+├── hk/                 # 港股子包：tushare、技术面、mcporter、搜索、Phase0/2、pipeline、cli
 ├── phase0.py           # Phase0：公司研究员 + MiniMax MCP 联网搜索 + LLM填充（默认跳过）
 ├── phase1.py           # Phase1：基本面 + 技术 + 情绪 + 新闻
 ├── phase2.py           # Phase2：多头 + 空头 + 风控 + 组合
 ├── file_ops.py         # 文件操作：parse_stock_input / save_report
-├── quote_fallback.py    # Phase2 现价兜底
+├── quote_fallback.py    # Phase2 现价兜底（港股代码 .HK 时拉 hk_daily）
 ├── retry_policy.py      # 重试策略
 ├── logging_utils.py     # 日志配置
 └── __init__.py
@@ -25,6 +27,7 @@ coordinator/
 | `phase2.py` | 多头 + 空头 + 风控 + 组合 | ~170 |
 | `file_ops.py` | 解析输入 + 研报落盘 + 索引更新 | ~339 |
 | `quote_fallback.py` | 风控/组合用现价解析 | ~131 |
+| `hk_research.py` | 港股：hk_daily 技术面 + 联网基本面/新闻/情绪 + Phase2 + 研报 | （见脚本） |
 | `retry_policy.py` | 重试上下文 + 指数退避 | ~173 |
 | `logging_utils.py` | 日志初始化 | ~63 |
 
@@ -127,10 +130,38 @@ Step 4: python coordinator.py <code>
 
 ---
 
-## 7. 变更记录
+## 7. 港股研究（`hk_research.py` 与 `coordinator.py` 同一套流程）
+
+港股与 A 股共用 **`coordinator.analyze_stock`**：Phase0 → Phase1 → Phase2 → Phase3。  
+在 **`phase0.py` / `phase1.py`** 内用 **`is_hk_stock`**（`coordinator/market_kind.py`）分支：
+
+- **Phase0**：不走 Tushare 公司研究员，改为 `coordinator.hk.phases.run_phase0`（mcporter + 业务档案落盘）。
+- **Phase1**：基本面仅调用 **`coordinator.hk.fundamental_data`**（联网 mock）；技术 / 情绪 / 新闻走 `hk/technical_bundle.py`、`hk/search_data.py` 等（雪球 + mcporter）。
+- **Phase2/3**：与 A 股相同（多头、空头、风控、组合、`save_report`）。
+
+独立脚本 **`coordinator/hk_research.py`** 只负责解析 `--name` / `--no-search` / `--refresh-profile` 并传入 `analyze_stock`（港股默认 `--with-search` 等价：`skip_bp_search=False`）。
+
+- **环境变量**：`HK_STOCK_NAME`；`MCPORTER_CMD`；`XQ_A_TOKEN`（雪球）。
+
+### CLI 摘要
+
+| 参数 | 说明 |
+|------|------|
+| `--no-search` | 关闭 mcporter 联网（简称推断、基本面/新闻联网摘要等）；雪球 HTTP 与脚本仍可用 |
+| `--name <简称>` | 显式证券简称 |
+| `--refresh-profile` / `--refresh-bp` | 仅刷新 Phase0 业务档案（强制重写 `business_profile/*.md`），**不生成研报**（与 `coordinator.py` 行为一致） |
+
+默认若 `reports/<HK…>_<简称>/business_profile/*.md` 已存在则 **Phase0 直接复用磁盘档案**（省 token）；需强制重写时用 `--refresh-profile`。
+
+研报中情绪面曾误显示「Tavily 0 条」：港股情绪 payload 已对齐 A 股结构（`data.social_sentiment` / `data.xueqiu_sentiment`），展示为 MiniMax 联网 + 雪球；若仍为「无有效条目」，请查 `mcporter` 日志与 `XQ_A_TOKEN`、Node/Playwright 雪球脚本。
+
+---
+
+## 8. 变更记录
 
 | 日期 | 变更 |
 |------|------|
+| 2026-04-08 | 新增 `hk_research.py`：港股独立投研入口 |
 | 2026-03-20 | 重构拆分：logging/file_ops/retry/coordinator |
 | 2026-03-20 | 自适应调度：工作日高峰/非高峰分时段并发控制 |
 | 2026-03-20 | Tavily 429 冷却机制，防止限流 |

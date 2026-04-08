@@ -26,6 +26,11 @@ def _manifest_pure_code(stock_code: str) -> str:
 def _manifest_market_for_pure_code(pure_code: str) -> str:
     if not pure_code:
         return "沪市主板"
+    s = str(pure_code).strip().upper()
+    if s.startswith("HK") and len(s) == 7 and s[2:].isdigit():
+        return "港股"
+    if len(s) == 5 and s.isdigit():
+        return "港股"
     if pure_code.startswith("688"):
         return "科创板"
     if pure_code.startswith("300"):
@@ -46,6 +51,13 @@ def _manifest_market_for_pure_code(pure_code: str) -> str:
 
 
 def _manifest_ts_code(pure_code: str, market: str) -> str:
+    if market == "港股":
+        s = str(pure_code).strip().upper()
+        if s.startswith("HK") and len(s) == 7 and s[2:].isdigit():
+            return f"{s[2:]}.HK"
+        if len(s) == 5 and s.isdigit():
+            return f"{s}.HK"
+        return f"{pure_code}.HK"
     if market in ("沪市主板", "科创板"):
         return f"{pure_code}.SH"
     if market == "北交所":

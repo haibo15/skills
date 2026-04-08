@@ -43,7 +43,7 @@ def _empty_payload() -> dict:
         "schema_version": SCHEMA_VERSION,
         "source": "live",
         "generated_at": _now_iso(),
-        "note": "由 coordinator 维护；板块 market 见 batch_runner.manifest.manifest_market_for_pure_code",
+        "note": "由 coordinator 维护；板块 market 见 batch_runner.manifest.manifest_market_for_pure_code（含港股五位码）",
         "entry_count": 0,
         "entries": [],
     }

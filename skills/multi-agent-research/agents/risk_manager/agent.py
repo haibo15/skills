@@ -300,7 +300,7 @@ def calculate_risk_metrics(stock_code: str, stock_name: str,
     result["stop_loss_plan"] = {
         "hard_stop": {
             "price": primary_stop,
-            "pct_from_current": f"-{round((current_price - primary_stop) / current_price * 100, 1)}%",
+            "pct_from_current": f"-{round((current_price - primary_stop) / current_price * 100, 1)}%" if current_price and current_price > 0 else "N/A",
             "action": "无条件止损离场"
         },
         "trailing_stop": {

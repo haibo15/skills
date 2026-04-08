@@ -118,10 +118,25 @@ def build_sentiment_display(
     tv_p = int(soc.get("positive_count") or 0)
     tv_neg = int(soc.get("negative_count") or 0)
     tv_neu = int(soc.get("neutral_count") or 0)
+    soc_src = (soc.get("source") or "").lower()
+
     if tv_n > 0:
-        tv_part = f"Tavily 新闻（{tv_n}篇/{tv_p}正/{tv_neg}负/{tv_neu}中）"
+        detail = f"{tv_n}篇/{tv_p}正/{tv_neg}负/{tv_neu}中"
+        if soc_src in ("minimax_mcp", "minimax_web_search", "minimax_web"):
+            tv_part = f"MiniMax联网（{detail}）"
+        elif soc_src == "tavily":
+            tv_part = f"Tavily 新闻（{detail}）"
+        else:
+            tv_part = f"联网舆情（{detail}）"
     else:
-        tv_part = "Tavily 无有效条目"
+        if soc_src in ("minimax_mcp", "minimax_web_search", "minimax_web"):
+            tv_part = "MiniMax联网无有效条目"
+        elif soc_src == "tavily":
+            tv_part = "Tavily 无有效条目"
+        elif soc_src == "none":
+            tv_part = "联网舆情未获取"
+        else:
+            tv_part = "联网无有效条目"
 
     xq_temp = xq.get("sentiment_temperature")
     if xq_temp is not None:
@@ -139,12 +154,19 @@ def build_sentiment_display(
 
     data_line = f"**数据来源：** {tv_part} + {xq_part}"
 
+    if soc_src in ("minimax_mcp", "minimax_web_search", "minimax_web"):
+        net_prefix = "MiniMax联网"
+    elif soc_src == "tavily":
+        net_prefix = "Tavily"
+    else:
+        net_prefix = "联网"
+
     if xq_temp is not None:
         posts = int(xq.get("posts_analyzed") or 0)
         likes = int(xq.get("total_likes") or 0)
-        table_summary = f"Tavily {tv_n}条+雪球{posts}帖({likes}赞)"
+        table_summary = f"{net_prefix} {tv_n}条+雪球{posts}帖({likes}赞)"
     else:
-        table_summary = f"Tavily {tv_n}条（雪球未获取）"
+        table_summary = f"{net_prefix} {tv_n}条（雪球未获取）"
 
     temp_line = f"**情绪温度：** {stemp}/100（{label_zh}）"
 

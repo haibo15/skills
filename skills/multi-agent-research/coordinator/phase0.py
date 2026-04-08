@@ -26,6 +26,8 @@ _BASE_DIR = os.path.dirname(_COORD_DIR)
 sys.path.insert(0, _BASE_DIR)
 
 from coordinator.logging_utils import setup_logging
+from coordinator.market_kind import is_hk_stock
+
 _logger = logging.getLogger(__name__)
 
 # 导入公司研究员 Python 入口
@@ -288,6 +290,30 @@ async def run_phase0(
         "success": False,
         "profile_complete": False,
     }
+
+    if is_hk_stock(stock_code):
+        from coordinator.hk.phases import run_phase0 as hk_run_phase0_profile
+
+        fr = _resolve_business_profile_force_refresh(force_refresh)
+        hk_res = await asyncio.get_event_loop().run_in_executor(
+            None,
+            lambda: hk_run_phase0_profile(
+                stock_code,
+                stock_name or stock_code,
+                with_search=not skip_search,
+                tushare_name_trusted=True,
+                allow_web_name_guess=True,
+                refresh_profile=fr,
+            ),
+        )
+        return {
+            "company_profile": hk_res.get("basic_info", {}),
+            "stock_name": hk_res.get("stock_name", stock_name),
+            "profile_md": hk_res.get("profile_md", ""),
+            "profile_path": hk_res.get("profile_path", ""),
+            "success": hk_res.get("success", True),
+            "profile_complete": hk_res.get("profile_complete", False),
+        }
 
     if not _PHASE0_OK:
         _logger.warning("[Phase0] 公司研究员不可用,跳过")

@@ -59,9 +59,15 @@ def manifest_pure_code(stock_code: str) -> str:
 
 
 def manifest_market_for_pure_code(pure_code: str) -> str:
-    """纯数字代码 → 五块 manifest 之一（与 file_ops 一致）。"""
+    """纯数字代码 → 五块 manifest 之一（与 file_ops 一致）；港股单独识别。"""
     if not pure_code:
         return "沪市主板"
+    s = str(pure_code).strip().upper()
+    # 港股：HK + 五位数字，或五位纯数字（A 股为六位）
+    if s.startswith("HK") and len(s) == 7 and s[2:].isdigit():
+        return "港股"
+    if len(s) == 5 and s.isdigit():
+        return "港股"
     if pure_code.startswith("688"):
         return "科创板"
     if pure_code.startswith("300"):
@@ -82,6 +88,13 @@ def manifest_market_for_pure_code(pure_code: str) -> str:
 
 
 def manifest_ts_code(pure_code: str, market: str) -> str:
+    if market == "港股":
+        s = str(pure_code).strip().upper()
+        if s.startswith("HK") and len(s) == 7 and s[2:].isdigit():
+            return f"{s[2:]}.HK"
+        if len(s) == 5 and s.isdigit():
+            return f"{s}.HK"
+        return f"{pure_code}.HK"
     if market in ("沪市主板", "科创板"):
         return f"{pure_code}.SH"
     if market == "北交所":

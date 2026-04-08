@@ -128,10 +128,14 @@ def make_portfolio_decision(
         risk_data: 风控数据
         business_profile_md: Phase0 公司业务档案（监测与风险提醒）
     """
+    _px = float(current_price) if current_price is not None else 0.0
+    # 现价缺失时避免除零；展示仍用真实 _px（可为 0）
+    _safe_px = _px if _px > 0 else 1.0
+
     result = {
         "stock_code": stock_code,
         "stock_name": stock_name,
-        "current_price": current_price,
+        "current_price": _px,
         "report_date": datetime.now().strftime("%Y-%m-%d"),
         "report_time": datetime.now().strftime("%H:%M")
     }
@@ -162,7 +166,7 @@ def make_portfolio_decision(
     else:
         hard_stop = {}
     if not hard_stop.get("price"):
-        hard_stop = {"price": round(current_price * 0.85, 2)}
+        hard_stop = {"price": round(_safe_px * 0.85, 2)}
 
     # 根据评分决定仓位档位（意愿区间）
     if decision["color"] == "GREEN" and decision["total_score"] >= 80:
@@ -229,22 +233,22 @@ def make_portfolio_decision(
             "risk_recommended_pct": round(risk_rec_pct, 1) if risk_rec_pct is not None else None,
             "risk_max_allowed_pct": round(risk_max_pct, 1) if risk_max_pct is not None else None,
             "sizing_note": sizing_note,
-            "add_on_drop": f"+3%在{hard_stop.get('price', current_price*0.85)}" if decision["color"] != "RED" else "0",
+            "add_on_drop": f"+3%在{hard_stop.get('price', _safe_px*0.85)}" if decision["color"] != "RED" else "0",
             "max_total_pct": max_pct
         },
         "entry_zones": {
-            "primary": f"{current_price * 0.98:.2f} - {current_price * 1.02:.2f}",
-            "secondary": f"{hard_stop.get('price', current_price*0.85)}下方不入场"
+            "primary": f"{_safe_px * 0.98:.2f} - {_safe_px * 1.02:.2f}",
+            "secondary": f"{hard_stop.get('price', _safe_px*0.85)}下方不入场"
         },
         "stop_loss": {
-            "level": hard_stop.get('price', round(current_price * 0.85, 2)),
-            "pct": f"-{round((1 - hard_stop.get('price', current_price*0.85)/current_price)*100, 1)}%",
+            "level": hard_stop.get('price', round(_safe_px * 0.85, 2)),
+            "pct": f"-{round((1 - hard_stop.get('price', _safe_px*0.85)/_safe_px)*100, 1)}%",
             "action": "触价无条件止损"
         },
         "exit_targets": {
-            "target_1": round(current_price * 1.12, 2),
+            "target_1": round(_safe_px * 1.12, 2),
             "target_1_pct": "+12%",
-            "target_2": round(current_price * 1.20, 2),
+            "target_2": round(_safe_px * 1.20, 2),
             "target_2_pct": "+20%"
         },
         "time_window": "1-3个月" if decision["color"] != "RED" else "N/A"
@@ -316,7 +320,7 @@ def make_portfolio_decision(
         f"综合评分{decision['total_score']}分，"
         f"评级为{decision['decision']}。"
         f"{pos_line}，"
-        f"止损位{hard_stop.get('price', round(current_price * 0.85, 2))}，"
+        f"止损位{hard_stop.get('price', round(_safe_px * 0.85, 2))}，"
         f"目标价{result['trade_plan']['exit_targets']['target_1']}。"
     )
     

@@ -49,6 +49,8 @@
     └─────────────────────┘
 ```
 
+**港股（HK）**：与 A 股共用 **`coordinator.py` 的 `analyze_stock`**（Phase0–3）；仅在 Phase0/Phase1 内切换为非 Tushare 数据源。便捷入口 **`coordinator/hk_research.py`**（CLI 薄封装，默认 Phase0 联网）。详见 **`coordinator/SKILL.md`** 与 **`coordinator/SPEC.md`** 第七节。
+
 ---
 
 ## Agent 清单
@@ -113,6 +115,11 @@ python coordinator.py 002602
 #   然后 Phase1/2/3 生成研报
 #   全程只生成 1 份研报
 python coordinator.py --with-search 002602
+
+# 港股（独立脚本，与 coordinator.py 无关）
+python coordinator/hk_research.py 09868
+python coordinator/hk_research.py --name "小鹏汽车-W" 09868
+python coordinator/hk_research.py --no-search 09868
 
 # 方式三：快速流程（Phase0 直接复用磁盘缓存，节省 token）
 #   Phase0 读取已有档案（不刷新、不生成）
@@ -223,7 +230,8 @@ multi-agent-research/
 │   ├── risk_manager/
 │   └── portfolio_manager/
 ├── coordinator/
-│   ├── coordinator.py          # 主入口
+│   ├── coordinator.py          # 主入口（A 股）
+│   ├── hk_research.py         # 港股 CLI → 统一 analyze_stock
 │   ├── phase0.py              # Phase0 公司研究员 + 联网搜索
 │   ├── phase1.py              # Phase1 基本面+技术+情绪+新闻
 │   ├── phase2.py              # Phase2 多头+空头+风控+组合

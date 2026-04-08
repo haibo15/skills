@@ -143,3 +143,32 @@ result = asyncio.run(analyze_stock("世纪华通(002602)", refresh_business_prof
 3. **多空博弈**：多头和空头观点并存，最终由组合经理综合决策
 4. **风险第一**：永远设定止损位
 5. **Phase0 联网**：主会话调用 MiniMax MCP，主会话 shell 100% 成功
+
+---
+
+## 港股分析（`hk_research.py` → 统一 `analyze_stock`）
+
+港股与 A 股共用 **`coordinator.py` 主流程**；在 Phase0/Phase1 内按 `is_hk_stock` 切换数据源（无 Tushare，基本面见 `coordinator/hk/fundamental_data.py`）。`hk_research.py` 仅为 CLI 薄封装（默认开启 Phase0 联网，等价带 `--with-search`）。
+
+| 对比项 | A 股 `coordinator.py` | 港股 `hk_research.py` |
+|--------|----------------------|------------------------|
+| 基本面 | Tushare 财务 pipeline | **联网搜索** mock；**不用 Tushare** |
+| 技术面 | `daily` 等 | **雪球** K 线 HTTP + 本地算 MA/RSI/MACD；无 K 线时用实时行情兜底 |
+| Phase1 | 基本面失败 → 终止 | **不因基本面缺失终止** |
+| 联网 | Phase0/新闻等多处 | **mcporter** `minimax.web_search`（需本机可执行 `mcporter` 或 `MCPORTER_CMD`）|
+
+**入口示例：**
+
+```bash
+cd D:\openclaw_workspace\skills\multi-agent-research
+python coordinator/hk_research.py 09868
+python coordinator/hk_research.py --no-search 09868    # 关闭联网（不推断简称、不搜舆情）
+python coordinator/hk_research.py --name "小鹏汽车-W" 09868
+python coordinator/hk_research.py --refresh-profile --name "小鹏集团-W" 09868   # 只重写 business_profile，不生成研报
+```
+
+**证券简称**：`--name` / `中文名(代码)` / `HK_STOCK_NAME` → 联网推断（仅代码且开启联网时）。
+
+**行情与舆情**：与 A 股一致——**雪球**（HTTP 行情/K 线 + 脚本：讨论/资讯/公告），**MiniMax 联网**作基本面与补充摘要（需 `XQ_A_TOKEN` + 本机 `mcporter`）。
+
+更细的模块说明见 **`SPEC.md`** 中「港股研究脚本」一节。

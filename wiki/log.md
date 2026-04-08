@@ -5,6 +5,25 @@
 
 ---
 
+## [2026-04-08] restructure | 实体页迁移至研报系统
+
+**操作**：restructure
+
+**背景**：研报系统（skills/multi-agent-research/reports/）已包含 5400+ 个 A 股公司的完整 business_profile研报，完全可以作为实体页使用，无需在 wiki/pages/entities/companies/ 维护重复的空骨架。
+
+**具体操作**：
+1. 删除 wiki/pages/entities/companies/ 下 6 个空骨架文件：002602_世纪华通、09868_小鹏集团、300277_汽轮科技、300596_利安隆、513050_中概互联、601101_昊华能源
+2. 新建 wiki/pages/entities/研报总览.md，作为研报系统的入口说明页
+3. 更新 wiki/index.md，移除旧的实体页列表，改为链接至研报总览
+4. 更新 scripts/wiki_lint.py：
+   - 修复代码前缀问题（深市 SZ/沪市 SH）
+   - 实体页来源从 wiki/pages/entities 改为 reports 目录
+   - 缺口检查改为持仓个股是否有 business_profile
+
+**结论**：研报系统 = 实体页仓库，wiki 只负责概念页 + 研究笔记 + 来源资料。
+
+---
+
 ## [2026-04-06] setup | 初始化 LLM Wiki
 
 **操作**：setup

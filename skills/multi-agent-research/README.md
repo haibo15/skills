@@ -18,6 +18,23 @@
 | `AGENT_RETRY_BACKOFF_BASE_SEC` | 1.0 | 重试退避基数 |
 | `BUSINESS_PROFILE_FORCE_REFRESH` | — | `1`/`true` 时 Phase0 **强制重新生成**骨架档案（覆盖磁盘） |
 | `SKIP_PHASE0_LLM_FILL` | `"1"` | Phase0 LLM 填充是否跳过（默认跳过，主会话手动注入） |
+| `HK_STOCK_NAME` | — | **港股脚本** `hk_research.py`：仅输入代码时可作为证券简称 |
+| `MCPORTER_CMD` | — | **港股脚本**：`mcporter` 可执行文件路径（亦可依赖 PATH / npm 全局） |
+
+---
+
+## 港股分析（`coordinator/hk_research.py`）
+
+与 A 股 **`coordinator.py` 分离**：`hk_daily` 技术面 + 联网拼基本面/新闻/情绪（MiniMax `minimax.web_search` via **mcporter**），**不因基本面缺失终止**。证券简称：`--name` / `中文名(代码)` / `HK_STOCK_NAME` → Tushare `hk_basic`（可选权限）→ 联网推断。
+
+```bash
+cd D:\openclaw_workspace\skills\multi-agent-research
+python coordinator/hk_research.py 09868
+python coordinator/hk_research.py --no-search 09868
+python coordinator/hk_research.py --name "小鹏汽车-W" 09868
+```
+
+说明与架构对比见 **`coordinator/SKILL.md`**、**`coordinator/SPEC.md`** §7。
 
 ---
 
@@ -109,7 +126,8 @@ multi-agent-research/
 │   ├── portfolio_manager/     # Phase2
 │   └── shared/               # 共享工具
 ├── coordinator/              # 协调器
-│   ├── coordinator.py         # 主入口（~175行）
+│   ├── coordinator.py         # 主入口（A 股，~175行）
+│   ├── hk_research.py        # 港股独立入口
 │   ├── phase0.py             # Phase0（~303行）
 │   ├── phase1.py             # Phase1（~161行）
 │   ├── phase2.py             # Phase2（~170行）
@@ -166,6 +184,7 @@ A: 在 `reports/<代码>_<简称>/business_profile/` 下。默认**不覆盖**�
 | 2026-03-24 | coordinator 拆分为 phase0/phase1/phase2 三个模块 |
 | 2026-03-24 | Phase0 LLM 填充默认跳过；主会话 MiniMax MCP 搜索注入高质量档案 |
 | 2026-03-29 | batch_runner 新增三种批量输入模式（直接指定/挑选N只/全量pending）；coordinator Phase3 自动同步 manifest |
+| 2026-04-08 | 新增港股脚本 `coordinator/hk_research.py`；文档同步 |
 
 ---
 

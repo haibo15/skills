@@ -18,7 +18,8 @@ def canonical_reports_folder_code(stock_code: str) -> str:
     reports/<代码>_<名称>/ 目录名中的代码段。
     A 股统一为雪球风格：SH600519、SZ002602（与资讯/公告脚本一致）。
     北交所 92xxxx：BJ920964（与 batch_manifest_北交所、sync_manifests_from_disk 一致）。
-    港股/美股：保留 xxx.HK、xxx.US；无法识别的代码原样返回（如 TSLA）。
+    港股：HK09868（小鹏汽车）、HK00700（腾讯）等，5位码加 HK 前缀。
+    美股：保留 xxx.US；无法识别的代码原样返回（如 TSLA）。
     """
     if stock_code is None:
         return ""
@@ -40,6 +41,9 @@ def canonical_reports_folder_code(stock_code: str) -> str:
         if digits.startswith("6") or digits.startswith("9"):
             return "SH" + digits
         return "SZ" + digits
+    # 港股 5 位码 → HK 前缀
+    if len(digits) == 5 and digits.isdigit():
+        return "HK" + digits
     return c
 
 

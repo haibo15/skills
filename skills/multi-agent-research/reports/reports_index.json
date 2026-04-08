@@ -1,10 +1,66 @@
 {
   "schema_version": 1,
-  "source": "import_from_index_md",
-  "generated_at": "2026-04-02T16:12:21+08:00",
-  "note": "板块 market 由纯数字代码按 batch_runner.manifest.manifest_market_for_pure_code 推断",
-  "entry_count": 5405,
+  "source": "live",
+  "generated_at": "2026-04-08T10:26:01+08:00",
+  "note": "板块 market 由纯数字代码按 batch_runner.manifest.manifest_market_for_pure_code 推断（五位数字为港股）",
+  "entry_count": 5406,
   "entries": [
+    {
+      "display_name": "小鹏集团-W",
+      "display_code": "HK09868",
+      "stock_code_plain": "09868",
+      "market": "港股",
+      "rows": [
+        {
+          "time_shanghai": "2026-04-08 10:26",
+          "relative_link": "HK09868_小鹏集团-W/reports/HK09868_20260408_1026.md",
+          "stock_name": "小鹏集团-W",
+          "display_code": "HK09868",
+          "overall_score": 51.8,
+          "overall_score_raw": "**51.8**",
+          "decision": "持有",
+          "bull": "53",
+          "bear": "50",
+          "risk_level": "中"
+        },
+        {
+          "time_shanghai": "2026-04-08 09:17",
+          "relative_link": "HK09868_小鹏集团-W/reports/HK09868_20260408_0917.md",
+          "stock_name": "小鹏集团-W",
+          "display_code": "HK09868",
+          "overall_score": 51.8,
+          "overall_score_raw": "**51.8**",
+          "decision": "持有",
+          "bull": "53",
+          "bear": "50",
+          "risk_level": "中"
+        },
+        {
+          "time_shanghai": "2026-04-08 09:12",
+          "relative_link": "HK09868_09868/reports/HK09868_20260408_0912.md",
+          "stock_name": "09868",
+          "display_code": "HK09868",
+          "overall_score": 51.8,
+          "overall_score_raw": "**51.8**",
+          "decision": "持有",
+          "bull": "53",
+          "bear": "50",
+          "risk_level": "中"
+        },
+        {
+          "time_shanghai": "2026-04-08 08:45",
+          "relative_link": "09868_09868/reports/09868_20260408_0845.md",
+          "stock_name": "09868",
+          "display_code": "09868",
+          "overall_score": 60.8,
+          "overall_score_raw": "**60.8**",
+          "decision": "买入",
+          "bull": "68",
+          "bear": "50",
+          "risk_level": "中"
+        }
+      ]
+    },
     {
       "display_name": "申万宏源",
       "display_code": "SZ000166",
