@@ -10,12 +10,14 @@ from typing import Any, Dict, Optional
 from agents.fundamental_analyst.financial_score import fundamental_score_result
 
 from .helpers import (
+    build_news_table_summary,
     fmt_events,
     fmt_risks,
     eval_pe,
     eval_roe,
     eval_rsi,
     safe,
+    truncate_plain_text,
     _decision_emoji_and_cn,
     _risk_level_cn,
     canonical_reports_folder_code,
@@ -31,6 +33,7 @@ from .report_builder_sections import (
     build_monitoring_plan,
     build_sentiment_display,
 )
+from .llm_news_summary import llm_summarize_news_for_report
 
 
 def _build_restructuring_warning(news_data: Any) -> str:
@@ -221,6 +224,29 @@ def build_report_vars_dict(
     nneg = safe(ns.get("news_summary", {}).get("negative", 0))
     nsum_txt = safe(ns.get("news_summary_text"), "Recent news is neutral.")
     kevents = fmt_events(ns.get("key_events", []))
+    news_summary_for_table = build_news_table_summary(
+        ntotal, npos, nneu, nneg, news_s, nsum_txt
+    )
+    news_body_for_section = truncate_plain_text(nsum_txt, 2200)
+    try:
+        _cd_early = canonical_reports_folder_code(stock_code) or stock_code
+        _tl, _ss = llm_summarize_news_for_report(
+            str(fname2),
+            str(_cd_early),
+            ns,
+            ntotal,
+            npos,
+            nneu,
+            nneg,
+            news_s,
+            kevents,
+        )
+        if _tl:
+            news_summary_for_table = _tl
+        if _ss:
+            news_body_for_section = _ss
+    except Exception:
+        pass
 
     bc = (bull.get("bull_case", {}) if bull else {})
     bup_p = safe(bc.get("upside_scenario", {}).get("target_price"), "N/A")
@@ -347,7 +373,7 @@ def build_report_vars_dict(
         else ("基本面较弱，关注风险。" if fs < 50 else "基本面一般，建议观望。")
     )
     tech_summary = f"{ma_arr}，{msig}，RSI={rsi14}({rsi14_eval})"
-    news_summary_text_val = nsum_txt if nsum_txt else "近期新闻中性，无明显方向。"
+    news_summary_text_val = news_summary_for_table
     bull_summary = bull_sum if bull_sum else "多头逻辑待分析。"
     bear_summary = bear_sum if bear_sum else "空头逻辑待分析。"
     risk_summary = f"风险等级{rlvl}，建议仓位{rec}，最大仓位{rmax}%。详情见§7。"
@@ -472,8 +498,9 @@ def build_report_vars_dict(
         ),
         "news_report": (
             f"**近30天新闻：** {ntotal}条（正面{npos} | 中性{nneu} | 负面{nneg}）\n"
-            f"**关键事件：**\n{kevents if kevents else '暂无重大事件'}\n"
-            f"新闻面评分：{news_s}/100 - {nsum_txt}"
+            f"**关键事件：**\n{kevents if kevents else '暂无重大事件'}\n\n"
+            f"**内容摘要：**\n{news_body_for_section or '暂无有效摘要。'}\n\n"
+            f"新闻面评分：{news_s}/100"
         ),
         "bullish_report": (
             f"**多头评分：** {bull_s}/100 - {bull_sum}\n\n"

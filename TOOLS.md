@@ -45,6 +45,20 @@ Copy-Item .env.163 .env.current
 
 ---
 
+### 文档处理工具（TOOLS.md 里已记录的方法，优先使用）
+
+| 格式 | Skill 路径 | 读取命令 | 说明 |
+|------|-----------|---------|------|
+| Word (.docx) | `D:\openclaw_workspace\skills\minimax-docx` | `bash skills/minimax-docx/scripts/docx_preview.sh <file.docx>` | pandoc 转 markdown |
+| Word (.doc) | `D:\openclaw_workspace\skills\minimax-docx` | `bash skills/minimax-docx/scripts/doc_to_docx.sh <file.doc> <outdir>` | 需 LibreOffice |
+| PDF | `D:\openclaw_workspace\skills\minimax-pdf` | `python skills/minimax-pdf/scripts/analyze.py <file.pdf>` | 或用 pdf 工具直接读 |
+| Excel | `D:\openclaw_workspace\skills\minimax-xlsx` | `python skills/minimax-xlsx/scripts/read_xlsx.py <file.xlsx>` | pandas 读取 |
+| PPT | `D:\openclaw_workspace\skills\pptx-generator` | `pandoc -f pptx -t plain <file.pptx>` | pandoc 转文本 |
+
+**注意：** 以上是 TOOLS.md 里记录的标准方法，调用 skill 时优先查看对应 SKILL.md 的具体说明。
+
+---
+
 ## 📌 ClawHub 镜像
 
 - **镜像站**: https://cn.clawhub-mirror.com/ （网络有问题时可用）

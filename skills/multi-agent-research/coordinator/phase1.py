@@ -70,7 +70,7 @@ async def _run_phase1_hk(
     )
     from coordinator.hk.technical_bundle import get_hk_technical_data
     from coordinator.hk.search_data import search_hk_news, search_hk_sentiment
-    from coordinator.hk.news_enrich import enrich_hk_news_for_pipeline
+    from coordinator.hk.news_enrich import enrich_hk_news_for_pipeline, persist_hk_news_snapshot
 
     results: Dict[str, Any] = {
         "fundamental": {"success": False},
@@ -202,7 +202,15 @@ async def _run_phase1_hk(
         _logger.info("[Phase1/HK] 新闻 → 跳过（SKIP_NEWS_SEARCH=1）")
         results["news"] = {"success": True, "data": {"news_count": 0}}
     elif phase1_no_mcp:
-        results["news"] = enrich_hk_news_for_pipeline({"success": True, "news": []})
+        _hk_raw_empty: Dict[str, Any] = {"success": True, "news": []}
+        results["news"] = enrich_hk_news_for_pipeline(_hk_raw_empty)
+        results["news"]["stock_code"] = stock_code
+        results["news"]["stock_name"] = stock_name
+        persist_hk_news_snapshot(_hk_raw_empty, stock_code, stock_name)
+        if _hk_raw_empty.get("news_snapshot_path"):
+            results["news"]["news_snapshot_path"] = _hk_raw_empty["news_snapshot_path"]
+        if _hk_raw_empty.get("news_snapshot_error"):
+            results["news"]["news_snapshot_error"] = _hk_raw_empty["news_snapshot_error"]
     else:
         try:
             _logger.info(f"[Phase1/HK] 新闻 → {stock_name}")
@@ -217,10 +225,16 @@ async def _run_phase1_hk(
                 mode="dict_success",
                 ctx=ctx,
             )
-            results["news"] = enrich_hk_news_for_pipeline(
-                news_raw if isinstance(news_raw, dict) else {}
-            )
-            nc = len((news_raw or {}).get("news") or [])
+            nr = news_raw if isinstance(news_raw, dict) else {}
+            results["news"] = enrich_hk_news_for_pipeline(nr)
+            results["news"]["stock_code"] = stock_code
+            results["news"]["stock_name"] = stock_name
+            persist_hk_news_snapshot(nr, stock_code, stock_name)
+            if nr.get("news_snapshot_path"):
+                results["news"]["news_snapshot_path"] = nr["news_snapshot_path"]
+            if nr.get("news_snapshot_error"):
+                results["news"]["news_snapshot_error"] = nr["news_snapshot_error"]
+            nc = len(nr.get("news") or [])
             _logger.info(f"[Phase1/HK]   OK | 新闻条目约 {nc} 条")
         except Exception as e:
             _logger.warning(f"[Phase1/HK] WARN - 新闻异常: {e}")

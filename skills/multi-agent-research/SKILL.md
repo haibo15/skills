@@ -45,9 +45,11 @@
                │
     ┌──────────┴──────────┐
     │      Phase 3        │
-    │  研报生成 + 存档     │
+    │  研报生成 + 存档     │  ← 新闻面摘要见下「Phase3 与 LLM」
     └─────────────────────┘
 ```
+
+**Phase3 与 LLM（新闻面）**：`report_generator/llm_news_summary.py` **不是**要单独运行的程序；生成研报时由 `report_generator` 自动调用。在 OpenClaw 里执行完整 `coordinator` 流程即可触发，无需额外命令。子进程内需已配置 `MINIMAX_API_KEY`（与 Phase0 用同一密钥）；未配置则回退为条数+截断摘要；`SKIP_REPORT_NEWS_LLM=1` 可关闭 LLM 摘要。
 
 **港股（HK）**：与 A 股共用 **`coordinator.py` 的 `analyze_stock`**（Phase0–3）；仅在 Phase0/Phase1 内切换为非 Tushare 数据源。便捷入口 **`coordinator/hk_research.py`**（CLI 薄封装，默认 Phase0 联网）。详见 **`coordinator/SKILL.md`** 与 **`coordinator/SPEC.md`** 第七节。
 

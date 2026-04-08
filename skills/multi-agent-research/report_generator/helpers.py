@@ -72,6 +72,58 @@ def safe(data, default="N/A"):
     return default
 
 
+def truncate_plain_text(text: Any, max_chars: int, suffix: str = "…") -> str:
+    """
+    压缩空白后截断，用于研报「综合决策」一行与「新闻分析」章节，避免雪球/联网长文撑爆表格。
+    """
+    if text is None:
+        return ""
+    s = str(text).strip()
+    if not s:
+        return ""
+    s = re.sub(r"\s+", " ", s)
+    if len(s) <= max_chars:
+        return s
+    if max_chars <= len(suffix):
+        return suffix[:max_chars]
+    return s[: max_chars - len(suffix)].rstrip() + suffix
+
+
+def build_news_table_summary(
+    ntotal: Any,
+    npos: Any,
+    nneu: Any,
+    nneg: Any,
+    news_s: Any,
+    raw_long: Any,
+    *,
+    max_snippet: int = 140,
+) -> str:
+    """
+    综合决策表里「新闻面 | 核心结论」：条数统计 + 评分 + 极短摘录（不堆全文）。
+    """
+
+    def _i(x: Any) -> int:
+        try:
+            return int(float(x))
+        except (TypeError, ValueError):
+            return 0
+
+    try:
+        ns = round(float(news_s), 1)
+    except (TypeError, ValueError):
+        ns = 50.0
+    nt, np, nn, ng = _i(ntotal), _i(npos), _i(nneu), _i(nneg)
+    head = f"近30天约{nt}条（正{np}/中{nn}/负{ng}），评分{ns}/100"
+    snippet = truncate_plain_text(raw_long, max_snippet)
+    low = snippet.lower()
+    if not snippet or low in ("recent news is neutral.", "recent news is neutral"):
+        return head
+    if "港股新闻通道暂无有效摘要" in snippet and len(snippet) < 40:
+        return head
+    return f"{head}；{snippet}"
+
+
 def bar(s):
     """生成进度条字符串（10格）"""
     try:
