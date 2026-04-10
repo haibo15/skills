@@ -5,6 +5,264 @@
 
 ---
 
+## [2026-04-10] ingest | 浙江省企业技术中心材料入库
+
+**入库文件**：
+- `sources/work/bangsheng/2023_zhejiang_etc/2023_zhejiang_etc_notice_summary.md` — 认定通知摘要
+- `sources/work/bangsheng/2023_zhejiang_etc/2023_zhejiang_etc_application_summary.md` — 申请报告摘要
+- `sources/work/bangsheng/2023_zhejiang_etc/2023_zhejiang_etc_recognition_summary.md` — 入选通知摘要
+- `sources/work/bangsheng/2024_etc_review/2024_etc_review_notice_summary.md` — 2024复评通知摘要
+- `sources/work/bangsheng/2024_etc_review/2024_etc_review_result_summary.md` — 2024复评结果摘要
+
+**新建摘要页**：`pages/summaries/work/2023_zhejiang_etc_summary.md`
+
+**荣誉资质时间线**：
+- 🏅 浙江省企业技术中心：**2023年认定**（第30批，高技术服务业）→ 2024年复评**良好**（第129号）
+
+**关联更新**：
+- `pages/bangsheng_profile.md` — 索引页新增浙江省企业技术中心条目
+- `index.md` — 自动摘要目录新增入口
+- `sources/work/bangsheng/detail_荣誉资质.md` — 补全认定年份和复评结果
+
+---
+
+## [2026-04-10] fix | PDF读取问题：安装pypdf并确认为图片扫描件
+
+**发现**：认定文件PDF为纯图片扫描件（6页全部为Image XObjects），pypdf无法提取文字
+**后续**：需OCR或手动录入关键信息
+
+---
+
+## [2026-04-10] ingest | 2024年浙江省人工智能服务商入库
+
+**认定文号**：浙经信数经〔2025〕37号
+**认定日期**：2025年2月5日
+**总数**：34家（全省）
+**邦盛排名**：第5家
+
+**入库文件**：`sources/work/bangsheng/2024_zhejiang_ai_service_provider/2024_zhejiang_ai_service_provider_summary.md`
+
+---
+
+## [2026-04-10] ingest | 王新宇2026省科技型企业家候选人推荐表入库
+
+**入库文件**：`sources/work/bangsheng/wangxinyu_recommendation_2026/wangxinyu_2026_recommendation_summary.md`
+
+**关键信息**：
+- ⚠️ 推荐材料（尚未正式提交认定）
+- 最新估值：71.2亿元；D+轮融资已完成
+- IPO计划：2026年6月辅导备案，2026年9月科创板报会
+- 2025年研发费用5731万元，营收3.81亿（2026E）
+- 注：部分数据与bangsheng_profile.md有出入（559人 vs 1026人），待核实
+
+---
+
+## [2026-04-10] ingest | 邦盛创始人王新宇专访入库（数字经济学会2023年）
+
+**入库文件**：`sources/work/bangsheng/interview_wangxinyu_2023/interview_wangxinyu_数字经济学会.md`
+
+**关键信息**：
+- 创始人王新宇专访（2023年），数字经济学会采访
+- 产学研起源：陈纯院士+道富银行项目→自主创业
+- 流立方研发史：蛰伏五年，熬走三波股东
+- "万物皆流"核心理念
+- 同步更新 bangsheng_profile.md
+
+---
+
+## [2026-04-10] ingest | 梁文锋+汪滔人物档案入库
+
+**入库文件**：
+- `sources/investment/liang_wenfeng/001_梁文锋_DeepSeek之路.md`（汇总三篇：2023暗涌初创/2024暗涌V2价格战/2026晚点现状）
+- `sources/investment/wang_tao/001_汪滔_大疆之路.md`（晚点2026年访谈）
+
+---
+
+## [2026-04-10] ingest | 2024年度浙江省数字化服务商分类评定材料入库（已入选，行业型-复合型，第12位）
+
+**入库文件**：`sources/work/bangsheng/2024_zhejiang_digital_service_provider/2024_zhejiang_digital_service_provider_summary.md`
+
+**关键信息**：
+- 🏆 认定状态：**已入选**（行业型数字化服务商-复合型，第12位）
+- 认定日期：2024年12月31日，省经信厅
+- 内含邦盛2021-2023年详细营收、研发、利润数据（连亏三年但营收高增长）
+
+---
+
+## [2026-04-10] ingest | 2024年杭州市总部企业认定材料入库（已入选，第286位，研发型总部）
+
+**入库文件**：`sources/work/bangsheng/2024_hangzhou_hq_enterprise/2024_hangzhou_hq_enterprise_summary.md`
+
+**关键信息**：
+- 🏆 认定状态：**已入选**（第286位）
+- 总部类型：研发型总部
+- 内含邦盛2022-2023年在杭营收、研发费用等数据
+
+---
+
+## [2026-04-10] ingest | 2024年浙江数商（成长型数商）材料入库（已入选，第19位）
+
+**入库文件**：`sources/work/bangsheng/2024_zhejiang_databiz/2024_zhejiang_databiz_summary.md`
+
+**关键信息**：
+- 🏆 认定状态：**已入选**（成长型数商，全省59家，排名第29位）
+- 认定日期：2024年9月24日
+- 认定部门：浙江省经济和信息化厅
+- 内含邦盛2021-2023年详细营收/研发数据
+
+---
+
+## [2026-04-10] ingest | 网络安全高成长性企业评价材料入库（结果未知，无认定文件）
+
+**入库文件**：`sources/work/bangsheng/2023_cybersecurity_high_growth/2023_cybersecurity_high_growth_summary.md`
+
+**关键信息**：
+- ⚠️ 结果未知（无认定文件），可能未入选
+- 组织机构：国家工业信息安全发展研究中心（行业机构，非政府）
+- 内含邦盛2020-2022年详细财务数据（营收/利润/资产/融资）
+
+---
+
+## [2026-04-10] ingest | 浙江省软件企业核心竞争力评价（创新型）材料入库（已入选）
+
+**入库文件**：`sources/work/bangsheng/2023_software_core_competitiveness/2023_software_core_competitiveness_summary.md`
+
+**关键信息**：
+- ⚠️ 非政府认定（浙江省软件行业协会组织），但具有行业影响力
+- 🏆 认定类型：**创新型**
+- 内含邦盛2022年软件业务详细数据（收入29,965万元，利润6,135万元）
+
+---
+
+## [2026-04-10] ingest | 2022年度浙江省隐形冠军企业材料入库（已入选，高含金量）
+
+**入库文件**：`sources/work/bangsheng/2022_zhejiang_hidden_champion/2022_zhejiang_hidden_champion_summary.md`
+
+**关键信息**：
+- 🏆 认定状态：**已入选**（浙经信企业〔2023〕18号，2023年2月发布）
+- 全省认定数量：62家
+- 内含邦盛详细申报数据（员工结构/产品体系/金融市场份额41%/知产情况）
+
+---
+
+## [2026-04-10] ingest | 浙江省电子信息产业百家重点企业材料入库（50家成长性特色企业，已入选）
+
+**入库文件**：`sources/work/bangsheng/2023_zhejiang_electronics_top50/2023_zhejiang_electronics_top50_summary.md`
+
+**关键信息**：
+- 🏆 入选状态：**已入选**（50家成长性特色企业）
+- ⚠️ 无入选认定文件留存
+- 内含邦盛2019-2022年营收数据、研发投入、员工规模等
+
+---
+
+## [2026-04-10] ingest | 浙江省服务业领军企业认定材料入库（已入选）
+
+**入库文件**：`sources/work/bangsheng/2023_zhejiang_service_leader/2023_zhejiang_service_leader_summary.md`
+
+**关键信息**：
+- 🏆 认定状态：**已入选**
+- 认定日期：2023年11月24日
+- 认定部门：浙江省现代服务业发展工作领导小组办公室
+- 所属类别：数字工厂类
+- 内含申报书中的邦盛2020-2022年经营数据
+
+---
+
+## [2026-04-10] ingest | 浙江省数字工厂申报材料入库（未入选）
+
+**入库文件**：`sources/work/bangsheng/2022_zhejiang_digital_factory/2022_zhejiang_digital_factory_summary.md`
+
+**关键信息**：
+- ⚠️ 申报状态：**未入选**
+- 申报年份：2022年
+- 主管部门：浙江省经济和信息化厅
+- 内含邦盛2020-2022年详细经营数据（营收、研发费用、人员等）
+
+---
+
+## [2026-04-10] ingest | 杭州高新区（滨江）上市后备企业材料入库（较水）
+
+**入库文件**：`sources/work/bangsheng/2023_hangzhou_binjiang_listed_reserve/2023_binjiang_listed_reserve_summary.md`
+
+**关键信息**：
+- ⚠️ 性质：区级上市梯队培育登记（非正式认定，含金量低）
+- 认定日期：2023年10月9日
+- 主管部门：杭州市滨江区人民政府金融工作办公室
+- 政策依据：杭高新〔2021〕9号，上接省"凤凰行动"计划
+
+---
+
+## [2026-04-10] ingest | 杭州市数字工程服务企业摸排材料入库（较水）
+
+**入库文件**：`sources/work/bangsheng/2023_hangzhou_digital_service_enterprise/2023_hangzhou_digital_service_summary.md`
+
+**关键信息**：
+- ⚠️ 性质：全市摸排登记（非认定，含金量低）
+- 主管部门：杭州市经济和信息化局
+- 政策依据：《杭州市推进软件和信息技术服务业高质量发展的若干政策》
+
+---
+
+## [2026-04-10] ingest | 浙江省创新联合体材料入库（未申报）
+
+**入库文件**：`sources/work/bangsheng/2025_zhejiang_innovation_consortium/2025_zhejiang_innovation_consortium_summary.md`
+
+**关键信息**：
+- ⚠️ 联合体名称：大数据实时智能技术创新联合体
+- ⚠️ 牵头单位：浙江邦盛科技股份有限公司
+- ⚠️ 申报状态：**材料已编制，但条件不具备，未实际申报**
+- ⚠️ 申报通知：浙江省第二批产业链"链主"企业认定工作
+
+**关联更新**：
+- `pages/bangsheng_profile.md` — 索引页新增条目
+- `index.md` — 自动摘要目录新增入口
+
+---
+
+## [2026-04-10] ingest | 浙江省工程研究中心材料入库（邦盛为共建参与单位）
+
+**入库文件**：
+- `sources/work/bangsheng/2023_zhejiang_provincial_erc/2023_zhejiang_erc_notice_summary.md`
+- `sources/work/bangsheng/2023_zhejiang_provincial_erc/2023_zhejiang_erc_application_summary.md`
+- `sources/work/bangsheng/2023_zhejiang_provincial_erc/2023_zhejiang_erc_recognition_summary.md`
+
+**新建摘要页**：`pages/summaries/work/2023_zhejiang_provincial_erc_summary.md`
+
+**关键信息**：
+- 🔗 中心名称：城市安全治理实时数智化技术浙江省工程研究中心
+- 🔗 主导单位：浙大城市学院（**邦盛仅为共建参与单位**）
+- 🔗 认定时间：2023年11月7日
+- 🔗 邦盛角色：陈纯任中心主任（个人层面），但单位层面是参与不是主导
+
+**注意**：申报材料中的单位概况、科研条件等数据均为浙大城市学院数据，不代表邦盛真实数据
+
+**关联更新**：
+- `pages/bangsheng_profile.md` — 索引页新增条目
+- `index.md` — 自动摘要目录新增入口
+
+---
+
+## [2026-04-10] ingest | 杭州市第三批产业链上下游企业共同体材料入库
+
+**入库文件**：
+- `sources/work/bangsheng/2023_industry_chain_ecosystem/2023_hangzhou_3rd_chain_notice_summary.md` — 征集通知摘要
+- `sources/work/bangsheng/2023_industry_chain_ecosystem/2023_chain_ecosystem_application_summary.md` — 申报汇总表摘要
+- `sources/work/bangsheng/2023_industry_chain_ecosystem/2023_hangzhou_3rd_chain_recognition_summary.md` — 认定文件摘要
+
+**新建摘要页**：`pages/summaries/work/2023_hangzhou_3rd_chain_ecosystem_summary.md`
+
+**关键信息**：
+- 🏅 联盟名称：浙江省大数据实时智能处理产业生态联盟
+- 🏅 牵头单位：浙江邦盛科技股份有限公司
+- 🏅 认定批次：杭州市第三批（2023年）
+- 🏅 重点产业链：智能计算
+
+**关联更新**：
+- `index.md` — 自动摘要目录新增入口
+
+---
+
 ## [2026-04-09] cleanup | 澄清：保留摘要页+源文件，补充首次认定时间
 
 **操作**：澄清记录（实际未删除）

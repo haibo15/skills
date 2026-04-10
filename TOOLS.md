@@ -59,10 +59,67 @@ Skills 是共享的。你的配置是你的。保持分开意味着更新 skills
 ### PDF
 
 - **Skill**: `D:\openclaw_workspace\skills\minimax-pdf`
-- **功能**: PDF 生成（15种模板）、表单填充、格式转换
-- **依赖**: Python 3.11, reportlab, pypdf, matplotlib, playwright
-- **读取**: `python skills/minimax-pdf/scripts/analyze.py <file.pdf>` 或直接用 pdf 工具
+- **功能**: PDF 生成（15种模板）、表单填充、格式转换、**内容读取**
+- **依赖**: Python 3.11, reportlab, pypdf, matplotlib, playwright, pillow
 - **验证**: `bash skills/minimax-pdf/scripts/make.sh check`
+- **安装依赖**: `bash skills/minimax-pdf/scripts/make.sh fix`
+
+#### PDF 读取流程
+
+**第一步：用 pypdf 尝试直接读取文字**
+```python
+# 文字型PDF（有文本层）→ 直接读取
+import pypdf
+reader = pypdf.PdfReader('文件.pdf')
+for i, page in enumerate(reader.pages[:5]):
+    print(page.extract_text())
+```
+
+**第二步：判断PDF类型**
+```python
+# 检查是否有文字层（返回空=图片型，需要走第三步）
+# 检查是否有XObject图片：page["/Resources"]["/XObject"]
+```
+
+**第三步：图片型PDF → pypdf提取图片 + Pillow转PNG + MiniMax读文字**
+1. pypdf 提取图片
+2. Pillow 转 PNG/JPEG：`Image.convert('RGB').save('xxx.png')`
+3. MiniMax `understand_image` 工具读取文字（支持 PNG/JPG/WebP）
+
+**完整脚本**（图片型PDF→文字）：
+```python
+# 1. 提取图片
+import pypdf, os, io
+from PIL import Image
+
+reader = pypdf.PdfReader('xxx.pdf')
+os.makedirs('temp_imgs', exist_ok=True)
+
+for i, page in enumerate(reader.pages):
+    xobj = page["/Resources"]["/XObject"].get_object()
+    for key in xobj.keys():
+        obj = xobj[key].get_object()
+        if obj.get("/Subtype") == "/Image":
+            img_data = obj.get_data()
+            # 转RGB并保存
+            img = Image.open(io.BytesIO(img_data)).convert('RGB')
+            img.save(f'temp_imgs/page_{i+1}.png')
+
+# 2. 用 MiniMax understand_image 读取每张图片
+```
+
+#### PDF 生成/编辑
+```bash
+# 生成PDF（CREATE）
+bash skills/minimax-pdf/scripts/make.sh run --title "标题" --type report --out output.pdf
+
+# 表单填充（需要先 inspect）
+python skills/minimax-pdf/scripts/fill_inspect.py --input form.pdf
+python skills/minimax-pdf/scripts/fill_write.py --input form.pdf --out filled.pdf --values '{}'
+
+# 重新格式化（REFORMAT）
+bash skills/minimax-pdf/scripts/make.sh reformat --input source.md --title "标题" --type report --out output.pdf
+```
 
 ### PPT (.pptx)
 

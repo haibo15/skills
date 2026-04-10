@@ -1,6 +1,6 @@
 # Wiki Index — 小猪的知识库总索引
 
-> 最后更新：2026-04-09 🏆浙江省重点企业研究院 + 杭州市企业技术中心材料（复评优秀）已入库
+> 最后更新：2026-04-10 企业荣誉板块（数字工程服务企业/上市后备企业/数字工厂/服务业领军企业）入库，bangsheng_profile.md & index.md 已同步更新
 
 ---
 
@@ -9,7 +9,11 @@
 > **重要更新（2026-04-08）：** 持仓股票的实体页已迁移至研报系统（skills/multi-agent-research/reports/），详见 [[研报总览]]。
 
 ### 人物（individuals）
-> 还没有人物页面。
+
+| 页面 | 一句话 | 来源 |
+|------|--------|------|
+| **[[汪滔_大疆之路]]** | 大疆创始人：20年复盘，从"我要赢"到"求真品诚" | [[sources/investment/wang_tao/001_汪滔_大疆之路]] |
+| **[[梁文锋_DeepSeek之路]]** | DeepSeek创始人：原创驱动，"务必要疯狂地怀抱雄心，且还要疯狂地真诚" | [[sources/investment/liang_wenfeng/001_梁文锋_DeepSeek之路]] |
 
 ### 公司（companies）
 
@@ -70,6 +74,22 @@
 | 投资摘要 | [[pages/summaries/investment]] | 财报、研报、雪球帖子等 |
 | 工作摘要 | [[pages/summaries/work]] | 工作文档摘要 |
 | 学习摘要 | [[pages/summaries/study]] | 读书笔记、技术文档等 |
+| **[[2023浙江省企业技术中心]]** | [[pages/summaries/work/2023_zhejiang_etc_summary]] | 🏆 2023年第30批认定 → 2024年复评良好 |
+| **[[2023杭州市产业链上下游企业共同体]]** | [[pages/summaries/work/2023_hangzhou_3rd_chain_ecosystem_summary]] | 🏆 2023年杭州市第三批认定（智能计算-大数据实时智能处理）|
+| **[[2023浙江省工程研究中心]]** | [[pages/summaries/work/2023_zhejiang_provincial_erc_summary]] | 🔗 2023年认定，浙大城市学院主导，邦盛为**共建单位**（参与，非主导）|
+| **[[浙江省创新联合体]]** 🆕 | [[sources/work/bangsheng/2025_zhejiang_innovation_consortium/2025_zhejiang_innovation_consortium_summary]] | ⚠️ 材料已编制完成，**未申报**（条件不具备）|
+| **[[2023浙江省服务业领军企业]]** | [[sources/work/bangsheng/2023_zhejiang_service_leader/2023_zhejiang_service_leader_summary]] | 🏆 2023年认定（数字工厂类，已入选）|
+| **[[2023浙江省电子信息产业百家重点企业]]** | [[sources/work/bangsheng/2023_zhejiang_electronics_top50/2023_zhejiang_electronics_top50_summary]] | 🏆 2023年入选（50家成长性特色企业），无认定文件|
+| **[[2022浙江省隐形冠军企业]]** | [[sources/work/bangsheng/2022_zhejiang_hidden_champion/2022_zhejiang_hidden_champion_summary]] | 🏆 2022年度认定（2023年2月发布），高含金量|
+| **[[2023浙江省软件企业核心竞争力评价]]** | [[sources/work/bangsheng/2023_software_core_competitiveness/2023_software_core_competitiveness_summary]] | 🏆 2023年认定（创新型），省软件行业协会|
+| **[[2023网络安全高成长性企业评价]]** | [[sources/work/bangsheng/2023_cybersecurity_high_growth/2023_cybersecurity_high_growth_summary]] | ⚠️ 2023年申报，结果未知（无认定文件）|
+| **[[2024浙江数商]]** | [[sources/work/bangsheng/2024_zhejiang_databiz/2024_zhejiang_databiz_summary]] | 🏆 2024年认定（成长型数商，第29/59位）|
+| **[[2024杭州市总部企业]]** | [[sources/work/bangsheng/2024_hangzhou_hq_enterprise/2024_hangzhou_hq_enterprise_summary]] | 🏆 2024年认定（第286位，研发型总部）|
+| **[[2024浙江人工智能服务商]]** | [[sources/work/bangsheng/2024_zhejiang_ai_service_provider/2024_zhejiang_ai_service_provider_summary]] | 🏆 2024年认定（34家第5家），浙经信数经〔2025〕37号 |
+| **[[2024浙江数字化服务商]]** | [[sources/work/bangsheng/2024_zhejiang_digital_service_provider/2024_zhejiang_digital_service_provider_summary]] | 🏆 2024年认定（行业型-复合型，第12位）|
+| **[[2022浙江省数字工厂]]** | [[sources/work/bangsheng/2022_zhejiang_digital_factory/2022_zhejiang_digital_factory_summary]] | ❌ 2022年申报，**未入选** |
+| **[[2023杭州高新区上市后备企业]]** | [[sources/work/bangsheng/2023_hangzhou_binjiang_listed_reserve/2023_binjiang_listed_reserve_summary]] | ⚠️ 2023年区级上市梯队登记，较水 |
+| **[[2023杭州市数字工程服务企业]]** | [[sources/work/bangsheng/2023_hangzhou_digital_service_enterprise/2023_hangzhou_digital_service_summary]] | ⚠️ 2023年摸排登记，较水 |
 
 ---
 
