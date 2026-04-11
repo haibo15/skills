@@ -14,6 +14,9 @@
 |------|--------|------|
 | **[[汪滔_大疆之路]]** | 大疆创始人：20年复盘，从"我要赢"到"求真品诚" | [[sources/investment/wang_tao/001_汪滔_大疆之路]] |
 | **[[梁文锋_DeepSeek之路]]** | DeepSeek创始人：原创驱动，"务必要疯狂地怀抱雄心，且还要疯狂地真诚" | [[sources/investment/liang_wenfeng/001_梁文锋_DeepSeek之路]] |
+| **[[王新宇_邦盛之路]]** | 邦盛创始人：蛰伏五年，不基于开源，热数据实时处理 | [[pages/王新宇_邦盛之路]] |
+| **[[黄峥_拼多多之路]]** | 拼多多创始人：量子力学式不可知论，新加坡实用主义 | [[sources/investment/huang Zheng/001_黄峥_拼多多之路]] |
+| **[[张一鸣_字节之路]]** | 字节创始人：精准自我觉察，"充分Context少量Control" | [[sources/investment/zhang Yiming/001_张一鸣_字节之路]] |
 
 ### 公司（companies）
 
