@@ -1,6 +1,6 @@
 # Wiki Index — 小猪的知识库总索引
 
-> 最后更新：2026-04-10 企业荣誉板块（数字工程服务企业/上市后备企业/数字工厂/服务业领军企业）入库，bangsheng_profile.md & index.md 已同步更新
+> 最后更新：2026-04-13 新增产品推荐类目（2023浙江省先进技术创新成果），同步bangsheng_profile.md & index.md
 
 ---
 
@@ -90,6 +90,10 @@
 | **[[2024杭州市总部企业]]** | [[sources/work/bangsheng/2024_hangzhou_hq_enterprise/2024_hangzhou_hq_enterprise_summary]] | 🏆 2024年认定（第286位，研发型总部）|
 | **[[2024浙江人工智能服务商]]** | [[sources/work/bangsheng/2024_zhejiang_ai_service_provider/2024_zhejiang_ai_service_provider_summary]] | 🏆 2024年认定（34家第5家），浙经信数经〔2025〕37号 |
 | **[[2024浙江数字化服务商]]** | [[sources/work/bangsheng/2024_zhejiang_digital_service_provider/2024_zhejiang_digital_service_provider_summary]] | 🏆 2024年认定（行业型-复合型，第12位）|
+| **[[2025滨江星火数商企业]]** | [[sources/work/bangsheng/2025_binjiang_starfire_databiz/2025_binjiang_starfire_databiz_summary]] | 🏆 2025年入选（星火数商·成长型），滨江区 |
+| **[[2025浙江DCMM贯标试点企业]]** | [[sources/work/bangsheng/2025_zhejiang_dcmm_pilot/2025_zhejiang_dcmm_pilot_summary]] | 🏆 2025年入选（第三批234家），浙经信设施〔2025〕260号 |
+| **[[2025浙江省隐形冠军复核]]** | [[sources/work/bangsheng/2025_zhejiang_hidden_champion_review/2025_zhejiang_hidden_champion_review_summary]] | 🏆 2025年复核通过（2022年度认定企业），持续有效 |
+| **[[2023浙江省先进（未来）技术创新成果]]** | [[sources/work/bangsheng/2023_zhejiang_advanced_tech_innovation/2023_zhejiang_advanced_tech_innovation_summary]] | 🏆 2023年入选（第28项），流立方V4.1 |
 | **[[2022浙江省数字工厂]]** | [[sources/work/bangsheng/2022_zhejiang_digital_factory/2022_zhejiang_digital_factory_summary]] | ❌ 2022年申报，**未入选** |
 | **[[2023杭州高新区上市后备企业]]** | [[sources/work/bangsheng/2023_hangzhou_binjiang_listed_reserve/2023_binjiang_listed_reserve_summary]] | ⚠️ 2023年区级上市梯队登记，较水 |
 | **[[2023杭州市数字工程服务企业]]** | [[sources/work/bangsheng/2023_hangzhou_digital_service_enterprise/2023_hangzhou_digital_service_summary]] | ⚠️ 2023年摸排登记，较水 |

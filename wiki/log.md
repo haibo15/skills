@@ -5,6 +5,78 @@
 
 ---
 
+## [2026-04-13] ingest | 2023年浙江省先进（未来）技术创新成果入库
+
+**入库文件**：`sources/work/bangsheng/2023_zhejiang_advanced_tech_innovation/2023_zhejiang_advanced_tech_innovation_summary.md`
+
+**认定信息**：
+- 🏆 2023年入选（第28项）
+- 技术成果：邦盛数据流立方系统软件（企业增强版）V4.1
+- 所属领域：互联网+
+
+**关键数据**：
+- 流立方性能超国外同类产品近百倍
+- 金融实时反欺诈市场占有率41%，全国前三
+- 技术成熟度十一级，30%国外产品替代
+
+**同步更新**：bangsheng_profile.md（新增产品推荐类目）、index.md
+
+---
+
+## [2026-04-13] ingest | 2025年浙江省隐形冠军企业复核入库
+
+**入库文件**：`sources/work/bangsheng/2025_zhejiang_hidden_champion_review/2025_zhejiang_hidden_champion_review_summary.md`
+
+**认定信息**：
+- 🏆 2025年复核通过（2022年度认定企业），隐形冠军资质持续有效
+- 无红头文件，但复核结果确认通过
+
+**关键数据**：
+- 近2年营收平均增长率：8.13%
+- 近2年净利润平均增长率：218.19%
+- 主导产品全国细分市场占有率：41%
+- 2024年研发投入强度：19.09%
+
+**同步更新**：bangsheng_profile.md、index.md、detail_荣誉资质.md
+
+---
+
+## [2026-04-13] ingest | 2025年浙江省DCMM贯标试点企业入库
+
+**入库文件**：`sources/work/bangsheng/2025_zhejiang_dcmm_pilot/2025_zhejiang_dcmm_pilot_summary.md`
+
+**认定信息**：
+- 🏆 2025年9月入选（第三批，共234家贯标试点企业）
+- 文号：浙经信设施〔2025〕260号，2025年9月23日
+- 贯标目标：三级
+- 政策依据：浙经信设施便函〔2025〕73号
+
+**同步更新**：bangsheng_profile.md、index.md、detail_荣誉资质.md
+
+---
+
+## [2026-04-13] ingest | 2025年滨江区星火数商企业入库
+
+**入库文件**：`sources/work/bangsheng/2025_binjiang_starfire_databiz/2025_binjiang_starfire_databiz_summary.md`
+
+**认定信息**：
+- 🏆 2025年12月入选（星火数商·成长型）
+- 滨江区数商企业，数据类型：数据技术企业、数据服务企业
+- 认定方式：奖杯发放（无正式文件），奖杯照片存档
+- 政策依据：《关于促进数据产业高质量发展的实施意见》（杭高新〔2025〕X号）
+
+**关键数据**：
+- 上年度营收：31,432.52万元
+- 累计融资：64,330万元
+- 研发投入强度：19.09%
+- DCMM等级：三级
+- 近三年数据经济效益：47,382.88万元
+- 授权发明专利：59项 | 软件著作权：200项
+
+**同步更新**：bangsheng_profile.md（荣誉资质）、index.md（自动摘要目录）
+
+---
+
 ## [2026-04-10] ingest | 浙江省企业技术中心材料入库
 
 **入库文件**：
