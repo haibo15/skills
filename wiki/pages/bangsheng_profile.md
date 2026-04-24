@@ -1,83 +1,175 @@
-# 邦盛科技 — 公司基本数据
+# 邦盛科技 �?公司基本数据
 
-> 📌 **更新说明**：此文档为邦盛科技数据的**总览索引**。
-> 各维度详细数据见下方链接文档。
-> 当海波说「更新邦盛科技数据」时，告诉我更新哪个维度，我改对应文件。
-
+> 📌 **更新说明**：此文档为邦盛科技数据�?*总览索引**�?> 各维度详细数据见下方链接文档�?> 当海波说「更新邦盛科技数据」时，告诉我更新哪个维度，我改对应文件�?
 ---
 
 ## 基本信息
 
-| 字段 | 内容 |
-|------|------|
-| 全称 | 浙江邦盛科技股份有限公司 |
-| 成立 | 2010年5月 |
-| 创始人 | **陈纯**（中国科学院院士）+ **王新宇**（浙江大学教授） |
-| 总部 | 浙江省杭州市滨江区 |
-| 注册资本 | 5807.5081万元 |
-| IPO | 科创板，2023年6月提交申请，估值近50亿 |
+| 字段   | 内容                               |
+| ---- | -------------------------------- |
+| 全称   | 浙江邦盛科技股份有限公司                     |
+| 成立   | 2010�?�?                         |
+| 创始�? | **陈纯**（中国科学院院士�? **王新�?*（浙江大学教授） |
+| 总部   | 浙江省杭州市滨江�?                       |
+| 注册资本 | 5807.5081万元                      |
+| IPO  | 科创板，2023�?月提交申请，估值近50�?          |
 
 ---
 
 ## 一页纸摘要
 
-> 可直接复制使用
-
-**浙江邦盛科技股份有限公司**成立于2010年5月，由中国科学院院士陈纯与浙江大学教授王新宇创办，是专业从事大数据实时智能处理基础软件研发的高科技企业。核心产品"流立方"计算性能超国外同类产品近百倍，整体技术达国际领先水平。产品广泛应用于金融、网安、交通、社会治理等领域，服务客户400余家，大型银行实时风控市场占有率超80%。公司入选浙江省科技小巨人、浙江省隐形冠军、浙江省大数据独角兽等荣誉。
-
-> 📊 **财务亮点（审计报告）**：2024年营收3.14亿元，2025年预计3.34亿元（+6%）；**2025年预计利润总额扭亏为盈约400万元**（未经审计），结束连续5年亏损。
-
+> 可直接复制使�?
+**浙江邦盛科技股份有限公司**成立�?010�?月，由中国科学院院士陈纯与浙江大学教授王新宇创办，是专业从事大数据实时智能处理基础软件研发的高科技企业。核心产�?流立�?计算性能超国外同类产品近百倍，整体技术达国际领先水平。产品广泛应用于金融、网安、交通、社会治理等领域，服务客�?00余家，大型银行实时风控市场占有率�?0%。公司入选浙江省科技小巨人、浙江省隐形冠军、浙江省大数据独角兽等荣誉�?
+> 📊 **财务亮点（审计报告）**�?024年营�?.14亿元�?025年预�?.34亿元�?6%）；**2025年预计利润总额扭亏为盈�?00万元**（未经审计），结束连�?年亏损�?
 ---
 
 ## 详细数据索引
 
-| 维度 | 详细文档 | 最新数据摘要 |
-|------|---------|------------|
-| **[[detail_员工规模]]** | `sources/work/bangsheng/detail_员工规模.md` | 全集团~1026人；研发466人（45%）；博士5人、硕士65人 |
-| **[[detail_知识产权]]** | `sources/work/bangsheng/detail_知识产权.md` | 发明专利申请173项/授权52项；美国专利3项；软件著作权192项；国标/行标/团标21项 |
-| **[[detail_财务指标]]** | `sources/work/bangsheng/detail_财务指标.md` | 2022:2.70亿→2024:3.14亿；⚠️**2025E营收3.34亿(+6%)、利润总额扭亏为盈+400万（未经审计）** |
-| **[[detail_荣誉资质]]** | `sources/work/bangsheng/detail_荣誉资质.md` | 省科技小巨人、省隐形冠军、中国新基建独角兽、中国电子学会科技进步特等奖等 |
-| **[[王新宇专访_数字经济学会]]** | `sources/work/bangsheng/interview_wangxinyu_2023/interview_wangxinyu_数字经济学会.md` | 创始人专访（2023）：产学研起源、流立方研发史、"万物皆流"愿景 |
-| **[[王新宇2026省科技型企业家推荐表]]** | `sources/work/bangsheng/wangxinyu_recommendation_2026/wangxinyu_2026_recommendation_summary.md` | ⚠️ 推荐材料（未提交）：最新估值71.2亿、IPO时间表（2026.9科创板报会）|
-| **[[浙江省重点企业研究院]]** 🏆 | `pages/summaries/work/20251229_浙江省经信厅_省重点企业研究院认定通知.md` | **🏆 2025年12月认定！** 官方文件确认（第9号） |
-| **[[杭州市企业技术中心]]** | `pages/summaries/work/2023_杭州市企业技术中心复评结果.md` | 🏆 **2021年首次认定** → 2023年复评优秀（第6号，滨江区）；详细技术数据见本地文件 |
-| **[[浙江省企业技术中心]]** | `sources/work/bangsheng/2023_zhejiang_etc/` | 🏆 **2023年认定**（第30批，高技术服务业）→ 2024年复评**良好**（第129号）|
-| **[[杭州市产业链上下游企业共同体]]** | `pages/summaries/work/2023_hangzhou_3rd_chain_ecosystem_summary.md` | 🏆 2023年杭州市第三批认定（智能计算-大数据实时智能处理产业生态联盟，牵头）|
-| **[[浙江省工程研究中心]]** | `pages/summaries/work/2023_zhejiang_provincial_erc_summary.md` | 🔗 2023年认定，浙大城市学院主导，邦盛为**共建单位**（参与）|
-| **[[浙江省创新联合体]]** | `sources/work/bangsheng/2025_zhejiang_innovation_consortium/2025_zhejiang_innovation_consortium_summary.md` | ⚠️ 材料已编制，**未申报**（条件不具备）|
-| **[[浙江省服务业领军企业]]** | `sources/work/bangsheng/2023_zhejiang_service_leader/2023_zhejiang_service_leader_summary.md` | 🏆 2023年认定（数字工厂类），已入选 |
-| **[[浙江省电子信息产业百家重点企业]]** | `sources/work/bangsheng/2023_zhejiang_electronics_top50/2023_zhejiang_electronics_top50_summary.md` | 🏆 2023年入选（50家成长性特色企业），无认定文件 |
-| **[[2022浙江省隐形冠军企业]]** | `sources/work/bangsheng/2022_zhejiang_hidden_champion/2022_zhejiang_hidden_champion_summary.md` | 🏆 **2022年度**认定（2023年2月发布），高含金量 |
-| **[[浙江省软件企业核心竞争力评价]]** | `sources/work/bangsheng/2023_software_core_competitiveness/2023_software_core_competitiveness_summary.md` | 🏆 2023年认定（创新型），省软件行业协会 |
-| **[[网络安全高成长性企业评价]]** | `sources/work/bangsheng/2023_cybersecurity_high_growth/2023_cybersecurity_high_growth_summary.md` | ⚠️ 2023年申报，**结果未知**（无认定文件）|
-| **[[2024浙江数商]]** | `sources/work/bangsheng/2024_zhejiang_databiz/2024_zhejiang_databiz_summary.md` | 🏆 2024年认定（成长型数商，第29/59位）|
-| **[[2024杭州市总部企业]]** | `sources/work/bangsheng/2024_hangzhou_hq_enterprise/2024_hangzhou_hq_enterprise_summary.md` | 🏆 2024年认定（第286位，研发型总部）|
-| **[[2024浙江人工智能服务商]]** | `sources/work/bangsheng/2024_zhejiang_ai_service_provider/2024_zhejiang_ai_service_provider_summary.md` | 🏆 2024年认定（34家第5家），浙经信数经〔2025〕37号 |
-| **[[2024浙江数字化服务商]]** | `sources/work/bangsheng/2024_zhejiang_digital_service_provider/2024_zhejiang_digital_service_provider_summary.md` | 🏆 2024年认定（行业型-复合型，第12位）|
-| **[[浙江省数字工厂]]** | `sources/work/bangsheng/2022_zhejiang_digital_factory/2022_zhejiang_digital_factory_summary.md` | ❌ 2022年申报，**未入选** |
-| **[[杭州高新区上市后备企业]]** | `sources/work/bangsheng/2023_hangzhou_binjiang_listed_reserve/2023_binjiang_listed_reserve_summary.md` | ⚠️ 2023年区级梯队登记，较水 |
-| **[[杭州市数字工程服务企业]]** | `sources/work/bangsheng/2023_hangzhou_digital_service_enterprise/2023_hangzhou_digital_service_summary.md` | ⚠️ 2023年摸排登记，较水 |
-| **[[2025滨江星火数商企业]]** | `sources/work/bangsheng/2025_binjiang_starfire_databiz/2025_binjiang_starfire_databiz_summary.md` | 🏆 2025年入选（星火数商·成长型），滨江区数据技术+数据服务企业 |
-| **[[2025浙江DCMM贯标试点企业]]** | `sources/work/bangsheng/2025_zhejiang_dcmm_pilot/2025_zhejiang_dcmm_pilot_summary.md` | 🏆 2025年入选（第三批234家），浙经信设施〔2025〕260号，贯标目标三级 |
-| **[[2025浙江省隐形冠军复核]]** | `sources/work/bangsheng/2025_zhejiang_hidden_champion_review/2025_zhejiang_hidden_champion_review_summary.md` | 🏆 2025年复核通过（2022年度认定企业），持续有效 |
+| 维度                                          | 详细文档                                                                                                                | 最新数据摘�?                                                                                       |
+| ------------------------------------------- | ------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------- |
+| **[[detail_员工规模]]**                         | `sources/work/bangsheng/detail_员工规模.md`                                                                             | 全集团~1026人；研发466人（45%）；博士5人、硕�?5�?                                                             |
+| **[[detail_知识产权]]**                         | `sources/work/bangsheng/detail_知识产权.md`                                                                             | 发明专利申请173�?授权52项；美国专利3项；软件著作�?92项；国标/行标/团标21�?                                                |
+| **[[detail_财务指标]]**                         | `sources/work/bangsheng/detail_财务指标.md`                                                                             | 2022:2.70亿→2024:3.14亿；⚠️**2025E营收3.34�?+6%)、利润总额扭亏为盈+400万（未经审计�?*                             |
+| **[[detail_荣誉资质]]**                         | `sources/work/bangsheng/detail_荣誉资质.md`                                                                             | 省科技小巨人、省隐形冠军、中国新基建独角兽、中国电子学会科技进步特等奖等                                                          |
+| **[[王新宇专访_数字经济学会]]**                        | `sources/work/bangsheng/interview_wangxinyu_2023/interview_wangxinyu_数字经济学会.md`                                     | 创始人专访（2023）：产学研起源、流立方研发史�?万物皆流"愿景                                                             |
+| **[[王新�?026省科技型企业家推荐表]]**                   | `sources/work/bangsheng/wangxinyu_recommendation_2026/wangxinyu_2026_recommendation_summary.md`                     | ⚠️ 推荐材料（未提交）：最新估�?1.2亿、IPO时间表（2026.9科创板报会）                                                    |
+| **[[浙江省重点企业研究院]]** 🏆                       | `pages/summaries/work/20251229_浙江省经信厅_省重点企业研究院认定通知.md`                                                              | **🏆 2025�?2月认定！** 官方文件确认（第9号）                                                                |
+| **[[杭州市企业技术中心]]**                           | `pages/summaries/work/2023_杭州市企业技术中心复评结�?md`                                                                        | 🏆 **2021年首次认�?* �?2023年复评优秀（第6号，滨江区）；详细技术数据见本地文件                                             |
+| **[[浙江省企业技术中心]]**                           | `sources/work/bangsheng/2023_zhejiang_etc/`                                                                         | 🏆 **2023年认�?*（第30批，高技术服务业）→ 2024年复�?*良好**（第129号）                                             |
+| **[[杭州市产业链上下游企业共同体]]**                      | `pages/summaries/work/2023_hangzhou_3rd_chain_ecosystem_summary.md`                                                 | 🏆 2023年杭州市第三批认定（智能计算-大数据实时智能处理产业生态联盟，牵头�?                                                    |
+| **[[浙江省工程研究中心]]**                           | `pages/summaries/work/2023_zhejiang_provincial_erc_summary.md`                                                      | 🔗 2023年认定，浙大城市学院主导，邦盛为**共建单位**（参与）                                                           |
+| **[[浙江省创新联合体]]**                            | `sources/work/bangsheng/2025_zhejiang_innovation_consortium/2025_zhejiang_innovation_consortium_summary.md`         | ⚠️ 材料已编制，**未申�?*（条件不具备�?                                                                      |
+| **[[浙江省服务业领军企业]]**                          | `sources/work/bangsheng/2023_zhejiang_service_leader/2023_zhejiang_service_leader_summary.md`                       | 🏆 2023年认定（数字工厂类），已入�?                                                                        |
+| **[[浙江省电子信息产业百家重点企业]]**                     | `sources/work/bangsheng/2023_zhejiang_electronics_top50/2023_zhejiang_electronics_top50_summary.md`                 | 🏆 2023年入选（50家成长性特色企业），无认定文件                                                                  |
+| **[[2022浙江省隐形冠军企业]]**                       | `sources/work/bangsheng/2022_zhejiang_hidden_champion/2022_zhejiang_hidden_champion_summary.md`                     | 🏆 **2022年度**认定�?023�?月发布），高含金�?                                                              |
+| **[[浙江省软件企业核心竞争力评价]]**                      | `sources/work/bangsheng/2023_software_core_competitiveness/2023_software_core_competitiveness_summary.md`           | 🏆 2023年认定（创新型），省软件行业协会                                                                       |
+| **[[网络安全高成长性企业评价]]**                        | `sources/work/bangsheng/2023_cybersecurity_high_growth/2023_cybersecurity_high_growth_summary.md`                   | ⚠️ 2023年申报，**结果未知**（无认定文件�?                                                                   |
+| **[[2024浙江数商]]**                            | `sources/work/bangsheng/02_企业荣誉/2024年浙江数商申�?2024年浙江数商申报_summary.md`                           | 🏆 2024年认定（成长型数商，�?9/59位）                                                                     |
+| **[[2024杭州市总部企业]]**                         | `sources/work/bangsheng/2024_hangzhou_hq_enterprise/2024_hangzhou_hq_enterprise_summary.md`                         | 🏆 2024年认定（�?86位，研发型总部�?                                                                      |
+| **[[2024浙江人工智能服务商]]**                       | `sources/work/bangsheng/02_企业荣誉/2024年浙江省人工智能服务商_summary.md`                                         | 🏆 2024年认定（�?/34家），浙经信数经�?025�?7�?                                                            |
+| **[[2024浙江数字化服务商]]**                        | `sources/work/bangsheng/02_企业荣誉/2024年浙江省数字化服务商/2024年浙江省数字化服务商_summary.md`               | 🏆 2024年认定（行业型，�?2位）                                                                      |
+| **[[2024杭州市软件名企名品]]**                     | `sources/work/bangsheng/02_企业荣誉/2024年杭州市软件名企名品_summary.md`                                          | �?2024年已提交（结果待公布）；流立方V4.0首版次软�?                                                 |
+| **[[2022杭州市人工智能重大科技攻关-超高性能分布式智能计算内存存储引擎]]** | `sources/work/bangsheng/06_创新项目/杭州市重大科技创新专项-超高性能分布式智能计算内存存储引擎-超高性能分布式智能计算内存存储引�?2022杭州市人工智能重大科技攻关_summary.md`                      | �?**立项�?022年）→验收通过�?024.4.27�?*；计划编�?022AIZD0017；第115/115项；自筹2100万；单节点TPS 200�?；授权发明专�?�?软著5�?|
+| **[[浙江省数字工厂]]**                             | `sources/work/bangsheng/2022_zhejiang_digital_factory/2022_zhejiang_digital_factory_summary.md`                     | �?2022年申报，**未入�?*                                                                             |
+| **[[2023工信部大数据产业发展试点示范]]**                  | `sources/work/bangsheng/06_创新项目/2023年工信部大数据产业发展试点示范项目�?2023年工信部大数据产业发展试点示范_summary.md`                                    | �?2023年申报，**未入�?*（方�?金融19项入选，无邦盛）；投�?800万；申报书v1.9极硬�?                                         |
+| **[[2023工信部网络安全技术应用试点示范]]**                 | `sources/work/bangsheng/06_创新项目/2023产业链协同创新项目�?2023年工信部网络安全技术应用试点示范_summary.md`                                  | ⚠️ 材料已编制，**未提�?*（方向：人工智能安全）；金融交易实时反欺诈系统；年销售额26661�?                                           |
+| **[[杭州高新区上市后备企业]]**                         | `sources/work/bangsheng/2023_hangzhou_binjiang_listed_reserve/2023_binjiang_listed_reserve_summary.md`              | ⚠️ 2023年区级梯队登记，较水                                                                             |
+| **[[杭州市数字工程服务企业]]**                         | `sources/work/bangsheng/2023_hangzhou_digital_service_enterprise/2023_hangzhou_digital_service_summary.md`          | ⚠️ 2023年摸排登记，较水                                                                               |
+| **[[2025滨江星火数商企业]]**                        | `sources/work/bangsheng/02_企业荣誉/2025年滨江区星火数商企业_summary.md`                                                    | 🏆 2025年入选（星火数商·成长型），滨江区数据技�?数据服务企业；数据产生经济效�?.74�?营收3.14�?                                  |
+| **[[2025浙江DCMM贯标试点企业]]**                    | `sources/work/bangsheng/02_企业荣誉/2025年第三批DCMM贯标试点企业_summary.md`                                                            | 🏆 2025年入选（第三�?34家），浙经信设施�?025�?60号，贯标目标三级                                                    |
+| **[[2025 DCMM三级（赛宝认证）]]**                | `sources/work/bangsheng/02_企业荣誉/2025年DCMM三级_summary.md`                                                        | 🏆 2025年通过（稳健级，加�?.42分，赛宝CEPREI-2025-3021）；自研PipeACE+智能决策平台落地DCMM体系                  |
+| **[[2025浙江省隐形冠军复核]]**                       | `sources/work/bangsheng/2025_zhejiang_hidden_champion_review/2025_zhejiang_hidden_champion_review_summary.md`       | 🏆 2025年复核通过�?022年度认定企业），持续有效                                                                 |
+| **[[2024中国软件行业细分领域领军企业]]**              | `sources/work/bangsheng/02_企业荣誉/2024年中国软件行业细分领域领军企业_summary`                               | ⚠️ 材料已编�?*未提�?*（收费未报）；全国性认定；含扭亏为�?ESG碳减排叙�?                                       |
+| **[[2025年省服务业领军企业回头看]]**                  | `sources/work/bangsheng/02_企业荣誉/2025年省服务业领军企业回头看_summary`                                      | �?2025年回头看通过；净利润-7120万→+3927�?155.15%)，扭亏为�?                                                 |
+| **[[2022年度瞪羚企业]]**                          | `sources/work/bangsheng/2022_gazelle_enterprise/2022_hangzhou_binjiang_gazelle_summary.md`                          | 🏆 2022年度认定（第一批），区经信局，年度常�?                                                                   |
+| **[[2023年度瞪羚企业]]**                          | `sources/work/bangsheng/2023_gazelle_enterprise/2023_hangzhou_binjiang_gazelle_summary.md`                          | 🏆 2023年度认定（第一批），区经信局，年度常�?                                                                   |
+| **[[2024年度瞪羚企业]]**                          | `sources/work/bangsheng/2024_gazelle_enterprise/2024_hangzhou_binjiang_gazelle_summary.md`                          | 🏆 2024年度认定（第一批），区经信�?025�?2�?                                                                |
+| **[[2025年度瞪羚企业申报]]**                        | `sources/work/bangsheng/2025_gazelle_enterprise/2025_hangzhou_binjiang_gazelle_summary.md`                          | �?准备中（2026年申�?025年度，结果待公布�?                                                                   |
+| **[[2024长三角百家品牌软件企业]]**                     | `sources/work/bangsheng/2024_yangtze_river_delta_brand_software/2024_yangtze_river_delta_brand_software_summary.md` | 🏆 2024�?0月获证，四省市软件行业协会联合评�?                                                                  |
+| **[[2025长三角百家品牌软件企业]]**                     | `sources/work/bangsheng/2025_yangtze_river_delta_brand_software/2025_yangtze_river_delta_brand_software_summary.md` | 🏆 2025�?2月获证，连续两年入�?                                                                         |
+
+## 🕸�?知识网络分析
+
+| 文档                             | 说明                                                                                 |
+| ------------------------------ | ---------------------------------------------------------------------------------- |
+| **[[知识网络分析_20260414]]**        | `sources/work/bangsheng/_knowledge_network/knowledge_network_analysis_20260414.md` |
+| **[[Wiki Lint体检报告_20260414]]** | `sources/work/bangsheng/_knowledge_network/wiki_lint_report_20260414.md`           |
+| **[[知识网络分析_20260417]]**        | `sources/work/bangsheng/_knowledge_network/knowledge_network_analysis_20260417.md` |
+
+## 场景案例
+
+> 邦盛参与的重大项目案例获奖情况。同一项目多赛道入选是邦盛的突出特点�?
+### 超级标杆：浙江移动反诈系统（4�?次入选）
+
+| 年份   | 赛道             | 结果                  | 索引                         |
+| ---- | -------------- | ------------------- | -------------------------- |
+| 2022 | 城市大脑（智慧城市）     | 🏆 入选获�?            | [[2022年度城市大脑_智慧城市_场景应用案例]] |
+| 2024 | 浙江软件项目管理会议     | 🏆 十佳优秀项目案例（第3/10项） | [[2024浙江软件项目管理会议软件项目管理案例]]       |
+| 2024 | 浙江省数字经济发展优秀案例  | 🏆 数据价值化�?1/282�?   | [[2024浙江省数字经济发展优秀案例]]      |
+| 2024 | 中国软协卓越软件项目案例   | 🏆 �?�?             | [[2024年度中国软协卓越软件项目案例]]       |
+| 2025 | 未来数商大会数据要素创新案例 | 🏆 乘数榜（�?8/39项）     | [[2025未来数商大会数据要素创新案例]]     |
+
+- 工信�?022年度"防范治理电信网络诈骗创新技术应�?**一等奖**
+- 中央党校"党政信息化最佳实践案�?
+- 详细分析：[[浙江移动反诈系统连年入选分析]]
+
+### 另一标杆：兴业银行反欺诈平台（多赛道入选）
+
+| 年份   | 赛道           | 结果             | 索引                         |
+| ---- | ------------ | -------------- | -------------------------- |
+| 2023 | 城市大脑（智慧城市）   | 🏆 获奖          | [[2022年度城市大脑_智慧城市_场景应用案例]] |
+| 2023 | 杭州市第一批AI应用场景 | 🏆 入选（�?1/39项） | [[2023杭州市第一批人工智能重点应用场景]]   |
+| 2023 | 西湖项目管理峰会     | 🏆 十佳项目案例      | [[2023年西湖项目管理峰会软件项目管理案例]]       |
+| 2024 | 数商典型应用场景     | 🏆 入�?         | [[2024数商典型应用场景]]           |
+
+### 全部场景案例索引
+
+[[浙江移动反诈系统连年入选分析]] | 超级标杆：同一项目4�?次入�?获奖，深度分�?[[邦盛科技产品战略分析]] | Cube产品矩阵×申报策略×场景案例成功率分�?
+---
 
 ## 产品推荐
 
-| 维度 | 详细文档 | 说明 |
-|------|---------|------|
-| **[[2023浙江省先进（未来）技术创新成果]]** | `sources/work/bangsheng/2023_zhejiang_advanced_tech_innovation/2023_zhejiang_advanced_tech_innovation_summary.md` | 🏆 2023年入选（第28项），流立方V4.1 |
+| 维度                 | 详细文档                                                                                                    | 说明                                             |
+| ------------------ | ------------------------------------------------------------------------------------------------------- | ---------------------------------------------- |
+| **[[2022浙江制造精品]]** | `sources/work/bangsheng/2022_zhejiang_manufacturing_goods/2022_zhejiang_manufacturing_goods_summary.md` | 流立方V4.0入选（浙经信法规�?023�?8号）�?023.1.12发布，国际领先技术鉴�?|
 
-## 各版本简介存档
+## 公司简�?
+| 文档                   | 说明                                                                            |
+| -------------------- | ----------------------------------------------------------------------------- |
+| **[[邦盛科技公司简介综合摘要]]** | �?`sources/work/bangsheng/v01_summary.md` �?基于v01（含7个场景版本）的LLM综合摘要，含数据提取和关联文�?|
 
-| 版本 | 文件 | 定位 |
-|------|------|------|
-| 对外版本（最新） | `v01_对外版本_最新_含7个场景版本.md` | 含7个场景版本（市民卡/500字/200字/产学研/通用/老板/项目上报） |
-| 年报版 | `v02_年报版_含营收数据.md` | 最完整，含营收/专利/客户详情 |
-| 全面版 | `v03_全面版_20260202.md` | 标准全面介绍 |
-| 通用版 | `v04_通用版_20251201.md` | 通用介绍 |
-| 1页版 | `v10_1页版_20260330.md` | 极简版 |
-| 旧版历史 | `v05~v09` | 2022-2024年各时期版本 |
+### 各版本简介存�?
+| 版本       | 文件                       | 定位                                    |
+| -------- | ------------------------ | ------------------------------------- |
+| 对外版本（最新） | `v01_对外版本_最新_�?个场景版�?md` | �?个场景版本（市民�?500�?200�?产学�?通用/老板/项目上报�?|
+| 年报�?     | `v02_年报版_含营收数�?md`       | 最完整，含营收/专利/客户详情                       |
+| 全面�?     | `v03_全面版_20260202.md`    | 标准全面介绍                                |
+| 通用�?     | `v04_通用版_20251201.md`    | 通用介绍                                  |
+| 1页版      | `v10_1页版_20260330.md`    | 极简�?                                  |
+| 旧版历史     | `v05~v09`                | 2022-2024年各时期版本                       |
 
 ---
 
-*最后更新：2026-04-13（新增产品推荐类目：2023浙江省先进技术创新成果）*
+---
+
+| **[[邦盛财务审计数据]]** | `sources/work/bangsheng/财务数据_上市审计报告_2019-2025_未经审计.xlsx` | **权威数据�?*，营�?净利润/研发费用/资产负债，2019-2025年完整。注意：2025年数据未经审�?|
+
+---
+
+## 企业综合数据（基于审计报告）
+
+> ⚠️ 2019年盈利（+1,050万）�?IPO 审计特殊处理�?020年起切换为非上市审计报表，亏损为常态�?025年预计盈亏平衡（~400万，未经审计�?
+| 年份       | 营业收入        | 净利润         | 研发费用       | 备注             |
+| -------- | ----------- | ----------- | ---------- | -------------- |
+| 2019     | 10,660�?    | **+1,050�?* | 6,866�?    | 非上市审计报�?       |
+| 2020     | 10,227�?    | -2,849�?    | 3,828�?    |                |
+| 2021     | 19,552�?    | -6,438�?    | 4,784�?    |                |
+| 2022     | 27,002�?    | -5,791�?    | 6,135�?    |                |
+| 2023     | 31,142�?    | -7,120�?    | 8,164�?    |                |
+| **2024** | **31,433�?* | **-678�?*   | **5,999�?* | 净利润大幅收窄        |
+| 2025     | 33,351�?    | ~400�?      | 5,731�?    | **未经审计**（内部报表） |
+
+---
+
+## 人事数据（矛盾待清理�?
+| 文档             | 说明                                                   |
+| -------------- | ---------------------------------------------------- |
+| **[[员工数据汇总]]** | `sources/work/bangsheng/_hr_data/hr_data_summary.md` |
+
+*最后更新：2026-04-14 11:03（瞪�?022/2023/2024入库+长三角品牌软�?024/2025入库�?
+
+---
+
+## 产品推荐
+
+| 文档                          | 说明                                                                                                                              |
+| --------------------------- | ------------------------------------------------------------------------------------------------------------------------------- |
+| **[[2022浙江制造精品]]**          | `sources/work/bangsheng/2022_zhejiang_manufacturing_goods/2022_zhejiang_manufacturing_goods_summary.md`                         |
+| **[[2023浙江制造精品]]**          | `sources/work/bangsheng/2023_zhejiang_manufacturing_goods/2023_zhejiang_manufacturing_goods_summary.md`                         |
+| **[[2025浙江省先进技术创新成果]]**     | `sources/work/bangsheng/04_产品推荐/2025年浙江省先进技术创新成果_summary.md`                                                       |
+| **[[2025年浙江制造精品申报（图立方）]]**  | `sources/work/bangsheng/04_产品推荐/2025年浙江制造精品申报_summary.md`                                                                                                   |
+| **[[2025未来数商大会首发成果]]**      | `sources/work/bangsheng/04_产品推荐/2025未来数商大会首发成果_summary`                                                       |
+| **[[杭州市优质产品推荐目录]]**         | `sources/work/bangsheng/hangzhou_quality_products/hangzhou_quality_products_catalog_summary.md`                                 |
+| **[[2024浙江省先进（未来）技术创新成果]]** | `sources/work/bangsheng/04_产品推荐/2024年浙江省先进（未来）技术创新成果_summary`                                                     |
+| **[[2023浙江省先进（未来）技术创新成果]]**     | `sources/work/bangsheng/04_产品推荐/2023年浙江省先进（未来）技术创新成果_summary`                                                    |
+| **[[2023浙江制造精品]]**                 | `sources/work/bangsheng/04_产品推荐/2023年浙江制造精品_summary`                                                                  |
