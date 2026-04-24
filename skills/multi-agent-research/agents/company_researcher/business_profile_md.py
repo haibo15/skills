@@ -81,17 +81,25 @@ def _format_main_index_table(main_index: Dict[str, Any]) -> str:
         except (TypeError, ValueError):
             return "—"
 
+    # bz_code 中文映射
+    bz_code_map = {
+        "P": "产品线",
+        "I": "行业",
+        "D": "地区",
+    }
+
     for item in product_items[:10]:  # 最多10条
         name = str(item.get("bz_item") or "—").strip()
         bz_sales = float(item.get("bz_sales") or 0)
         bz_profit = item.get("bz_profit")
         bz_code = str(item.get("bz_code", "P"))
+        bz_code_cn = bz_code_map.get(bz_code, bz_code)
 
         sales_yi = bz_sales / 1e8
         rate_pct = (bz_sales / total_sales * 100) if total_sales > 0 else 0
 
         lines.append(
-            f"| {name} | {sales_yi:.2f} | {rate_pct:.1f}% | {safe_yi(bz_profit)} | 类型:{bz_code} |"
+            f"| {name} | {sales_yi:.2f} | {rate_pct:.1f}% | {safe_yi(bz_profit)} | {bz_code_cn} |"
         )
 
     lines.append(

@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "source": "live",
-  "generated_at": "2026-04-08T13:09:58+08:00",
+  "generated_at": "2026-04-21T10:46:18+08:00",
   "note": "板块 market 由纯数字代码按 batch_runner.manifest.manifest_market_for_pure_code 推断（五位数字为港股）",
   "entry_count": 5407,
   "entries": [
@@ -98583,6 +98583,18 @@
       "stock_code_plain": "002602",
       "market": "深市主板",
       "rows": [
+        {
+          "time_shanghai": "2026-04-21 10:46",
+          "relative_link": "SZ002602_世纪华通/reports/SZ002602_20260421_1046.md",
+          "stock_name": "世纪华通",
+          "display_code": "SZ002602",
+          "overall_score": 68.4,
+          "overall_score_raw": "**68.4**",
+          "decision": "买入",
+          "bull": "74",
+          "bear": "40",
+          "risk_level": "中"
+        },
         {
           "time_shanghai": "2026-03-27 03:33",
           "relative_link": "SZ002602_世纪华通/reports/SZ002602_20260327_0333.md",

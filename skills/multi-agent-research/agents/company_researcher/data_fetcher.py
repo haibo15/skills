@@ -68,7 +68,17 @@ def fetch_main_business(ts_code: str) -> Dict[str, Any]:
         else:
             result["reason"] = "fina_mainbz returned empty"
     except Exception as e:
-        result["reason"] = f"error: {e}"
+        err_str = str(e)
+        # Tushare 权限不足的典型错误关键字
+        permission_keywords = ("权限", "permission", "无调用", "无权限", "未授权", "auth", "token", "积分", "credit")
+        if any(kw in err_str.lower() for kw in permission_keywords):
+            result["reason"] = (
+                f"TUSHARE_PERMISSION_DENIED: fina_mainbz 接口需要付费数据权限。"
+                f"错误信息：{err_str}。"
+                f"解决：请前往 tushare.pro → 个人主页 → 积分充值，开通主营构成数据权限。"
+            )
+        else:
+            result["reason"] = f"error: {err_str}"
     return result
 
 

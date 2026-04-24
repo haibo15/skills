@@ -9,7 +9,7 @@
 
 **Phase 0（公司业务档案）**：在财务与舆情分析之前，先明确公司**做什么、怎么赚钱、风险与催化**，供后续 Agent 做业务关联判断；档案落盘在该公司输出目录下的 `business_profile/`。
 
-**【重要】Phase0 高质量流程（2026-03-24 起）**：由于 Python subprocess 无法继承 MCP daemon 环境，Phase0 LLM 联网填充会失败，因此**默认跳过 LLM 填充**，高质量档案由主会话手动联网注入。详见下方「Phase0 高质量档案流程」。
+**【重要】Phase0 联网搜索说明**：Phase0 通过 subprocess 调用 `mcporter call minimax.web_search` 实现联网搜索，单次分析时正常工作。批量跑时失败是因为 MiniMax 额度耗尽，而非 subprocess 技术问题。高质量流程见下方。
 
 ---
 
@@ -25,8 +25,7 @@
                │
     ┌──────────┴──────────┐
     │      Phase 0        │
-    │  公司研究员          │  ← Tushare 基础数据 + 骨架档案
-    │  （默认跳过 LLM 填充）│     高质量档案由主会话注入
+    │  公司研究员          │  ← Tushare 基础数据 + 联网搜索 + LLM 写作档案
     └──────────┬──────────┘
                │
     ┌──────────┴──────────┐
@@ -59,7 +58,7 @@
 
 | Agent | 职责 |
 |-------|------|
-| `company_researcher` | **Phase0**：Tushare 基础数据 + 骨架档案（LLM 填充默认跳过；高质量档案由主会话注入）|
+| `company_researcher` | **Phase0**：Tushare 基础数据 + 联网搜索 + LLM 写作完整档案（--with-search 时自动联网）|
 | `fundamental_analyst` | 财务数据、估值（动态PE/TTM-PE/静态PE）、成长性（YoY/QoQ/趋势）、业绩预告 |
 | `technical_analyst` | K线形态、均线、MACD/RSI/KDJ/BOLL、支撑/压力位 |
 | `sentiment_analyst` | 雪球讨论量（反向指标）；新闻情感由 News Analyst 负责 |
@@ -71,32 +70,58 @@
 
 ---
 
-## Phase0 高质量档案流程（推荐标准流程）
+## Phase0 联网搜索（详细分析的核心）
 
-由于 Python subprocess 无法继承 MCP daemon 环境，`phase0.py` 内调用 `mcporter call minimax.web_search` 会失败，Phase0 LLM 联网填充**默认跳过**。
+Phase0 在生成骨架后，会依次尝试三种数据源联网填充档案：
 
-**推荐工作流（生成最高质量档案）：**
+| 数据源 | 触发条件 | 说明 |
+|--------|----------|------|
+| **MiniMax MCP** | `--with-search` 或 `skip_bp_search=False` | subprocess 调用 `mcporter`，单次分析时正常；批量跑时可能额度耗尽 |
+| **Tavily API** | MiniMax 失败时自动降级 | 需要 `TAVILY_API_KEY`，额度独立于 MiniMax |
+| **雪球（Xueqiu）** | 情绪/新闻分析师调用 | 使用 Playwright 抓取雪球讨论和公告，可能被反爬阻断 |
+
+**档案路径：** `reports/<SZ/SH代码>_<名称>/business_profile/<代码>_<公司名>.md`
+
+---
+
+## 详细分析快捷入口 🆕
+
+**触发词**：`详细分析 <股票名称或代码>`
+
+当你说「详细分析xxx」时，自动执行以下流程：
+
+```
+Step 1: python coordinator.py --with-search <代码>
+        ↓ Phase0 联网搜索（MiniMax MCP 主 + Tavily 备用）
+        ↓ Phase1/2/3 生成完整研报
+Step 2: 研报输出到 reports/<code>_<name>/reports/
+```
+
+**说明**：与批量跑的区别是，这里专门为单只股票跑，`--with-search` 启用联网搜索，MiniMax 额度充足时档案质量最高。如果 MiniMax 额度不足，档案降级为 LLM 训练知识填充。
+
+**注意**：工作日北京时间 15:00–17:30 为 MiniMax 高峰窗口，分析会中止。
+
+---
+
+## Phase0 高质量档案流程（手动注入版）
+
+当 `--with-search` 的 MiniMax 联网失败（额度耗尽），想获得最高质量档案时，可用此流程：
 
 ```bash
-# Step 1：生成骨架（LLM 填充默认跳过，不浪费 API token）
+# Step 1：生成骨架
 python coordinator.py --refresh-profile 002602
 
-# Step 2：主会话用 MiniMax MCP 联网搜索（100% 成功）
-mcporter call minimax.web_search query="世纪华通 2025年 业绩 营收 净利润"
+# Step 2：主会话手动联网搜索
+mcporter call minimax.web_search query="世纪华通 2025年 业绩 营收 净利润 重大事项"
 
 # Step 3：把搜索结果手工写入档案文件
 # 路径：reports/<code>_<name>/business_profile/<code>_<name>.md
 
-# Step 4：Phase1/2 读取高质量档案，生成完整研报
+# Step 4：生成研报（Phase1/2 会读取上一步注入的高质量档案）
 python coordinator.py 002602
 ```
 
-**为什么这样做：**
-- 主会话 shell 调用 `mcporter` → 100% 成功（不依赖 subprocess）
-- Phase1/2 分析师读到联网填充的高质量档案 → 研报整体质量大幅提升
-- 不浪费 API token（骨架阶段跳过 LLM 填充）
-
-**档案路径：** `reports/<SZ/SH代码>_<名称>/business_profile/<代码>_<公司名>.md`
+**适用场景**：MiniMax 额度耗尽时仍想获得联网信息填充的档案。
 
 ---
 
@@ -105,14 +130,19 @@ python coordinator.py 002602
 ```bash
 cd D:\openclaw_workspace\skills\multi-agent-research
 
-# 方式一：高质量流程（推荐）
+# 方式一：详细分析（推荐）
+#   启用联网搜索，一次完成档案+研报
+#   MiniMax 额度充足时档案为联网填充高质量版
+python coordinator.py --with-search 002602
+
+# 方式二：手动注入版（MiniMax 额度耗尽时的兜底方案）
 #   Step 1: 刷新档案骨架（不生成研报）
 python coordinator.py --refresh-profile 002602
 #   Step 2: 主会话联网搜索，手工写入档案
 #   Step 3: 生成研报
 python coordinator.py 002602
 
-# 方式二：带联网搜索的完整流程（单次调用，一次研报）
+# 方式三：带联网搜索的完整流程（等价于方式一）
 #   Phase0 尝试联网搜索，失败则 LLM 降级填充档案
 #   然后 Phase1/2/3 生成研报
 #   全程只生成 1 份研报
@@ -162,17 +192,40 @@ python batch_runner.py --manifest 科创板 --all-incomplete
 
 ### 限制二：`--with-search` 联网搜索现状
 
-`--with-search` 参数会依次尝试三种数据源：
+`--with-search` 参数依次尝试三种数据源：
 
 | 数据源 | 状态 | 说明 |
 |--------|------|------|
-| MiniMax MCP | ❌ 失败 | subprocess 环境无法调用 MCP daemon |
-| Tavily 搜索 | ❌ 失败 | API Key 或网络问题 |
-| 雪球搜索 | ❌ 失败 | 页面结构变更导致解析失败 |
+| MiniMax MCP | ✅ 正常 | subprocess 调用 `mcporter`，单次分析时工作正常；批量跑时可能额度耗尽 |
+| Tavily 搜索 | ✅ 正常（有Key） | MiniMax 失败后自动降级，有独立额度 |
+| 雪球搜索 | ⚠️ 可能失败 | Playwright 可能被反爬阻断，依赖 `XQ_A_TOKEN` |
 
-**实际表现**：目前三种联网方式全部失败，最终降级为 LLM 训练知识填充档案骨架。
+**实际表现**：单次详细分析时，MiniMax MCP 通常成功，档案为联网填充高质量版。批量跑时因额度耗尽降级为 LLM 训练知识。
 
-**推荐做法**：用"方式一"（高质量流程），Phase0 骨架由 Python 生成，后续由**主会话**调用 `mcporter call minimax.web_search` 手动联网注入档案内容。
+**手动兜底**：若 Phase0 联网失败，用下方「Phase0 高质量档案流程（手动注入版）」，主会话 shell 调用 `mcporter` 成功率 100%。
+
+---
+
+## Tushare 权限与故障排查
+
+### 常见错误及解决方案
+
+| 错误场景 | 错误信息特征 | 解决方案 |
+|----------|-------------|----------|
+| **Token 过期/未设置** | `"Token invalid"` 或 `"无有效token"` | 前往 [tushare.pro](https://tushare.pro) 个人主页复制最新 Token，更新环境变量 `TUSHARE_TOKEN` |
+| **fina_mainbz 权限不足** | `"权限"`、`"无调用"`、`"无权限"` 等关键字 | 前往 tushare.pro → 个人主页 → 积分充值，开通「主营构成」数据权限（付费接口）|
+| **网络超时/连接失败** | `"timeout"`、`"connection"` | 确认未使用 VPN/梯子；关闭翻墙后重试 |
+| **批量跑时 MiniMax 额度耗尽** | 搜索返回空或 `usage limit` | 切换到手动注入版流程（详见上方 Phase0 高质量档案流程） |
+
+### Tushare 接口权限说明
+
+`fina_mainbz`（主营构成）属于**付费数据接口**，需要开通对应权限：
+- 免费 Token：基础行情数据可用，财务类接口（如 `fina_mainbz`、`fina_indicator`）需要额外积分
+- 查询自己账号权限：tushare.pro → 个人主页 → 我的积分
+
+### VPN/翻墙注意
+
+Tushare **不支持海外网络**，使用梯子会导致数据获取失败。下载数据前请先关闭 VPN/翻墙软件。
 
 ---
 
@@ -276,4 +329,4 @@ sessions_spawn(
 4. **风险第一**：永远设定止损位，半凯利仓位管理
 5. **基本面优先**：基本面失败则整单终止，不出研报
 6. **逆向思维**：讨论量是反向指标
-7. **Phase0 高质量**：主会话 MiniMax MCP 联网搜索，主会话 shell 100% 成功
+7. **Phase0 联网搜索**：详细分析时 `--with-search` 自动联网填充档案；额度耗尽时主会话 shell 调用 `mcporter` 成功率 100%（手动注入版）

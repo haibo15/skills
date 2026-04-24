@@ -35,6 +35,29 @@ df = pro.stock_basic(list_status='L', fields='ts_code,symbol,name,area,industry,
 print(df)
 ```
 
+## 常见问题排查
+
+### Token 相关
+- **Token 无效**：前往 [tushare.pro](https://tushare.pro) → 个人主页，复制最新的 Token 并更新环境变量 `TUSHARE_TOKEN`
+- **续费后 Token 变更**：付费后 Token 可能更新，务必从个人主页重新复制
+
+### 权限相关
+- **接口无权限**：大部分财务数据（如 `fina_mainbz`、`fina_indicator`）为付费接口，需要开通对应权限
+  - 查询权限：tushare.pro → 个人主页 → 我的积分
+  - 开通方式：积分充值或购买对应数据包
+
+### 网络相关
+- **VPN/翻墙影响**：Tushare 不支持海外网络，下载数据时请关闭梯子
+- **多 IP 同时调用**：Tushare 不支持多 IP 并发，确保不使用动态 IP 或代理池
+
+### AI 交互技巧
+- **问题要拆解**：不要一次性给 AI 太多问题，分步骤问效果更好
+- **让 AI 展示执行过程**：这样能定位问题在哪
+- **好问题示例**：
+  ```
+  请提取今日开盘集合竞价量比大于1的所有股票，列出股票代码、名称、集合成交量比、集合成交换手率，同时给出数据提取过程和参数。
+  ```
+
 ## 参数格式说明
 
 - 日期：YYYYMMDD（如 20241231）

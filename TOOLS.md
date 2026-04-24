@@ -12,13 +12,13 @@ Skills 是共享的。你的配置是你的。保持分开意味着更新 skills
 
 ### API Keys (环境变量)
 
-| 变量名 | 说明 |
-|--------|------|
+| 变量名             | 说明                      |
+| --------------- | ----------------------- |
 | MINIMAX_API_KEY | MiniMax Coding Plan MCP |
-| TUSHARE_TOKEN | Tushare Pro 金融数据 |
-| GEMINI_API_KEY | Google Gemini API |
-| TAVILY_API_KEY | Tavily AI 搜索 |
-| QVERIS_API_KEY | QVeris 工具搜索服务 |
+| TUSHARE_TOKEN   | Tushare Pro 金融数据        |
+| GEMINI_API_KEY  | Google Gemini API       |
+| TAVILY_API_KEY  | Tavily AI 搜索            |
+| QVERIS_API_KEY  | QVeris 工具搜索服务           |
 
 ### 飞书配置
 
@@ -29,10 +29,10 @@ Skills 是共享的。你的配置是你的。保持分开意味着更新 skills
 
 技能路径: `D:\openclaw_workspace\skills\imap-smtp-email`
 
-| 配置文件 | 用途 | 邮箱 |
-|----------|------|------|
-| `.env` | 邦盛企业邮箱 | yuhb@bsfit.com.cn |
-| `.env.163` | 163邮箱 | 4591475@163.com |
+| 配置文件       | 用途     | 邮箱                |
+| ---------- | ------ | ----------------- |
+| `.env`     | 邦盛企业邮箱 | yuhb@bsfit.com.cn |
+| `.env.163` | 163邮箱  | 4591475@163.com   |
 
 切换配置: `Copy-Item .env.163 .env.current` (切换到163)
 
@@ -67,6 +67,7 @@ Skills 是共享的。你的配置是你的。保持分开意味着更新 skills
 #### PDF 读取流程
 
 **第一步：用 pypdf 尝试直接读取文字**
+
 ```python
 # 文字型PDF（有文本层）→ 直接读取
 import pypdf
@@ -76,17 +77,20 @@ for i, page in enumerate(reader.pages[:5]):
 ```
 
 **第二步：判断PDF类型**
+
 ```python
 # 检查是否有文字层（返回空=图片型，需要走第三步）
 # 检查是否有XObject图片：page["/Resources"]["/XObject"]
 ```
 
 **第三步：图片型PDF → pypdf提取图片 + Pillow转PNG + MiniMax读文字**
+
 1. pypdf 提取图片
 2. Pillow 转 PNG/JPEG：`Image.convert('RGB').save('xxx.png')`
 3. MiniMax `understand_image` 工具读取文字（支持 PNG/JPG/WebP）
 
 **完整脚本**（图片型PDF→文字）：
+
 ```python
 # 1. 提取图片
 import pypdf, os, io
@@ -109,6 +113,7 @@ for i, page in enumerate(reader.pages):
 ```
 
 #### PDF 生成/编辑
+
 ```bash
 # 生成PDF（CREATE）
 bash skills/minimax-pdf/scripts/make.sh run --title "标题" --type report --out output.pdf
@@ -250,19 +255,19 @@ bash skills/minimax-multimodal/scripts/video/generate_video.sh --mode t2v --prom
 
 ### 11大领域能力
 
-| 命令 | 功能 |
-|------|------|
-| `calendar` | 日历 agenda/创建会议/忙闲查询 |
-| `docs` | 创建/读取/更新文档、搜索 |
-| `base` | 多维表格（字段/记录/视图/仪表盘） |
-| `sheets` | 电子表格读写/追加/导出 |
-| `im` | 发消息、群聊管理、消息搜索 |
-| `task` | 创建任务/子任务/清单 |
-| `wiki` | 知识库空间和节点管理 |
-| `drive` | 云盘上传/下载、评论、权限 |
-| `contact` | 搜索用户、获取用户信息 |
-| `mail` | 邮件收发/草稿/回复/转发（OpenClaw 插件未覆盖！） |
-| `vc` | 视频会议记录查询 |
+| 命令         | 功能                             |
+| ---------- | ------------------------------ |
+| `calendar` | 日历 agenda/创建会议/忙闲查询            |
+| `docs`     | 创建/读取/更新文档、搜索                  |
+| `base`     | 多维表格（字段/记录/视图/仪表盘）             |
+| `sheets`   | 电子表格读写/追加/导出                   |
+| `im`       | 发消息、群聊管理、消息搜索                  |
+| `task`     | 创建任务/子任务/清单                    |
+| `wiki`     | 知识库空间和节点管理                     |
+| `drive`    | 云盘上传/下载、评论、权限                  |
+| `contact`  | 搜索用户、获取用户信息                    |
+| `mail`     | 邮件收发/草稿/回复/转发（OpenClaw 插件未覆盖！） |
+| `vc`       | 视频会议记录查询                       |
 
 ### 常用命令
 
@@ -309,18 +314,53 @@ lark-cli api GET /open-apis/...              # 通用 API 调用
 
 ---
 
+## 高质量交付物方法论 (workflow-optimize)
+
+- **Skill**: `D:\openclaw_workspace\skills\workflow-optimize`
+- **方法**: 「锁定需求 → 多视角变体 → 逐轮深化 → 对比交付」四阶段
+- **作用**: 任何需要多轮打磨的高质量交付物（报告、方案、分析、文档等）
+
+**触发词**：当你说以下内容时自动激活：
+
+- 「认真做xxx」
+- 「深度做xxx」
+- 「高质量做xxx」
+- 「做一个完整的xxx」
+- （任何暗示"要认真做"的需求）
+
+**目录结构**：
+
+```
+D:\openclaw_workspace\tracks\{任务名}\{日期}
+├── task-01-brief.md          # Phase1：需求锁定
+├── task-02-variants.md        # Phase2：变体清单
+├── variant-a\
+│   ├── r01.md               # 变体A 第1轮
+│   └── ...
+├── variant-b\
+└── task-04-delivery.md      # Phase4：最终交付
+```
+
+**核心原则**：
+
+- Acceptance Checklist 是硬终点（不是"感觉差不多了"）
+- 每轮必须写磁盘文件（不靠聊天记录）
+- 自评分数只是参考，不能替代 Checklist
+
+---
+
 ## 通用配置
 
 ### 子代理调用规则
 
 **所有需要环境变量的工具，调用时都必须传 env 参数**
 
-| 工具 | 环境变量 |
-|------|----------|
-| Tushare | TUSHARE_TOKEN |
+| 工具          | 环境变量            |
+| ----------- | --------------- |
+| Tushare     | TUSHARE_TOKEN   |
 | MiniMax MCP | MINIMAX_API_KEY |
-| Tavily 搜索 | TAVILY_API_KEY |
-| QVeris | QVERIS_API_KEY |
+| Tavily 搜索   | TAVILY_API_KEY  |
+| QVeris      | QVERIS_API_KEY  |
 
 ### 输出目录
 
@@ -329,9 +369,9 @@ lark-cli api GET /open-apis/...              # 通用 API 调用
 
 ### 常用路径
 
-| 项目 | 路径 |
-|------|------|
-| 家 | 浙江省杭州市余杭区 (120.031852,30.253222) |
-| 公司 | 浙江省杭州市西湖区 (120.116791,30.29027) |
+| 项目     | 路径                                                                    |
+| ------ | --------------------------------------------------------------------- |
+| 家      | 浙江省杭州市余杭区 (120.031852,30.253222)                                      |
+| 公司     | 浙江省杭州市西湖区 (120.116791,30.29027)                                       |
 | Python | `C:\Users\bangsun\AppData\Local\Programs\Python\Python311\python.exe` |
-| .NET | `C:\Program Files\dotnet` |
+| .NET   | `C:\Program Files\dotnet`                                             |

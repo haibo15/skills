@@ -12738,10 +12738,10 @@
       "stock_name": "世纪华通",
       "market": "深市主板",
       "ts_code": "002602.SZ",
-      "attempts": 0,
-      "last_attempt": "",
+      "attempts": 1,
+      "last_attempt": "2026-04-21 10:46:18",
       "error": "",
-      "report_path": "D:\\openclaw_workspace\\skills\\multi-agent-research\\reports\\SZ002602_世纪华通\\reports\\SZ002602_20260327_0333.md",
+      "report_path": "D:\\openclaw_workspace\\skills\\multi-agent-research\\reports\\SZ002602_世纪华通\\reports\\SZ002602_20260421_1046.md",
       "profile_complete": true
     },
     "002603": {
@@ -22829,5 +22829,5 @@
   "pending": 0,
   "failed": 0,
   "total": 1902,
-  "last_updated": "2026-04-02 06:50:49"
+  "last_updated": "2026-04-21 10:46:18"
 }
